@@ -1,0 +1,4013 @@
+[
+  {
+    "address": "00401040",
+    "proposed_name": "cli_read_confirmation_choice",
+    "subsystem": "application",
+    "responsibility": "Read a localized yes/no/all/cancel choice.",
+    "confidence": "probable",
+    "evidence": [
+      "Reads console input via 0040c320/0040c4b4 and compares characters from language-table offset 0x34; returns choice bits 1,2,4,8.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1516; function index body size 167 bytes."
+    ],
+    "original_name": "FUN_00401040",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004011a0",
+    "proposed_name": "cli_report_error_and_exit",
+    "subsystem": "application",
+    "responsibility": "Report the current operation error and terminate through cleanup.",
+    "confidence": "probable",
+    "evidence": [
+      "Prints language-table messages, calls 00401360 cleanup, then 0040c9f4 exit; many archive error branches target it.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1581; function index body size 436 bytes."
+    ],
+    "original_name": "FUN_004011a0",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401360",
+    "proposed_name": "cli_release_resources_and_pause",
+    "subsystem": "application",
+    "responsibility": "Release application allocations and file resources, optionally wait for a key.",
+    "confidence": "probable",
+    "evidence": [
+      "Ten calls to 0040ca70 free, closes streams with 0040cb80, deletes temporary file through 0040cc80, polls console when DAT_00436fe3 is set.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1652; function index body size 263 bytes."
+    ],
+    "original_name": "FUN_00401360",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401470",
+    "proposed_name": "cli_get_console_height",
+    "subsystem": "application",
+    "responsibility": "Return console screen-buffer height or a default of 25 rows.",
+    "confidence": "verified",
+    "evidence": [
+      "GetConsoleScreenBufferInfo followed by dwSize high word; failure returns 0x19.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1716; function index body size 54 bytes."
+    ],
+    "original_name": "FUN_00401470",
+    "module": "cli_runtime",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "004014b0",
+    "proposed_name": "cli_initialize_console",
+    "subsystem": "application",
+    "responsibility": "Register signal handlers and initialize console title and OEM file APIs.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040c748 for three handlers, SetConsoleTitleA(\"UHARC\"), AreFileApisANSI/SetFileApisToOEM and GetStdHandle.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1737; function index body size 118 bytes."
+    ],
+    "original_name": "FUN_004014b0",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401530",
+    "proposed_name": "cli_restore_console_and_exit",
+    "subsystem": "application",
+    "responsibility": "Restore ANSI file APIs if changed, clean up, and terminate.",
+    "confidence": "probable",
+    "evidence": [
+      "Checks DAT_00436fec, calls SetFileApisToANSI, 00401360 and 0040c9f4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1760; function index body size 48 bytes."
+    ],
+    "original_name": "FUN_00401530",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401560",
+    "proposed_name": "cli_print_usage",
+    "subsystem": "application",
+    "responsibility": "Print the usage/help output when display is enabled.",
+    "confidence": "probable",
+    "evidence": [
+      "Command 0 in 0040c250 dispatches here; calls console and optional log formatting routines under DAT_00436ff1.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1782; function index body size 79 bytes."
+    ],
+    "original_name": "FUN_00401560",
+    "module": "cli_runtime",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "004015b0",
+    "proposed_name": "cli_format_file_attributes",
+    "subsystem": "application",
+    "responsibility": "Format four archive file-attribute characters.",
+    "confidence": "probable",
+    "evidence": [
+      "Uses format \"%c%c%c%c\" into DAT_00449002; called while printing archive entries with date and time.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1797; function index body size 94 bytes."
+    ],
+    "original_name": "FUN_004015b0",
+    "module": "cli_formatting",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "00401610",
+    "proposed_name": "cli_format_hours_minutes",
+    "subsystem": "application",
+    "responsibility": "Format a two-field time string.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040c960 with \"%02u:%02u\" and returns DAT_00448ffc.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1806; function index body size 72 bytes."
+    ],
+    "original_name": "FUN_00401610",
+    "module": "cli_formatting",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "00401660",
+    "proposed_name": "cli_format_hours_minutes_seconds",
+    "subsystem": "application",
+    "responsibility": "Format a three-field time string.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040c960 with \"%02u:%02u:%02u\" and returns DAT_00449007.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1815; function index body size 84 bytes."
+    ],
+    "original_name": "FUN_00401660",
+    "module": "cli_formatting",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "004016c0",
+    "proposed_name": "cli_format_dos_date",
+    "subsystem": "application",
+    "responsibility": "Format a packed DOS date using localized month names.",
+    "confidence": "verified",
+    "evidence": [
+      "Month extracted with (in_EAX & 0x1e0)>>5; format \"%02u-%s-%lu\".",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1824; function index body size 92 bytes."
+    ],
+    "original_name": "FUN_004016c0",
+    "module": "cli_formatting",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401720",
+    "proposed_name": "cli_abbreviate_long_path",
+    "subsystem": "application",
+    "responsibility": "Return a leading-ellipsis rendering when a path exceeds the display width.",
+    "confidence": "probable",
+    "evidence": [
+      "Compares ushort length/width and formats \"...%s\" into DAT_0044865c; register argument convention is incomplete.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1836; function index body size 51 bytes."
+    ],
+    "original_name": "FUN_00401720",
+    "module": "cli_formatting",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401760",
+    "proposed_name": "cli_format_memory_size",
+    "subsystem": "application",
+    "responsibility": "Format a size in KB or MB using alternating temporary buffers.",
+    "confidence": "verified",
+    "evidence": [
+      "Threshold 0xf9e00; \"%lu KB\" and \"%3.1f MB\"; toggles DAT_00436fe4 to select one of two buffers.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1852; function index body size 139 bytes."
+    ],
+    "original_name": "FUN_00401760",
+    "module": "cli_formatting",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004017f0",
+    "proposed_name": "cli_measure_localized_label_widths",
+    "subsystem": "application",
+    "responsibility": "Calculate display widths from localized status-label lengths.",
+    "confidence": "verified",
+    "evidence": [
+      "Repeated strlen loops over PTR_PTR_00437004 entries subtract from column limits 0x53,0x46,0x4a,0x45,0x54,0x51.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1876; function index body size 305 bytes."
+    ],
+    "original_name": "FUN_004017f0",
+    "module": "cli_formatting",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "00401930",
+    "proposed_name": "crypto_derive_password_state",
+    "subsystem": "crypto",
+    "responsibility": "Derive the 256-byte cipher seed from the password.",
+    "confidence": "verified",
+    "evidence": [
+      "Repeats password through DAT_00448250, prefixes length, repeatedly computes CRC32 then XORs CRC and complemented CRC into eight-byte chunks.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:1960; function index body size 160 bytes."
+    ],
+    "original_name": "FUN_00401930",
+    "module": "archive_crypto",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004019d0",
+    "proposed_name": "crypto_reset_stream_state",
+    "subsystem": "crypto",
+    "responsibility": "Enable encryption and reset the mutable cipher state from the derived seed.",
+    "confidence": "verified",
+    "evidence": [
+      "Copies 0x40 dwords from DAT_00448250 to DAT_00448150 and zeros DAT_00449040 when in_AL is nonzero.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2008; function index body size 59 bytes."
+    ],
+    "original_name": "FUN_004019d0",
+    "module": "archive_crypto",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401a10",
+    "proposed_name": "cli_prompt_and_confirm_password",
+    "subsystem": "application",
+    "responsibility": "Read a password from console and optionally request a matching confirmation.",
+    "confidence": "verified",
+    "evidence": [
+      "Handles Enter, backspace, Escape/confirmation; writes DAT_00448150 and DAT_00448250 then compares with 0040d040.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2038; function index body size 716 bytes."
+    ],
+    "original_name": "FUN_00401a10",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401ce0",
+    "proposed_name": "wildcard_match_case_insensitive",
+    "subsystem": "application",
+    "responsibility": "Match DOS-style wildcard patterns against filenames.",
+    "confidence": "verified",
+    "evidence": [
+      "Recursive star matching, question-mark matching, trailing .* handling and character folding through 0040c530.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2209; function index body size 172 bytes."
+    ],
+    "original_name": "FUN_00401ce0",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401d90",
+    "proposed_name": "archive_match_attribute_masks",
+    "subsystem": "archive",
+    "responsibility": "Check file attributes against required and excluded masks.",
+    "confidence": "verified",
+    "evidence": [
+      "Tests (in_AL & DAT_00437008)==0 and (~in_AL & DAT_00437009)==0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2278; function index body size 39 bytes."
+    ],
+    "original_name": "FUN_00401d90",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401dc0",
+    "proposed_name": "archive_match_filesystem_exclusion_patterns",
+    "subsystem": "archive",
+    "responsibility": "Check a filesystem candidate against the configured exclusion-pattern list.",
+    "confidence": "probable",
+    "evidence": [
+      "Walks DAT_00448144 linked nodes, splits and assembles paths, and calls 00401ce0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2288; function index body size 209 bytes."
+    ],
+    "original_name": "FUN_00401dc0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401ea0",
+    "proposed_name": "archive_match_entry_pattern_list",
+    "subsystem": "archive",
+    "responsibility": "Match an archive entry against a linked pattern list.",
+    "confidence": "verified",
+    "evidence": [
+      "Builds directory plus filename from 0x13-byte records in DAT_00437018 and applies 00401ce0 per linked node.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2340; function index body size 264 bytes."
+    ],
+    "original_name": "FUN_00401ea0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00401fb0",
+    "proposed_name": "archive_select_entries",
+    "subsystem": "archive",
+    "responsibility": "Mark filtered archive entries and compute selected counts and byte totals.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 00401ea0 twice per entry, marks rejected attribute byte 0xff, accumulates DAT_00437044 and DAT_00437048.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2423; function index body size 400 bytes."
+    ],
+    "original_name": "FUN_00401fb0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00402140",
+    "proposed_name": "cli_parse_option",
+    "subsystem": "application",
+    "responsibility": "Parse one command-line switch and update archive/compression options.",
+    "confidence": "verified",
+    "evidence": [
+      "Character dispatch handles -, ?, SFX, IDLE, password, display, memory, attribute and recursion options; numeric values use 0040d3b0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:2487; function index body size 2867 bytes."
+    ],
+    "original_name": "FUN_00402140",
+    "module": "cli_options",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00402c80",
+    "proposed_name": "cli_parse_arguments_and_environment",
+    "subsystem": "application",
+    "responsibility": "Parse the command, command-line arguments, environment options, and file specifications.",
+    "confidence": "verified",
+    "evidence": [
+      "CharToOemA, getenv-like 0040d960 with UHARC_OPT, tokenization 0040d9c0, command letter dispatch and repeated 00402140 option parsing.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:3175; function index body size 3415 bytes."
+    ],
+    "original_name": "FUN_00402c80",
+    "module": "cli_options",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004039e0",
+    "proposed_name": "archive_count_source_files",
+    "subsystem": "archive",
+    "responsibility": "Recursively count eligible filesystem files and name storage requirements.",
+    "confidence": "probable",
+    "evidence": [
+      "Find-first/next/close wrappers, recursive self-call for directories, pattern and attribute checks; feeds allocation phase in 00404c40.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:3858; function index body size 1238 bytes."
+    ],
+    "original_name": "FUN_004039e0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00403ec0",
+    "proposed_name": "archive_collect_source_entries",
+    "subsystem": "archive",
+    "responsibility": "Recursively fill archive directory and file-entry tables.",
+    "confidence": "verified",
+    "evidence": [
+      "Stores directory index, size, attributes, DOS time/date and filename into 0x13-byte entries; uses 00404510 to derive sorting class.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:4216; function index body size 1613 bytes."
+    ],
+    "original_name": "FUN_00403ec0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00404510",
+    "proposed_name": "archive_classify_source_content",
+    "subsystem": "archive",
+    "responsibility": "Derive compression ordering/classification hints from file content.",
+    "confidence": "probable",
+    "evidence": [
+      "Scans byte/vowel frequencies and known-size patterns (0xfb670,0x7d4c0), selects high-byte sorting categories; called during source enumeration.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:4653; function index body size 1828 bytes."
+    ],
+    "original_name": "FUN_00404510",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00404c40",
+    "proposed_name": "archive_build_source_file_list",
+    "subsystem": "archive",
+    "responsibility": "Count sources, allocate entry/name tables, and populate the source-file list.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 004039e0 first, repeated 0040def0 allocations, then 00403ec0; maintains source counts and progress.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:4944; function index body size 561 bytes."
+    ],
+    "original_name": "FUN_00404c40",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00404e80",
+    "proposed_name": "archive_sort_sources_by_class_and_name",
+    "subsystem": "archive",
+    "responsibility": "Quicksort source-entry pointers by content class and filename.",
+    "confidence": "probable",
+    "evidence": [
+      "Recursive partitioning over DAT_0043701c/DAT_00437020 with class comparisons and 0040e408 case-insensitive string comparison.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5063; function index body size 353 bytes."
+    ],
+    "original_name": "FUN_00404e80",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00404ff0",
+    "proposed_name": "archive_sort_entries_by_name",
+    "subsystem": "archive",
+    "responsibility": "Quicksort archive-entry indices for display by directory and filename.",
+    "confidence": "probable",
+    "evidence": [
+      "Recursive partitioning and case-insensitive comparisons of directory and filename strings from 0x13-byte records.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5146; function index body size 207 bytes."
+    ],
+    "original_name": "FUN_00404ff0",
+    "module": "archive_file_selection",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004050c0",
+    "proposed_name": "crc32_update_archive_state",
+    "subsystem": "crc32",
+    "responsibility": "Update the global archive CRC32 over a byte buffer.",
+    "confidence": "verified",
+    "evidence": [
+      "DAT_00448fe0 shifted by eight and XORed with 256-entry table DAT_00436660; eight-byte unrolling and scalar remainder.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5206; function index body size 267 bytes."
+    ],
+    "original_name": "FUN_004050c0",
+    "module": "crc32",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004051d0",
+    "proposed_name": "archive_confirm_output_replacement",
+    "subsystem": "archive",
+    "responsibility": "Check an existing output archive and prompt before replacing it.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls access thunk 0040e40e, abbreviation/confirmation helpers and DeleteFileA thunk 0040cc80.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5238; function index body size 223 bytes."
+    ],
+    "original_name": "FUN_004051d0",
+    "module": "archive_create",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004052b0",
+    "proposed_name": "archive_create_output_and_header",
+    "subsystem": "archive",
+    "responsibility": "Create a temporary/output archive, optionally copy an SFX stub, and write its initial header.",
+    "confidence": "verified",
+    "evidence": [
+      "Temporary-name format UHA_%04X; opens output, copies stub, writes magic 0x06414855 and 0x27-byte header.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5309; function index body size 968 bytes."
+    ],
+    "original_name": "FUN_004052b0",
+    "module": "archive_create",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405680",
+    "proposed_name": "archive_find_sfx_payload_offset",
+    "subsystem": "archive",
+    "responsibility": "Inspect a PE executable to locate its appended archive payload.",
+    "confidence": "probable",
+    "evidence": [
+      "Checks DOS MZ 0x5a4d, seeks to PE header and section-table offsets and reads 0x28-byte section headers.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5495; function index body size 247 bytes."
+    ],
+    "original_name": "FUN_00405680",
+    "module": "archive_container",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405780",
+    "proposed_name": "archive_open_and_validate_header",
+    "subsystem": "archive",
+    "responsibility": "Open an archive or SFX payload, validate format version and header CRC, and allocate reader tables.",
+    "confidence": "verified",
+    "evidence": [
+      "Reads 0x27 bytes, checks 0x06414855/UHA signature, emits use-UHARC-version message, CRCs 0x1f bytes, calls 00405680.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5556; function index body size 977 bytes."
+    ],
+    "original_name": "FUN_00405780",
+    "module": "archive_container",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405b60",
+    "proposed_name": "archive_seek_payload_checked",
+    "subsystem": "archive",
+    "responsibility": "Seek relative to the archive payload base and fail on seek errors.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040e688 with DAT_0043708c + in_EAX; error branch calls 004011a0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5739; function index body size 47 bytes."
+    ],
+    "original_name": "FUN_00405b60",
+    "module": "archive_container",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405b90",
+    "proposed_name": "archive_finalize_and_close",
+    "subsystem": "archive",
+    "responsibility": "Update the archive header when writing, close the stream, and install the temporary output.",
+    "confidence": "probable",
+    "evidence": [
+      "CRCs 0x1f header bytes, writes 0x27-byte header, closes stream, and calls MoveFileA wrapper 0040e800.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5758; function index body size 372 bytes."
+    ],
+    "original_name": "FUN_00405b90",
+    "module": "archive_container",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405d10",
+    "proposed_name": "crypto_xor_stream",
+    "subsystem": "crypto",
+    "responsibility": "XOR bytes with the evolving 256-byte additive password state.",
+    "confidence": "verified",
+    "evidence": [
+      "Increments byte index DAT_00449040, updates DAT_00448150 by addition/subtraction, XORs generated byte into the buffer.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5840; function index body size 113 bytes."
+    ],
+    "original_name": "FUN_00405d10",
+    "module": "archive_crypto",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405e80",
+    "proposed_name": "archive_report_metadata_encode_error",
+    "subsystem": "archive",
+    "responsibility": "Report an error from compressed metadata encoding.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses 0040e840 codec error text and format \"%s (CmpEncode Table)\" before 004011a0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5869; function index body size 134 bytes."
+    ],
+    "original_name": "FUN_00405e80",
+    "module": "archive_metadata",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00405f10",
+    "proposed_name": "archive_encode_metadata_tables",
+    "subsystem": "archive",
+    "responsibility": "Build and encode directory, filename, and file-property metadata tables.",
+    "confidence": "verified",
+    "evidence": [
+      "Password seeding/reset, packs table fields, calls 0040d560 with table callbacks, and reports CmpEncode Table failures.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:5904; function index body size 1986 bytes."
+    ],
+    "original_name": "FUN_00405f10",
+    "module": "archive_metadata",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00406730",
+    "proposed_name": "archive_report_invalid_metadata",
+    "subsystem": "archive",
+    "responsibility": "Print a metadata-validation failure and terminate.",
+    "confidence": "probable",
+    "evidence": [
+      "Only diagnostic/log output and 004011a0; callers in 00406830 reject malformed decoded tables.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:6306; function index body size 98 bytes."
+    ],
+    "original_name": "FUN_00406730",
+    "module": "archive_metadata",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004067a0",
+    "proposed_name": "archive_report_metadata_decode_error",
+    "subsystem": "archive",
+    "responsibility": "Report an error from compressed metadata decoding.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses 0040e840 codec error text and format \"%s (CmpDecode Table)\" before 004011a0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:6326; function index body size 134 bytes."
+    ],
+    "original_name": "FUN_004067a0",
+    "module": "archive_metadata",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00406830",
+    "proposed_name": "archive_decode_metadata_tables",
+    "subsystem": "archive",
+    "responsibility": "Decode directory, filename, and file-property tables and apply entry selection.",
+    "confidence": "verified",
+    "evidence": [
+      "Seeks table offsets, initializes password, allocates buffers, calls 0040d440 three times, reconstructs 0x13-byte entries, calls 00401fb0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:6359; function index body size 1544 bytes."
+    ],
+    "original_name": "FUN_00406830",
+    "module": "archive_metadata",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00406e40",
+    "proposed_name": "cli_wait_listing_page",
+    "subsystem": "application",
+    "responsibility": "Wait at an archive-listing page break and detect cancellation.",
+    "confidence": "probable",
+    "evidence": [
+      "Console polling and key reading; handles Enter, tab, form feed and Escape; called from 00406ed0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:6670; function index body size 144 bytes."
+    ],
+    "original_name": "FUN_00406e40",
+    "module": "archive_listing",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00406ed0",
+    "proposed_name": "cli_list_archive_entries",
+    "subsystem": "application",
+    "responsibility": "Print archive-entry listings and totals with optional pagination.",
+    "confidence": "verified",
+    "evidence": [
+      "Console height, name sorting, attribute/date/time formatters and formats containing filename, byte count and CRC; STORE/mode summary.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:6713; function index body size 2042 bytes."
+    ],
+    "original_name": "FUN_00406ed0",
+    "module": "archive_listing",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004076d0",
+    "proposed_name": "archive_prepare_extract_entry_path",
+    "subsystem": "archive",
+    "responsibility": "Build an extraction target path and cache the current entry size/selection state.",
+    "confidence": "verified",
+    "evidence": [
+      "Combines destination DAT_00448a6c, preserved directory and filename; sets DAT_00448fd8 and rejected-entry flag from 0xff attribute.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:7099; function index body size 652 bytes."
+    ],
+    "original_name": "FUN_004076d0",
+    "module": "archive_extract",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00407960",
+    "proposed_name": "archive_prepare_source_entry_path",
+    "subsystem": "archive",
+    "responsibility": "Build the current source filename and cache its size for compression.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses sorted entry pointer DAT_0043701c, directory table, filename at +0xf, and stores size at +3.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:7273; function index body size 270 bytes."
+    ],
+    "original_name": "FUN_00407960",
+    "module": "archive_create",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00407ab0",
+    "proposed_name": "cli_report_codec_progress",
+    "subsystem": "application",
+    "responsibility": "Handle codec progress events, display statistics, and poll cancellation.",
+    "confidence": "probable",
+    "evidence": [
+      "Formats memory/progress/status values, updates console title, checks Escape and confirmation; used as callback by encode/decode orchestration.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:7352; function index body size 5445 bytes."
+    ],
+    "original_name": "FUN_00407ab0",
+    "module": "cli_progress",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00409000",
+    "proposed_name": "filter_media_delta_encode",
+    "subsystem": "filter",
+    "responsibility": "Detect supported media headers and encode interleaved byte deltas.",
+    "confidence": "verified",
+    "evidence": [
+      "Matches three header templates, reads channel/bit depth fields at 0x16/0x22, subtracts channel history with adaptive sign handling.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8029; function index body size 537 bytes."
+    ],
+    "original_name": "FUN_00409000",
+    "module": "filters",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00409220",
+    "proposed_name": "filter_executable_encode",
+    "subsystem": "filter",
+    "responsibility": "Detect executable data and transform relative branch addresses for compression.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes MZ/ZM/MQ and ELF 0x464c457f; handles E8/E9 opcodes and buffered file lookahead.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8142; function index body size 1566 bytes."
+    ],
+    "original_name": "FUN_00409220",
+    "module": "filters",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00409840",
+    "proposed_name": "archive_read_filtered_source_data",
+    "subsystem": "archive",
+    "responsibility": "Read source data, update CRC, and apply configured preprocessing filters.",
+    "confidence": "verified",
+    "evidence": [
+      "Reads via 0040e1d0, updates 004050c0, invokes executable/media encoders 00409220/00409000.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8403; function index body size 441 bytes."
+    ],
+    "original_name": "FUN_00409840",
+    "module": "archive_create",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00409ed0",
+    "proposed_name": "archive_encode_file_data",
+    "subsystem": "archive",
+    "responsibility": "Configure and run compression of the archive file-data stream.",
+    "confidence": "verified",
+    "evidence": [
+      "Configures codec options, callback boundaries and encryption, calls 0040d560, reports codec errors and restores console title.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8514; function index body size 1396 bytes."
+    ],
+    "original_name": "FUN_00409ed0",
+    "module": "archive_create",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040a450",
+    "proposed_name": "filter_media_delta_decode",
+    "subsystem": "filter",
+    "responsibility": "Reverse media delta preprocessing while tracking channel history.",
+    "confidence": "verified",
+    "evidence": [
+      "Mirrors 00409000 header/channel logic, then adds predicted history back to each encoded byte.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8767; function index body size 510 bytes."
+    ],
+    "original_name": "FUN_0040a450",
+    "module": "filters",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040a650",
+    "proposed_name": "filter_executable_decode",
+    "subsystem": "filter",
+    "responsibility": "Reverse executable branch-address preprocessing and write restored bytes.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes MZ/ELF and E8/E9; inverse of 00409220; calls CRC32 and fwrite wrappers for restored spans.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:8855; function index body size 1718 bytes."
+    ],
+    "original_name": "FUN_0040a650",
+    "module": "filters",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ad10",
+    "proposed_name": "archive_write_unfiltered_entry_data",
+    "subsystem": "archive",
+    "responsibility": "Reverse preprocessing, update CRC, and write decoded entry bytes.",
+    "confidence": "verified",
+    "evidence": [
+      "Dispatches 0040a650/0040a450, calls 004050c0 and 0040e420, respects test-only flag DAT_00436fe7.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:9140; function index body size 738 bytes."
+    ],
+    "original_name": "FUN_0040ad10",
+    "module": "archive_extract",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040b000",
+    "proposed_name": "filter_restore_bitplane_image_and_write",
+    "subsystem": "filter",
+    "responsibility": "Transpose the special image bitplanes back to bytes and write the restored image.",
+    "confidence": "verified",
+    "evidence": [
+      "Eight bitplanes at stride 0x6c0 for 0x948 rows yield 0x7d4c0 bytes; updates CRC and optionally fwrite.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:9320; function index body size 357 bytes."
+    ],
+    "original_name": "FUN_0040b000",
+    "module": "filters",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040b170",
+    "proposed_name": "archive_extract_data_callback",
+    "subsystem": "archive",
+    "responsibility": "Distribute decoded data across selected entries and restore their filesystem metadata.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0040ad10, handles entry boundaries, overwrite confirmation, fopen/fclose, file date/time/attributes and progress.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:9366; function index body size 2282 bytes."
+    ],
+    "original_name": "FUN_0040b170",
+    "module": "archive_extract",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ba60",
+    "proposed_name": "archive_decode_file_data",
+    "subsystem": "archive",
+    "responsibility": "Prepare extraction directories and run archive data decompression/testing.",
+    "confidence": "verified",
+    "evidence": [
+      "Seeks payload, creates paths, configures callbacks/encryption, invokes 0040d440, reports errors and restores console title.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:9799; function index body size 1714 bytes."
+    ],
+    "original_name": "FUN_0040ba60",
+    "module": "archive_extract",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c120",
+    "proposed_name": "cli_start_operation_timer",
+    "subsystem": "application",
+    "responsibility": "Save the operation start time.",
+    "confidence": "verified",
+    "evidence": [
+      "Stores return from 00424640 in DAT_00437034; paired subtraction in 0040c130.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10157; function index body size 11 bytes."
+    ],
+    "original_name": "FUN_0040c120",
+    "module": "cli_progress",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c130",
+    "proposed_name": "cli_print_elapsed_time",
+    "subsystem": "application",
+    "responsibility": "Calculate elapsed operation time and print the completion summary.",
+    "confidence": "probable",
+    "evidence": [
+      "Subtracts saved DAT_00437034 from 00424640 time value and formats localized summary output.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10169; function index body size 260 bytes."
+    ],
+    "original_name": "FUN_0040c130",
+    "module": "cli_progress",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c250",
+    "proposed_name": "uharc_cli_main",
+    "subsystem": "application",
+    "responsibility": "Dispatch create, extract/test, list, and help commands.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls console/argument initialization; command cases orchestrate 004052b0/00409ed0, 00405780/0040ba60, and 00406ed0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10246; function index body size 204 bytes."
+    ],
+    "original_name": "FUN_0040c250",
+    "module": "cli_runtime",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c320",
+    "proposed_name": "crt_kbhit",
+    "subsystem": "runtime",
+    "responsibility": "Report whether a usable console key event is pending.",
+    "confidence": "verified",
+    "evidence": [
+      "PeekConsoleInputA loop discards non-key events using 00424a50; supports redirected runtime callback.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10344; function index body size 134 bytes."
+    ],
+    "original_name": "FUN_0040c320",
+    "module": "runtime_console",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c3b0",
+    "proposed_name": "crt_read_console_key_event",
+    "subsystem": "runtime",
+    "responsibility": "Read and expand console key events including repeats and extended scan codes.",
+    "confidence": "verified",
+    "evidence": [
+      "ReadConsoleInputA, wRepeatCount, wVirtualScanCode and cached DAT_00437094 state.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10381; function index body size 260 bytes."
+    ],
+    "original_name": "FUN_0040c3b0",
+    "module": "runtime_console",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c4b4",
+    "proposed_name": "crt_getch",
+    "subsystem": "runtime",
+    "responsibility": "Read one console character without echo.",
+    "confidence": "verified",
+    "evidence": [
+      "Saves console mode, sets mode zero, calls 0040c3b0, restores console mode; consumes cached unget character.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10436; function index body size 124 bytes."
+    ],
+    "original_name": "FUN_0040c4b4",
+    "module": "runtime_console",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c530",
+    "proposed_name": "crt_toupper_ascii",
+    "subsystem": "runtime",
+    "responsibility": "Convert ASCII lowercase letters to uppercase.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE instructions 0040c530..0040c53d compare EAX with 0x61 and 0x7a and subtract 0x20 only inside that range; the decompiler omits register-only return computation.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10473; function index body size 14 bytes."
+    ],
+    "original_name": "FUN_0040c530",
+    "module": "runtime_strings",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c540",
+    "proposed_name": "crt_set_signal_handler_slot",
+    "subsystem": "runtime",
+    "responsibility": "Replace a runtime signal handler and return the old handler.",
+    "confidence": "probable",
+    "evidence": [
+      "Signals 4/7 use global eight-byte table slots; other slots use thread data offset 0x58.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10481; function index body size 70 bytes."
+    ],
+    "original_name": "FUN_0040c540",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c588",
+    "proposed_name": "crt_get_signal_handler_slot",
+    "subsystem": "runtime",
+    "responsibility": "Read a runtime signal handler.",
+    "confidence": "probable",
+    "evidence": [
+      "Same signal-index selection as 0040c540; returns global or per-thread handler at offset 0x58.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10505; function index body size 34 bytes."
+    ],
+    "original_name": "FUN_0040c588",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c5ac",
+    "proposed_name": "crt_get_signal_auxiliary_slot",
+    "subsystem": "runtime",
+    "responsibility": "Read a runtime signal's paired auxiliary value.",
+    "confidence": "probable",
+    "evidence": [
+      "Parallel to 0040c588 but global base +4 and thread offset 0x5c; used by signal registration for signal 2.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10520; function index body size 34 bytes."
+    ],
+    "original_name": "FUN_0040c5ac",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c5fe",
+    "proposed_name": "crt_handle_ctrl_c_signal",
+    "subsystem": "runtime",
+    "responsibility": "Check and dispatch the runtime Ctrl-C signal handler.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE console callback 0040c5ec routes event zero here; EAX=4 selects handler slot, zero handler returns immediately, otherwise flows into 0040c611 shared tail.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10535; function index body size 19 bytes."
+    ],
+    "original_name": "FUN_0040c5fe",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c611",
+    "proposed_name": "crt_dispatch_ctrl_c_signal_tail",
+    "subsystem": "runtime",
+    "responsibility": "Dispatch runtime signal 4 for a Windows Ctrl-C event and return its handled status.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE 0040c5ec dispatches Windows console event 0 to 0040c5fe, which reads signal 4; this shared tail sets EAX=4 and calls 0040c7f8. RET 4 and shared 0040c63a epilogue show this is an internal callback tail.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10557; function index body size 12 bytes."
+    ],
+    "original_name": "FUN_0040c611",
+    "module": "runtime_signals",
+    "abi_status": "export_signature_not_revalidated",
+    "entry_kind": "shared_frame_or_callback_tail"
+  },
+  {
+    "address": "0040c630",
+    "proposed_name": "crt_dispatch_ctrl_break_signal_tail",
+    "subsystem": "runtime",
+    "responsibility": "Dispatch runtime signal 7 for a Windows Ctrl-Break event and return its handled status.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE 0040c5ec dispatches console event 1 to 0040c61d; this tail sets EAX=7 and calls 0040c7f8, sharing handled-status tests at 0040c63a and RET 4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10573; function index body size 33 bytes."
+    ],
+    "original_name": "FUN_0040c630",
+    "module": "runtime_signals",
+    "abi_status": "export_signature_not_revalidated",
+    "entry_kind": "shared_frame_or_callback_tail"
+  },
+  {
+    "address": "0040c654",
+    "proposed_name": "crt_has_console_signal_handlers",
+    "subsystem": "runtime",
+    "responsibility": "Determine whether console signal handlers require an installed control callback.",
+    "confidence": "probable",
+    "evidence": [
+      "Reads two handler slots and returns false only when both are sentinel 2 or 3; caller installs/removes SetConsoleCtrlHandler.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10589; function index body size 54 bytes."
+    ],
+    "original_name": "FUN_0040c654",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c68c",
+    "proposed_name": "crt_install_console_control_handler",
+    "subsystem": "runtime",
+    "responsibility": "Install the runtime console control handler once.",
+    "confidence": "verified",
+    "evidence": [
+      "SetConsoleCtrlHandler(LAB_0040c5ec,1), guarded by DAT_00437100.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10607; function index body size 46 bytes."
+    ],
+    "original_name": "FUN_0040c68c",
+    "module": "runtime_signals",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c6bc",
+    "proposed_name": "crt_remove_console_control_handler",
+    "subsystem": "runtime",
+    "responsibility": "Remove the installed runtime console control handler.",
+    "confidence": "verified",
+    "evidence": [
+      "SetConsoleCtrlHandler(LAB_0040c5ec,0), clears DAT_00437100 on success.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10623; function index body size 57 bytes."
+    ],
+    "original_name": "FUN_0040c6bc",
+    "module": "runtime_signals",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c704",
+    "proposed_name": "crt_dispatch_floating_point_signal",
+    "subsystem": "runtime",
+    "responsibility": "Dispatch runtime signal 2 with a floating-point exception subtype.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE 0040c709 loads signal 2, reads handler, replaces it with sentinel 2, then invokes it with EAX=2 and EDX=original exception subtype. Registration for signal 2 calls x87-control-word helper 00424b80.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10639; function index body size 68 bytes."
+    ],
+    "original_name": "FUN_0040c704",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c748",
+    "proposed_name": "crt_signal",
+    "subsystem": "runtime",
+    "responsibility": "Register a signal handler and adjust console-control-handler installation.",
+    "confidence": "probable",
+    "evidence": [
+      "Validates signal numbers 1..12, gets/sets handler slots, special handling for signal 2 and SetConsoleCtrlHandler wrappers.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10658; function index body size 127 bytes."
+    ],
+    "original_name": "FUN_0040c748",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c7f8",
+    "proposed_name": "crt_raise",
+    "subsystem": "runtime",
+    "responsibility": "Dispatch a runtime signal to its registered handler.",
+    "confidence": "probable",
+    "evidence": [
+      "Switches signal index minus one, rejects unknown signals, resets one-shot handlers and calls function pointers.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10705; function index body size 112 bytes."
+    ],
+    "original_name": "FUN_0040c7f8",
+    "module": "runtime_signals",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040c92c",
+    "proposed_name": "crt_cprintf",
+    "subsystem": "runtime",
+    "responsibility": "Format output through the console-character callback.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 00425120 formatter with LAB_0040c900 callback; cdecl format-string entry.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10762; function index body size 38 bytes."
+    ],
+    "original_name": "FUN_0040c92c",
+    "module": "runtime_console",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c960",
+    "proposed_name": "crt_sprintf",
+    "subsystem": "runtime",
+    "responsibility": "Format variadic text into a caller-provided buffer.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 00425f94 formatting backend; application passes output buffers and formats such as \"%lu KB\".",
+      "Canonical PE 0040c965 builds varargs pointer from ESP+0x18 and loads destination and format from stack before 00425f94; this is cdecl variadic, not the guessed __thiscall export.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10771; function index body size 33 bytes."
+    ],
+    "original_name": "FUN_0040c960",
+    "module": "runtime_printf",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c990",
+    "proposed_name": "crt_printf",
+    "subsystem": "runtime",
+    "responsibility": "Format text to the default output stream.",
+    "confidence": "verified",
+    "evidence": [
+      "Variadic wrapper around 00425fc4; primary CLI output calls this entry.",
+      "Canonical PE 0040c9a2 loads fixed FILE pointer 00437126 (stdout), passes format and varargs into 00425fc4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10780; function index body size 34 bytes."
+    ],
+    "original_name": "FUN_0040c990",
+    "module": "runtime_printf",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c9c0",
+    "proposed_name": "crt_fprintf",
+    "subsystem": "runtime",
+    "responsibility": "Format text to an explicitly selected stream.",
+    "confidence": "verified",
+    "evidence": [
+      "Same formatting backend 00425fc4; CLI calls it for optional log stream output after printf.",
+      "Canonical PE 0040c9d2 loads caller FILE pointer from stack and passes format/varargs into the same backend as printf.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10789; function index body size 33 bytes."
+    ],
+    "original_name": "FUN_0040c9c0",
+    "module": "runtime_printf",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c9f0",
+    "proposed_name": "crt_noop_exit_hook",
+    "subsystem": "runtime",
+    "responsibility": "Default no-op callback used by runtime process-exit hooks.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE data pointers 00437104 and 00437108 both initially contain 0040c9f0; 0040c9f4/0040ca4c invoke them during exit. Instruction at this entry is RET.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10798; function index body size 1 bytes."
+    ],
+    "original_name": "FUN_0040c9f0",
+    "module": "runtime_startup",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040c9f4",
+    "proposed_name": "crt_exit",
+    "subsystem": "runtime",
+    "responsibility": "Run exit callbacks and finalizers before terminating.",
+    "confidence": "verified",
+    "evidence": [
+      "Invokes PTR_FUN_00437104, finalization walker 004260ec and 0040ca4c; application exits through it.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10806; function index body size 86 bytes."
+    ],
+    "original_name": "FUN_0040c9f4",
+    "module": "runtime_startup",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ca4c",
+    "proposed_name": "crt_immediate_exit",
+    "subsystem": "runtime",
+    "responsibility": "Invoke final process-exit hooks and terminate.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls PTR_FUN_00437104/PTR_FUN_00437108 then 00424a04 termination backend.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10842; function index body size 22 bytes."
+    ],
+    "original_name": "FUN_0040ca4c",
+    "module": "runtime_startup",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040ca70",
+    "proposed_name": "crt_free",
+    "subsystem": "runtime",
+    "responsibility": "Free an allocated heap block under runtime heap locks.",
+    "confidence": "verified",
+    "evidence": [
+      "Null check, heap-region membership search, free-list coalescer 004261f0 and cached free-space updates.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10853; function index body size 262 bytes."
+    ],
+    "original_name": "FUN_0040ca70",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cb80",
+    "proposed_name": "crt_fclose",
+    "subsystem": "runtime",
+    "responsibility": "Close a registered FILE stream.",
+    "confidence": "verified",
+    "evidence": [
+      "Searches linked stream list DAT_00449070 then calls 0040cbc4 with close-handle flag 1.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10895; function index body size 67 bytes."
+    ],
+    "original_name": "FUN_0040cb80",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cbc4",
+    "proposed_name": "crt_close_stream_and_release_slot",
+    "subsystem": "runtime",
+    "responsibility": "Close stream internals and release the runtime stream record.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040cbdc then 004263e4 stream-record release.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10920; function index body size 21 bytes."
+    ],
+    "original_name": "FUN_0040cbc4",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cbdc",
+    "proposed_name": "crt_close_stream_internal",
+    "subsystem": "runtime",
+    "responsibility": "Flush/close a stream handle and release its owned buffer and temporary state.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks FILE flags, calls flush/seek/close helpers, frees owned buffers and removes temporary-file state.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10934; function index body size 150 bytes."
+    ],
+    "original_name": "FUN_0040cbdc",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cc80",
+    "proposed_name": "crt_remove_file_thunk",
+    "subsystem": "runtime",
+    "responsibility": "Thunk to DeleteFileA-based file removal.",
+    "confidence": "verified",
+    "evidence": [
+      "Export resolves thunk_FUN_004267c0 to DeleteFileA and Win32-error conversion.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:10991; function index body size 5 bytes."
+    ],
+    "original_name": "thunk_FUN_004267c0",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cc90",
+    "proposed_name": "crt_fflush",
+    "subsystem": "runtime",
+    "responsibility": "Flush a stream buffer or all streams.",
+    "confidence": "verified",
+    "evidence": [
+      "Null stream calls 004268f0; write buffer uses 0042b630, read buffer adjusts seek, optional FlushFileBuffers via 0042d640.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11010; function index body size 16 bytes."
+    ],
+    "original_name": "FUN_0040cc90",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ccad",
+    "proposed_name": "crt_uint32_to_double",
+    "subsystem": "runtime",
+    "responsibility": "Convert an unsigned 32-bit integer to IEEE binary64.",
+    "confidence": "verified",
+    "evidence": [
+      "Finds highest set bit and builds exponent +0x3ff and 52-bit fraction.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11092; function index body size 51 bytes."
+    ],
+    "original_name": "FUN_0040ccad",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040cce6",
+    "proposed_name": "crt_double_add",
+    "subsystem": "runtime",
+    "responsibility": "Add IEEE binary64 values using hardware or software arithmetic.",
+    "confidence": "verified",
+    "evidence": [
+      "Hardware path explicitly adds doubles; fallback aligns exponents, adds significands and rounds.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11113; function index body size 439 bytes."
+    ],
+    "original_name": "FUN_0040cce6",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ce9d",
+    "proposed_name": "crt_double_multiply",
+    "subsystem": "runtime",
+    "responsibility": "Multiply IEEE binary64 values using hardware or software arithmetic.",
+    "confidence": "verified",
+    "evidence": [
+      "Hardware path explicitly multiplies doubles; fallback combines exponents and multiword products.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11277; function index body size 413 bytes."
+    ],
+    "original_name": "FUN_0040ce9d",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d040",
+    "proposed_name": "crt_strcmp",
+    "subsystem": "runtime",
+    "responsibility": "Compare two NUL-terminated byte strings.",
+    "confidence": "verified",
+    "evidence": [
+      "Word-at-a-time equality with 0xfefefeff/0x80808080 zero-byte detection then unsigned-byte ordering.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11423; function index body size 161 bytes."
+    ],
+    "original_name": "FUN_0040d040",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d0f0",
+    "proposed_name": "crt_copy_path_component",
+    "subsystem": "runtime",
+    "responsibility": "Copy a bounded path component and append its terminator.",
+    "confidence": "probable",
+    "evidence": [
+      "Called by 0040d128 with length cap 0xff; uses multibyte-copy helpers and terminates at returned length.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11492; function index body size 54 bytes."
+    ],
+    "original_name": "FUN_0040d0f0",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d128",
+    "proposed_name": "crt_splitpath",
+    "subsystem": "runtime",
+    "responsibility": "Split a DOS/Windows path into drive, directory, filename, and extension.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes drive colon, slash/backslash separators and last dot; copies three bounded components.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11514; function index body size 191 bytes."
+    ],
+    "original_name": "FUN_0040d128",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d1f0",
+    "proposed_name": "crt_detect_path_separator",
+    "subsystem": "runtime",
+    "responsibility": "Record the first slash/backslash separator if none is selected.",
+    "confidence": "verified",
+    "evidence": [
+      "Tests character 0x5c/0x2f and initializes *param_2 only when zero.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11576; function index body size 20 bytes."
+    ],
+    "original_name": "FUN_0040d1f0",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d204",
+    "proposed_name": "crt_makepath",
+    "subsystem": "runtime",
+    "responsibility": "Join drive, directory, filename, and extension into a Windows path.",
+    "confidence": "verified",
+    "evidence": [
+      "Handles UNC, drive colon, slash selection, extension dot, multibyte traversal and final NUL.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11589; function index body size 418 bytes."
+    ],
+    "original_name": "FUN_0040d204",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d3b0",
+    "proposed_name": "crt_atoi",
+    "subsystem": "runtime",
+    "responsibility": "Convert a decimal ASCII string to signed integer.",
+    "confidence": "verified",
+    "evidence": [
+      "Skips ctype whitespace, optional +/- and accumulates digit*10 before applying sign.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11719; function index body size 71 bytes."
+    ],
+    "original_name": "FUN_0040d3b0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d400",
+    "proposed_name": "codec_set_io_buffer_limit",
+    "subsystem": "codec",
+    "responsibility": "Set the codec I/O-buffer memory limit with a minimum size.",
+    "confidence": "verified",
+    "evidence": [
+      "Zero becomes 0xffffffff, lower bound DAT_00437378, result stored to DAT_0043737c and consumed by 0040d660.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11746; function index body size 36 bytes."
+    ],
+    "original_name": "FUN_0040d400",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d440",
+    "proposed_name": "codec_decode_dispatch",
+    "subsystem": "codec",
+    "responsibility": "Initialize and run the selected decompression method with callbacks.",
+    "confidence": "verified",
+    "evidence": [
+      "Validates methods 0..0x57, switch table DAT_00437320 chooses STORE/RLE/LZ/etc. decoders, drains output and releases codec state.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11763; function index body size 250 bytes."
+    ],
+    "original_name": "FUN_0040d440",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d560",
+    "proposed_name": "codec_encode_dispatch",
+    "subsystem": "codec",
+    "responsibility": "Initialize and run the selected compression method with callbacks.",
+    "confidence": "verified",
+    "evidence": [
+      "Parallel to 0040d440 but dispatches 00427410/00428110/004299c0/00421ab0/004133c0 encoders.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11843; function index body size 240 bytes."
+    ],
+    "original_name": "FUN_0040d560",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d660",
+    "proposed_name": "codec_allocate_state_and_io_buffers",
+    "subsystem": "codec",
+    "responsibility": "Allocate method state and partition the shared input/output buffer according to available memory.",
+    "confidence": "verified",
+    "evidence": [
+      "Method initialization switch, memory accounting DAT_00449088, retry allocation at 15/16 sizes and set DAT_0043e4b8/0043e4bc.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:11933; function index body size 602 bytes."
+    ],
+    "original_name": "FUN_0040d660",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d8d0",
+    "proposed_name": "codec_release_state_and_io_buffers",
+    "subsystem": "codec",
+    "responsibility": "Free shared codec buffers and method-specific allocations.",
+    "confidence": "verified",
+    "evidence": [
+      "Frees DAT_0043e4b8, switches method family to release routines and resets DAT_0043731c.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12034; function index body size 137 bytes."
+    ],
+    "original_name": "FUN_0040d8d0",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d960",
+    "proposed_name": "crt_getenv",
+    "subsystem": "runtime",
+    "responsibility": "Find an environment-variable value.",
+    "confidence": "verified",
+    "evidence": [
+      "Walks DAT_00489244, compares name and requires '=' then returns pointer after separator.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12065; function index body size 90 bytes."
+    ],
+    "original_name": "FUN_0040d960",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d9ba",
+    "proposed_name": "crt_strdup_thunk",
+    "subsystem": "runtime",
+    "responsibility": "Thunk to allocate and copy a NUL-terminated string.",
+    "confidence": "verified",
+    "evidence": [
+      "strlen loop, malloc through 0040def0 and byte copy including terminator.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12101; function index body size 5 bytes."
+    ],
+    "original_name": "thunk_FUN_0042ab20",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040d9c0",
+    "proposed_name": "crt_strtok",
+    "subsystem": "runtime",
+    "responsibility": "Tokenize a mutable string using a delimiter bitmap and per-thread cursor.",
+    "confidence": "verified",
+    "evidence": [
+      "Builds 32-byte delimiter bitmap, writes NUL at delimiter, stores next pointer in thread data +0x10.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12140; function index body size 165 bytes."
+    ],
+    "original_name": "FUN_0040d9c0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040da70",
+    "proposed_name": "crt_parse_fopen_mode",
+    "subsystem": "runtime",
+    "responsibility": "Translate fopen mode text to internal stream flags.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes r/w/a, +, b/t, c/n and default binary mode DAT_00437314.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12187; function index body size 314 bytes."
+    ],
+    "original_name": "FUN_0040da70",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040dbac",
+    "proposed_name": "crt_open_stream_with_flags",
+    "subsystem": "runtime",
+    "responsibility": "Open a file handle and initialize its FILE stream state.",
+    "confidence": "verified",
+    "evidence": [
+      "Translates mode flags, calls 0042ac04 open backend, stores descriptor at +0x10 and buffer metadata, seeks append streams.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12296; function index body size 227 bytes."
+    ],
+    "original_name": "FUN_0040dbac",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040dc90",
+    "proposed_name": "crt_fsopen",
+    "subsystem": "runtime",
+    "responsibility": "Parse stream mode, allocate a FILE record, and open with sharing settings.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0040da70, 00426320, and 0040dbac; extra register argument supplies sharing mode.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12373; function index body size 68 bytes."
+    ],
+    "original_name": "FUN_0040dc90",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040dcd4",
+    "proposed_name": "crt_fopen",
+    "subsystem": "runtime",
+    "responsibility": "Open a file stream through the shared-mode helper.",
+    "confidence": "probable",
+    "evidence": [
+      "Ten-byte wrapper around 0040dc90; all app file opens pass filename and rb/wb-like mode strings.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12398; function index body size 10 bytes."
+    ],
+    "original_name": "FUN_0040dcd4",
+    "module": "runtime_stdio",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040dde0",
+    "proposed_name": "crt_dos_gettime",
+    "subsystem": "runtime",
+    "responsibility": "Populate DOS-style hour/minute/second/hundredth fields.",
+    "confidence": "verified",
+    "evidence": [
+      "GetLocalTime writes four bytes, milliseconds divided by 10.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12407; function index body size 67 bytes."
+    ],
+    "original_name": "FUN_0040dde0",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040de30",
+    "proposed_name": "crt_dos_getdate",
+    "subsystem": "runtime",
+    "responsibility": "Populate DOS-style date fields.",
+    "confidence": "verified",
+    "evidence": [
+      "GetLocalTime writes day, month, 16-bit year and weekday.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12427; function index body size 52 bytes."
+    ],
+    "original_name": "FUN_0040de30",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040de70",
+    "proposed_name": "crt_fgets",
+    "subsystem": "runtime",
+    "responsibility": "Read a bounded line from a stream.",
+    "confidence": "verified",
+    "evidence": [
+      "Character reads through 0042ae80 until newline, EOF or length-1; appends NUL and handles FILE error flags.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12447; function index body size 118 bytes."
+    ],
+    "original_name": "FUN_0040de70",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040def0",
+    "proposed_name": "crt_malloc",
+    "subsystem": "runtime",
+    "responsibility": "Allocate an aligned block from runtime heap regions.",
+    "confidence": "verified",
+    "evidence": [
+      "Rounds to eight bytes with minimum 0x10, searches heap lists, grows via 0042b174 and retries allocation failure handler.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12502; function index body size 237 bytes."
+    ],
+    "original_name": "FUN_0040def0",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040dfe0",
+    "proposed_name": "crt_dos_findfirst",
+    "subsystem": "runtime",
+    "responsibility": "Start a DOS-style file search with attribute filtering.",
+    "confidence": "verified",
+    "evidence": [
+      "FindFirstFileA, 0042b2e4 attribute matcher, stores HANDLE and mask, converts result with 0042b2a8.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12567; function index body size 133 bytes."
+    ],
+    "original_name": "FUN_0040dfe0",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e068",
+    "proposed_name": "crt_dos_findnext",
+    "subsystem": "runtime",
+    "responsibility": "Advance a DOS-style file search.",
+    "confidence": "verified",
+    "evidence": [
+      "FindNextFileA, attribute filtering and find-data conversion.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12608; function index body size 112 bytes."
+    ],
+    "original_name": "FUN_0040e068",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e0d8",
+    "proposed_name": "crt_dos_findclose",
+    "subsystem": "runtime",
+    "responsibility": "Close a DOS-style file search.",
+    "confidence": "verified",
+    "evidence": [
+      "FindClose unless handle -1; converts Win32 error on failure.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12643; function index body size 45 bytes."
+    ],
+    "original_name": "FUN_0040e0d8",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e110",
+    "proposed_name": "crt_fullpath_into_buffer",
+    "subsystem": "runtime",
+    "responsibility": "Resolve an absolute Windows filename into a provided buffer.",
+    "confidence": "verified",
+    "evidence": [
+      "GetFullPathNameA with size validation and runtime error conversion; one special path string is copied directly.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12665; function index body size 95 bytes."
+    ],
+    "original_name": "FUN_0040e110",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e170",
+    "proposed_name": "crt_fullpath",
+    "subsystem": "runtime",
+    "responsibility": "Resolve an absolute path, allocating the output buffer if needed.",
+    "confidence": "verified",
+    "evidence": [
+      "Allocates 0x104 bytes for null destination, empty input uses current directory, otherwise calls 0040e110.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12698; function index body size 96 bytes."
+    ],
+    "original_name": "FUN_0040e170",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e1d0",
+    "proposed_name": "crt_fread",
+    "subsystem": "runtime",
+    "responsibility": "Read elements from a FILE stream in text or binary mode.",
+    "confidence": "verified",
+    "evidence": [
+      "Size*count computation, stream-buffer/direct-read paths, CRLF/Ctrl-Z text translation and bytes-read divided by element size.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12741; function index body size 529 bytes."
+    ],
+    "original_name": "FUN_0040e1d0",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e3f0",
+    "proposed_name": "crt_memset",
+    "subsystem": "runtime",
+    "responsibility": "Fill a byte range with a repeated byte.",
+    "confidence": "verified",
+    "evidence": [
+      "Replicates param_2 into all four bytes and calls fill backend 0042b540; preserves original destination.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12877; function index body size 24 bytes."
+    ],
+    "original_name": "FUN_0040e3f0",
+    "module": "runtime_memory",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e408",
+    "proposed_name": "crt_stricmp_thunk",
+    "subsystem": "runtime",
+    "responsibility": "Thunk for ASCII case-insensitive string comparison.",
+    "confidence": "verified",
+    "evidence": [
+      "Folds A..Z to a..z then compares bytes to NUL.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12889; function index body size 5 bytes."
+    ],
+    "original_name": "thunk_FUN_0042b340",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e40e",
+    "proposed_name": "crt_access_thunk",
+    "subsystem": "runtime",
+    "responsibility": "Thunk for checking file existence and write accessibility.",
+    "confidence": "verified",
+    "evidence": [
+      "GetFileAttributesA, missing-file error, and read-only bit check when mode &2.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12914; function index body size 5 bytes."
+    ],
+    "original_name": "thunk_FUN_0042b5f0",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e420",
+    "proposed_name": "crt_fwrite",
+    "subsystem": "runtime",
+    "responsibility": "Write elements to a FILE stream in text or binary mode.",
+    "confidence": "verified",
+    "evidence": [
+      "Size*count, buffered/direct write paths, text-character output and return bytes/element-size.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:12937; function index body size 525 bytes."
+    ],
+    "original_name": "FUN_0040e420",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e630",
+    "proposed_name": "crt_seek_within_read_buffer",
+    "subsystem": "runtime",
+    "responsibility": "Apply a relative stream seek when the target remains in the current read buffer.",
+    "confidence": "verified",
+    "evidence": [
+      "Validates offset against unread count and buffer base, clears EOF and adjusts pointer/count.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13070; function index body size 63 bytes."
+    ],
+    "original_name": "FUN_0040e630",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e670",
+    "proposed_name": "crt_discard_read_buffer",
+    "subsystem": "runtime",
+    "responsibility": "Reset a stream read buffer and clear EOF.",
+    "confidence": "verified",
+    "evidence": [
+      "Clears FILE flag 0x10, zeroes count, restores pointer to buffer base.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13086; function index body size 22 bytes."
+    ],
+    "original_name": "FUN_0040e670",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e688",
+    "proposed_name": "crt_fseek",
+    "subsystem": "runtime",
+    "responsibility": "Seek a FILE stream, accounting for buffering and read/write mode.",
+    "confidence": "verified",
+    "evidence": [
+      "Handles origins 0/1/2, tries 0040e630 local seek, flushes writes and calls 00426580 low-level seek.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13103; function index body size 370 bytes."
+    ],
+    "original_name": "FUN_0040e688",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e800",
+    "proposed_name": "crt_rename",
+    "subsystem": "runtime",
+    "responsibility": "Rename or move a file.",
+    "confidence": "verified",
+    "evidence": [
+      "MoveFileA followed by runtime Win32-error conversion.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13197; function index body size 25 bytes."
+    ],
+    "original_name": "FUN_0040e800",
+    "module": "runtime_filesystem",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e840",
+    "proposed_name": "codec_error_string",
+    "subsystem": "codec",
+    "responsibility": "Translate codec status values to diagnostic strings.",
+    "confidence": "verified",
+    "evidence": [
+      "Returns Get data error, Put data error, Break signaled, formats Internal error %lu and uses 0042b8c0 fallback.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13216; function index body size 127 bytes."
+    ],
+    "original_name": "FUN_0040e840",
+    "module": "codec_dispatch",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e8c0",
+    "proposed_name": "crt_strstr",
+    "subsystem": "runtime",
+    "responsibility": "Locate a byte substring in a NUL-terminated string.",
+    "confidence": "verified",
+    "evidence": [
+      "Empty needle, single-character fast path, length checks and repeated candidate substring comparisons.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13280; function index body size 206 bytes."
+    ],
+    "original_name": "FUN_0040e8c0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e990",
+    "proposed_name": "codec_configure_progress_callback",
+    "subsystem": "codec",
+    "responsibility": "Set progress callback, timer interval, and boundary list.",
+    "confidence": "verified",
+    "evidence": [
+      "Stores callback DAT_0043738c, interval*10, boundary pointer DAT_00437390 and flags 4/8.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13389; function index body size 57 bytes."
+    ],
+    "original_name": "FUN_0040e990",
+    "module": "codec_progress",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040e9d0",
+    "proposed_name": "codec_get_progress_boundaries",
+    "subsystem": "codec",
+    "responsibility": "Return the configured progress boundary list.",
+    "confidence": "verified",
+    "evidence": [
+      "Returns DAT_00437390, assigned by 0040e990 and consumed by ALZ block setup.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13412; function index body size 6 bytes."
+    ],
+    "original_name": "FUN_0040e9d0",
+    "module": "codec_progress",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040e9e0",
+    "proposed_name": "codec_begin_progress_reporting",
+    "subsystem": "codec",
+    "responsibility": "Initialize callback timing and boundary reporting; honor cancellation.",
+    "confidence": "verified",
+    "evidence": [
+      "Invokes callback, advances zero boundaries, sets GetTickCount deadline and error 6 on cancellation.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13420; function index body size 254 bytes."
+    ],
+    "original_name": "FUN_0040e9e0",
+    "module": "codec_progress",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040eae0",
+    "proposed_name": "codec_finish_progress_reporting",
+    "subsystem": "codec",
+    "responsibility": "Issue final progress callback and record cancellation.",
+    "confidence": "verified",
+    "evidence": [
+      "Invokes DAT_0043738c when enabled; nonzero result sets DAT_0043e4b0=6.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13467; function index body size 66 bytes."
+    ],
+    "original_name": "FUN_0040eae0",
+    "module": "codec_progress",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040eb30",
+    "proposed_name": "codec_poll_progress",
+    "subsystem": "codec",
+    "responsibility": "Issue progress callbacks at byte boundaries or adaptive time intervals.",
+    "confidence": "verified",
+    "evidence": [
+      "Compares byte count with configured boundaries and GetTickCount deadline, updates polling stride, sets error 6 on cancellation.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13481; function index body size 254 bytes."
+    ],
+    "original_name": "FUN_0040eb30",
+    "module": "codec_progress",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ec2e",
+    "proposed_name": "crt_float_to_double",
+    "subsystem": "runtime",
+    "responsibility": "Convert an IEEE binary32 value in EAX to binary64 in EDX:EAX.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE 0040ec2e..0040ec83 expands sign/exponent/mantissa, handles infinity 0x7f800000 -> 0x7ff00000 and adds exponent-bias adjustment 0x38000000 after shifting.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13522; function index body size 86 bytes."
+    ],
+    "original_name": "FUN_0040ec2e",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ec84",
+    "proposed_name": "crt_uint32_to_float",
+    "subsystem": "runtime",
+    "responsibility": "Convert unsigned 32-bit integer to IEEE binary32.",
+    "confidence": "verified",
+    "evidence": [
+      "Highest-set-bit scan, exponent +0x7f and 23-bit mantissa construction.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13542; function index body size 43 bytes."
+    ],
+    "original_name": "FUN_0040ec84",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ecaf",
+    "proposed_name": "crt_int32_to_float",
+    "subsystem": "runtime",
+    "responsibility": "Convert signed 32-bit integer to IEEE binary32.",
+    "confidence": "probable",
+    "evidence": [
+      "Negative branch invokes 0040ec84 then ORs sign bit 0x80000000; register negation is omitted by decompiler.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13567; function index body size 17 bytes."
+    ],
+    "original_name": "FUN_0040ecaf",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ece6",
+    "proposed_name": "crt_x87_float_result_epilogue",
+    "subsystem": "runtime",
+    "responsibility": "Store an x87 result as binary32, canonicalize negative zero, and return through the shared arithmetic frame.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE FSTP dword [EBP-4], restores ESP/EAX, compares result with 0x80000000 and zeroes it, then pops EBP and returns; 0040edac and 0040ee3b jump here.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13596; function index body size 19 bytes."
+    ],
+    "original_name": "FUN_0040ece6",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered",
+    "entry_kind": "shared_frame_or_callback_tail"
+  },
+  {
+    "address": "0040ed9b",
+    "proposed_name": "crt_float_multiply",
+    "subsystem": "runtime",
+    "responsibility": "Multiply binary32 operands through the selected software or x87 backend.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE checks EAX/EDX zero operands then jumps via 004373b4. Initializer 0040eeea selects 0040edac, whose 0040edb4 instruction is FMUL dword [EBP-8], or software multiply 0040edbc.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13611; function index body size 17 bytes."
+    ],
+    "original_name": "FUN_0040ed9b",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040edac",
+    "proposed_name": "crt_float_multiply_x87",
+    "subsystem": "runtime",
+    "responsibility": "Multiply two register-passed binary32 values using x87.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE stores EAX/EDX on stack, FLD dword [EBP-4], FMUL dword [EBP-8] at 0040edb4, then jumps to shared result epilogue 0040ece6.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13628; function index body size 16 bytes."
+    ],
+    "original_name": "FUN_0040edac",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ee22",
+    "proposed_name": "crt_float_divide_dispatch",
+    "subsystem": "runtime",
+    "responsibility": "Dispatch binary32 division through the selected floating-point backend.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE jumps through 004373b8; 0040eeea selects hardware FDIV backend 0040ee3b, Pentium-workaround backend 0040ee28, or software division 0040ee4b.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13639; function index body size 6 bytes."
+    ],
+    "original_name": "thunk_FUN_0040eedf",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040eedf",
+    "proposed_name": "crt_float_divide_lazy_initialize",
+    "subsystem": "runtime",
+    "responsibility": "Initialize the floating-point division backend and dispatch the first operation.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE calls 0040eeea and jumps through 004373b8; selected hardware body executes FDIV dword [EBP-8] at 0040ee43.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13650; function index body size 11 bytes."
+    ],
+    "original_name": "FUN_0040eedf",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040eeea",
+    "proposed_name": "crt_initialize_float_dispatch",
+    "subsystem": "runtime",
+    "responsibility": "Select software/hardware single-precision arithmetic implementations.",
+    "confidence": "verified",
+    "evidence": [
+      "Populates PTR_LAB_004373b0/004373b4 and PTR_FUN_004373b8 based on FPU availability DAT_0043e3a9 and FDIV workaround flag.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13662; function index body size 90 bytes."
+    ],
+    "original_name": "FUN_0040eeea",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ef44",
+    "proposed_name": "crt_double_compare",
+    "subsystem": "runtime",
+    "responsibility": "Compare two binary64 values and return signed ordering.",
+    "confidence": "verified",
+    "evidence": [
+      "Compares exponent/significand pairs, handles signs and zero exponent, returns -1/0/1.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13687; function index body size 56 bytes."
+    ],
+    "original_name": "FUN_0040ef44",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ef7c",
+    "proposed_name": "crt_double_divide",
+    "subsystem": "runtime",
+    "responsibility": "Divide binary64 values with software/hardware and FDIV-workaround paths.",
+    "confidence": "verified",
+    "evidence": [
+      "Explicit hardware double division, __adj_fdiv_m64 path and normalized multiword software quotient.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13719; function index body size 518 bytes."
+    ],
+    "original_name": "FUN_0040ef7c",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040f182",
+    "proposed_name": "crt_floor",
+    "subsystem": "runtime",
+    "responsibility": "Round a binary64 value toward negative infinity.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE calls modf-like 0042c0f4, checks fractional-result high word EDX sign, adds -1.0 (ECX=0xbff00000, EBX=0) to integer part when negative, and returns integer part in EDX:EAX.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13916; function index body size 57 bytes."
+    ],
+    "original_name": "FUN_0040f182",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0040f1c8",
+    "proposed_name": "crt_double_to_uint32",
+    "subsystem": "runtime",
+    "responsibility": "Convert a binary64 value through the unsigned 32-bit integer conversion entry.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE entry loads AL=0x20 at 0040f1c8 and joins shared conversion at 0040f1ca. Nearby signed entry 0040f1c4 loads AL=0x1f; the limit comparison at 0040f1ee distinguishes the unsigned 32-bit range.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13931; function index body size 117 bytes."
+    ],
+    "original_name": "FUN_0040f1c8",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040f240",
+    "proposed_name": "crt_ftell",
+    "subsystem": "runtime",
+    "responsibility": "Return a buffered stream position after required append-mode flush.",
+    "confidence": "probable",
+    "evidence": [
+      "Checks stream flags, calls fflush 0040cc90 when required and position helper 0042b870.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:13976; function index body size 89 bytes."
+    ],
+    "original_name": "FUN_0040f240",
+    "module": "runtime_stdio",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040f2a0",
+    "proposed_name": "alz_configure_before_init",
+    "subsystem": "alz",
+    "responsibility": "Set ALZ option bytes before initialization.",
+    "confidence": "verified",
+    "evidence": [
+      "Updates DAT_00439711/00439712/00439908 only while DAT_00439710 active flag is zero.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14003; function index body size 32 bytes."
+    ],
+    "original_name": "FUN_0040f2a0",
+    "module": "alz_state",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040f2c0",
+    "proposed_name": "alz_initialize",
+    "subsystem": "alz",
+    "responsibility": "Allocate and initialize ALZ dictionaries, model tables, match state and selected method class.",
+    "confidence": "verified",
+    "evidence": [
+      "Accepts method ranges 0x28..0x57, derives dictionary 1<<(method%16+10), allocates model arrays and seeds Fenwick/probability tables.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14022; function index body size 1972 bytes."
+    ],
+    "original_name": "FUN_0040f2c0",
+    "module": "alz_state",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040fa80",
+    "proposed_name": "alz_release",
+    "subsystem": "alz",
+    "responsibility": "Release ALZ-owned allocations and reset active state.",
+    "confidence": "verified",
+    "evidence": [
+      "Repeated free calls clear all pointers allocated by 0040f2c0 and reset DAT_00439710.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14384; function index body size 187 bytes."
+    ],
+    "original_name": "FUN_0040fa80",
+    "module": "alz_state",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040fb40",
+    "proposed_name": "alz_reset_block_model",
+    "subsystem": "alz",
+    "responsibility": "Age ALZ models and select the next block's prediction/filter mode.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls master/escape rescales, refreshes cumulative model state and boundary position, reads 11-way mode symbol or calls encode mode selector.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14426; function index body size 838 bytes."
+    ],
+    "original_name": "FUN_0040fb40",
+    "module": "alz_state",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040fe90",
+    "proposed_name": "alz_rescale_fallback_context",
+    "subsystem": "alz",
+    "responsibility": "Ceil-halve a 256-symbol fallback context and rebuild its Fenwick tree (native escape model).",
+    "confidence": "verified",
+    "evidence": [
+      "Packed (freq+1)&0xfffe then >>1; tree rebuild; native/src/alz_esc_line.c explicitly identifies 0x40fe90.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14543; function index body size 266 bytes."
+    ],
+    "original_name": "FUN_0040fe90",
+    "module": "alz_models",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0040ffa0",
+    "proposed_name": "alz_rescale_literal_context",
+    "subsystem": "alz",
+    "responsibility": "Age a literal context, rebuild its Fenwick tree and refresh the aging budget (native master model).",
+    "confidence": "verified",
+    "evidence": [
+      "freq>16 becomes freq>>1 else zero, master total ceil-halved, budget shifted by 6 or 8; native/src/alz_arena2d.c identifies 0x40ffa0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14619; function index body size 305 bytes."
+    ],
+    "original_name": "FUN_0040ffa0",
+    "module": "alz_models",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004100e0",
+    "proposed_name": "alz_update_fallback_fenwick",
+    "subsystem": "alz",
+    "responsibility": "Increase one fallback-symbol frequency and Fenwick ancestors, rescaling at 0x4000.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses increment table DAT_0045dcce, byte-index lowbit walk and 0040fe90; native/src/alz_esc_line.c identifies 0x4100e0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14708; function index body size 111 bytes."
+    ],
+    "original_name": "FUN_004100e0",
+    "module": "alz_models",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00410150",
+    "proposed_name": "alz_rescale_token_type",
+    "subsystem": "alz",
+    "responsibility": "Halve frequencies encoded in a small cumulative token model.",
+    "confidence": "verified",
+    "evidence": [
+      "Reconstructs cumulative entries at offsets 4,6,8,10 by ceil-halving adjacent differences; called after token total exceeds 0x3fff.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14736; function index body size 121 bytes."
+    ],
+    "original_name": "FUN_00410150",
+    "module": "alz_models",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004101d0",
+    "proposed_name": "alz_advance_literal_context",
+    "subsystem": "alz",
+    "responsibility": "Update byte-delta prediction contexts and periodic/channel state.",
+    "confidence": "verified",
+    "evidence": [
+      "Tracks DAT_0045dca8 byte history, delta sign, mode 1..4 contexts and period counters; native/src/alz_parse_score.c cites 0x4101e6/0x4101fd.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14760; function index body size 697 bytes."
+    ],
+    "original_name": "FUN_004101d0",
+    "module": "alz_models",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004104c0",
+    "proposed_name": "alz_decode_stream",
+    "subsystem": "alz",
+    "responsibility": "Decode ALZ tokens and literals into output and history buffers.",
+    "confidence": "verified",
+    "evidence": [
+      "Initializes range decoder, begins blocks, invokes match decoder 00410690 or literal 004111a0, emits output and polls progress.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14849; function index body size 459 bytes."
+    ],
+    "original_name": "FUN_004104c0",
+    "module": "alz_decode",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00410690",
+    "proposed_name": "alz_decode_match_or_literal_tag",
+    "subsystem": "alz",
+    "responsibility": "Decode token type and either signal a literal or copy a decoded match.",
+    "confidence": "verified",
+    "evidence": [
+      "Five-symbol cumulative token decision, literal return zero, 00410a30 distance/length decoding, ring-buffer match copy and recent-distance update.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:14948; function index body size 915 bytes."
+    ],
+    "original_name": "FUN_00410690",
+    "module": "alz_decode",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00410a30",
+    "proposed_name": "alz_decode_match_distance_length",
+    "subsystem": "alz",
+    "responsibility": "Decode new/repeated match distance and context-coded match length.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses recent-distance DAT_00439904, distance base/range tables, adaptive binary models and length trees; sets DAT_0045cb8c and DAT_0045ecbe.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:15109; function index body size 1561 bytes."
+    ],
+    "original_name": "FUN_00410a30",
+    "module": "alz_decode",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c010",
+    "proposed_name": "crt_adjusted_fdiv_m64",
+    "subsystem": "runtime",
+    "responsibility": "Apply the x87 double-memory division workaround.",
+    "confidence": "verified",
+    "evidence": [
+      "Existing recognized name __adj_fdiv_m64; checks binary64 exponent 0x7ff and FPU stack state before __fdivp_sti_st.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34683; function index body size 76 bytes."
+    ],
+    "original_name": "__adj_fdiv_m64",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c05c",
+    "proposed_name": "crt_adjusted_fdivr_m32",
+    "subsystem": "runtime",
+    "responsibility": "Apply the x87 reverse single-memory division workaround.",
+    "confidence": "verified",
+    "evidence": [
+      "Existing recognized name __adj_fdivr_m32; checks binary32 exponent 0x7f800000 and calls __fdivrp_sti_st.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34708; function index body size 76 bytes."
+    ],
+    "original_name": "__adj_fdivr_m32",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c0a8",
+    "proposed_name": "crt_adjusted_fdivr_m64",
+    "subsystem": "runtime",
+    "responsibility": "Apply the x87 reverse double-memory division workaround.",
+    "confidence": "verified",
+    "evidence": [
+      "Same structure as __adj_fdiv_m64 but calls __fdivrp_sti_st and checks binary64 exponent 0x7ff00000.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34727; function index body size 76 bytes."
+    ],
+    "original_name": "FUN_0042c0a8",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c0f4",
+    "proposed_name": "crt_modf",
+    "subsystem": "runtime",
+    "responsibility": "Split a double into integer and fractional parts.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0042dc8e on a local copy and copies the integer component to an output pointer; caller 0040f182 implements floor.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34746; function index body size 44 bytes."
+    ],
+    "original_name": "FUN_0042c0f4",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c120",
+    "proposed_name": "codec_expand_cumulative_lookup_table",
+    "subsystem": "codec",
+    "responsibility": "Expand a delta-encoded 16-bit lookup table once.",
+    "confidence": "verified",
+    "evidence": [
+      "Adds preceding entry cumulatively across DAT_0043f154 indices 1..0x3fff and clears one-time flag DAT_00447154; ALZ initializer calls it.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34766; function index body size 67 bytes."
+    ],
+    "original_name": "FUN_0042c120",
+    "module": "codec_dispatch",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042c170",
+    "proposed_name": "range_decoder_initialize",
+    "subsystem": "rangecoder",
+    "responsibility": "Initialize the range decoder and read its five-byte prefix.",
+    "confidence": "verified",
+    "evidence": [
+      "Sets DAT_00489358=0 and range DAT_0048935c=0xffffffff, reads five bytes through 00426d00 and shifts code by eight.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34786; function index body size 54 bytes."
+    ],
+    "original_name": "FUN_0042c170",
+    "module": "range_coder",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c1b0",
+    "proposed_name": "range_encoder_initialize",
+    "subsystem": "rangecoder",
+    "responsibility": "Initialize range encoder low/cache/carry state.",
+    "confidence": "verified",
+    "evidence": [
+      "Zeros DAT_00489350/354/360/364 and initializes shared range DAT_0048935c to 0xffffffff; symmetric with decoder initializer.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34806; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_0042c1b0",
+    "module": "range_coder",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042c1e0",
+    "proposed_name": "crt_grow_os_handle_table",
+    "subsystem": "runtime",
+    "responsibility": "Grow the file-descriptor to OS-handle table.",
+    "confidence": "verified",
+    "evidence": [
+      "malloc/realloc DAT_0044715c, fills new slots with 0xffffffff, updates capacity DAT_00447158 under handle lock.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34819; function index body size 145 bytes."
+    ],
+    "original_name": "FUN_0042c1e0",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c274",
+    "proposed_name": "crt_allocate_file_descriptor",
+    "subsystem": "runtime",
+    "responsibility": "Allocate a free descriptor slot for an OS handle.",
+    "confidence": "verified",
+    "evidence": [
+      "Scans DAT_0044715c for -1, grows handle and flag tables as needed, stores incoming HANDLE.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34867; function index body size 166 bytes."
+    ],
+    "original_name": "FUN_0042c274",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c31c",
+    "proposed_name": "crt_release_file_descriptor",
+    "subsystem": "runtime",
+    "responsibility": "Mark a file-descriptor slot unused.",
+    "confidence": "verified",
+    "evidence": [
+      "Writes 0xffffffff to DAT_0044715c[index].",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34913; function index body size 22 bytes."
+    ],
+    "original_name": "FUN_0042c31c",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c348",
+    "proposed_name": "crt_set_os_handle",
+    "subsystem": "runtime",
+    "responsibility": "Replace a descriptor's OS handle and synchronize standard handles.",
+    "confidence": "verified",
+    "evidence": [
+      "Descriptors 0/1/2 call SetStdHandle(-10/-11/-12); stores handle if index within capacity.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34924; function index body size 74 bytes."
+    ],
+    "original_name": "FUN_0042c348",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c394",
+    "proposed_name": "crt_create_placeholder_standard_handle",
+    "subsystem": "runtime",
+    "responsibility": "Create and track a placeholder event for a missing standard handle.",
+    "confidence": "probable",
+    "evidence": [
+      "CreateEventA, grows DAT_00447160 array with realloc and updates counts; 0042c3fc calls it for null/invalid standard handles.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34953; function index body size 103 bytes."
+    ],
+    "original_name": "FUN_0042c394",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c3fc",
+    "proposed_name": "crt_initialize_standard_handles",
+    "subsystem": "runtime",
+    "responsibility": "Initialize descriptors for stdin, stdout, and stderr.",
+    "confidence": "verified",
+    "evidence": [
+      "GetStdHandle for -10/-11/-12, substitutes placeholder events, registers each with 0042c274.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:34975; function index body size 105 bytes."
+    ],
+    "original_name": "FUN_0042c3fc",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c540",
+    "proposed_name": "crt_map_open_access_flags",
+    "subsystem": "runtime",
+    "responsibility": "Map read/write mode to Windows access and file attributes.",
+    "confidence": "verified",
+    "evidence": [
+      "Maps modes 0/1/2 to GENERIC_READ 0x80000000, GENERIC_WRITE 0x40000000 or both and attribute defaults.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35015; function index body size 49 bytes."
+    ],
+    "original_name": "FUN_0042c540",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c574",
+    "proposed_name": "crt_map_open_sharing_flags",
+    "subsystem": "runtime",
+    "responsibility": "Map runtime sharing mode bits to Windows FILE_SHARE flags.",
+    "confidence": "verified",
+    "evidence": [
+      "Switches mode &0x70 and produces share masks 0,1,2,3, including read-only default behavior.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35038; function index body size 88 bytes."
+    ],
+    "original_name": "FUN_0042c574",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c5d0",
+    "proposed_name": "crt_grow_descriptor_flags_table",
+    "subsystem": "runtime",
+    "responsibility": "Allocate or resize descriptor-mode flags and zero newly available slots.",
+    "confidence": "verified",
+    "evidence": [
+      "Migrates static DAT_00447170 to allocated PTR_DAT_004471c0 or reallocates it; tracks DAT_0044716c.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35097; function index body size 187 bytes."
+    ],
+    "original_name": "FUN_0042c5d0",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c6c8",
+    "proposed_name": "crt_get_descriptor_flags",
+    "subsystem": "runtime",
+    "responsibility": "Return descriptor flags after lazy terminal detection for standard streams.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks table capacity, calls 0042db60 isatty once for descriptors below 3, sets bits 0x4000/0x2000.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35163; function index body size 87 bytes."
+    ],
+    "original_name": "FUN_0042c6c8",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c720",
+    "proposed_name": "crt_set_descriptor_flags",
+    "subsystem": "runtime",
+    "responsibility": "Set file-descriptor mode flags, growing the table if required.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0042c5d0 when out of capacity, stores zero or param_2|0x4000.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35193; function index body size 90 bytes."
+    ],
+    "original_name": "FUN_0042c720",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c780",
+    "proposed_name": "crt_close",
+    "subsystem": "runtime",
+    "responsibility": "Close an OS file handle and release its descriptor.",
+    "confidence": "verified",
+    "evidence": [
+      "CloseHandle or runtime callback, 0042c31c slot release, 0042c720 flags reset.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35219; function index body size 32 bytes."
+    ],
+    "original_name": "FUN_0042c780",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c7ac",
+    "proposed_name": "crt_doserrno_pointer",
+    "subsystem": "runtime",
+    "responsibility": "Return the per-thread DOS/Win32 error storage address.",
+    "confidence": "probable",
+    "evidence": [
+      "Returns thread-data pointer +8; neighboring errno handling uses thread offset +4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35263; function index body size 10 bytes."
+    ],
+    "original_name": "FUN_0042c7ac",
+    "module": "runtime_file_descriptors",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042c7c0",
+    "proposed_name": "crt_get_local_tm_and_milliseconds",
+    "subsystem": "runtime",
+    "responsibility": "Fill a struct tm with local system time and return milliseconds.",
+    "confidence": "verified",
+    "evidence": [
+      "GetLocalTime, tm_year=year-1900, tm_mon=month-1, tm_isdst=-1 and milliseconds return.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35274; function index body size 103 bytes."
+    ],
+    "original_name": "FUN_0042c7c0",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c830",
+    "proposed_name": "crt_mktime",
+    "subsystem": "runtime",
+    "responsibility": "Normalize local struct tm and convert it to epoch seconds.",
+    "confidence": "verified",
+    "evidence": [
+      "Month/year normalization, leap-year/month tables, seconds-per-day 0x15180, timezone/DST adjustment and Unix epoch day offset 0x63df.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35297; function index body size 431 bytes."
+    ],
+    "original_name": "FUN_0042c830",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042c9e0",
+    "proposed_name": "crt_initialize_main_thread_and_start",
+    "subsystem": "runtime",
+    "responsibility": "Allocate stack-local runtime thread data and enter application startup.",
+    "confidence": "probable",
+    "evidence": [
+      "Reserves DAT_004473c0-sized aligned state, zeros it, stores size at +0x104, calls 004249ac and 0042e960.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35367; function index body size 81 bytes."
+    ],
+    "original_name": "FUN_0042c9e0",
+    "module": "runtime_startup",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042cc74",
+    "proposed_name": "crt_allocate_critical_section",
+    "subsystem": "runtime",
+    "responsibility": "Allocate and initialize a runtime critical section.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses static pool of 0x40 entries then heap allocation, tracks dynamic entries, calls InitializeCriticalSection.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35391; function index body size 163 bytes."
+    ],
+    "original_name": "FUN_0042cc74",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ce1c",
+    "proposed_name": "crt_lock_recursive",
+    "subsystem": "runtime",
+    "responsibility": "Acquire a lazily initialized recursive runtime lock.",
+    "confidence": "verified",
+    "evidence": [
+      "GetCurrentThreadId, critical-section creation, EnterCriticalSection and owner/recursion-count fields.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35424; function index body size 91 bytes."
+    ],
+    "original_name": "FUN_0042ce1c",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ce80",
+    "proposed_name": "crt_unlock_recursive",
+    "subsystem": "runtime",
+    "responsibility": "Release a recursive runtime lock and validate thread ownership.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks owner against GetCurrentThreadId, decrements recursion count, calls LeaveCriticalSection when zero.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35453; function index body size 68 bytes."
+    ],
+    "original_name": "FUN_0042ce80",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042cf08",
+    "proposed_name": "crt_allocate_thread_data",
+    "subsystem": "runtime",
+    "responsibility": "Allocate and initialize per-thread runtime state if none is supplied.",
+    "confidence": "verified",
+    "evidence": [
+      "Allocates DAT_004473c0 bytes with zeroing allocator, sets ownership flag +0x52 and size +0x104, calls 0042ef80.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35478; function index body size 58 bytes."
+    ],
+    "original_name": "FUN_0042cf08",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042cf70",
+    "proposed_name": "crt_allocate_tls_index",
+    "subsystem": "runtime",
+    "responsibility": "Allocate the runtime TLS slot with a legacy Windows compatibility check.",
+    "confidence": "verified",
+    "evidence": [
+      "TlsAlloc guarded by DAT_0043e2bc==-1; skips indices below 3 for selected old OS versions.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35502; function index body size 94 bytes."
+    ],
+    "original_name": "FUN_0042cf70",
+    "module": "runtime_threading",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042cfd0",
+    "proposed_name": "crt_attach_thread_data",
+    "subsystem": "runtime",
+    "responsibility": "Register and attach a runtime thread-data block to TLS.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0042cf08 and 0042ee74 then TlsSetValue; frees failed allocation and returns success flag.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35518; function index body size 83 bytes."
+    ],
+    "original_name": "FUN_0042cfd0",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d024",
+    "proposed_name": "crt_detach_thread_data",
+    "subsystem": "runtime",
+    "responsibility": "Remove current thread runtime data from TLS and optionally close its handle.",
+    "confidence": "verified",
+    "evidence": [
+      "TlsGetValue, unregister 0042eed8, TlsSetValue(NULL), CloseHandle of thread-data field +0xf2 when requested.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35547; function index body size 85 bytes."
+    ],
+    "original_name": "FUN_0042d024",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d0ac",
+    "proposed_name": "crt_enable_thread_safe_runtime",
+    "subsystem": "runtime",
+    "responsibility": "Install thread-safe runtime lock callbacks and attach initial thread TLS.",
+    "confidence": "verified",
+    "evidence": [
+      "Assigns runtime mutex function-pointer table, allocates lock, registers DAT_0043e2c0, sets TLS and thread-data getter.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35574; function index body size 272 bytes."
+    ],
+    "original_name": "FUN_0042d0ac",
+    "module": "runtime_threading",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d240",
+    "proposed_name": "crt_get_module_filename_wide_compat",
+    "subsystem": "runtime",
+    "responsibility": "Get an executable/module path as UTF-16 on both NT and legacy Windows.",
+    "confidence": "verified",
+    "evidence": [
+      "GetVersion chooses GetModuleFileNameW or ANSI name plus MultiByteToWideChar fallback.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35610; function index body size 149 bytes."
+    ],
+    "original_name": "FUN_0042d240",
+    "module": "runtime_paths",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d2e0",
+    "proposed_name": "crt_wcsdup",
+    "subsystem": "runtime",
+    "responsibility": "Allocate and copy a UTF-16 string.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0042efc0 wcslen, 0040def0 allocation and 0042efe0 memory copy; size arithmetic carried in unrecovered registers.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35652; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_0042d2e0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d310",
+    "proposed_name": "crt_get_thread_stack_bounds",
+    "subsystem": "runtime",
+    "responsibility": "Compute stack limits for current thread using VirtualQuery.",
+    "confidence": "verified",
+    "evidence": [
+      "Queries a local stack address and derives limits from AllocationBase, BaseAddress, RegionSize and OS version.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35673; function index body size 103 bytes."
+    ],
+    "original_name": "FUN_0042d310",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d380",
+    "proposed_name": "crt_write_fatal_message_and_exit",
+    "subsystem": "runtime",
+    "responsibility": "Write a fatal message directly to stderr and terminate.",
+    "confidence": "verified",
+    "evidence": [
+      "Counts string length, WriteFile using handle-table index 2, then 00424a04 process termination.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35702; function index body size 57 bytes."
+    ],
+    "original_name": "FUN_0042d380",
+    "module": "runtime_diagnostics",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d3bc",
+    "proposed_name": "crt_fatal_error",
+    "subsystem": "runtime",
+    "responsibility": "Give the debugger a chance to handle a fatal error, otherwise print and terminate.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0042f010 debugger trap and falls back to 0042d380.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35723; function index body size 29 bytes."
+    ],
+    "original_name": "FUN_0042d3bc",
+    "module": "runtime_diagnostics",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d3e0",
+    "proposed_name": "crt_clear_x87_exceptions",
+    "subsystem": "runtime",
+    "responsibility": "Clear pending x87 floating-point exceptions.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE bytes DB E2 C3 decode as FNCLEX; RET. Ghidra C export incorrectly appears empty because the FPU status side effect is omitted.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35738; function index body size 3 bytes."
+    ],
+    "original_name": "FUN_0042d3e0",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d3f0",
+    "proposed_name": "crt_wctomb",
+    "subsystem": "runtime",
+    "responsibility": "Convert one wide character to the configured multibyte code page.",
+    "confidence": "verified",
+    "evidence": [
+      "WideCharToMultiByte with DAT_004473c8, one UTF-16 character and maximum two output bytes.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35746; function index body size 58 bytes."
+    ],
+    "original_name": "FUN_0042d3f0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d430",
+    "proposed_name": "crt_utoa",
+    "subsystem": "runtime",
+    "responsibility": "Format an unsigned 32-bit integer in an arbitrary radix.",
+    "confidence": "verified",
+    "evidence": [
+      "Repeated division/remainder using digit alphabet 0123456789abcdefghijklmnopqrstuv and reversal into destination.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35763; function index body size 75 bytes."
+    ],
+    "original_name": "FUN_0042d430",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d47c",
+    "proposed_name": "crt_itoa",
+    "subsystem": "runtime",
+    "responsibility": "Format a signed 32-bit integer, adding a minus sign in base ten.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks radix 10 and negative input, writes '-' then delegates to 0042d430.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35793; function index body size 27 bytes."
+    ],
+    "original_name": "FUN_0042d47c",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d4a0",
+    "proposed_name": "crt_report_fatal_runtime_failure",
+    "subsystem": "runtime",
+    "responsibility": "Report a fixed-status fatal runtime failure.",
+    "confidence": "probable",
+    "evidence": [
+      "Passes status 1 into 0042d3bc; exact message is passed in an unrecovered register.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35812; function index body size 18 bytes."
+    ],
+    "original_name": "FUN_0042d4a0",
+    "module": "runtime_diagnostics",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d4c0",
+    "proposed_name": "crt_uint64_to_string",
+    "subsystem": "runtime",
+    "responsibility": "Format an unsigned 64-bit integer in an arbitrary radix.",
+    "confidence": "verified",
+    "evidence": [
+      "Loads 64-bit input, repeatedly divides with 0042f1f9, emits digit alphabet and reverses result.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35821; function index body size 151 bytes."
+    ],
+    "original_name": "FUN_0042d4c0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d5b0",
+    "proposed_name": "crt_ultoa",
+    "subsystem": "runtime",
+    "responsibility": "Format an unsigned long in an arbitrary radix.",
+    "confidence": "probable",
+    "evidence": [
+      "Independent 32-bit repeated-division/digit-reversal implementation matching 0042d430; Win32 unsigned long is 32 bits.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35857; function index body size 76 bytes."
+    ],
+    "original_name": "FUN_0042d5b0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d640",
+    "proposed_name": "crt_commit",
+    "subsystem": "runtime",
+    "responsibility": "Flush a file descriptor's OS buffers.",
+    "confidence": "verified",
+    "evidence": [
+      "Validates descriptor then FlushFileBuffers on DAT_0044715c[index], reports errors.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35889; function index body size 73 bytes."
+    ],
+    "original_name": "FUN_0042d640",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d690",
+    "proposed_name": "crt_getpid",
+    "subsystem": "runtime",
+    "responsibility": "Return the current process identifier.",
+    "confidence": "verified",
+    "evidence": [
+      "Direct GetCurrentProcessId wrapper; decompiler drops register return annotation.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35913; function index body size 12 bytes."
+    ],
+    "original_name": "FUN_0042d690",
+    "module": "runtime_filesystem",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d730",
+    "proposed_name": "crt_invoke_math_error_hook",
+    "subsystem": "runtime",
+    "responsibility": "Invoke the configured floating-point math error callback.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls PTR_FUN_0043e36f, initially no-op 00424aff in the canonical PE; callers 0042693b, 00426947 and 00426953 are invalid/divide-by-zero/overflow result handlers. Exact callback ABI/source symbol remains unrecovered.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35922; function index body size 7 bytes."
+    ],
+    "original_name": "FUN_0042d730",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042d740",
+    "proposed_name": "crt_multibyte_terminator_width",
+    "subsystem": "runtime",
+    "responsibility": "Report the terminating width of an empty or incomplete multibyte sequence.",
+    "confidence": "probable",
+    "evidence": [
+      "Returns 1 for NUL, 2 for a lead byte followed by NUL, otherwise 0; uses DAT_00489b11 lead-byte table.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35931; function index body size 60 bytes."
+    ],
+    "original_name": "FUN_0042d740",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d780",
+    "proposed_name": "crt_mbsnbcpy",
+    "subsystem": "runtime",
+    "responsibility": "Copy a bounded multibyte string and avoid leaving an incomplete lead byte.",
+    "confidence": "verified",
+    "evidence": [
+      "Copies at most byte count, removes truncated DBCS lead byte, zero-fills remaining destination.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35947; function index body size 89 bytes."
+    ],
+    "original_name": "FUN_0042d780",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d7e0",
+    "proposed_name": "crt_memmove",
+    "subsystem": "runtime",
+    "responsibility": "Copy memory safely when source and destination overlap.",
+    "confidence": "verified",
+    "evidence": [
+      "Detects destination inside source range, copies backward in that case, otherwise forward dwords and bytes.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:35973; function index body size 77 bytes."
+    ],
+    "original_name": "FUN_0042d7e0",
+    "module": "runtime_memory",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d830",
+    "proposed_name": "crt_heapmin",
+    "subsystem": "runtime",
+    "responsibility": "Release completely unused heap regions.",
+    "confidence": "verified",
+    "evidence": [
+      "Walks heap list and recognizes a single free block spanning region size-0x2c, then calls 0042d8cc.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36020; function index body size 60 bytes."
+    ],
+    "original_name": "FUN_0042d830",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d86c",
+    "proposed_name": "crt_release_heap_region_memory",
+    "subsystem": "runtime",
+    "responsibility": "Release a VirtualAlloc heap region and update cached region pointers.",
+    "confidence": "verified",
+    "evidence": [
+      "VirtualFree(base,0,MEM_RELEASE 0x8000), adjusts DAT_00437384/00449060 caches.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36045; function index body size 96 bytes."
+    ],
+    "original_name": "FUN_0042d86c",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d8cc",
+    "proposed_name": "crt_unlink_heap_region",
+    "subsystem": "runtime",
+    "responsibility": "Release and unlink a heap region from the doubly linked region list.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0042d86c, repairs previous/next links and list head DAT_00437380.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36078; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_0042d8cc",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042d900",
+    "proposed_name": "crt_heap_free_bytes",
+    "subsystem": "runtime",
+    "responsibility": "Sum usable free bytes across all runtime heap regions.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE 0042d920 loads each free-block size, subtracts 4, masks alignment with AND BL,0xf8, and adds to EDX; 0042d93e returns EDX in EAX after unlocking.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36105; function index body size 69 bytes."
+    ],
+    "original_name": "FUN_0042d900",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042db00",
+    "proposed_name": "crt_compare_multibyte_char_case_insensitive",
+    "subsystem": "runtime",
+    "responsibility": "Compare two multibyte characters after uppercase conversion.",
+    "confidence": "probable",
+    "evidence": [
+      "Copies each character with 0042f490, terminates temporary buffers, calls CharUpperA wrappers then 0042f4f0 comparison.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36123; function index body size 87 bytes."
+    ],
+    "original_name": "FUN_0042db00",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042db60",
+    "proposed_name": "crt_isatty",
+    "subsystem": "runtime",
+    "responsibility": "Check whether a file descriptor refers to a character device.",
+    "confidence": "verified",
+    "evidence": [
+      "GetFileType(handle)==FILE_TYPE_CHAR (2), with runtime-redirection callback alternative.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36152; function index body size 65 bytes."
+    ],
+    "original_name": "FUN_0042db60",
+    "module": "runtime_file_descriptors",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042dbb0",
+    "proposed_name": "crt_getche",
+    "subsystem": "runtime",
+    "responsibility": "Read one console character and echo newly read input.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0040c4b4 getch then 004250b0 output unless EOF or consuming cached unget character.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36175; function index body size 34 bytes."
+    ],
+    "original_name": "FUN_0042dbb0",
+    "module": "runtime_console",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042dc8e",
+    "proposed_name": "crt_split_double_fraction_bits",
+    "subsystem": "runtime",
+    "responsibility": "Separate a binary64 value into its integer and fractional bit representations.",
+    "confidence": "verified",
+    "evidence": [
+      "Masks exponent/significand according to exponent <0x43300000, writes integer output, normalizes remaining fraction through 0042dd69.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36196; function index body size 144 bytes."
+    ],
+    "original_name": "FUN_0042dc8e",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042dd69",
+    "proposed_name": "crt_normalize_double_fraction",
+    "subsystem": "runtime",
+    "responsibility": "Normalize the residual double significand after integer/fraction splitting.",
+    "confidence": "probable",
+    "evidence": [
+      "Shifts a 64-bit significand until high word has normalized 0x100000 bit; only called by 0042dc8e in exported bodies.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36251; function index body size 81 bytes."
+    ],
+    "original_name": "FUN_0042dd69",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ddc0",
+    "proposed_name": "crt_realloc",
+    "subsystem": "runtime",
+    "responsibility": "Resize an allocation, extending in place when possible.",
+    "confidence": "verified",
+    "evidence": [
+      "NULL -> malloc, size zero -> free, msize/expand helpers, allocate-copy-free fallback.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36275; function index body size 126 bytes."
+    ],
+    "original_name": "FUN_0042ddc0",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042de40",
+    "proposed_name": "crt_is_leap_year",
+    "subsystem": "runtime",
+    "responsibility": "Return whether a year satisfies Gregorian leap-year rules.",
+    "confidence": "verified",
+    "evidence": [
+      "Divisible by 4 and not 100 unless divisible by 400.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36325; function index body size 60 bytes."
+    ],
+    "original_name": "FUN_0042de40",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042de7c",
+    "proposed_name": "crt_dst_rule_day_of_year",
+    "subsystem": "runtime",
+    "responsibility": "Resolve a DST transition rule to day-of-year.",
+    "confidence": "verified",
+    "evidence": [
+      "Supports month/week/weekday rules, last-week special case, Julian day formats and leap-year tables.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36343; function index body size 247 bytes."
+    ],
+    "original_name": "FUN_0042de7c",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042df74",
+    "proposed_name": "crt_compare_dst_transition_order",
+    "subsystem": "runtime",
+    "responsibility": "Compare the ordering of two DST transition dates.",
+    "confidence": "verified",
+    "evidence": [
+      "Compares months when both are month rules, otherwise resolved day-of-year through 0042de7c.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36387; function index body size 75 bytes."
+    ],
+    "original_name": "FUN_0042df74",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042dfc0",
+    "proposed_name": "crt_determine_daylight_saving",
+    "subsystem": "runtime",
+    "responsibility": "Determine whether local broken-down time falls in daylight saving time.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses start/end rules DAT_0044725c/00447280, hemisphere ordering, day and clock comparisons, writes tm_isdst +0x20.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36414; function index body size 711 bytes."
+    ],
+    "original_name": "FUN_0042dfc0",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e288",
+    "proposed_name": "crt_time_of_day_before",
+    "subsystem": "runtime",
+    "responsibility": "Compare hour/minute/second fields of two broken-down times.",
+    "confidence": "verified",
+    "evidence": [
+      "Lexicographic comparison of indices 2,1,0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36564; function index body size 48 bytes."
+    ],
+    "original_name": "FUN_0042e288",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e2c0",
+    "proposed_name": "crt_days_before_tm_year",
+    "subsystem": "runtime",
+    "responsibility": "Calculate cumulative Gregorian days before a tm_year value.",
+    "confidence": "verified",
+    "evidence": [
+      "year*365 plus leap corrections using year+1899 and /4,/100,/400.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36581; function index body size 83 bytes."
+    ],
+    "original_name": "FUN_0042e2c0",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e314",
+    "proposed_name": "crt_break_down_time",
+    "subsystem": "runtime",
+    "responsibility": "Convert absolute day count and seconds into struct tm fields.",
+    "confidence": "verified",
+    "evidence": [
+      "Computes hour/minute/second, year/day-of-year, month/day and weekday using 86400,3600,60 and leap tables.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36593; function index body size 262 bytes."
+    ],
+    "original_name": "FUN_0042e314",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e5bc",
+    "proposed_name": "crt_tzset",
+    "subsystem": "runtime",
+    "responsibility": "Load timezone and daylight-saving rules from TZ or Windows.",
+    "confidence": "verified",
+    "evidence": [
+      "getenv-like call followed by timezone parsers; fallback GetTimeZoneInformation and timezone-name conversion.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36652; function index body size 587 bytes."
+    ],
+    "original_name": "FUN_0042e5bc",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e620",
+    "proposed_name": "crt_parse_timezone_decimal",
+    "subsystem": "runtime",
+    "responsibility": "Read a decimal integer from a timezone string.",
+    "confidence": "verified",
+    "evidence": [
+      "Consumes ASCII 0..9, multiplies by ten and stores through output pointer.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36738; function index body size 43 bytes."
+    ],
+    "original_name": "FUN_0042e620",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e64c",
+    "proposed_name": "crt_parse_timezone_name_offset",
+    "subsystem": "runtime",
+    "responsibility": "Parse a timezone name and optional signed hh:mm:ss offset.",
+    "confidence": "verified",
+    "evidence": [
+      "Copies up to 0x80 name bytes, accepts optional colon prefix and +/-, invokes 0042e620 for time components.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36760; function index body size 278 bytes."
+    ],
+    "original_name": "FUN_0042e64c",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e764",
+    "proposed_name": "crt_parse_dst_transition_rule",
+    "subsystem": "runtime",
+    "responsibility": "Parse a POSIX timezone transition date and optional time.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes J and M rules, dot-separated month/week/day and slash-separated hh:mm:ss, default hour 2.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36828; function index body size 238 bytes."
+    ],
+    "original_name": "FUN_0042e764",
+    "module": "runtime_time",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e960",
+    "proposed_name": "crt_invoke_main_and_exit",
+    "subsystem": "runtime",
+    "responsibility": "Prepare startup stack area, invoke application main, and exit.",
+    "confidence": "verified",
+    "evidence": [
+      "Uses stack availability/probe helpers, calls 0040c250 then 0040c9f4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36899; function index body size 93 bytes."
+    ],
+    "original_name": "FUN_0042e960",
+    "module": "runtime_startup",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042e9be",
+    "proposed_name": "crt_printf_compute_zero_padding",
+    "subsystem": "runtime",
+    "responsibility": "Determine additional zero padding for a formatted numeric value.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks formatting flags and pad character '0', subtracts component widths from field width, increases zero-pad component.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36926; function index body size 67 bytes."
+    ],
+    "original_name": "FUN_0042e9be",
+    "module": "runtime_printf",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ea01",
+    "proposed_name": "crt_prepend_repeated_character",
+    "subsystem": "runtime",
+    "responsibility": "Shift a string right and insert repeated padding characters.",
+    "confidence": "verified",
+    "evidence": [
+      "Finds NUL, moves string backward by param_2, fills prefix with unaff_BL.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36945; function index body size 84 bytes."
+    ],
+    "original_name": "FUN_0042ea01",
+    "module": "runtime_printf",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ea55",
+    "proposed_name": "crt_printf_assemble_float_padding",
+    "subsystem": "runtime",
+    "responsibility": "Assemble float sign/digits/padding into the formatting buffer.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls zero-padding and repeated-prefix helpers, handles left/right padding; overflow fills 0x27 characters with '*'.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:36982; function index body size 248 bytes."
+    ],
+    "original_name": "FUN_0042ea55",
+    "module": "runtime_printf",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042eb4d",
+    "proposed_name": "crt_printf_format_float",
+    "subsystem": "runtime",
+    "responsibility": "Format a variadic floating-point argument for printf.",
+    "confidence": "verified",
+    "evidence": [
+      "Recognizes E/F/G conversion, consumes double argument, converts to extended format, formats digits and inserts sign/padding.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37037; function index body size 456 bytes."
+    ],
+    "original_name": "FUN_0042eb4d",
+    "module": "runtime_printf",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ed30",
+    "proposed_name": "crt_calloc",
+    "subsystem": "runtime",
+    "responsibility": "Allocate zero-initialized memory.",
+    "confidence": "probable",
+    "evidence": [
+      "Calls 0040def0 and memset 0040e3f0 on success; register-only size multiplication is not visible in the export.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37167; function index body size 24 bytes."
+    ],
+    "original_name": "FUN_0042ed30",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ee74",
+    "proposed_name": "crt_register_thread_data",
+    "subsystem": "runtime",
+    "responsibility": "Insert a thread-data ownership record into the runtime registry.",
+    "confidence": "verified",
+    "evidence": [
+      "Allocates 0x10-byte record, stores thread identity/data pointer and ownership flag, links into DAT_00489c40 under lock.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37182; function index body size 97 bytes."
+    ],
+    "original_name": "FUN_0042ee74",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042eed8",
+    "proposed_name": "crt_unregister_thread_data",
+    "subsystem": "runtime",
+    "responsibility": "Remove a thread's registry record and free owned thread state.",
+    "confidence": "verified",
+    "evidence": [
+      "Searches DAT_00489c40 by key, conditionally frees data using ownership field, unlinks and frees node.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37213; function index body size 76 bytes."
+    ],
+    "original_name": "FUN_0042eed8",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042ef80",
+    "proposed_name": "crt_initialize_thread_data_fields",
+    "subsystem": "runtime",
+    "responsibility": "Initialize thread defaults, stack bound, and current thread ID.",
+    "confidence": "verified",
+    "evidence": [
+      "Sets field +0xc=1, calls 0042d310, stores GetCurrentThreadId at +0xee.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37248; function index body size 40 bytes."
+    ],
+    "original_name": "FUN_0042ef80",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042efc0",
+    "proposed_name": "crt_wcslen",
+    "subsystem": "runtime",
+    "responsibility": "Count UTF-16 code units before NUL.",
+    "confidence": "verified",
+    "evidence": [
+      "Walks 16-bit values to zero and returns byte-distance divided by two.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37265; function index body size 29 bytes."
+    ],
+    "original_name": "FUN_0042efc0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042efe0",
+    "proposed_name": "crt_memcpy",
+    "subsystem": "runtime",
+    "responsibility": "Copy a nonoverlapping byte range.",
+    "confidence": "verified",
+    "evidence": [
+      "Forward dword copy plus byte remainder, returns original destination.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37285; function index body size 37 bytes."
+    ],
+    "original_name": "FUN_0042efe0",
+    "module": "runtime_memory",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f010",
+    "proposed_name": "crt_debugger_break_on_error",
+    "subsystem": "runtime",
+    "responsibility": "Trigger INT3 when runtime debugger handling is enabled.",
+    "confidence": "verified",
+    "evidence": [
+      "Checks DAT_004473c4 and executes swi(3), otherwise returns zero.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37309; function index body size 21 bytes."
+    ],
+    "original_name": "FUN_0042f010",
+    "module": "runtime_diagnostics",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042f1f9",
+    "proposed_name": "crt_uint64_divide",
+    "subsystem": "runtime",
+    "responsibility": "Perform unsigned 64-bit integer division with a 32-bit fast path.",
+    "confidence": "verified",
+    "evidence": [
+      "Divides EDX:EAX by ECX:EBX, handles high divisor zero and uses multiword shift/subtract quotient loop.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37325; function index body size 142 bytes."
+    ],
+    "original_name": "FUN_0042f1f9",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f490",
+    "proposed_name": "crt_copy_multibyte_character",
+    "subsystem": "runtime",
+    "responsibility": "Copy one single-byte or DBCS character.",
+    "confidence": "verified",
+    "evidence": [
+      "Lead-byte table DAT_00489b11 determines one- or two-byte copy.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37417; function index body size 49 bytes."
+    ],
+    "original_name": "FUN_0042f490",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f4d0",
+    "proposed_name": "crt_uppercase_multibyte_string",
+    "subsystem": "runtime",
+    "responsibility": "Uppercase a multibyte string using the OS locale rules.",
+    "confidence": "verified",
+    "evidence": [
+      "Direct CharUpperA wrapper.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37433; function index body size 19 bytes."
+    ],
+    "original_name": "FUN_0042f4d0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f4f0",
+    "proposed_name": "crt_compare_multibyte_character",
+    "subsystem": "runtime",
+    "responsibility": "Compare one single-byte or DBCS character.",
+    "confidence": "verified",
+    "evidence": [
+      "Compares first bytes and, for a lead byte, second bytes; returns unsigned-byte difference.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37444; function index body size 88 bytes."
+    ],
+    "original_name": "FUN_0042f4f0",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f550",
+    "proposed_name": "crt_msize",
+    "subsystem": "runtime",
+    "responsibility": "Return the usable byte size of an allocated heap block.",
+    "confidence": "verified",
+    "evidence": [
+      "Reads block header at pointer-4, masks allocation flag bit and subtracts four bytes.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37462; function index body size 11 bytes."
+    ],
+    "original_name": "FUN_0042f550",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f560",
+    "proposed_name": "crt_expand",
+    "subsystem": "runtime",
+    "responsibility": "Resize an allocation in place under heap locks.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 0042f59c and returns original pointer on status zero, otherwise null.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37472; function index body size 75 bytes."
+    ],
+    "original_name": "FUN_0042f560",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f59c",
+    "proposed_name": "crt_resize_heap_block_in_place",
+    "subsystem": "runtime",
+    "responsibility": "Shrink a heap block or extend it into adjacent free blocks.",
+    "confidence": "verified",
+    "evidence": [
+      "Aligned size rounding, block splitting, adjacent free-list unlinking, end-of-region status 2 and used-neighbor status 1.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37491; function index body size 428 bytes."
+    ],
+    "original_name": "FUN_0042f59c",
+    "module": "runtime_heap",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f760",
+    "proposed_name": "crt_wcstombs",
+    "subsystem": "runtime",
+    "responsibility": "Convert a wide string to the configured multibyte encoding.",
+    "confidence": "verified",
+    "evidence": [
+      "Iterates UTF-16 characters through 0042d3f0, supports null destination sizing and bounded output.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37589; function index body size 183 bytes."
+    ],
+    "original_name": "FUN_0042f760",
+    "module": "runtime_strings",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f820",
+    "proposed_name": "crt_stack_available",
+    "subsystem": "runtime",
+    "responsibility": "Return remaining stack distance from the runtime stack limit.",
+    "confidence": "verified",
+    "evidence": [
+      "Subtracts thread-data first field (stack limit) from a current stack-local address.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37654; function index body size 15 bytes."
+    ],
+    "original_name": "FUN_0042f820",
+    "module": "runtime_startup",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042f870",
+    "proposed_name": "crt_probe_stack_pages",
+    "subsystem": "runtime",
+    "responsibility": "Touch each newly reserved stack page.",
+    "confidence": "verified",
+    "evidence": [
+      "Writes stack locations in decrements of 0x1000 until requested size is probed.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37667; function index body size 32 bytes."
+    ],
+    "original_name": "FUN_0042f870",
+    "module": "runtime_startup",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f8b0",
+    "proposed_name": "crt_noop_before_main_hook",
+    "subsystem": "runtime",
+    "responsibility": "Execute the default empty hook immediately before the application main call.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE contains RET at 0042f8b0; caller 0042e960 invokes it immediately before 0040c250. This descriptive hook name does not assert an original CRT source symbol.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37689; function index body size 1 bytes."
+    ],
+    "original_name": "FUN_0042f8b0",
+    "module": "runtime_startup",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0042f8b4",
+    "proposed_name": "crt_double_to_extended",
+    "subsystem": "runtime",
+    "responsibility": "Convert IEEE binary64 to 80-bit extended representation.",
+    "confidence": "verified",
+    "evidence": [
+      "Rebiases exponent by 0x3c00, expands mantissa with explicit integer bit and handles zero/denormals/NaN/infinity.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37697; function index body size 135 bytes."
+    ],
+    "original_name": "FUN_0042f8b4",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f93b",
+    "proposed_name": "crt_extended_multiply_power_of_ten",
+    "subsystem": "runtime",
+    "responsibility": "Multiply an extended value by a positive power of ten using binary decomposition.",
+    "confidence": "probable",
+    "evidence": [
+      "Walks ten-byte constants DAT_004473ec and calls 00430cd8 for each set exponent bit; used in decimal parsing/formatting.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37764; function index body size 90 bytes."
+    ],
+    "original_name": "FUN_0042f93b",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f995",
+    "proposed_name": "crt_extended_scale_decimal",
+    "subsystem": "runtime",
+    "responsibility": "Scale an extended value by a signed decimal exponent.",
+    "confidence": "verified",
+    "evidence": [
+      "Builds extended 1.0, accumulates positive power via 0042f93b, chooses multiply 00430cd8 or divide 00430eb4 by sign.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37792; function index body size 93 bytes."
+    ],
+    "original_name": "FUN_0042f995",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042f9f2",
+    "proposed_name": "crt_extended_scale_decimal_wide",
+    "subsystem": "runtime",
+    "responsibility": "Scale extended values by large decimal powers in bounded steps.",
+    "confidence": "verified",
+    "evidence": [
+      "Splits exponent outside +/-0x1000 then calls 0042f995 for each part.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37820; function index body size 68 bytes."
+    ],
+    "original_name": "FUN_0042f9f2",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042fa4b",
+    "proposed_name": "crt_extended_to_decimal_text",
+    "subsystem": "runtime",
+    "responsibility": "Convert extended floating-point values to rounded fixed/scientific decimal text.",
+    "confidence": "verified",
+    "evidence": [
+      "Classifies zero/normal/NaN/infinity, decimal exponent estimate using 0x7597/100000, emits nan/inf, rounds digits and dispatches fixed/scientific assembly.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:37845; function index body size 634 bytes."
+    ],
+    "original_name": "FUN_0042fa4b",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042fcc5",
+    "proposed_name": "crt_emit_decimal_eight_digits",
+    "subsystem": "runtime",
+    "responsibility": "Write an eight-digit zero-padded decimal group.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE divides by 10000, invokes four-digit emitter 0042fcdb for quotient, restores remainder then falls through the same four-digit emitter; EBX advances by eight output bytes.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38067; function index body size 22 bytes."
+    ],
+    "original_name": "FUN_0042fcc5",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042fcdb",
+    "proposed_name": "crt_emit_decimal_four_digits",
+    "subsystem": "runtime",
+    "responsibility": "Write a four-digit zero-padded decimal group.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE divides by 100, invokes two-digit emitter 0042fcf2 for quotient, restores remainder then falls through the same two-digit emitter; EBX advances by four.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38093; function index body size 23 bytes."
+    ],
+    "original_name": "FUN_0042fcdb",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042fcf2",
+    "proposed_name": "crt_emit_decimal_two_digits",
+    "subsystem": "runtime",
+    "responsibility": "Write a two-digit zero-padded decimal byte pair.",
+    "confidence": "verified",
+    "evidence": [
+      "Divides by ten when needed and writes quotient+'0' then remainder+'0'.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38115; function index body size 24 bytes."
+    ],
+    "original_name": "FUN_0042fcf2",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0042fd0a",
+    "proposed_name": "crt_continue_decimal_digit_conversion",
+    "subsystem": "runtime",
+    "responsibility": "Continue extended decimal digit extraction and rounding in the parent formatter's frame.",
+    "confidence": "probable",
+    "evidence": [
+      "Uses caller EBP locals, emits eight-digit groups recursively, rounds digits and dispatches 00430047/0042fe28; shared frame fragment rather than ordinary C calling convention.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38136; function index body size 286 bytes."
+    ],
+    "original_name": "FUN_0042fd0a",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered",
+    "entry_kind": "shared_frame_or_callback_tail"
+  },
+  {
+    "address": "0042fe28",
+    "proposed_name": "crt_assemble_fixed_decimal",
+    "subsystem": "runtime",
+    "responsibility": "Assemble fixed-point decimal digits and track leading/trailing zero fields.",
+    "confidence": "verified",
+    "evidence": [
+      "Places decimal point according to exponent, handles values below one, computes zero counts and terminates output.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38253; function index body size 526 bytes."
+    ],
+    "original_name": "FUN_0042fe28",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00430047",
+    "proposed_name": "crt_assemble_scientific_decimal",
+    "subsystem": "runtime",
+    "responsibility": "Assemble mantissa and signed decimal exponent text.",
+    "confidence": "verified",
+    "evidence": [
+      "Writes decimal point, exponent marker, +/- and one-to-four exponent digits; tracks formatter component widths.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38386; function index body size 864 bytes."
+    ],
+    "original_name": "FUN_00430047",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004303a7",
+    "proposed_name": "crt_parse_decimal_to_extended",
+    "subsystem": "runtime",
+    "responsibility": "Parse an ASCII decimal number and exponent into extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Whitespace/sign handling, decimal point, e/E exponent, up to 19 digits, 00431500 conversion and power-of-ten scaling; optional end pointer.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38559; function index body size 404 bytes."
+    ],
+    "original_name": "FUN_004303a7",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0043053b",
+    "proposed_name": "crt_strtod",
+    "subsystem": "runtime",
+    "responsibility": "Convert an ASCII decimal string to double and report range errors.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls decimal-to-extended parser, converts via 004315c0, checks exponent overflow/underflow and calls 00424b24 error setter.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38708; function index body size 242 bytes."
+    ],
+    "original_name": "FUN_0043053b",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00430630",
+    "proposed_name": "crt_default_thread_hook_result",
+    "subsystem": "runtime",
+    "responsibility": "Default runtime thread hook returning zero.",
+    "confidence": "probable",
+    "evidence": [
+      "Body returns zero; adjacent 0043063c/00430644 dispatch runtime thread hooks, but exact source-level symbol is not established.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38788; function index body size 3 bytes."
+    ],
+    "original_name": "FUN_00430630",
+    "module": "runtime_threading",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "0043063c",
+    "proposed_name": "crt_invoke_thread_end_hook",
+    "subsystem": "runtime",
+    "responsibility": "Invoke the configured thread-completion hook.",
+    "confidence": "probable",
+    "evidence": [
+      "Indirect call PTR_FUN_0044747c; invoked after worker function in 004316a0.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38796; function index body size 7 bytes."
+    ],
+    "original_name": "FUN_0043063c",
+    "module": "runtime_threading",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "00430644",
+    "proposed_name": "crt_invoke_thread_registration_hook",
+    "subsystem": "runtime",
+    "responsibility": "Invoke the configured thread-registration hook.",
+    "confidence": "probable",
+    "evidence": [
+      "Indirect call PTR_FUN_00447480; 0042ee74 uses its result before linking a thread-data record.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38805; function index body size 7 bytes."
+    ],
+    "original_name": "FUN_00430644",
+    "module": "runtime_threading",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "00430cd8",
+    "proposed_name": "crt_extended_multiply",
+    "subsystem": "runtime",
+    "responsibility": "Multiply memory operands in 80-bit extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Loads two extended significands, calls 00430d9e arithmetic core, stores 64-bit mantissa and exponent word.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38814; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_00430cd8",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00430d9e",
+    "proposed_name": "crt_extended_multiply_core",
+    "subsystem": "runtime",
+    "responsibility": "Compute extended-precision significand multiplication and normalization.",
+    "confidence": "verified",
+    "evidence": [
+      "Four 32-bit partial products, exponent bias 0x3ffe/0x3fff, rounding and special values.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38831; function index body size 433 bytes."
+    ],
+    "original_name": "FUN_00430d9e",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00430eb4",
+    "proposed_name": "crt_extended_divide",
+    "subsystem": "runtime",
+    "responsibility": "Divide memory operands in 80-bit extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 00430f54 on two significands and stores extended result.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38963; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_00430eb4",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00430f54",
+    "proposed_name": "crt_extended_divide_core",
+    "subsystem": "runtime",
+    "responsibility": "Compute extended-precision quotient and normalize its significand.",
+    "confidence": "verified",
+    "evidence": [
+      "Multiword quotient/refinement, exponent difference +0x3fff, zero-divisor and infinity/NaN paths.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:38980; function index body size 561 bytes."
+    ],
+    "original_name": "FUN_00430f54",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0043110f",
+    "proposed_name": "crt_classify_extended",
+    "subsystem": "runtime",
+    "responsibility": "Classify an 80-bit value as zero, normal, NaN, infinity, or denormal.",
+    "confidence": "verified",
+    "evidence": [
+      "Exponent mask 0x7fff; explicit integer bit 0x80000000 distinguishes infinity; returns classes 0..4.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39169; function index body size 80 bytes."
+    ],
+    "original_name": "FUN_0043110f",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004311b5",
+    "proposed_name": "crt_extended_to_int32",
+    "subsystem": "runtime",
+    "responsibility": "Convert an extended value to signed 32-bit integer.",
+    "confidence": "probable",
+    "evidence": [
+      "Uses exponent bias 0x3ffe and top mantissa bits, sign/rounding handling; returns 0x80000000 for out-of-range.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39191; function index body size 108 bytes."
+    ],
+    "original_name": "FUN_004311b5",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00431224",
+    "proposed_name": "crt_int32_to_extended",
+    "subsystem": "runtime",
+    "responsibility": "Convert signed 32-bit integer to 80-bit extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Extracts sign, highest set bit, normalizes mantissa and adds exponent bias 0x3fff.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39234; function index body size 70 bytes."
+    ],
+    "original_name": "FUN_00431224",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "0043126c",
+    "proposed_name": "crt_extended_subtract",
+    "subsystem": "runtime",
+    "responsibility": "Subtract two memory operands in extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Calls 004312f0 core, which flips second sign before aligned addition/subtraction, and stores extended result.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39270; function index body size 42 bytes."
+    ],
+    "original_name": "FUN_0043126c",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004312f0",
+    "proposed_name": "crt_extended_subtract_core",
+    "subsystem": "runtime",
+    "responsibility": "Perform extended-precision subtraction with normalization and rounding.",
+    "confidence": "verified",
+    "evidence": [
+      "Flips sign via XOR 0x80000000 on packed exponents, aligns significands and adds/subtracts with carry and normalization.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39289; function index body size 524 bytes."
+    ],
+    "original_name": "FUN_004312f0",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00431500",
+    "proposed_name": "crt_decimal_digits_to_extended",
+    "subsystem": "runtime",
+    "responsibility": "Accumulate decimal digits into a wide integer and normalize as extended precision.",
+    "confidence": "verified",
+    "evidence": [
+      "Three-word multiply-by-ten/add-digit loop then 00431562 normalization; called by decimal parser.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39468; function index body size 98 bytes."
+    ],
+    "original_name": "FUN_00431500",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "00431562",
+    "proposed_name": "crt_normalize_wide_integer_mantissa",
+    "subsystem": "runtime",
+    "responsibility": "Normalize a three-word integer for conversion to extended precision.",
+    "confidence": "probable",
+    "evidence": [
+      "Shifts across three 32-bit registers until highest sign bit set; called by 00431500, but exponent register result is omitted by decompiler.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39522; function index body size 65 bytes."
+    ],
+    "original_name": "FUN_00431562",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004315b0",
+    "proposed_name": "crt_double_negate",
+    "subsystem": "runtime",
+    "responsibility": "Toggle the sign of a nonzero binary64 bit pattern.",
+    "confidence": "verified",
+    "evidence": [
+      "Canonical PE tests EDX then EAX; unless both are zero, XOR EDX,0x80000000; returns result in EDX:EAX. Used by strtod for negative overflow.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39562; function index body size 15 bytes."
+    ],
+    "original_name": "FUN_004315b0",
+    "module": "runtime_math",
+    "abi_status": "export_signature_not_revalidated"
+  },
+  {
+    "address": "004315c0",
+    "proposed_name": "crt_extended_to_double",
+    "subsystem": "runtime",
+    "responsibility": "Round and convert 80-bit extended precision to binary64.",
+    "confidence": "verified",
+    "evidence": [
+      "Rounds discarded 11 mantissa bits, rebiases exponent by -0x3c00, handles underflow/overflow and stores two dwords.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39570; function index body size 209 bytes."
+    ],
+    "original_name": "FUN_004315c0",
+    "module": "runtime_math",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004316a0",
+    "proposed_name": "crt_thread_entry",
+    "subsystem": "runtime",
+    "responsibility": "Bootstrap a C-runtime worker thread and invoke its user function.",
+    "confidence": "verified",
+    "evidence": [
+      "Creates/attaches thread data, signals startup event, waits/closes synchronization handle, invokes function pointer and thread-end hook.",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39656; function index body size 168 bytes."
+    ],
+    "original_name": "FUN_004316a0",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  },
+  {
+    "address": "004318d8",
+    "proposed_name": "crt_endthread",
+    "subsystem": "runtime",
+    "responsibility": "Run thread cleanup hooks, detach runtime TLS state, and terminate the thread.",
+    "confidence": "verified",
+    "evidence": [
+      "Invokes PTR_FUN_0043e300 and 00425080, optional 0042d024 cleanup, then ExitThread(0).",
+      "research/ghidra/exports/uharc-unpacked-decomp.c:39695; function index body size 44 bytes."
+    ],
+    "original_name": "FUN_004318d8",
+    "module": "runtime_threading",
+    "abi_status": "register_abi_not_fully_recovered"
+  }
+]

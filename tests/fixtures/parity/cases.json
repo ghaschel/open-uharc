@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "scope": "Initial harness matrix; not the complete pre-Rust parity gate.",
+  "original_sha256": [
+    "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+    "a73c1b5e13fcb5a0fb7210f03d41ca67db0ab9f4b4ac4191ac169c90f72d2ea3"
+  ],
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "fixed_mtime": 1720000000,
+  "input_sets": {
+    "single": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "empty": {
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "solid": {
+      "biased.bin": "corpus/input/biased.bin",
+      "code.c": "corpus/input/code.c",
+      "empty.dat": "corpus/input/empty.dat",
+      "eng.txt": "corpus/input/eng.txt",
+      "hello.txt": "corpus/input/hello.txt",
+      "image.raw": "corpus/input/image.raw",
+      "image24.raw": "corpus/input/image24.raw",
+      "mixed.bin": "corpus/input/mixed.bin",
+      "pattern.bin": "corpus/input/pattern.bin",
+      "random.bin": "corpus/input/random.bin",
+      "records.bin": "corpus/input/records.bin",
+      "zeros.bin": "corpus/input/zeros.bin"
+    },
+    "nested": {
+      "alpha/hello.txt": "corpus/input/hello.txt",
+      "beta/code.c": "corpus/input/code.c",
+      "beta/empty.dat": "corpus/input/empty.dat"
+    }
+  },
+  "cases": [
+    {
+      "id": "single-m0",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mr",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mw",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mz",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mx",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m1",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m2",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m3",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m0",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mr",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mw",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mz",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mx",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m1",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m2",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m3",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m0",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mr",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mw",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mz",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mx",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m1",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m2",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m3",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m3-password-encrypted-header",
+      "group": "password",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "single-m3-password-plain-header",
+      "group": "password",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "solid-m3-password-encrypted-header",
+      "group": "password",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "solid-m3-password-plain-header",
+      "group": "password",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "nested-m3-relative",
+      "group": "paths",
+      "inputs": "nested",
+      "options": [
+        "-m3",
+        "-pr"
+      ]
+    },
+    {
+      "id": "solid-m3-reversed",
+      "group": "order",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "reverse_order": true
+    },
+    {
+      "id": "solid-m3-md64",
+      "group": "dictionary",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md64"
+      ]
+    },
+    {
+      "id": "solid-mx-no-multimedia",
+      "group": "filters",
+      "inputs": "solid",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "corpus/input/biased.bin": "a2e40523e3bcada46341099904439de3f92970c827d5f9928f216942ad7654c4",
+    "corpus/input/code.c": "8434a94656f53eeab4dd357f998dec9f174dde9e6dc114392c40c5586610d51d",
+    "corpus/input/empty.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corpus/input/eng.txt": "2ad832cec2c14f0fe6d6aa4fd9f9aefbfc4ae497f8b16fbe9c0fc6e354219786",
+    "corpus/input/hello.txt": "c0db5a81b64afad3eb4988596e7e9dcd3c2d5e8ee12ff2d7436376cdf4ff60a7",
+    "corpus/input/image.raw": "0cb91ad56c3968270986c9057f64573c5e011a5523ac18d1871aebff3931d5a3",
+    "corpus/input/image24.raw": "cd655449b73c7c060329d57e3073cfe72ab8e301c55cc421e464ff3cf8da1be4",
+    "corpus/input/mixed.bin": "beb2920ee28f81b77e0a3c5feca91437770c6ebb537c6d73b6b11c5aa4500905",
+    "corpus/input/pattern.bin": "c0494f56095032935d2181dbca9d9e8beaeac26a91a6fab87ef79088b79825d8",
+    "corpus/input/random.bin": "d70ac2f6d9c69d321d52b7693cab0d1f33a24eaf2b680f69c4e7e45aa73cf068",
+    "corpus/input/records.bin": "632c93fba25d5906d55b1dfb13195e45ecf8e4b5555a912600d65fdb81cb28b7",
+    "corpus/input/zeros.bin": "4cbbd9be0cba685835755f827758705db5a413c5494c34262cd25946a73e7582"
+  }
+}

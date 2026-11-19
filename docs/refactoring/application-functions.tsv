@@ -1,0 +1,104 @@
+old_name	new_name	responsibility	evidence	source	new_file
+uha_msg	uha_cli_message	Print messages by display level and duplicate them to the log	Compares g_display_mode with min_level; separate va_list passes write stdout and g_log_fp	src/uharc.c:42	src/cli_output.c:21
+print_banner	uha_cli_print_banner	Display the UHARC version and copyright banner	Three level-1 message calls retain the literal banner strings	src/uharc.c:58	src/cli_output.c:37
+print_usage	uha_cli_print_usage	Print command and switch usage help	Prints banner followed by the legacy command/switch table	src/uharc.c:65	src/cli_output.c:44
+log_open	uha_cli_open_log	Open an append-only invocation log with environment and command line	Skips null-device paths; fopen append mode and dated invocation header	src/uharc.c:89	src/cli_output.c:68
+log_close	uha_cli_close_log	Finish and close the current invocation log	Writes footer then fclose and resets g_log_fp to NULL	src/uharc.c:119	src/cli_output.c:98
+read_file	uha_cli_read_file	Load an entire disk file into an allocated byte buffer	64-bit seek determines size; reads chunks of at most 16 MiB	src/uharc.c:128	src/cli_filesystem.c:23
+write_file	uha_cli_write_file	Write an entire byte buffer to a disk file	Writes chunks of at most 16 MiB and checks fclose result	src/uharc.c:188	src/cli_filesystem.c:83
+days_from_civil	days_since_unix_epoch	Convert a Gregorian calendar date to days since the Unix epoch	400-year era arithmetic subtracts epoch offset 719468	src/uharc.c:212	src/cli_filesystem.c:107
+dos_to_unix_time	dos_timestamp_to_unix_seconds	Decode DOS date/time fields into legacy-adjusted Unix seconds	Validates packed fields; combines day count and time then subtracts 3600 seconds	src/uharc.c:223	src/cli_filesystem.c:118
+restore_file_meta	uha_cli_restore_file_metadata	Restore extracted member timestamps and read-only attributes	Applies decoded time with utime or utimensat and clears write permission for DOS read-only	src/uharc.c:245	src/cli_filesystem.c:140
+ensure_dir	uha_cli_create_directory_if_missing	Create one directory when it does not already exist	stat accepts existing directories; platform mkdir creates missing path	src/uharc.c:277	src/cli_filesystem.c:172
+basename_of	uha_cli_path_basename	Find the final member path component with a fallback name	Scans both slash styles and returns file for an empty basename	src/uharc.c:289	src/cli_filesystem.c:184
+is_safe_relpath	uha_cli_is_safe_relative_path	Reject absolute paths and parent traversal above extraction root	Rejects drive prefixes and roots; tracks depth across dot and parent components	src/uharc.c:304	src/cli_filesystem.c:199
+format_path	uha_cli_format_display_path	Format a member path for CLI display	Optionally converts backslashes to slashes and lowercases bytes	src/uharc.c:339	src/cli_filesystem.c:234
+sanitize_extract_path	uha_cli_normalize_extract_path	Normalize member path separators for filesystem extraction	Always converts DOS backslashes; lowercases only in Unix-path mode	src/uharc.c:362	src/cli_filesystem.c:257
+test_path_safety	test_path_safety	Validate representative allowed and rejected extraction paths	Checks relative names and rejects absolute, drive-prefixed, and escaping parent paths	src/uharc.c:383	src/cli_selftest.c:11
+mkdir_p	uha_cli_create_directory_tree	Create every directory component in a path	Temporarily terminates at separators and calls the single-directory creator	src/uharc.c:406	src/cli_filesystem.c:278
+ensure_parent	uha_cli_create_parent_directories	Create parent directories for an extracted file	Finds the last slash of either style and creates its directory prefix	src/uharc.c:429	src/cli_filesystem.c:301
+normalize_archive_name	uha_cli_normalize_archive_name	Supply the default archive or self-extractor filename extension	Preserves existing input archives; appends .uha or .exe when basename has no extension	src/uharc.c:449	src/cli_filesystem.c:321
+format_dos_datetime	format_dos_datetime	Format packed DOS timestamps for archive listings	Extracts bit fields and formats dates with optional seconds	src/uharc.c:474	src/cli_read.c:19
+format_dos_attr	format_dos_attributes	Format DOS file attribute flags for listings	Maps read-only, hidden, system, and archive bits to R H S A columns	src/uharc.c:499	src/cli_read.c:44
+format_archive_created	format_archive_creation_time	Format the archive file modification time for display	Uses stat mtime or current time then localtime and fixed English month names	src/uharc.c:509	src/cli_read.c:54
+check_archive_overwrite	uha_cli_confirm_archive_overwrite	Apply archive overwrite policy and prompt when necessary	Handles never/always/assume-yes modes and returns permission from y/n input	src/uharc.c:529	src/cli_console.c:21
+query_file_overwrite	uha_cli_confirm_file_overwrite	Apply extracted-file overwrite policy with session-wide yes support	Prompts only on a terminal; y/n/a/c decisions include persistent always_yes and cancellation	src/uharc.c:561	src/cli_console.c:53
+read_password_interactive	uha_cli_prompt_password	Read and confirm a password without terminal echo	Temporarily disables echo, reads two values, strips line endings, and verifies equality	src/uharc.c:599	src/cli_console.c:91
+pause_exit	uha_cli_pause_before_exit	Wait for user input before exiting when requested	Prints pause prompt and uses _getch or getchar	src/uharc.c:652	src/cli_console.c:144
+set_idle_priority	uha_cli_set_idle_priority	Lower the CLI process scheduling priority	Calls Windows IDLE_PRIORITY_CLASS or nice(10)	src/uharc.c:663	src/cli_console.c:155
+clear_archive_attr_if_requested	clear_source_archive_attribute	Clear the Windows archive attribute on source files	Checks flag and path then clears FILE_ATTRIBUTE_ARCHIVE	src/uharc.c:673	src/cli_create.c:22
+load_sfx_stub	read_self_extractor_stub	Load an explicit or default self-extractor executable stub	Tries configured/default filenames and reads the full stub into allocated storage	src/uharc.c:686	src/cli_create.c:35
+maybe_pause_page	uha_cli_pause_listing_page	Pause terminal listings at the configured page length	Counts 23 output lines only on a terminal; Escape returns cancellation	src/uharc.c:713	src/cli_console.c:165
+run_selftest	uha_cli_run_selftests	Run built-in CRC, header, filter, and path-safety checks	Exercises v0.4/v0.6 headers, EXE/BMP/WAV round trips, and traversal rejection	src/uharc.c:735	src/cli_selftest.c:37
+cmd_list	uha_cli_list_archive	List selected archive members and aggregate metadata	Parses and optionally decrypts metadata; applies masks and formats verbose/bare summaries	src/uharc.c:884	src/cli_read.c:77
+cmd_extract	uha_cli_extract_archive	Extract selected archive members and restore filesystem metadata	Decodes payload; checks CRCs and safe paths; handles overwrite policy and writes members	src/uharc.c:1069	src/cli_read.c:262
+cmd_test	uha_cli_test_archive	Verify archive payload integrity for every member	Decodes payload and compares computed member CRCs with stored values	src/uharc.c:1291	src/cli_read.c:484
+uha_ascii_tolower_cmp	compare_ascii_case_insensitive	Compare filenames case-insensitively using ASCII letter folding	Folds A-Z to a-z and returns the first byte difference	src/uharc.c:1397	src/cli_create.c:62
+uha_cmp_sort_item	compare_archive_member_order	Compare members by canonical archive ordering rules	Uses empty classification, extension score, descending size, basename, and command rank	src/uharc.c:1420	src/cli_create.c:85
+uha_ext_group_key	archive_extension_sort_key	Compute the legacy extension grouping and ordering key	Matches the 170-entry extension table or encodes unknown three-byte extensions	src/uharc.c:1446	src/cli_create.c:111
+cmd_add	uha_cli_create_archive	Create an archive from selected source paths and optionally move them	Collects files, applies ordering, selects encoder, writes optional SFX, then handles source attributes/deletion	src/uharc.c:1504	src/cli_create.c:169
+parse_md_switch	parse_dictionary_size_switch	Parse dictionary size switches and validate power-of-two limits	Accepts default/disabled/letter forms or powers of two from 1 through 32768 KiB	src/uharc.c:1776	src/cli_options.c:17
+tokenize_options	uha_cli_tokenize_environment_options	Split UHARC_OPT into separately allocated argument strings	Splits whitespace-delimited and double-quoted tokens into a growing argument vector	src/uharc.c:1851	src/cli_options.c:60
+parse_switch_arg	uha_cli_parse_switch	Decode one legacy CLI switch into invocation options	Matches switch spellings and updates uha_cli_options; returns 100 for end-of-switches	src/uharc.c:1898	src/cli_options.c:107
+main	main	Process a CLI invocation and dispatch the requested archive command	Loads environment options, parses argv, applies settings, dispatches command, and closes logging	src/uharc.c:2072	src/uharc.c:13
+uha_set_password	uha_set_password	Set the borrowed encoder password and header-encryption policy	Stores pointer and header flag in process-lifetime writer configuration	src/encode.c:26	src/archive_writer.c:19
+uha_set_dict_kb	uha_set_dict_kb	Set the requested compression dictionary limit	Assigns g_dict_kb without changing its public API	src/encode.c:32	src/encode.c:20
+uha_get_dict_kb	uha_get_dict_kb	Read the requested compression dictionary limit	Returns g_dict_kb unchanged	src/encode.c:37	src/encode.c:25
+uha_set_nomm	uha_set_nomm	Set whether multimedia preprocessing is disabled	Stores a normalized boolean in g_nomm	src/encode.c:42	src/encode.c:30
+uha_get_nomm	uha_get_nomm	Read effective multimedia preprocessing disablement	Returns configured g_nomm or the existing zero default	src/encode.c:47	src/encode.c:35
+uha_set_path_mode	uha_set_path_mode	Set archive member pathname storage policy	Assigns process-lifetime g_path_mode	src/encode.c:54	src/archive_writer.c:25
+uha_get_path_mode	uha_get_path_mode	Read archive member pathname storage policy	Returns g_path_mode unchanged	src/encode.c:59	src/archive_writer.c:30
+scramble	xor_metadata_keystream	XOR metadata with the fixed archive-format keystream	Copies the fixed 256-byte S-box and advances the two-index additive/subtractive stream	src/encode.c:83	src/archive_writer.c:54
+put_le24	store_le24	Store a 24-bit little-endian integer	Writes the low three bytes of the supplied integer	src/encode.c:103	src/archive_writer.c:74
+put_le32	store_le32	Store a 32-bit little-endian integer	Writes all four bytes from low to high significance	src/encode.c:110	src/archive_writer.c:81
+basename_of	member_path_basename	Find the final member path component with a fallback name	Scans both slash styles and returns file for an empty basename	src/encode.c:118	src/archive_writer.c:89
+split_path	split_member_directory_and_basename	Split a member name into directory prefix and basename slices	Scans the last slash of either style and returns borrowed pointers plus lengths	src/encode.c:131	src/archive_writer.c:102
+build_names	build_member_names_block	Build the archive directory and member-name metadata block	Emits length-prefixed directory and basename entries according to g_path_mode	src/encode.c:158	src/archive_writer.c:129
+attrs_dos_stamp	member_mtime_to_dos_timestamp	Convert member modification time to the stored DOS timestamp	Uses gmtime after the legacy one-hour adjustment or fixed corpus fallback values	src/encode.c:285	src/archive_writer.c:256
+apply_filters_forward	apply_member_precompression_filters	Apply EXE and multimedia preprocessing to each archive member	Walks member offsets; dispatches family-selected filters for members at least 1024 bytes	src/encode.c:302	src/encode.c:42
+build_attrs	build_member_attributes_block	Build the column-oriented member attribute metadata block	Writes dates, times, directory indexes, DOS flags, and delta-encoded member sizes	src/encode.c:324	src/archive_writer.c:273
+dos_timestamp	calendar_time_to_dos_timestamp	Pack calendar time into DOS date/time bit fields	Packs hours/minutes/two-second units and year/month/day with out-of-range-year fallback	src/encode.c:373	src/archive_writer.c:322
+write_header	write_archive_header	Serialize and obfuscate the v0.6 archive header	Writes sizes and metadata checksums; CRC low byte seeds header obfuscation	src/encode.c:386	src/archive_writer.c:335
+encode_archive	uha_archive_wrap_payload	Wrap an encoded payload with metadata, checksums, and encryption	Compresses names/attributes, scrambles metadata, concatenates blocks, and applies password XOR	src/encode.c:454	src/archive_writer.c:403
+uha_encode_store	uha_encode_store	Encode uncompressed member data into an archive	Concatenates source members and wraps the raw payload with STORE settings	src/encode.c:587	src/encode.c:64
+uha_encode_rle	uha_encode_rle	Encode member data with run-length compression	Concatenates members, invokes uha_rle_encode, and wraps with UHA_ORDER_RLE	src/encode.c:614	src/encode.c:91
+uha_encode_lzp	uha_encode_lzp	Encode filtered member data with LZP compression	Selects LZP order from total size, preserves member boundaries, and wraps encoded data	src/encode.c:653	src/encode.c:130
+uha_encode_lz78	uha_encode_lz78	Encode filtered member data with LZ78 compression	Selects order from dictionary limit and total size then wraps uha_lz78_encode output	src/encode.c:718	src/encode.c:195
+uha_encode_alz	uha_encode_alz	Encode filtered member data with ALZ compression	Selects dictionary/order from method class and size then encodes with member boundaries	src/encode.c:765	src/encode.c:242
+uha_encode_ppm	uha_encode_ppm	Encode filtered member data with selected PPM model settings	Chooses byte/class laws and validates candidate output when enabled before container wrapping	src/encode.c:857	src/encode.c:334
+uha_decode_payload	uha_decode_payload	Decode archive payload and reverse member preprocessing	Selects v0.4/v0.6 payload codec by order and restores EXE/multimedia filters	src/decode.c:13	src/decode.c:13
+le16	load_le16	Load a 16-bit little-endian integer	Combines two bytes with an eight-bit shift	src/container.c:30	src/container.c:30
+le24	load_le24	Load a 24-bit little-endian integer	Combines three bytes with eight- and sixteen-bit shifts	src/container.c:35	src/container.c:35
+le32	load_le32	Load a 32-bit little-endian integer	Combines four bytes with shifts through twenty-four bits	src/container.c:40	src/container.c:40
+descramble	xor_metadata_keystream	Remove fixed archive-format metadata keystream obfuscation	Copies the fixed S-box and XORs bytes with the symmetric metadata stream	src/container.c:46	src/container.c:46
+uha_parse_header	uha_parse_header	Parse and validate v0.4/v0.6 archive or embedded SFX headers	Locates UHA signature, verifies header CRC, decodes fields, and computes block offsets	src/container.c:67	src/container.c:67
+uha_codec_name	uha_codec_name	Return the display name for an archive payload codec	Maps codec order ranges to STORE, RLE, LZ78, LZP, PPM, or ALZ	src/container.c:203	src/container.c:203
+decode_meta_block	decode_metadata_block	Decode a v0.6 metadata block into allocated plain bytes	Checks bounds, removes metadata scrambling, and invokes the LZP metadata decoder	src/container.c:222	src/container.c:222
+decode_meta_block_v4	decode_v4_metadata_block	Decode a v0.4 metadata block into supplied output storage	Copies and descrambles the packed block then calls the v0.4 metadata decoder	src/container.c:259	src/container.c:259
+uha_entrylist_free	uha_entrylist_free	Release names and storage in a decoded member list	Frees each name and items array then resets pointer and count	src/container.c:286	src/container.c:286
+uha_read_entries	uha_read_entries	Read and validate archive member names and attributes	Decodes metadata blocks, verifies their CRCs, reconstructs paths, and expands size deltas	src/container.c:301	src/container.c:301
+uha_has_wildcard	uha_has_wildcard	Detect wildcard syntax in a file pattern	Checks for star or question-mark characters	src/wildcard.c:22	src/wildcard.c:22
+char_match	path_characters_match	Compare path characters with case and separator equivalence	Treats slash and backslash as equal; other characters compare through tolower	src/wildcard.c:29	src/wildcard.c:29
+uha_wildcard_match	uha_wildcard_match	Match a path against case-insensitive star/question-mark patterns	Backtracks to the last star and prevents question marks matching separators	src/wildcard.c:36	src/wildcard.c:36
+uha_matches_masks	uha_matches_masks	Apply inclusion and exclusion wildcard lists to a member path	Exclusions win; each mask matches the full path or basename	src/wildcard.c:79	src/wildcard.c:79
+uha_file_list_init	uha_file_list_init	Initialize an empty dynamic path list	Resets items, count, and capacity	src/wildcard.c:121	src/wildcard.c:121
+uha_file_list_add	uha_file_list_add	Append a duplicated path to a growing list	Doubles capacity as needed then stores strdup of the path	src/wildcard.c:130	src/wildcard.c:130
+uha_file_list_free	uha_file_list_free	Release all strings and storage in a path list	Frees each owned string and the vector then clears list fields	src/wildcard.c:149	src/wildcard.c:149
+uha_read_listfile	uha_read_listfile	Append path specifications from a text list file	Splits each line into whitespace-delimited or double-quoted path tokens	src/wildcard.c:162	src/wildcard.c:162
+uha_get_file_dos_attr	uha_get_file_dos_attr	Read or synthesize DOS file attributes from a source path	Uses Windows file attributes or stat/name-based POSIX attribute mapping	src/wildcard.c:205	src/wildcard.c:205
+uha_attr_excluded	uha_attr_excluded	Check whether a source file matches the attribute exclusion mask	Tests A/H/R/S bits with optional plus/minus presence conditions	src/wildcard.c:235	src/wildcard.c:235
+make_arc_name	build_archive_member_name	Derive a stored member name from a source disk path	Applies basename, relative-prefix, full-path, or excluded-path storage policy	src/wildcard.c:261	src/wildcard.c:261
+scan_dir_recursive	collect_directory_members	Collect matching directory entries with optional recursion	Enumerates entries, applies masks and attributes, and appends paired disk/archive paths	src/wildcard.c:316	src/wildcard.c:316
+uha_collect_files	uha_collect_files	Expand CLI paths, list files, wildcard masks, and exclusions	Builds scan patterns and exclusion lists then collects matching source/archive names	src/wildcard.c:369	src/wildcard.c:369
+load_le32	load_le32	Load a 32-bit little-endian word for password mixing	Combines four bytes without alignment-dependent reads	src/crypto.c:9	src/crypto.c:9
+store_le32	store_le32	Store a 32-bit little-endian word for password mixing	Writes the low through high bytes individually	src/crypto.c:17	src/crypto.c:17
+derive_table	derive_password_keystream_table	Derive the legacy 256-byte password keystream table	Repeats password bytes then performs 32 CRC-based eight-byte mixing steps	src/crypto.c:25	src/crypto.c:25
+stream_xor	xor_password_keystream	Apply the legacy password-derived XOR keystream to a buffer	Copies the supplied table and advances symmetric additive/subtractive stream state	src/crypto.c:52	src/crypto.c:52
+uha_needs_password	uha_needs_password	Detect archive password flags	Checks data or header encryption flags in the supplied header	src/crypto.c:75	src/crypto.c:75
+uha_decrypt	uha_decrypt	Apply reversible password encryption to selected archive regions	Bounds-checks payload and metadata; uses user/default tables according to version and flags	src/crypto.c:80	src/crypto.c:80
+crc32_init_tables	crc32_init_tables	Initialize the reflected IEEE CRC32 slicing tables	Builds sixteen 256-entry tables using polynomial 0xEDB88320	src/crc32.c:12	src/crc32.c:12
+crc32_core_init	crc32_update_slicing_by_16	Update running CRC32 state with slicing-by-sixteen processing	Processes sixteen-byte groups through precomputed tables then a bytewise tail	src/crc32.c:31	src/crc32.c:31
+uha_crc32_update	uha_crc32_update	Continue a running CRC32 state without final XOR	Passes supplied state and bytes to the slicing update core	src/crc32.c:72	src/crc32.c:72
+uha_crc32	uha_crc32	Compute the standard IEEE CRC32 of a byte buffer	Uses initial 0xFFFFFFFF and final XOR 0xFFFFFFFF	src/crc32.c:77	src/crc32.c:77
+uha_crc32_uharc	uha_crc32_uharc	Compute the UHARC-specific CRC32 variant	Uses initial 0xFFFFFFFF and final XOR 0x46BE298E	src/crc32.c:87	src/crc32.c:87
+(new)	uha_cli_set_display_mode	Set CLI output verbosity without exposing module-owned state	Assigns the existing g_display_mode static; replaces the assignment previously made directly in main	src/uharc.c:2191	src/cli_output.c:107

@@ -1,0 +1,166 @@
+old_name	new_name	responsibility	evidence	source	new_file
+uha04_mem_read	uha04_mem_read	Read compressed bytes from bounded in-memory source	Copies min(want, remaining) and advances input cursor	src/uha04/uha04_codec.c:20	src/uha04/uha04_codec.c:20
+uha04_mem_write	uha04_mem_write	Write decoded bytes into bounded in-memory destination	Checks capacity, copies bytes and advances output cursor	src/uha04/uha04_codec.c:34	src/uha04/uha04_codec.c:34
+uha04_decode_stream	uha04_decode_stream	Public memory-based UHARC 0.4 method dispatcher	Selects decoder by method and passes cumulative file boundaries; public API unchanged	src/uha04/uha04_codec.c:45	src/uha04/uha04_codec.c:45
+uharc_dec2l_init	uharc_dec2l_init	Initialize legacy decoder context	Allocates dictionary/model state according to method; caller uha04_decode_stream	src/uha04/uha04_dec2.c:54	src/uha04/uha04_dec2.c:54
+uharc_dec2l_free	uharc_dec2l_free	Release legacy decoder context	Frees dictionary/model allocations; called by uha04_decode_stream	src/uha04/uha04_dec2.c:93	src/uha04/uha04_dec2.c:93
+dec2_refill	uha04_core2_refill_input	refill input	Invokes read callback and resets input cursor	src/uha04/uha04_dec2.c:124	src/uha04/uha04_dec2.c:124
+dec2_get_byte	uha04_core2_read_byte	read byte	Refills and consumes one byte	src/uha04/uha04_dec2.c:140	src/uha04/uha04_dec2.c:140
+dec2_flush	uha04_core2_flush_output	flush output	Writes buffered output through callback	src/uha04/uha04_dec2.c:153	src/uha04/uha04_dec2.c:153
+dec2_emit1	uha04_core2_emit_byte	emit byte	Appends byte and flushes full output buffer	src/uha04/uha04_dec2.c:169	src/uha04/uha04_dec2.c:169
+dec2_emit_fill	uha04_core2_emit_repeated_byte	emit repeated byte	Copies repeated byte to output in chunks	src/uha04/uha04_dec2.c:180	src/uha04/uha04_dec2.c:180
+dec2l_bits	uha04_core2_read_bits	read bits	Consumes LSB-first bit reservoir	src/uha04/uha04_dec2.c:210	src/uha04/uha04_dec2.c:210
+dec2l_next	uha04_core2_decode_code	decode code	Reads width-minus-one bits and optional range bit	src/uha04/uha04_dec2.c:239	src/uha04/uha04_dec2.c:239
+uharc_dec2l_decode	uharc_dec2l_decode	Decode stream through legacy callback interface	Streams decoded bytes through supplied callbacks; existing entrypoint retained	src/uha04/uha04_dec2.c:255	src/uha04/uha04_dec2.c:255
+d4_ord	uha04_core3_context_order_class	context order class	Selects order class from context ranges 133..158 and 165..190	src/uha04/uha04_dec3.c:178	src/uha04/uha04_dec3.c:178
+d4_len_context	uha04_core3_length_context	length context	Maps previous length through d4_lenctx	src/uha04/uha04_dec3.c:185	src/uha04/uha04_dec3.c:185
+d4_ord0	uha04_core3_fallback_context	fallback context	Selects order-zero fallback context 328 or 329	src/uha04/uha04_dec3.c:192	src/uha04/uha04_dec3.c:192
+d4_get	uha04_core3_read_byte	read byte	Reads input callback buffer	src/uha04/uha04_dec3.c:198	src/uha04/uha04_dec3.c:198
+d4_emit	uha04_core3_emit_byte	emit byte	Appends output and updates output totals	src/uha04/uha04_dec3.c:214	src/uha04/uha04_dec3.c:214
+d4_rc_init	uha04_core3_range_init	range init	Initializes code and range from five input bytes	src/uha04/uha04_dec3.c:227	src/uha04/uha04_dec3.c:227
+d4_renorm	uha04_core3_range_apply_interval	range apply interval	Narrows [lo,hi) and renormalizes by reading bytes	src/uha04/uha04_dec3.c:242	src/uha04/uha04_dec3.c:242
+d4_reset	uha04_core3_reset_models	reset models	Resets Fenwick counts, escape weights and decision models	src/uha04/uha04_dec3.c:267	src/uha04/uha04_dec3.c:267
+d4_progress	uha04_core3_advance_file_boundaries	advance file boundaries	Crossed cumulative file ends trigger model resets	src/uha04/uha04_dec3.c:306	src/uha04/uha04_dec3.c:306
+d4_rescale	uha04_core3_rescale_context	rescale context	Halves raw counts and rebuilds context Fenwick tree	src/uha04/uha04_dec3.c:321	src/uha04/uha04_dec3.c:321
+d4_update	uha04_core3_update_context	update context	Updates symbol counts and cumulative Fenwick entries	src/uha04/uha04_dec3.c:364	src/uha04/uha04_dec3.c:364
+d4_sym	uha04_core3_decode_symbol	decode symbol	Decodes range-coded context symbol with escape fallback	src/uha04/uha04_dec3.c:396	src/uha04/uha04_dec3.c:396
+d4_bitupd	uha04_core3_update_decision	update decision	Updates binary decision counts and state transitions	src/uha04/uha04_dec3.c:536	src/uha04/uha04_dec3.c:536
+d4_bit	uha04_core3_decode_decision	decode decision	Decodes binary literal/match decision	src/uha04/uha04_dec3.c:559	src/uha04/uha04_dec3.c:559
+d4_literal	uha04_core3_decode_literal	decode literal	Decodes literal symbol and writes it to dictionary/output	src/uha04/uha04_dec3.c:594	src/uha04/uha04_dec3.c:594
+d4_match	uha04_core3_decode_match	decode match	Decodes match length/distance and copies dictionary bytes	src/uha04/uha04_dec3.c:630	src/uha04/uha04_dec3.c:630
+uharc_dec3v_init	uharc_dec3v_init	Initialize legacy decoder context	Allocates dictionary/model state according to method; caller uha04_decode_stream	src/uha04/uha04_dec3.c:764	src/uha04/uha04_dec3.c:764
+uharc_dec3v_free	uharc_dec3v_free	Release legacy decoder context	Frees dictionary/model allocations; called by uha04_decode_stream	src/uha04/uha04_dec3.c:804	src/uha04/uha04_dec3.c:804
+uharc_dec3v_decode_b	uharc_dec3v_decode_b	Decode stream with cumulative member boundaries	Installs callbacks and member-end table before block decode loop	src/uha04/uha04_dec3.c:818	src/uha04/uha04_dec3.c:818
+uharc_dec3v_decode	uharc_dec3v_decode	Decode stream through legacy callback interface	Streams decoded bytes through supplied callbacks; existing entrypoint retained	src/uha04/uha04_dec3.c:877	src/uha04/uha04_dec3.c:877
+d4v_fx	uha04_core4_resolve_fixed_offset	resolve fixed offset	Adds D4V_FIXED_BASE with x86 wrapping and arena tail clamp	src/uha04/uha04_dec4_clean.c:55	src/uha04/uha04_dec4_memory.c:4
+d4vc_alloc	uha04_core4_allocate_span	allocate span	Allocates aligned model span and updates page lookup	src/uha04/uha04_dec4_clean.c:81	src/uha04/uha04_dec4_memory.c:30
+d4vc_fill16	uha04_core4_fill_u16	fill u16	Stores count 16-bit entries at arena offsets	src/uha04/uha04_dec4_clean.c:119	src/uha04/uha04_dec4_memory.c:68
+d4vc_prices	uha04_core4_initialize_price_sums	initialize price sums	Builds mutable price prefix sums once per context	src/uha04/uha04_dec4_clean.c:1470	src/uha04/uha04_dec4_init.c:4
+uharc_dec4vc_set_flags2	uharc_dec4vc_set_flags2	Set core-4 archive flags byte	Stores flags2 on the per-stream context	src/uha04/uha04_dec4_clean.c:1482	src/uha04/uha04_dec4_clean.c:64
+d4v_free_spans	uha04_core4_free_spans	free spans	Frees every model span and clears span count	src/uha04/uha04_dec4_clean.c:1494	src/uha04/uha04_dec4_clean.c:76
+uharc_dec4vc_init	uharc_dec4vc_init	Initialize legacy decoder context	Allocates dictionary/model state according to method; caller uha04_decode_stream	src/uha04/uha04_dec4_clean.c:1502	src/uha04/uha04_dec4_clean.c:84
+uharc_dec4vc_free	uharc_dec4vc_free	Release legacy decoder context	Frees dictionary/model allocations; called by uha04_decode_stream	src/uha04/uha04_dec4_clean.c:1547	src/uha04/uha04_dec4_clean.c:129
+d4v_memmove	uha04_core4_move_arena_bytes	move arena bytes	Moves bytes through span pointers or boundary fallback	src/uha04/uha04_dec4_clean.c:1560	src/uha04/uha04_dec4_memory.c:80
+d4v_read_stream	uha04_core4_read_stream	read stream	Read callback fills bounded I/O buffer region	src/uha04/uha04_dec4_clean.c:1585	src/uha04/uha04_dec4_io.c:7
+d4v_refill	uha04_core4_refill_input	refill input	Refills input and records input/output snapshots	src/uha04/uha04_dec4_clean.c:1599	src/uha04/uha04_dec4_io.c:21
+d4v_get_byte	uha04_core4_read_byte	read byte	Refills if exhausted and advances consumed-byte count	src/uha04/uha04_dec4_clean.c:1615	src/uha04/uha04_dec4_io.c:37
+d4v_put_byte	uha04_core4_emit_byte	emit byte	Buffers output byte and flushes at capacity	src/uha04/uha04_dec4_clean.c:1632	src/uha04/uha04_dec4_io.c:51
+d4v_flush_out	uha04_core4_flush_output	flush output	Passes buffered bytes to writer callback	src/uha04/uha04_dec4_clean.c:1645	src/uha04/uha04_dec4_io.c:64
+d4v_rc_reset	uha04_core4_range_reset_output	range reset output	Resets carry, pending byte, 64-bit code and range	src/uha04/uha04_dec4_clean.c:1659	src/uha04/uha04_dec4_range.c:7
+d4v_rc_init	uha04_core4_range_init	range init	Primes decode register with five big-endian bytes	src/uha04/uha04_dec4_clean.c:1671	src/uha04/uha04_dec4_range.c:19
+d4v_rcrenorm	uha04_core4_range_renormalize	range renormalize	Shifts input bytes until range reaches 2^24	src/uha04/uha04_dec4_clean.c:1692	src/uha04/uha04_dec4_range.c:39
+d4v_rcrenorm_reg	uha04_core4_range_renormalize_with_byte	range renormalize with byte	Renormalizes while retaining last consumed byte in caller register	src/uha04/uha04_dec4_clean.c:1704	src/uha04/uha04_dec4_range.c:51
+d4v_rc_primer	uha04_core4_decode_lzp_trigger	decode lzp trigger	Reads initial gate and 11-bit chunks into LZP trigger prefix	src/uha04/uha04_dec4_clean.c:1717	src/uha04/uha04_dec4_range.c:63
+d4v_sar	uha04_core4_arithmetic_shift_right	arithmetic shift right	Emulates x86 32-bit SAR with masked shift count	src/uha04/uha04_dec4_clean.c:1834	src/uha04/uha04_dec4_memory.c:106
+d4v_fill	uha04_core4_fill_arena_bytes	fill arena bytes	Fills spans and handles zero-gap/alignment boundaries	src/uha04/uha04_dec4_clean.c:1848	src/uha04/uha04_dec4_memory.c:120
+d4v_emit	uha04_core4_propagate_output_error	propagate output error	Maps callback error to legacy IO_ERR value 6	src/uha04/uha04_dec4_clean.c:1967	src/uha04/uha04_dec4_clean.c:145
+d4v_decode_block	uha04_core4_decode_block	decode block	Dispatches LZP, PPM match and literal until output limit	src/uha04/uha04_dec4_clean.c:1979	src/uha04/uha04_dec4_clean.c:157
+uharc_dec4vc_decode_b	uharc_dec4vc_decode_b	Decode stream with cumulative member boundaries	Installs callbacks and member-end table before block decode loop	src/uha04/uha04_dec4_clean.c:2004	src/uha04/uha04_dec4_clean.c:182
+uharc_dec4_mem	uharc_dec4_mem	Decode core-4 stream with per-stream flags	Initializes context, installs flags2, decodes member boundaries and frees context	src/uha04/uha04_dec4_clean.c:2084	src/uha04/uha04_dec4_clean.c:262
+d4vc_init_file	uha04_core4_initialize_models	initialize models	Allocates and initializes all dictionary/model blocks	src/uha04/uha04_dec4_clean.c:2104	src/uha04/uha04_dec4_init.c:15
+d4vc_ensure_input	uha04_core4_ensure_input	ensure input	Compacts buffered input and requests missing bytes	src/uha04/uha04_dec4_clean.c:2718	src/uha04/uha04_dec4_io.c:77
+d4v_span_idx	uha04_core4_find_span	find span	Finds owning model allocation using cached span hint	src/uha04/uha04_dec4_int.h:135	src/uha04/uha04_dec4_int.h:134
+d4v_at	uha04_core4_resolve_model_address	resolve model address	Resolves model address using span hint/page index	src/uha04/uha04_dec4_int.h:156	src/uha04/uha04_dec4_int.h:155
+d4v_ptr	uha04_core4_resolve_address	resolve address	Resolves globals, I/O, model span or zero gap	src/uha04/uha04_dec4_int.h:188	src/uha04/uha04_dec4_int.h:187
+d4v_aud_read	uha04_core4_audit_read	audit read	Marks pristine image bytes read and model high watermark	src/uha04/uha04_dec4_int.h:215	src/uha04/uha04_dec4_int.h:225
+d4v_aud_write	uha04_core4_audit_write	audit write	Marks written globals bytes; no-op outside D4V_AUDIT	src/uha04/uha04_dec4_int.h:229	src/uha04/uha04_dec4_int.h:239
+d4v_aud_dump	uha04_core4_audit_report	audit report	Reports pristine-image byte counts; no-op outside D4V_AUDIT	src/uha04/uha04_dec4_int.h:238	src/uha04/uha04_dec4_int.h:248
+d4v_aud_read	uha04_core4_audit_read	audit read	Marks pristine image bytes read and model high watermark	src/uha04/uha04_dec4_int.h:254	src/uha04/uha04_dec4_int.h:264
+d4v_aud_write	uha04_core4_audit_write	audit write	Marks written globals bytes; no-op outside D4V_AUDIT	src/uha04/uha04_dec4_int.h:255	src/uha04/uha04_dec4_int.h:265
+d4v_aud_dump	uha04_core4_audit_report	audit report	Reports pristine-image byte counts; no-op outside D4V_AUDIT	src/uha04/uha04_dec4_int.h:256	src/uha04/uha04_dec4_int.h:266
+d4v_span	uha04_core4_resolve_contiguous_span	resolve contiguous span	Returns pointer only when requested bytes fit one allocation	src/uha04/uha04_dec4_int.h:265	src/uha04/uha04_dec4_int.h:275
+d4v_ld8	uha04_core4_load_u8	load u8	Reads byte through arena address resolver	src/uha04/uha04_dec4_int.h:287	src/uha04/uha04_dec4_int.h:297
+d4v_st8	uha04_core4_store_u8	store u8	Stores byte through arena address resolver	src/uha04/uha04_dec4_int.h:293	src/uha04/uha04_dec4_int.h:303
+d4v_ld8g	uha04_core4_load_global_u8	load global u8	Reads globals directly when in range, otherwise uses general address resolver	src/uha04/uha04_dec4_int.h:301	src/uha04/uha04_dec4_int.h:310
+d4v_slot32	uha04_core4_load_range_slot	load range slot	Reads 32-bit range slot by byte offset	src/uha04/uha04_dec4_int.h:308	src/uha04/uha04_dec4_int.h:317
+d4v_gld32	uha04_core4_load_pointer_u32	load pointer u32	Copies four bytes into unsigned 32-bit value	src/uha04/uha04_dec4_int.h:315	src/uha04/uha04_dec4_int.h:324
+d4v_gst32	uha04_core4_store_pointer_u32	store pointer u32	Copies four bytes from unsigned 32-bit value	src/uha04/uha04_dec4_int.h:322	src/uha04/uha04_dec4_int.h:331
+d4v_blk_u16	uha04_core4_load_block_u16	load block u16	Reads 16-bit value at address relative to block base	src/uha04/uha04_dec4_int.h:327	src/uha04/uha04_dec4_int.h:336
+d4v_u16_in	uha04_core4_load_block_or_arena_u16	load block or arena u16	Uses block fast path or general boundary-aware loader	src/uha04/uha04_dec4_int.h:339	src/uha04/uha04_dec4_int.h:348
+d4v_u16_st_in	uha04_core4_store_block_or_arena_u16	store block or arena u16	Uses block fast path or general boundary-aware store	src/uha04/uha04_dec4_int.h:352	src/uha04/uha04_dec4_int.h:361
+d4v_ld16	uha04_core4_load_u16	load u16	Loads contiguous word or combines boundary bytes	src/uha04/uha04_dec4_int.h:367	src/uha04/uha04_dec4_int.h:376
+d4v_st16	uha04_core4_store_u16	store u16	Stores contiguous word or writes boundary bytes	src/uha04/uha04_dec4_int.h:381	src/uha04/uha04_dec4_int.h:390
+d4v_ld32	uha04_core4_load_u32	load u32	Loads contiguous dword or combines boundary bytes	src/uha04/uha04_dec4_int.h:396	src/uha04/uha04_dec4_int.h:405
+d4v_st32	uha04_core4_store_u32	store u32	Stores contiguous dword or writes boundary bytes	src/uha04/uha04_dec4_int.h:412	src/uha04/uha04_dec4_int.h:421
+d4v_mld32	uha04_core4_load_record_u32	load record u32	Uses optional direct record pointer; falls back to arena load when pointer is null	src/uha04/uha04_dec4_int.h:430	src/uha04/uha04_dec4_int.h:439
+d4v_mst32	uha04_core4_store_record_u32	store record u32	Uses optional direct record pointer; falls back to arena store when pointer is null	src/uha04/uha04_dec4_int.h:439	src/uha04/uha04_dec4_int.h:448
+d4vc_lzp	uha04_core4_decode_lzp	decode lzp	LZP literal/match path invoked after LZP trigger	src/uha04/uha04_dec4_lzp.c:3	src/uha04/uha04_dec4_lzp.c:12
+d4vc_ppm	uha04_core4_reset_ppm_and_select_group	reset ppm and select group	Reinitializes PPM model tables then range-decodes group/window selection	src/uha04/uha04_dec4_ppm.c:4	src/uha04/uha04_dec4_ppm.c:14
+d4vc_ppmdec	uha04_core4_decode_ppm_match	decode ppm match	Searches hash chains and emits match or reports literal fallback	src/uha04/uha04_dec4_ppm.c:366	src/uha04/uha04_dec4_ppm.c:375
+d4vc_sym_emit	uha04_core4_commit_ppm_symbol	commit ppm symbol	Updates symbol models, emits byte and advances dictionary	src/uha04/uha04_dec4_ppm.c:675	src/uha04/uha04_dec4_literal.c:8
+d4vc_sym	uha04_core4_decode_ppm_literal	decode ppm literal	Per-symbol PPM literal path after match decoder returns zero	src/uha04/uha04_dec4_ppm.c:728	src/uha04/uha04_dec4_literal.c:61
+d4vc_ppm_sym_split	uha04_core4_decode_ppm_symbol_by_price	decode ppm symbol by price	Selects PPM decoding route by historical price bands, records context and updates prices	src/uha04/uha04_dec4_ppm.c:1586	src/uha04/uha04_dec4_probability.c:16
+d4v_rc_renorm_slot	uha04_core4_range_apply_slots	range apply slots	Applies stored low/high range slots and renormalizes	src/uha04/uha04_dec4_ppm.c:1705	src/uha04/uha04_dec4_probability.c:134
+d4v_rc_price_slots	uha04_core4_price_range_slots	price range slots	Adds price of selected cumulative interval to price accumulator	src/uha04/uha04_dec4_ppm.c:1724	src/uha04/uha04_dec4_probability.c:153
+d4vc_ppm_prob_decode	uha04_core4_decode_ppm_context_symbol	decode ppm context symbol	Range-decodes context symbol with exclusion and escape models	src/uha04/uha04_dec4_ppm.c:1740	src/uha04/uha04_dec4_probability.c:169
+d4vc_freq_divide_price	uha04_core4_price_ppm_symbol	price ppm symbol	Computes excluded symbol/escape probabilities and accumulates price	src/uha04/uha04_dec4_ppm.c:1986	src/uha04/uha04_dec4_probability.c:414
+d4v_blend31	uha04_core4_blend_context_price	blend context price	Decays context price by 31/32 then adds current price	src/uha04/uha04_dec4_ppm.c:2111	src/uha04/uha04_dec4_probability.c:538
+d4vc_freq_adapt_459398	uha04_core4_record_context_price	record context price	Records context/symbol ring and adapts two sentinel-selected price counters	src/uha04/uha04_dec4_ppm.c:2120	src/uha04/uha04_dec4_probability.c:547
+d4vc_freq_adapt_45af60	uha04_core4_update_predictor_price	update predictor price	Decays predictor-symbol price accumulator at 0x45AF60	src/uha04/uha04_dec4_ppm.c:2149	src/uha04/uha04_dec4_probability.c:576
+d4vc_freq_scale_step	uha04_core4_scale_frequency_step	scale frequency step	Scales step by two-byte count ratio and saturates to 255	src/uha04/uha04_dec4_ppm.c:2167	src/uha04/uha04_dec4_probability.c:594
+d4vc_counter_bump_halve	uha04_core4_update_binary_counts	update binary counts	Increments selected count and halves both on saturation	src/uha04/uha04_dec4_ppm.c:2196	src/uha04/uha04_dec4_probability.c:623
+d4vc_rescale_blk02	uha04_core4_rescale_ppm_short_entries	rescale ppm short entries	Shifts eight counts right by two in live 20-byte entries and halves auxiliary count	src/uha04/uha04_dec4_ppm.c:2227	src/uha04/uha04_dec4_orders.c:10
+d4vc_rescale_blk01	uha04_core4_rescale_ppm_long_entries	rescale ppm long entries	Rescales live 32-byte model nodes	src/uha04/uha04_dec4_ppm.c:2274	src/uha04/uha04_dec4_orders.c:57
+d4vc_rescale_ppm_plane	uha04_core4_rescale_ppm_plane	rescale ppm plane	Rescales symbol counts and Fenwick totals for one PPM plane	src/uha04/uha04_dec4_ppm.c:2351	src/uha04/uha04_dec4_orders.c:135
+d4v_plane_add	uha04_core4_add_ppm_fenwick_count	add ppm fenwick count	Adds symbol price/count along Fenwick parent indices	src/uha04/uha04_dec4_ppm.c:2489	src/uha04/uha04_dec4_orders.c:272
+d4vc_ppm_order_update	uha04_core4_update_ppm_order	update ppm order	Updates selected PPM plane, escape counts and cumulative tree	src/uha04/uha04_dec4_ppm.c:2503	src/uha04/uha04_dec4_orders.c:286
+d4vc_ppm_pair_price	uha04_core4_price_ppm_pair	price ppm pair	Computes price from paired context counts	src/uha04/uha04_dec4_ppm.c:2604	src/uha04/uha04_dec4_orders.c:387
+d4vc_ppm_score_orders	uha04_core4_score_ppm_orders	score ppm orders	Scores candidate order slots and returns selected model address	src/uha04/uha04_dec4_ppm.c:2650	src/uha04/uha04_dec4_orders.c:434
+d4vc_ppm_mask_select	uha04_core4_update_ppm_history	update ppm history	Updates history/mask state and predictor after emitted symbol	src/uha04/uha04_dec4_ppm.c:2817	src/uha04/uha04_dec4_orders.c:601
+d4vc_ppm_escape_emit	uha04_core4_emit_ppm_translated_symbol	emit ppm translated symbol	Expands escape/text-translation symbol to output bytes	src/uha04/uha04_dec4_ppm.c:3101	src/uha04/uha04_dec4_orders.c:885
+d4vc_ppm_rescale_orders	uha04_core4_rescale_ppm_orders	rescale ppm orders	Updates/rescales order model state after a symbol	src/uha04/uha04_dec4_ppm.c:3179	src/uha04/uha04_dec4_orders.c:961
+d4vc_ppm_touch_len	uha04_core4_update_ppm_length	update ppm length	Updates cumulative length-bin counts	src/uha04/uha04_dec4_ppm.c:3293	src/uha04/uha04_dec4_history.c:20
+d4vc_s4_reset_tables	uha04_core4_reset_predictor_tables	reset predictor tables	Clears predictor tables when group greater than four starts	src/uha04/uha04_dec4_ppm.c:3342	src/uha04/uha04_dec4_predictor.c:924
+d4v_rc_take_bin	uha04_core4_range_take_length_bin	range take length bin	Applies length-bin interval and renormalizes input range	src/uha04/uha04_dec4_ppm.c:3374	src/uha04/uha04_dec4_history.c:78
+d4vc_ppm_len_decode	uha04_core4_decode_ppm_length	decode ppm length	Decodes length model decision using cumulative bins	src/uha04/uha04_dec4_ppm.c:3396	src/uha04/uha04_dec4_history.c:100
+d4vc_ppm_list_update_32	uha04_core4_update_ppm_long_list	update ppm long list	Updates 32-byte PPM context list entries	src/uha04/uha04_dec4_ppm.c:3472	src/uha04/uha04_dec4_history.c:177
+d4vc_ppm_list_update_20	uha04_core4_update_ppm_short_list	update ppm short list	Updates 20-byte PPM context list entries	src/uha04/uha04_dec4_ppm.c:3652	src/uha04/uha04_dec4_history.c:356
+d4v_rc_shift_out	uha04_core4_range_shift_output	range shift output	Shifts range/code and emits pending carry bytes	src/uha04/uha04_dec4_ppm.c:3777	src/uha04/uha04_dec4_history.c:480
+d4v_rc_apply_counts	uha04_core4_range_apply_output_counts	range apply output counts	Applies cumulative counts to output-side range state	src/uha04/uha04_dec4_ppm.c:3805	src/uha04/uha04_dec4_history.c:508
+d4vc_ppm_window_decode	uha04_core4_decode_ppm_window	decode ppm window	Decodes next model window and predictor group	src/uha04/uha04_dec4_ppm.c:3837	src/uha04/uha04_dec4_history.c:540
+d4vc_s4_pick_predictor	uha04_core4_select_predictor	select predictor	Selects predictor from model order scores	src/uha04/uha04_dec4_ppm.c:3969	src/uha04/uha04_dec4_predictor.c:9
+d4vc_s4_update_model	uha04_core4_update_predictor	update predictor	Updates predictor model after symbol and derived byte	src/uha04/uha04_dec4_ppm.c:4220	src/uha04/uha04_dec4_predictor.c:259
+d4vc_rescale_s4_pair	uha04_core4_rescale_predictor_pair	rescale predictor pair	Rescales predictor pair record	src/uha04/uha04_dec4_ppm.c:4817	src/uha04/uha04_dec4_predictor.c:856
+d4vc_s4_score_candidate	uha04_core4_score_predictor_candidate	score predictor candidate	Scores one predictor candidate using model state	src/uha04/uha04_dec4_ppm.c:4876	src/uha04/uha04_dec4_predictor_order.c:8
+d4vc_pick_model_order	uha04_core4_select_model_order	select model order	Selects model order from candidate cost records	src/uha04/uha04_dec4_ppm.c:5183	src/uha04/uha04_dec4_predictor_order.c:315
+d4vc_score_adaptive_order	uha04_core4_score_adaptive_order	score adaptive order	Computes adaptive candidate-order score	src/uha04/uha04_dec4_ppm.c:5482	src/uha04/uha04_dec4_predictor_order.c:613
+d4vc_rc	uha04_core4_range_emit_length_bin	range emit length bin	Applies selected cumulative length bin and emits carry bytes	src/uha04/uha04_dec4_rc.c:7	src/uha04/uha04_dec4_rc.c:16
+d5v_price_init	uha04_core5_initialize_prices	initialize prices	Initializes shared log-price table once	src/uha04/uha04_dec5.c:196	src/uha04/uha04_dec5_tables.c:12
+d5v_get	uha04_core5_read_byte	read byte	Refills callback input buffer and consumes byte	src/uha04/uha04_dec5.c:621	src/uha04/uha04_dec5_io.c:8
+d5v_putraw	uha04_core5_emit_bytes	emit bytes	Buffers byte run and writes full output buffers	src/uha04/uha04_dec5.c:637	src/uha04/uha04_dec5_io.c:24
+d5v_put	uha04_core5_emit_byte	emit byte	Passes one byte to buffered output	src/uha04/uha04_dec5.c:659	src/uha04/uha04_dec5_io.c:46
+d5v_rc_init	uha04_core5_range_init	range init	Primes range code with five bytes	src/uha04/uha04_dec5.c:670	src/uha04/uha04_dec5_io.c:57
+d5v_narrow	uha04_core5_range_apply_interval	range apply interval	Applies cumulative [clo,chi) interval and renormalizes	src/uha04/uha04_dec5.c:680	src/uha04/uha04_dec5_io.c:67
+d5v_rescale	uha04_core5_rescale_context	rescale context	Halves symbol counts and rebuilds Fenwick model	src/uha04/uha04_dec5.c:705	src/uha04/uha04_dec5_model.c:9
+d5v_fenadd	uha04_core5_add_fenwick_count	add fenwick count	Increments Fenwick total and parent nodes	src/uha04/uha04_dec5.c:730	src/uha04/uha04_dec5_model.c:34
+d5v_inctab	uha04_core5_symbol_increment	symbol increment	Returns context-specific update increment 33, 10 or 44	src/uha04/uha04_dec5.c:748	src/uha04/uha04_dec5_model.c:52
+d5v_ewtab	uha04_core5_escape_increment	escape increment	Returns context-specific escape increment 15, 6 or 8	src/uha04/uha04_dec5.c:755	src/uha04/uha04_dec5_model.c:59
+d5v_update	uha04_core5_update_context	update context	Updates context symbol/escape frequencies	src/uha04/uha04_dec5.c:763	src/uha04/uha04_dec5_model.c:67
+d5v_sym	uha04_core5_decode_symbol	decode symbol	Range-decodes symbol with escape and exclusion handling	src/uha04/uha04_dec5.c:790	src/uha04/uha04_dec5_model.c:94
+d5v_cost	uha04_core5_accumulate_symbol_price	accumulate symbol price	Accumulates symbol/escape price into p88c	src/uha04/uha04_dec5.c:933	src/uha04/uha04_dec5_model.c:237
+d5v_drescale	uha04_core5_rescale_decision	rescale decision	Halves cumulative five-way decision counts	src/uha04/uha04_dec5.c:976	src/uha04/uha04_dec5_model.c:280
+d5v_dupdate	uha04_core5_update_decision	update decision	Updates decision counts, decision history and state transition	src/uha04/uha04_dec5.c:994	src/uha04/uha04_dec5_model.c:298
+d5v_u32	uha04_core5_wrap_unsigned32	wrap unsigned32	Masks arithmetic value to 32 bits	src/uha04/uha04_dec5.c:1026	src/uha04/uha04_dec5_predictor.c:9
+d5v_s32	uha04_core5_wrap_signed32	wrap signed32	Converts masked two-complement 32-bit pattern to signed long	src/uha04/uha04_dec5.c:1031	src/uha04/uha04_dec5_predictor.c:14
+d5v_add32	uha04_core5_add_signed32	add signed32	Performs wrapping 32-bit signed addition	src/uha04/uha04_dec5.c:1038	src/uha04/uha04_dec5_predictor.c:21
+d5v_sub32	uha04_core5_subtract_signed32	subtract signed32	Performs wrapping 32-bit signed subtraction	src/uha04/uha04_dec5.c:1043	src/uha04/uha04_dec5_predictor.c:26
+d5v_mul32	uha04_core5_multiply_signed32	multiply signed32	Performs wrapping 32-bit signed multiplication	src/uha04/uha04_dec5.c:1048	src/uha04/uha04_dec5_predictor.c:31
+d5v_div16	uha04_core5_divide_by_16	divide by 16	Divides signed value by sixteen toward zero	src/uha04/uha04_dec5.c:1054	src/uha04/uha04_dec5_predictor.c:37
+d5v_abs12	uha04_core5_absolute_signed12	absolute signed12	Computes absolute value of signed 12-bit pattern	src/uha04/uha04_dec5.c:1060	src/uha04/uha04_dec5_predictor.c:43
+d5v_pred_reset	uha04_core5_reset_predictor	reset predictor	Clears predictor state and restores order/sentinel seeds	src/uha04/uha04_dec5.c:1068	src/uha04/uha04_dec5_predictor.c:51
+d5v_pred_adapt	uha04_core5_adapt_predictor_coefficients	adapt predictor coefficients	Nudges predictor coefficients every sixteen calls	src/uha04/uha04_dec5.c:1098	src/uha04/uha04_dec5_predictor.c:81
+d5v_pred_train	uha04_core5_train_predictor	train predictor	Updates byte-predictor error/cost history after symbol	src/uha04/uha04_dec5.c:1143	src/uha04/uha04_dec5_predictor.c:126
+d5v_pred_predict	uha04_core5_predict_byte	predict byte	Runs short/long predictor and chooses predicted byte/order	src/uha04/uha04_dec5.c:1310	src/uha04/uha04_dec5_predictor.c:293
+d5v_group_switch	uha04_core5_switch_group	switch group	Changes literal/predictor group and resets applicable contexts	src/uha04/uha04_dec5.c:1416	src/uha04/uha04_dec5.c:168
+d5v_decision	uha04_core5_decode_decision	decode decision	Range-decodes five-way literal/match decision	src/uha04/uha04_dec5.c:1448	src/uha04/uha04_dec5_model.c:329
+d5v_ctxupd0	uha04_core5_update_order_zero_history	update order zero history	Updates group-zero context/history after symbol	src/uha04/uha04_dec5.c:1494	src/uha04/uha04_dec5.c:201
+d5v_ctxupd	uha04_core5_update_group_history	update group history	Updates per-position/group context history after symbol	src/uha04/uha04_dec5.c:1501	src/uha04/uha04_dec5.c:208
+d5v_lit	uha04_core5_decode_context_literal	decode context literal	Chooses direct or escaped literal coding by running prices	src/uha04/uha04_dec5.c:1567	src/uha04/uha04_dec5.c:274
+d5v_literal	uha04_core5_decode_literal	decode literal	Selects literal context and emits decoded literal	src/uha04/uha04_dec5.c:1675	src/uha04/uha04_dec5.c:382
+d5v_match	uha04_core5_decode_match	decode match	Decodes distance/length and copies dictionary bytes	src/uha04/uha04_dec5.c:1722	src/uha04/uha04_dec5.c:429
+d5v_step	uha04_core5_decode_token	decode token	Selects literal/match/repeat token and updates stream state	src/uha04/uha04_dec5.c:1894	src/uha04/uha04_dec5.c:601
+d5v_block_start	uha04_core5_start_block	start block	Resets models and advances block end to cumulative file boundary	src/uha04/uha04_dec5.c:1996	src/uha04/uha04_dec5.c:703
+uharc_dec5v_init	uharc_dec5v_init	Initialize legacy decoder context	Allocates dictionary/model state according to method; caller uha04_decode_stream	src/uha04/uha04_dec5.c:2041	src/uha04/uha04_dec5.c:748
+uharc_dec5v_free	uharc_dec5v_free	Release legacy decoder context	Frees dictionary/model allocations; called by uha04_decode_stream	src/uha04/uha04_dec5.c:2112	src/uha04/uha04_dec5.c:819
+uharc_dec5v_decode_b	uharc_dec5v_decode_b	Decode stream with cumulative member boundaries	Installs callbacks and member-end table before block decode loop	src/uha04/uha04_dec5.c:2124	src/uha04/uha04_dec5.c:831
+uharc_dec5v_decode	uharc_dec5v_decode	Decode stream through legacy callback interface	Streams decoded bytes through supplied callbacks; existing entrypoint retained	src/uha04/uha04_dec5.c:2186	src/uha04/uha04_dec5.c:893

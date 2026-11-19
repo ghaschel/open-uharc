@@ -1,0 +1,234 @@
+{
+  "fixed_mtime": 1720000000,
+  "original_sha256": "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "input": "corpus/input/mixed.bin",
+  "input_sha256": "beb2920ee28f81b77e0a3c5feca91437770c6ebb537c6d73b6b11c5aa4500905",
+  "cases": [
+    {
+      "id": "mw-offmdoff",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md-"
+      ],
+      "archive_sha256": "f1c5e9bb3321f56e9233aa2e49f14ecbab52ef9f86a50d21a2f84ce8d3b223ff",
+      "expected_header": {
+        "family": 3,
+        "order": 2
+      }
+    },
+    {
+      "id": "mz-offmd1",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md1"
+      ],
+      "archive_sha256": "5a97257ff3edc3a09c960723a3bf07110956115abf9c6c1c655bfbf8f749d50a",
+      "expected_header": {
+        "family": 3,
+        "order": 8
+      }
+    },
+    {
+      "id": "mz-offmd32",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md32"
+      ],
+      "archive_sha256": "6749cb9191b7f03a05ae6f4bea92a35501e40fa481a74bc5e501b3540e50e918",
+      "expected_header": {
+        "family": 3,
+        "order": 13
+      }
+    },
+    {
+      "id": "mz-offmdoff",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md-"
+      ],
+      "archive_sha256": "2ecded73d0cebff4f5bb96def0da1826ac098ccc883bee57f3257efb53d6d7cf",
+      "expected_header": {
+        "family": 3,
+        "order": 8
+      }
+    },
+    {
+      "id": "mx-offmd1",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md1"
+      ],
+      "archive_sha256": "b3045c43aa2626bd6e62f243fa8fdeafaea4020dfec8647e15cb6892c8d29217",
+      "expected_header": {
+        "family": 1,
+        "order": 24
+      }
+    },
+    {
+      "id": "mx-offmd32",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md32"
+      ],
+      "archive_sha256": "9396d79e3c113f09b55e4296b39e5786abbf18050b59999de7397147fff93bf9",
+      "expected_header": {
+        "family": 1,
+        "order": 29
+      }
+    },
+    {
+      "id": "mx-offmdoff",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md-"
+      ],
+      "archive_sha256": "cc4365127caadd2c95d896ae21b888b61239f0fa5e50ac2fe6becc263d93bbce",
+      "expected_header": {
+        "family": 1,
+        "order": 24
+      }
+    },
+    {
+      "id": "m3-offmdoff",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md-"
+      ],
+      "archive_sha256": "eb30a2913a63c51391c01f98dfff81be8a81ecdb4b6b95b7082e4dbd0faca169",
+      "expected_header": {
+        "family": 1,
+        "order": 72
+      }
+    },
+    {
+      "id": "lz78-exact-window",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "cycle",
+        "size": 4096
+      },
+      "input_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "archive_sha256": "5e6720b3085c6f9eb1360161d6f81f4da5a8321684c81d23b76ebe2c5a493293",
+      "expected_header": {
+        "family": 3,
+        "order": 5
+      }
+    },
+    {
+      "id": "media-wav16-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "wave",
+        "frames": 8192,
+        "channels": 2,
+        "bits": 16
+      },
+      "input_sha256": "3a49a62a9d3bcd41c6076a47981e0f23e7f3d560f5860b3eea4cd671276b1197",
+      "archive_sha256": "5a19d78231e9cf84df18e13dbe6b7b1c60dafd5ec6e60884b12f3625475268ec",
+      "expected_header": {
+        "family": 1,
+        "order": 30
+      }
+    },
+    {
+      "id": "media-bmp24-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "bmp",
+        "width": 65,
+        "height": 65
+      },
+      "input_sha256": "9801091aa0cb1d935533711cb6749193363f5b82aee0d027b536f87de36eb6ee",
+      "archive_sha256": "c6800780a12a66f5048a38912595c74b314cf52bb49b0df2e0a4f6f51b9a1b63",
+      "expected_header": {
+        "family": 1,
+        "order": 28
+      }
+    },
+    {
+      "id": "media-x86-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "x86",
+        "size": 16384
+      },
+      "input_sha256": "952695a75cd3b836ab38d8fdb92860fc7cdd1d250255441131fe11b936170f5f",
+      "archive_sha256": "dff36a52c3c44b1e77ee1fcfcf09fa49a5f53c941936a739c6e3072b70fc61bd",
+      "expected_header": {
+        "family": 1,
+        "order": 29
+      }
+    },
+    {
+      "id": "media-wav-near-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "wave",
+        "frames": 8192,
+        "channels": 2,
+        "bits": 16,
+        "near_miss": true
+      },
+      "input_sha256": "6b046f2b69dc81178eb7fdd6bd526a79bb3bdc68b48e705b2387cc7ff14ea3c3",
+      "archive_sha256": "cfde5c013c37e67fdcc7abe8700af7e602c1b1169b860f2278e8f37de79d1d6c",
+      "expected_header": {
+        "family": 1,
+        "order": 30
+      }
+    },
+    {
+      "id": "media-bmp-near-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "member": "data.bin",
+      "generator": {
+        "kind": "bmp",
+        "width": 65,
+        "height": 65,
+        "near_miss": true
+      },
+      "input_sha256": "a1393bba66e1e932c34a261124588b4c80964cf15461da592c2a95f96d16fd80",
+      "archive_sha256": "ad5233b6766a913b0b98dda9ae6baeb6a692a4090d943d5135930486426008ad",
+      "expected_header": {
+        "family": 1,
+        "order": 28
+      }
+    }
+  ]
+}

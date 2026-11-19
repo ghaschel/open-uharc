@@ -1,0 +1,8 @@
+# Keep reference binaries and Ghidra databases byte-for-byte intact.
+*.uha binary
+research/ghidra/libraries/*.dll binary
+research/ghidra/projects/** binary
+
+# GitHub should show the maintained implementation as the project's source.
+research/ghidra/** linguist-vendored
+research/ghidra/exports/** linguist-generated

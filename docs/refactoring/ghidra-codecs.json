@@ -1,0 +1,2292 @@
+[
+  {
+    "address": "00411050",
+    "original_name": "FUN_00411050",
+    "proposed_name": "alz_decode_literal_class",
+    "subsystem": "alz",
+    "responsibility": "Decode and install a literal class change, including the reset class.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15333: Range divides by 11; class 10 rescales contexts through 0x40ffa0; installs class tables 0x43785c/0x437884 and resets predictors for classes above 4.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "004111a0",
+    "original_name": "FUN_004111a0",
+    "proposed_name": "alz_decode_literal_adaptive",
+    "subsystem": "alz",
+    "responsibility": "Decode a literal using adaptive context selection and learn its frequencies.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15393: Calls literal kernel 0x411570, uses age thresholds 0x6d4250/0x91adc0/0xfeff00 and raw 256-symbol fallback, then updates Fenwick frequencies and escape mass. src/alz_arena2d.c documents and implements its cold/warm learning rule.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "00411570",
+    "original_name": "FUN_00411570",
+    "proposed_name": "alz_decode_literal_kernel",
+    "subsystem": "alz",
+    "responsibility": "Decode a context-model literal with exclusions and escape fallback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15535: Reads frequencies at 0x4373cc and Fenwick trees at 0x4373c8, excludes DAT_0045eccb, falls back to DAT_0045dcb4, and normalizes range with byte reads at 0x426d00.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "00411a30",
+    "original_name": "FUN_00411a30",
+    "proposed_name": "alz_accumulate_literal_cost",
+    "subsystem": "alz",
+    "responsibility": "Accumulate a literal's coding cost without writing the range stream.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15707: Uses log-cost LUT 0x43f154 on symbol/escape probabilities, subtracts exclusion frequencies, and only updates cost accumulator 0x45cc88; unlike 0x411bb0 it performs no range output.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "00411bb0",
+    "original_name": "FUN_00411bb0",
+    "proposed_name": "alz_encode_literal_kernel",
+    "subsystem": "alz",
+    "responsibility": "Range-encode a literal with exclusions and escape fallback while accumulating cost.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15770: Computes Fenwick prefix mass, escape mass and exclusions, updates range/low/carry, calls output byte 0x426e40. src/alz_arena_c4.c reproduces its cost model; the original also emits compressed bytes.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "00411fc0",
+    "original_name": "FUN_00411fc0",
+    "proposed_name": "alz_encode_literal_adaptive",
+    "subsystem": "alz",
+    "responsibility": "Encode a literal using adaptive context selection and learn its frequencies.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:15920: Encoder counterpart of 0x4111a0: same age thresholds and recency terms, calls 0x411bb0/0x411a30, updates context frequency and Fenwick nodes, rescales via 0x40ffa0.",
+    "module": "alz_literal_model"
+  },
+  {
+    "address": "00412390",
+    "original_name": "FUN_00412390",
+    "proposed_name": "alz_encode_literal_and_advance",
+    "subsystem": "alz",
+    "responsibility": "Encode one literal, update its context, and refill the input window.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16042: Selects fallback context 0x3f9/0x401 or class+0x402, adjusts excluded symbol by predictor, calls 0x411fc0 and DAT_0045cb58, advances ring and reads next byte with 0x426d00.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "004124e0",
+    "original_name": "FUN_004124e0",
+    "proposed_name": "alz_encode_match_distance_length",
+    "subsystem": "alz",
+    "responsibility": "Encode an ALZ match's distance or recency slot and length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16090: Token-type branches select distance buckets 0x4377ac or recent-slot tree 0x4374de; codes residual distance, then uses length tree 0x4374f6 and length history banks; all arithmetic paths emit through 0x426e40.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "00412c30",
+    "original_name": "FUN_00412c30",
+    "proposed_name": "alz_choose_match_by_cost",
+    "subsystem": "alz",
+    "responsibility": "Compare candidate match cost with projected literal cost.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16383: Uses length/distance classes, density LUT 0x439714, log-cost LUT 0x43f154, deferred literal state transitions 0x437464, returns boolean cost verdict. src/alz_lm.c alz_lm_decide transcribes these branches.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "00412f70",
+    "original_name": "FUN_00412f70",
+    "proposed_name": "alz_encode_match_or_literal_tag",
+    "subsystem": "alz",
+    "responsibility": "Find and accept a match or emit a literal token tag and manage deferred search.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16503: Calls finder 0x4136a0 and cost decision 0x412c30; accepted path emits tag 0x413230 then distance/length 0x4124e0; rejected path drains 0x45ecb7, refreshes block selection and emits tag 4. Native alz.c describes the same pending-counter law.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "00413230",
+    "original_name": "FUN_00413230",
+    "proposed_name": "alz_encode_token_type",
+    "subsystem": "alz",
+    "responsibility": "Encode and adapt the ALZ token-type model.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16638: Uses 16-byte cumulative records at 0x45c308, adds 0x58 to selected cumulative boundaries, rescales via 0x410150, updates state through 0x437404.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "004133c0",
+    "original_name": "FUN_004133c0",
+    "proposed_name": "alz_encode_stream",
+    "subsystem": "alz",
+    "responsibility": "Run ALZ encoding from input ring through final range flush.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16714: Prefills 256 bytes, calls block reset 0x40fb40, match/tag driver 0x412f70 and literal emitter 0x412390, reports progress and flushes five range bytes.",
+    "module": "alz_encoder"
+  },
+  {
+    "address": "00413530",
+    "original_name": "FUN_00413530",
+    "proposed_name": "alz_accept_lazy_match",
+    "subsystem": "alz",
+    "responsibility": "Apply the length/distance and recency acceptance gate to current versus lookahead matches.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16795: Compares lengths 0x45ecbe/0x45ecb6 and distances 0x45cb8c/0x45cb6c with tables 0x439834/0x439884/0x439a10; corresponds to alz_lm413530_gate in src/alz.c.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "004136a0",
+    "original_name": "FUN_004136a0",
+    "proposed_name": "alz_find_next_match",
+    "subsystem": "alz",
+    "responsibility": "Advance the current match state and search the next position.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16857: Copies lookahead to current state, caps lookahead at 255, calculates three-byte hash, calls recent search 0x413920, binary-tree search 0x413a60, refinement 0x4137a0 and lazy acceptance 0x413530. Native alz_find_match_legacy mirrors pipeline.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "004137a0",
+    "original_name": "FUN_004137a0",
+    "proposed_name": "alz_refine_match_by_distance",
+    "subsystem": "alz",
+    "responsibility": "Refine explicit-distance matches using length-dependent distance bounds.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16901: Rejects short matches beyond 256/4096/65536/1048576, descends lengths using 0x439a1c shifts and adopts distance according to recency bounds 0x4397d4. src/alz.c contains corresponding refinement.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "00413920",
+    "original_name": "FUN_00413920",
+    "proposed_name": "alz_find_recent_distance_match",
+    "subsystem": "alz",
+    "responsibility": "Search twelve recent distances for the longest allowed match.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:16962: Iterates slots 0..11 from 0x439904, compares ring bytes up to capped length, replaces only on strictly longer matches and assigns token type 2 or 3. Matches native recent-distance search.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "00413a60",
+    "original_name": "FUN_00413a60",
+    "proposed_name": "alz_find_and_insert_tree_match",
+    "subsystem": "alz",
+    "responsibility": "Search and insert into the binary match tree while recording candidate distances by length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17043: Walks left/right children in 0x4373c4 from hash roots, compares bytes, populates previously empty 0x4490b0 length slots and enforces depth/window limits. Native alz.c describes the same Okumura-style tree walk.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "00413c80",
+    "original_name": "FUN_00413c80",
+    "proposed_name": "alz_insert_tree_position",
+    "subsystem": "alz",
+    "responsibility": "Advance and insert a window position into the match tree without selecting a match.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17160: Computes next-position hash, links left/right children using the same comparison/depth logic as 0x413a60 but does not produce its per-length candidates; called during skipped/deferred positions by 0x412f70.",
+    "module": "alz_matchfinder"
+  },
+  {
+    "address": "00413ea0",
+    "original_name": "FUN_00413ea0",
+    "proposed_name": "alz_select_block_literal_class",
+    "subsystem": "alz",
+    "responsibility": "Choose and emit the next literal class and decision-block boundary.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17270: Uses remaining-length threshold 0x4b00 and block 0x3200, compares class costs with 0x414630, finds boundary with 0x414c20 and predictor-class costs with 0x415100, emits class/reset and stores next boundary. src/alz_block.c and alz_parse_score.c mirror the selector.",
+    "module": "alz_class_cost"
+  },
+  {
+    "address": "00414590",
+    "original_name": "FUN_00414590",
+    "proposed_name": "alz_rescale_cost_context",
+    "subsystem": "alz",
+    "responsibility": "Halve working literal frequencies and rebuild a cost context's total.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17585: Packed words are floor-halved using 0xfffefffe, escape counter becomes (counter>>2)+1, then total is rebuilt; matches src/alz_arena2d.c working-row rescale.",
+    "module": "alz_class_cost"
+  },
+  {
+    "address": "00414630",
+    "original_name": "FUN_00414630",
+    "proposed_name": "alz_estimate_class_cost",
+    "subsystem": "alz",
+    "responsibility": "Simulate cumulative coding cost for a candidate literal class.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17628: Copies live frequencies into working arena, uses class context maps and 0x43f154 probability costs, learns symbols and rescales through 0x414590. src/alz_est414630.c and alz_parse_score.c implement the corresponding estimator.",
+    "module": "alz_class_cost"
+  },
+  {
+    "address": "00414c20",
+    "original_name": "FUN_00414c20",
+    "proposed_name": "alz_find_class_block_boundary",
+    "subsystem": "alz",
+    "responsibility": "Find a block boundary where adjacent-window byte/delta statistics prefer different classes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:17900: For inputs above 0x800 builds five-class histograms, compares overlapping windows with 4/3 hysteresis, and returns current offset minus 0x200 on divergence. Same structure as PPM boundary estimator 0x422890; native alz.c documents boundary queue.",
+    "module": "alz_class_cost"
+  },
+  {
+    "address": "00415100",
+    "original_name": "FUN_00415100",
+    "proposed_name": "alz_estimate_predictor_class_cost",
+    "subsystem": "alz",
+    "responsibility": "Simulate predictor classes and return a class only when cost is below the budget.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18110: Saves live class/phase/prediction state, marks simulation mode, evaluates biased/delta symbols with log-cost LUT, updates via 0x415ab0/0x415700, then restores state and compares cumulative cost. Native a3_clspick_decide in alz.c corresponds.",
+    "module": "alz_class_cost"
+  },
+  {
+    "address": "004156b0",
+    "original_name": "FUN_004156b0",
+    "proposed_name": "alz_reset_class_predictor",
+    "subsystem": "alz",
+    "responsibility": "Reset ALZ predictor-history and adaptive filter state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18388: Clears predictor arena, initializes distance 0x44d4b8 to 2 and resets per-phase histories with 0x7c stride. Invoked at predictor-class changes and simulation start.",
+    "module": "alz_class_predictor"
+  },
+  {
+    "address": "00415700",
+    "original_name": "FUN_00415700",
+    "proposed_name": "alz_predict_next_class_context",
+    "subsystem": "alz",
+    "responsibility": "Compute or replay the next predictor value, sign and literal-context row.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18412: Either replays 8-byte cached states or computes six predictor taps, selects class-specific row and prediction, and appends cache entries. src/alz_cm.c reproduces predictor/history order.",
+    "module": "alz_class_predictor"
+  },
+  {
+    "address": "00415ab0",
+    "original_name": "FUN_00415ab0",
+    "proposed_name": "alz_update_class_predictor",
+    "subsystem": "alz",
+    "responsibility": "Learn ALZ class-specific adaptive predictors from the current symbol.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18549: Class 5/6 path updates eleven error accumulators, chooses filters every 16 events and distance candidates from a 128-entry ring; higher classes update per-phase histories. src/alz_cm.c alz_cm_learn_step ports this routine.",
+    "module": "alz_class_predictor"
+  },
+  {
+    "address": "00416390",
+    "original_name": "FUN_00416390",
+    "proposed_name": "ppm_configure_before_init",
+    "subsystem": "ppm",
+    "responsibility": "Set two PPM configuration bytes only while the model is uninitialized.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18884: Returns zero when 0x43d4f4 is set; otherwise stores AL and DL in 0x43d4f5/0x43d4f6. Init sets that flag and free clears it; exact user-facing option names are not inferred.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "004163b0",
+    "original_name": "FUN_004163b0",
+    "proposed_name": "ppm_initialize",
+    "subsystem": "ppm",
+    "responsibility": "Allocate and seed the PPM model and dictionary for order 24 through 39.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:18901: Rejects order outside 0x18..0x27, sets initialized flag, sizes ring as 1<<((order%16)+10), allocates model banks and initializes probability tables through 0x417410. Corresponds to ppm_model_alloc in src/ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00416bc0",
+    "original_name": "FUN_00416bc0",
+    "proposed_name": "ppm_release",
+    "subsystem": "ppm",
+    "responsibility": "Release PPM ring and model allocations and clear initialized flag.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19195: Repeatedly calls allocator release 0x40ca70 for banks 0x43a21c..0x43a270 plus prediction cache, clears 0x43d4f4. Corresponds to ppm_model_free.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00416cb0",
+    "original_name": "FUN_00416cb0",
+    "proposed_name": "ppm_rescale_secondary_records",
+    "subsystem": "ppm",
+    "responsibility": "Quarter frequencies in the 20-byte secondary records and reduce their histories.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19246: Iterates 0x20000>>byte_class records with stride 0x14, quarters eight symbol counts, halves byte 0x11 and rebuilds total at 0x12. Matches rescale_rec2_table in src/ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00416d40",
+    "original_name": "FUN_00416d40",
+    "proposed_name": "ppm_rescale_primary_records",
+    "subsystem": "ppm",
+    "responsibility": "Quarter primary-record counts and compact empty collision-chain slots.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19287: Walks 32-byte records across eight 0x8000-slot banks, quarters twelve counts, moves higher collision entries when a record becomes empty and reduces history metadata. Matches quarter_rec1 in ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00416e60",
+    "original_name": "FUN_00416e60",
+    "proposed_name": "ppm_promote_binary_model",
+    "subsystem": "ppm",
+    "responsibility": "Promote to binary-class mode by rebuilding model history from the window.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19358: Replays window history into hash/primary records, restores counters, calls 0x417410 and sets byte-class 0x483936 to 1 and promotion boundary to -1. Corresponds to ppm_promote_to_bc1 in src/ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00417410",
+    "original_name": "FUN_00417410",
+    "proposed_name": "ppm_seed_probability_tables",
+    "subsystem": "ppm",
+    "responsibility": "Seed binary predictors, escape probabilities and secondary estimators.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19599: Loops over 32,128 and 8 categories using priors 0x43e130/0x43e170/0x43e1b0/0x43e1d0 and constants 0x1000/0x800. Exact seed_prob_tables structure in ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00417750",
+    "original_name": "FUN_00417750",
+    "proposed_name": "ppm_reset_block_model",
+    "subsystem": "ppm",
+    "responsibility": "Reset PPM block tables, apply boundary maintenance and select/read a class.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19740: Resets context counters and predictor state, may rescale primary/secondary records, encoder calls selector 0x421be0 and decoder reads one of ten classes. Corresponds to ppm_block_reset_tables and block-reset routines in ppm_model.c.",
+    "module": "ppm_model"
+  },
+  {
+    "address": "00417d30",
+    "original_name": "FUN_00417d30",
+    "proposed_name": "ppm_rescale_fallback_context",
+    "subsystem": "ppm",
+    "responsibility": "Round-half fallback frequencies and rebuild their Fenwick tree.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:19998: Uses packed (x+0x10001)&0xfffefffe >>1 across 256 frequencies, copies frequencies to Fenwick nodes and recomputes partial sums. Corresponds to ppm_halve_rebuild in ppm_fenwick.c.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00417e40",
+    "original_name": "FUN_00417e40",
+    "proposed_name": "ppm_rescale_literal_context",
+    "subsystem": "ppm",
+    "responsibility": "Rescale a literal context including escape mass and its renewal budget.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20074: Text mode uses ceil-half; binary mode drops counts <=16 and floor-halves others; rebuilds Fenwick tree, halves escape mass and sets budgets weighted by 0x60 or 256. Matches ppm_t268_rescale/halve_rebuild_ex.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418010",
+    "original_name": "FUN_00418010",
+    "proposed_name": "ppm_update_fallback_fenwick",
+    "subsystem": "ppm",
+    "responsibility": "Add a symbol to the fallback context and rescale at total 0x4000.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20178: Uses increment table 0x48270a, current fallback 0x481c34, Fenwick index += index&-index, and calls 0x417d30. Corresponds to ppm_apply_fenwick.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418080",
+    "original_name": "FUN_00418080",
+    "proposed_name": "ppm_update_literal_context",
+    "subsystem": "ppm",
+    "responsibility": "Update literal frequencies, predictor byte, escape mass and fallback learning.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20206: Tracks predicted byte/repeat class, applies increment table 0x482d0c, conditionally calls 0x418010, updates Fenwick nodes, and rescales 0x417e40 on total or budget. Corresponds to ppm_apply_t268.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418200",
+    "original_name": "FUN_00418200",
+    "proposed_name": "ppm_update_match_tag_model",
+    "subsystem": "ppm",
+    "responsibility": "Adapt PPM match/literal tag cumulative probabilities and state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20267: Eight-byte records at 0x46b358 gain 0x20; rescale above 0x3fff; state transition table 0x43a55b. Matches ppm_lzp_apply_update.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418290",
+    "original_name": "FUN_00418290",
+    "proposed_name": "ppm_select_window_predictor",
+    "subsystem": "ppm",
+    "responsibility": "Choose the strongest of eight window-derived byte predictors.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20300: Builds eight context keys from rolling bytes and 0xff patterns, scores four-byte records by hit strength, chooses best eligible record and optional correction table. Corresponds to ppm_window_predictor_gate and predictor support in ppm_post.c.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418610",
+    "original_name": "FUN_00418610",
+    "proposed_name": "ppm_update_window_predictors",
+    "subsystem": "ppm",
+    "responsibility": "Update eight window predictor records after a symbol.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20398: Four-byte records hold miss/hit counts, predicted byte and confidence; counts rescale near 0xfe, hit streak increments and misses may replace prediction. Corresponds to window predictor update logic in ppm_post.c.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "004187a0",
+    "original_name": "FUN_004187a0",
+    "proposed_name": "ppm_update_primary_record",
+    "subsystem": "ppm",
+    "responsibility": "Update or replace a 32-byte primary context record and rank its twelve symbols.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20488: Handles eight-bank collision replacement, increments counts and recency, swaps frequency/symbol pairs, stores context tag at +0x1c and updates global recency counters. Corresponds to ppm_rec1_apply in ppm_records.c.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418b90",
+    "original_name": "FUN_00418b90",
+    "proposed_name": "ppm_update_secondary_record_light",
+    "subsystem": "ppm",
+    "responsibility": "Learn a secondary context record with one-unit increments.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20666: Twenty-byte record, eight symbol entries, initializer 0x0202, total+1, symbol count+1, history and insertion sort. Matches ppm_rec2_apply_light.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418d50",
+    "original_name": "FUN_00418d50",
+    "proposed_name": "ppm_update_secondary_record_heavy",
+    "subsystem": "ppm",
+    "responsibility": "Learn a secondary context record with four-unit increments and cost accounting.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20753: Same 20-byte layout as 0x418b90, initializer counts 3/3, total+4 and count+4, log-cost contribution and recency update. Matches ppm_rec2_apply_heavy.",
+    "module": "ppm_model_update"
+  },
+  {
+    "address": "00418fc0",
+    "original_name": "FUN_00418fc0",
+    "proposed_name": "ppm_advance_symbol_state",
+    "subsystem": "ppm",
+    "responsibility": "Maintain window predictions, distance model, class context and rolling byte history after a symbol.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:20872: Stores four ring predictions, updates marker machine and distance history, increments positions, advances class-specific state through 0x423650/0x4232a0 and recomputes four ring addresses. Corresponds to ppm_post_symbol_maintenance and ppm_maint.c routines.",
+    "module": "ppm_symbol_state"
+  },
+  {
+    "address": "00419650",
+    "original_name": "FUN_00419650",
+    "proposed_name": "ppm_decode_stream",
+    "subsystem": "ppm",
+    "responsibility": "Run PPM decoding with model promotions, block resets, matches and literals.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:21094: Initializes range decoder, reads header 0x423f00, calls 0x416e60/0x417750 at boundaries, tries 0x4196c0 and otherwise 0x41a1b0 until output target. Matches uha_ppm_decode.",
+    "module": "ppm_stream"
+  },
+  {
+    "address": "004196c0",
+    "original_name": "FUN_004196c0",
+    "proposed_name": "ppm_decode_predicted_match",
+    "subsystem": "ppm",
+    "responsibility": "Find a predicted match and decode its presence and length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:21148: Uses two 0x3ffff hash tables, backward match evidence, tag decoder 0x419fc0 and rank tree 0x43ae40; matched bytes pass through detransformer and state advancement. Matches ppm_matchfinder_decode.",
+    "module": "ppm_matchfinder"
+  },
+  {
+    "address": "00419e00",
+    "original_name": "FUN_00419e00",
+    "proposed_name": "ppm_emit_detransformed_symbol",
+    "subsystem": "ppm",
+    "responsibility": "Convert a decoded internal byte back to original text bytes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:21423: Complements AL; handles pending escape flag, 0xfe marker and token class tables 0x43dcc0/0x43d7f4, writes expanded output through 0x426e40. Matches ppm_detr_emit in ppm_core.c.",
+    "module": "ppm_transform"
+  },
+  {
+    "address": "00419fc0",
+    "original_name": "FUN_00419fc0",
+    "proposed_name": "ppm_decode_match_tag_and_class",
+    "subsystem": "ppm",
+    "responsibility": "Decode a match/literal tag, processing embedded class changes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:21487: Reads three-symbol cumulative record, tag zero decodes one of ten classes and retries; nonzero calls 0x418200 and returns tag. Matches ppm_lzp_decode_class.",
+    "module": "ppm_matchfinder"
+  },
+  {
+    "address": "0041a1b0",
+    "original_name": "FUN_0041a1b0",
+    "proposed_name": "ppm_decode_literal_cascade",
+    "subsystem": "ppm",
+    "responsibility": "Decode one literal through prediction and context-model fallback stages.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:21570: Derives primary and secondary records from rolling context, maintains exclusion list, performs predictor decisions and falls back through 0x41c550, then applies records/Fenwick updates, detransforms and advances. Corresponds to ppm_decode_literal_cascade in ppm_cascade.c.",
+    "module": "ppm_literal_cascade"
+  },
+  {
+    "address": "0041c550",
+    "original_name": "FUN_0041c550",
+    "proposed_name": "ppm_decode_adaptive_literal",
+    "subsystem": "ppm",
+    "responsibility": "Choose an adaptive literal-model path and record its cost/update obligations.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:22733: Uses 0x6d4250/0x91adc0/0xfeff00 age thresholds, kernel 0x41c870, alternate context 0x302+flag or uniform 256-way fallback; saves update records and age ring. Matches ppm_c550_decode with ppm_c550_post.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041c870",
+    "original_name": "FUN_0041c870",
+    "proposed_name": "ppm_decode_context_kernel",
+    "subsystem": "ppm",
+    "responsibility": "Decode a literal with exclusion, escape, secondary estimation and Fenwick lookup.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:22843: Subtracts excluded symbols from 0x43a260 frequencies, uses work context 0x481c34 and SSE probabilities, normalizes range through 0x426d00. Matches ppm_kernel_decode in ppm_kernel.c.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041d390",
+    "original_name": "FUN_0041d390",
+    "proposed_name": "ppm_accumulate_context_cost",
+    "subsystem": "ppm",
+    "responsibility": "Evaluate a known symbol's context/escape probability cost without range output.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23207: Replays exclusion and secondary-estimator branches, adds 0x43f154 costs to 0x481bec, but does not call byte I/O. Matches ppm_d390_update in ppm_d390.c.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041d940",
+    "original_name": "FUN_0041d940",
+    "proposed_name": "ppm_encode_context_kernel",
+    "subsystem": "ppm",
+    "responsibility": "Encode a known literal using the PPM context and exclusion hierarchy.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23446: Encoder mirror of 0x41c870: same frequency banks/exclusion/SSE paths, accumulates cost and emits range low/carry through 0x426e40. Matches ppm_kernel_encode.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041e3d0",
+    "original_name": "FUN_0041e3d0",
+    "proposed_name": "ppm_encode_adaptive_literal",
+    "subsystem": "ppm",
+    "responsibility": "Encode a literal through adaptive selection and queue its learning obligations.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23802: Mirrors decoder 0x41c550 with age-ring thresholds; invokes 0x41d940 or uniform path, uses 0x41d390 for alternate costs, queues context/symbol updates. Matches ppm_c550_encode plus post handling.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041e740",
+    "original_name": "FUN_0041e740",
+    "proposed_name": "ppm_queue_context_cost_update",
+    "subsystem": "ppm",
+    "responsibility": "Measure alternate-context cost, enqueue its update, and adapt two recency estimates.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23916: Zeros 0x481bec, calls 0x41d390, appends work/primary context and symbol using 0x483945 index, then updates two recency tables with old*31>>5.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041e810",
+    "original_name": "FUN_0041e810",
+    "proposed_name": "ppm_update_context_cost_average",
+    "subsystem": "ppm",
+    "responsibility": "Measure a context's known-symbol cost and update its running average.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23942: Sets work context, zeroes 0x481bec, calls 0x41d390 and computes 0x481be4=(old*31>>5)+cost; no bitstream output.",
+    "module": "ppm_literal_kernel"
+  },
+  {
+    "address": "0041e850",
+    "original_name": "FUN_0041e850",
+    "proposed_name": "ppm_encode_literal_cascade",
+    "subsystem": "ppm",
+    "responsibility": "Encode one literal through predictor and fallback stages then maintain state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:23958: Encoder mirror of 0x41a1b0, obtains target byte from window, emits binary decisions and adaptive fallback 0x41e3d0, updates records, advances model and prefetches 0x420c20. Matches ppm_encode_literal_cascade.",
+    "module": "ppm_literal_cascade"
+  },
+  {
+    "address": "00420c20",
+    "original_name": "FUN_00420c20",
+    "proposed_name": "ppm_transform_and_prefetch_symbol",
+    "subsystem": "ppm",
+    "responsibility": "Transform source text into the next complemented internal PPM window symbol.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:25192: Consumes input, recognizes dictionary/escape sequences using 0x43d858/0x43db5c and related tables, records original-byte weight at 0x46b608, stores complemented byte and advances prefetch ring. Corresponds to ppm_detr_forward and ppm_prefetch_next.",
+    "module": "ppm_transform"
+  },
+  {
+    "address": "00421150",
+    "original_name": "FUN_00421150",
+    "proposed_name": "ppm_encode_predicted_match",
+    "subsystem": "ppm",
+    "responsibility": "Search predicted matches, encode match tags/length and advance the model.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:25377: Two hash tables and backward evidence mirror decoder 0x4196c0; range output uses tag 0x4219b0, length tree and repeated maintenance/prefetch. Matches ppm_matchfinder_encode.",
+    "module": "ppm_matchfinder"
+  },
+  {
+    "address": "004219b0",
+    "original_name": "FUN_004219b0",
+    "proposed_name": "ppm_encode_match_tag",
+    "subsystem": "ppm",
+    "responsibility": "Range-encode the PPM match/literal tag and adapt its model.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:25707: Reads cumulative endpoints from 0x46b358 records, emits arithmetic interval via 0x426e40, calls 0x418200. Matches ppm_lzp_encode_class.",
+    "module": "ppm_matchfinder"
+  },
+  {
+    "address": "00421ab0",
+    "original_name": "FUN_00421ab0",
+    "proposed_name": "ppm_encode_stream",
+    "subsystem": "ppm",
+    "responsibility": "Run PPM text transform, block selection, match/literal encoding and final flush.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:25752: Initializes encoder, emits header 0x424100, prefetches 256 symbols, maintains promotions/reset boundaries, dispatches match encoder 0x421150 or literal cascade 0x41e850, and flushes five bytes. Matches uha_ppm_encode.",
+    "module": "ppm_stream"
+  },
+  {
+    "address": "00421be0",
+    "original_name": "FUN_00421be0",
+    "proposed_name": "ppm_select_block_class",
+    "subsystem": "ppm",
+    "responsibility": "Choose and emit a class for the next PPM decision block.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:25845: Uses 0x4b00/0x3200 block geometry, class costs 0x4221c0, boundary finder 0x422890 and predictor simulation 0x422d00; emits class change and commits next boundary. Corresponds to class selection in ppm_encode.c.",
+    "module": "ppm_class_cost"
+  },
+  {
+    "address": "00422100",
+    "original_name": "FUN_00422100",
+    "proposed_name": "ppm_rescale_cost_context",
+    "subsystem": "ppm",
+    "responsibility": "Rescale a working PPM cost context and rebuild total with escape mass.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26062: Round-halves packed frequency words, escape becomes (escape>>2)+1, total rebuilt in 0x43a26c. Matches ppm_cost_rescale in ppm_legacy_cost.c.",
+    "module": "ppm_class_cost"
+  },
+  {
+    "address": "004221c0",
+    "original_name": "FUN_004221c0",
+    "proposed_name": "ppm_estimate_class_cost",
+    "subsystem": "ppm",
+    "responsibility": "Simulate coding cost for a candidate PPM class with adaptive working models.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26107: Loads live frequency/escape arena, copies distance model, accumulates probability LUT costs and learns/rescales; matches ppm_legacy_cost_gen/ppm_legacy_cost_live in ppm_legacy_cost.c.",
+    "module": "ppm_class_cost"
+  },
+  {
+    "address": "00422890",
+    "original_name": "FUN_00422890",
+    "proposed_name": "ppm_find_class_block_boundary",
+    "subsystem": "ppm",
+    "responsibility": "Detect where adjacent windows' byte/delta statistics prefer different classes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26420: Above 0x800 bytes builds five residual histograms, uses 4/3 hysteresis and returns scan position minus 0x200 when class choices diverge. Exact transcription ppm_blocklen in ppm_blocklen.c.",
+    "module": "ppm_class_cost"
+  },
+  {
+    "address": "00422d00",
+    "original_name": "FUN_00422d00",
+    "proposed_name": "ppm_estimate_predictor_class_cost",
+    "subsystem": "ppm",
+    "responsibility": "Simulate predictor-family coding costs under a budget and restore live state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26613: Saves class/position/phase, enables simulation, trains working contexts and calls 0x423650/0x4232a0 per node; returns candidate only below budget. Matches ppm_blk_cost_scan and related class selection.",
+    "module": "ppm_class_cost"
+  },
+  {
+    "address": "00423250",
+    "original_name": "FUN_00423250",
+    "proposed_name": "ppm_reset_class_predictor",
+    "subsystem": "ppm",
+    "responsibility": "Reset PPM predictor-history and adaptive filter state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26878: Clears predictor arena, initializes distance at 0x462cd8 to 2 and per-phase history slots at stride 0x7c; structural counterpart of ALZ 0x4156b0.",
+    "module": "ppm_class_predictor"
+  },
+  {
+    "address": "004232a0",
+    "original_name": "FUN_004232a0",
+    "proposed_name": "ppm_predict_next_class_context",
+    "subsystem": "ppm",
+    "responsibility": "Compute or replay next PPM predictor, sign and context row.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:26902: Cached 8-byte records or six predictor taps, class-specific phase/row selection, then cache append; matches sel_step second half in ppm_blk_cost.c and PPM predictor logic.",
+    "module": "ppm_class_predictor"
+  },
+  {
+    "address": "00423650",
+    "original_name": "FUN_00423650",
+    "proposed_name": "ppm_update_class_predictor",
+    "subsystem": "ppm",
+    "responsibility": "Train PPM class-specific adaptive predictors using the current symbol.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27039: Updates eleven filter errors and picks every 16 events; scans 128-entry distance ring and six predictors, or higher-class phase histories. Matches sel_step first half in ppm_blk_cost.c; structural counterpart ALZ 0x415ab0.",
+    "module": "ppm_class_predictor"
+  },
+  {
+    "address": "00423f00",
+    "original_name": "FUN_00423f00",
+    "proposed_name": "ppm_read_stream_header",
+    "subsystem": "ppm",
+    "responsibility": "Decode PPM text/binary mode and optional transform boundary.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27374: First decodes binary flag using total 2, then when text mode decodes 11-bit chunks and continuation bits into 0x43731c and promotion threshold. Matches ppm_read_block_header.",
+    "module": "ppm_transform"
+  },
+  {
+    "address": "00424100",
+    "original_name": "FUN_00424100",
+    "proposed_name": "ppm_write_stream_header",
+    "subsystem": "ppm",
+    "responsibility": "Encode PPM text/binary mode and optional transform boundary.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27442: Encodes whether 0x43731c is zero, then serializes remaining transform boundary in 0x800-way chunks with binary continuation. Matches ppm_write_block_header.",
+    "module": "ppm_transform"
+  },
+  {
+    "address": "004243a0",
+    "original_name": "FUN_004243a0",
+    "proposed_name": "crt_get_file_attributes",
+    "subsystem": "runtime_files",
+    "responsibility": "Read a file's attributes using a find record.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27554: Calls FindFirstFileA, copies dwFileAttributes to the result and FindClose; failures pass GetLastError to 0x42b20c.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004243f0",
+    "original_name": "FUN_004243f0",
+    "proposed_name": "crt_set_file_attributes",
+    "subsystem": "runtime_files",
+    "responsibility": "Set Win32 file attributes with zero converted to normal.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27583: Maps zero to 0x80, calls SetFileAttributesA and maps GetLastError.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00424420",
+    "original_name": "FUN_00424420",
+    "proposed_name": "crt_open_existing_file",
+    "subsystem": "runtime_files",
+    "responsibility": "Open an existing file into the runtime descriptor table.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27606: Reserves descriptor with 0x42c274, translates access/share flags, calls CreateFileA with OPEN_EXISTING=3, associates handle and installs descriptor mode.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004244f8",
+    "original_name": "FUN_004244f8",
+    "proposed_name": "crt_close_file_os_error",
+    "subsystem": "runtime_files",
+    "responsibility": "Close a runtime descriptor and return its stored OS error.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27670: Assembly calls descriptor close 0x42c780, calls 0x42c7ac to get the per-thread OS-error address, then MOV EAX,[EAX]; RET. This confirms the returned slot value despite the hidden-register ABI.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00424560",
+    "original_name": "FUN_00424560",
+    "proposed_name": "crt_set_file_dos_timestamp",
+    "subsystem": "runtime_files",
+    "responsibility": "Set file access/write timestamps from a DOS timestamp.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27682: Fetches current file times, converts supplied DOS date/time with 0x42b278, and calls SetFileTime retaining creation time.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004245d0",
+    "original_name": "FUN_004245d0",
+    "proposed_name": "crt_copy_string_padded",
+    "subsystem": "runtime_strings",
+    "responsibility": "Copy a bounded string and pad the remaining destination with NUL bytes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27715: Loop copies source until NUL or count exhausted, then zero-fills remaining count; classic strncpy behavior with register ABI.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00424600",
+    "original_name": "FUN_00424600",
+    "proposed_name": "crt_make_directory",
+    "subsystem": "runtime_files",
+    "responsibility": "Create a directory and translate failures to runtime error.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27735: Direct CreateDirectoryA call with null security attributes; failure goes through 0x42b238.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00424620",
+    "original_name": "FUN_00424620",
+    "proposed_name": "crt_read_time_with_milliseconds",
+    "subsystem": "runtime_time",
+    "responsibility": "Read local wall-clock seconds and millisecond fraction.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27754: Calls 0x42c7c0, which uses GetLocalTime and returns milliseconds, then 0x42c830, which converts broken-down time to epoch seconds, storing both outputs.",
+    "module": "runtime_time"
+  },
+  {
+    "address": "00424640",
+    "original_name": "FUN_00424640",
+    "proposed_name": "crt_elapsed_milliseconds",
+    "subsystem": "runtime_time",
+    "responsibility": "Calculate milliseconds elapsed from stored time baseline.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27774: Calls 0x424620, computes (seconds-base_seconds)*1000+(milliseconds-base_fraction), returns -1 when seconds delta exceeds 0x418937.",
+    "module": "runtime_time"
+  },
+  {
+    "address": "004246ae",
+    "original_name": "entry",
+    "proposed_name": "entry",
+    "subsystem": "runtime_startup",
+    "responsibility": "Executable entry thunk into runtime startup.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27795: TSV marks entry as a five-byte thunk; exported body resolves to startup at 0x42c9e0, running init callbacks, thread-state setup and main-entry dispatch. Preserve existing entry symbol.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424720",
+    "original_name": "FUN_00424720",
+    "proposed_name": "crt_get_temp_name_buffer",
+    "subsystem": "runtime_startup",
+    "responsibility": "Return the per-thread temporary-name buffer.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27819: Assembly calls thread-state getter pointer 0x43e2c4, adds 0xee to EAX and returns. Temporary-name generator 0x426718 uses the resulting buffer; name describes this observed caller and storage offset.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "0042472c",
+    "original_name": "FUN_0042472c",
+    "proposed_name": "crt_get_runtime_state_handle",
+    "subsystem": "runtime_startup",
+    "responsibility": "Return the runtime state handle established during initialization.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27830: Returns DAT_0043e2c0, assigned from 0x42cf08 by startup 0x424738; exact handle type remains hidden in register-based initialization.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424734",
+    "original_name": "FUN_00424734",
+    "proposed_name": "crt_noop_thread_hook",
+    "subsystem": "runtime_startup",
+    "responsibility": "Provide the default no-op callback for runtime synchronization and thread hooks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27838: Canonical PE historical_bin/UHARC.EXE contains only RET. Data slots 0x43e2c8..0x43e300 initially point here; console/heap operations call paired slots, and 0x42d0ac replaces them with synchronization implementations. Exact individual slot contracts differ; this shared default has no side effect.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424738",
+    "original_name": "FUN_00424738",
+    "proposed_name": "crt_initialize_process_environment",
+    "subsystem": "runtime_startup",
+    "responsibility": "Initialize runtime process state, environment and command lines.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27848: Captures GetEnvironmentStrings/GetVersion, executable/module paths, duplicates ANSI and wide command lines, skips executable name and leading whitespace, stores runtime state.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424954",
+    "original_name": "FUN_00424954",
+    "proposed_name": "crt_release_process_environment",
+    "subsystem": "runtime_startup",
+    "responsibility": "Free runtime command-line copies and environment strings.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27958: Frees ANSI/wide allocations 0x483974/0x483978 and calls FreeEnvironmentStringsA on 0x43e355.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "004249ac",
+    "original_name": "FUN_004249ac",
+    "proposed_name": "crt_initialize_executable",
+    "subsystem": "runtime_startup",
+    "responsibility": "Initialize process runtime and thread exception handling before startup callbacks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27978: Gets main module handle, calls environment init 0x424738, thread-state setup, exception registration 0x425048 and ordered init dispatcher 0x42609c.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424a04",
+    "original_name": "FUN_00424a04",
+    "proposed_name": "crt_exit_process",
+    "subsystem": "runtime_startup",
+    "responsibility": "Perform runtime termination cleanup and exit the process.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:27999: Releases environment, removes exception registration, runs termination dispatch/hooks and calls ExitProcess with incoming exit code.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424a50",
+    "original_name": "FUN_00424a50",
+    "proposed_name": "crt_is_console_keydown_without_modifier",
+    "subsystem": "runtime_startup",
+    "responsibility": "Accept console key-down records except standalone Shift, Control and Alt keys.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28022: Assembly tests INPUT_RECORD.EventType==1, KeyEvent.bKeyDown at +4 nonzero, and wVirtualKeyCode at +0xa outside 0x10..0x12. Callers 0x40c320 and 0x40c3b0 pass records obtained from PeekConsoleInputA/ReadConsoleInputA; this verifies the record type and predicate.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424a78",
+    "original_name": "FUN_00424a78",
+    "proposed_name": "crt_open_console_handles",
+    "subsystem": "runtime_startup",
+    "responsibility": "Lazily open console input and output handles under runtime locking.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28036: Opens conin$ with read access and conout$ with write access if stored handles equal -1, surrounded by paired runtime hooks.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424ae8",
+    "original_name": "FUN_00424ae8",
+    "proposed_name": "crt_get_console_input_handle",
+    "subsystem": "runtime_startup",
+    "responsibility": "Return lazily initialized console input handle.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28054: Calls 0x424a78 then returns DAT_0043e308, populated by CreateFileA(conin$).",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424af4",
+    "original_name": "FUN_00424af4",
+    "proposed_name": "crt_get_console_output_handle",
+    "subsystem": "runtime_startup",
+    "responsibility": "Return lazily initialized console output handle.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28063: Calls 0x424a78 then returns DAT_0043e30c, populated by CreateFileA(conout$).",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424aff",
+    "original_name": "FUN_00424aff",
+    "proposed_name": "crt_noop_math_error_hook",
+    "subsystem": "runtime_math",
+    "responsibility": "Provide the default no-op math-error callback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28072: Canonical PE contains only RET, and pointer 0x43e36f initially points here. Dispatcher 0x42d730 invokes this pointer; floating-result helpers 0x42693b/0x426947/0x426953 invoke it with error codes 0x83/0x84. The default callback ignores those codes; no unproved public library alias is asserted.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "00424b00",
+    "original_name": "FUN_00424b00",
+    "proposed_name": "crt_set_errno",
+    "subsystem": "runtime_startup",
+    "responsibility": "Store the runtime error number in per-thread state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28080: Calls thread-state getter 0x43e2c4 and writes value at +4; called by descriptor-validation and allocation error paths. 0x42b20c pairs it with OS-error slot +8.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424b24",
+    "original_name": "FUN_00424b24",
+    "proposed_name": "crt_set_errno_to_fourteen",
+    "subsystem": "runtime_startup",
+    "responsibility": "Set the per-thread runtime error number to 14.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28092: Canonical PE begins MOV EAX,0x0e, then preserves EDX, gets thread state through 0x43e2c4 and stores 14 at +4. Called by floating infinity error path 0x426953; the immediate is lost in decompilation. No platform-specific errno spelling is assumed.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424b48",
+    "original_name": "FUN_00424b48",
+    "proposed_name": "crt_set_os_error",
+    "subsystem": "runtime_startup",
+    "responsibility": "Store the last OS error in per-thread state.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28104: Calls thread-state getter and writes +8; 0x42b20c supplies Win32 error and 0x42c7ac returns the same slot address.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424b68",
+    "original_name": "FUN_00424b68",
+    "proposed_name": "crt_report_abnormal_termination",
+    "subsystem": "runtime_startup",
+    "responsibility": "Report abnormal termination and request process exit with status 255.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28116: Assembly loads EAX=0x4359f8, pointing to ABNORMAL TERMINATION followed by CRLF, and EDX=0xff before calling 0x42d3bc. That helper offers a debugger hook, then 0x42d380 writes the message to stderr and jumps to process-exit 0x424a04.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424b80",
+    "original_name": "FUN_00424b80",
+    "proposed_name": "crt_mask_fpu_control_word",
+    "subsystem": "runtime_math",
+    "responsibility": "Read or update the x87 control word under a requested bit mask.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28125: Canonical PE executes FNSTCW, combines old bits with requested EAX value under EDX mask, executes FLDCW and FNSTCW again, and returns the resulting word. Returns zero when FPU support flag 0x43e3a8 is clear.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "00424bd0",
+    "original_name": "FUN_00424bd0",
+    "proposed_name": "crt_has_active_window",
+    "subsystem": "runtime_startup",
+    "responsibility": "Detect whether the process has an active GUI window.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28141: LoadLibraryA(USER32.DLL), GetProcAddress(GetActiveWindow), invoke and return boolean.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424c0c",
+    "original_name": "FUN_00424c0c",
+    "proposed_name": "crt_append_exception_text",
+    "subsystem": "runtime_startup",
+    "responsibility": "Append exception-message text and substitute a hexadecimal address.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28161: Finds destination NUL, copies template, detects 0x marker and fills hex digits backward from lowercase digits table.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00424c64",
+    "original_name": "FUN_00424c64",
+    "proposed_name": "crt_report_unhandled_exception",
+    "subsystem": "runtime_startup",
+    "responsibility": "Format and write a console diagnostic for an unhandled exception.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28200: Switches on exception codes including access violation, divide-by-zero, illegal instruction and stack overflow; formats text through 0x424c0c and writes standard-error HANDLE with WriteFile.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00425048",
+    "original_name": "FUN_00425048",
+    "proposed_name": "crt_install_exception_handler",
+    "subsystem": "runtime_startup",
+    "responsibility": "Install a thread SEH record and optional unhandled-exception filter.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28317: Stores old FS exception chain, registers handler 0x424e50, remembers record at thread offset +0x54; calls SetUnhandledExceptionFilter(0x424c64).",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00425080",
+    "original_name": "FUN_00425080",
+    "proposed_name": "crt_remove_exception_handler",
+    "subsystem": "runtime_startup",
+    "responsibility": "Restore the thread SEH chain and clear its runtime registration.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28338: Uses saved thread-state +0x54 to restore FS:[0], then zeros saved pointer.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "004250b0",
+    "original_name": "FUN_004250b0",
+    "proposed_name": "crt_console_put_character",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Write one character to the console or registered console hook.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28355: Gets console output through 0x424af4 and calls WriteConsoleA for one byte, or invokes registered device hooks.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "00425120",
+    "original_name": "FUN_00425120",
+    "proposed_name": "crt_format_to_callback",
+    "subsystem": "runtime_format",
+    "responsibility": "Parse a printf-style format and emit characters through a callback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28405: Scans percent specifiers, calls 0x4254c8 parser and 0x425940 conversion dispatcher, emits padding and data via callback; recognizes n, s and S conversions.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "004254c8",
+    "original_name": "FUN_004254c8",
+    "proposed_name": "crt_parse_format_specifier",
+    "subsystem": "runtime_format",
+    "responsibility": "Parse printf flags, width, precision and argument-size modifiers.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28526: Calls flag parser, handles numeric/star width and precision, negative width, and h/l/L/I64/F/N/w modifiers into format-state fields.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425614",
+    "original_name": "FUN_00425614",
+    "proposed_name": "crt_parse_format_flags",
+    "subsystem": "runtime_format",
+    "responsibility": "Parse printf alignment, sign, alternate-form and zero-fill flags.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28622: Loops over -, #, +, space and 0, setting bits in state+0x1e and padding byte +0x16.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "0042567c",
+    "original_name": "FUN_0042567c",
+    "proposed_name": "crt_bounded_string_length",
+    "subsystem": "runtime_format",
+    "responsibility": "Measure a byte string up to a supplied bound.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28665: Byte loop advances until NUL or count equals incoming bound; result returned in register despite decompiler void signature.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "004256a0",
+    "original_name": "FUN_004256a0",
+    "proposed_name": "crt_wide_string_multibyte_length",
+    "subsystem": "runtime_format",
+    "responsibility": "Measure encoded byte length of a wide string for formatting.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28681: Walks ushort string and calls wide-character conversion 0x42d3f0, accumulates converted byte widths and honors limit.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "0042570c",
+    "original_name": "FUN_0042570c",
+    "proposed_name": "crt_format_zero_padded_integer",
+    "subsystem": "runtime_format",
+    "responsibility": "Convert integer digits and left-pad them with zeroes to fixed width.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28719: Calls integer conversion 0x42d47c, measures produced string, shifts digits right and fills leading positions with 0 before NUL.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425770",
+    "original_name": "FUN_00425770",
+    "proposed_name": "crt_format_fixed16_decimal",
+    "subsystem": "runtime_format",
+    "responsibility": "Format signed 16.16 fixed-point data as rounded decimal text.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28762: Writes sign, converts integer part, repeatedly multiplies low 16-bit fraction by 10 and emits high-16 digits; rounds on fractional bit 0x8000 with carry propagation.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "0042586c",
+    "original_name": "FUN_0042586c",
+    "proposed_name": "crt_dispatch_float_format",
+    "subsystem": "runtime_format",
+    "responsibility": "Invoke the installed floating-point formatter with adjusted format state.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28854: Copies flags, temporarily sets state+0x17 to 0xff, invokes pointer 0x4471f8, restores prior value. Called from generic conversion dispatcher; exact format mode ABI remains obscured.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425898",
+    "original_name": "FUN_00425898",
+    "proposed_name": "crt_apply_format_zero_padding",
+    "subsystem": "runtime_format",
+    "responsibility": "Adjust zero-padding count to fill the requested field width.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28871: Checks no left alignment and pad character 0; subtracts all formatted component lengths from width and adds remaining padding.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "004258dc",
+    "original_name": "FUN_004258dc",
+    "proposed_name": "crt_emit_wide_format_string",
+    "subsystem": "runtime_format",
+    "responsibility": "Emit a wide string as multibyte characters through the formatting callback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28890: Converts ushort characters with 0x42d3f0, respects remaining byte precision and emits each converted byte through callback.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425940",
+    "original_name": "FUN_00425940",
+    "proposed_name": "crt_convert_format_argument",
+    "subsystem": "runtime_format",
+    "responsibility": "Convert one printf argument into formatted pieces and lengths.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:28926: Large conversion dispatcher called by 0x425120; reads varargs, handles integer/floating/character/string conversions, width/precision and invokes specialized helpers including 0x425770/0x42586c.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425f54",
+    "original_name": "FUN_00425f54",
+    "proposed_name": "crt_uppercase_ascii_string_in_place",
+    "subsystem": "runtime_strings",
+    "responsibility": "Convert lowercase ASCII letters in a NUL-terminated string to uppercase in place.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29326: Assembly loads each byte into EAX, calls 0x40c530, stores AL and advances until NUL. Canonical PE 0x40c530 tests 0x61..0x7a and subtracts 0x20; its missing decompiled return is a register-recovery artifact.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00425f94",
+    "original_name": "FUN_00425f94",
+    "proposed_name": "crt_format_to_string",
+    "subsystem": "runtime_format",
+    "responsibility": "Format into a string buffer and append NUL.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29345: Calls generic formatter 0x425120 using buffer-output callback LAB_00425f80, writes terminator at destination+returned length.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00425fc4",
+    "original_name": "FUN_00425fc4",
+    "proposed_name": "crt_format_to_stream",
+    "subsystem": "runtime_format",
+    "responsibility": "Format to a locked runtime stream while managing buffering flags.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29358: Validates stream state, allocates buffer if needed, invokes 0x425120 with stream callback LAB_00425fb0, conditionally flushes and restores flags.",
+    "module": "runtime_format"
+  },
+  {
+    "address": "00426090",
+    "original_name": "FUN_00426090",
+    "proposed_name": "crt_call_optional_hook",
+    "subsystem": "runtime_startup",
+    "responsibility": "Invoke a callback stored in a table entry when non-null.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29409: Dereferences incoming entry; conditional indirect call. Callers are ordered init/fini walkers 0x42609c/0x4260ec.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "0042609c",
+    "original_name": "FUN_0042609c",
+    "proposed_name": "crt_run_initializers",
+    "subsystem": "runtime_startup",
+    "responsibility": "Run pending runtime initializers in ascending priority.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29422: Scans six-byte records 0x447514..0x447550 for smallest eligible priority, invokes 0x426090 and marks state 2 until none remain.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "004260ec",
+    "original_name": "FUN_004260ec",
+    "proposed_name": "crt_run_finalizers",
+    "subsystem": "runtime_startup",
+    "responsibility": "Run pending runtime finalizers in descending priority within bounds.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29454: Scans six-byte records 0x447550..0x447574 for largest eligible priority, invokes hook within supplied bound and marks entries done.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "00426140",
+    "original_name": "FUN_00426140",
+    "proposed_name": "crt_heap_allocate_block",
+    "subsystem": "runtime_heap",
+    "responsibility": "Allocate an aligned block from a heap arena's free list.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29495: Rounds request to 8-byte alignment and minimum 16 bytes, searches free nodes, splits sufficiently large remainder or unlinks block, marks low allocation bit and returns header+4.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "004261f0",
+    "original_name": "FUN_004261f0",
+    "proposed_name": "crt_heap_free_block",
+    "subsystem": "runtime_heap",
+    "responsibility": "Free a heap block and coalesce neighboring free blocks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29559: Checks allocation bit, merges forward neighbor, inserts in address order, coalesces previous block and updates arena free-size/count statistics.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "00426320",
+    "original_name": "FUN_00426320",
+    "proposed_name": "crt_allocate_stream",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Allocate or recycle a runtime FILE-style stream record.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29660: Uses free list 0x449074 and active list 0x449070, scans 0x1a-byte static records, allocates auxiliary state with 0x40def0, initializes record and links it.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "004263e4",
+    "original_name": "FUN_004263e4",
+    "proposed_name": "crt_recycle_stream",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Remove a stream from the active list and push its node onto the free list.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29724: Walks linked list 0x449070 by stream pointer, unlinks node and pushes it onto 0x449074 under paired locking hooks.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "00426460",
+    "original_name": "FUN_00426460",
+    "proposed_name": "crt_flush_stream",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Flush buffered output or rewind unread buffered input.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29751: Output branch repeatedly writes pending bytes with 0x42b630; input branch seeks backward with 0x426580; resets buffer/count and handles commit flag.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "00426580",
+    "original_name": "FUN_00426580",
+    "proposed_name": "crt_seek_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Seek a runtime file descriptor.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29827: Checks descriptor bounds, resolves HANDLE table at 0x44715c, updates descriptor flags and calls SetFilePointer; maps failure.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004265e0",
+    "original_name": "FUN_004265e0",
+    "proposed_name": "crt_close_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Close a runtime descriptor including custom device handling.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29861: Checks bounds, obtains HANDLE, calls device close hook or CloseHandle, then releases descriptor and clears mode via 0x42c31c/0x42c720.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00426670",
+    "original_name": "FUN_00426670",
+    "proposed_name": "crt_choose_temp_directory",
+    "subsystem": "runtime_files",
+    "responsibility": "Choose a temporary-file directory and append a separator.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29909: Tries environment names through 0x43e394 and getenv-like 0x40d960; canonical PE table resolves to TMP, TEMP, TMPDIR, TEMPDIR and an empty fallback. Falls back to current directory 0x42b380 and ensures a trailing separator.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042670c",
+    "original_name": "FUN_0042670c",
+    "proposed_name": "crt_hex_digit",
+    "subsystem": "runtime_files",
+    "responsibility": "Convert a small integer to lowercase hexadecimal digit.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29968: Adds 0x30, or 0x57 when result exceeds 0x39.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00426718",
+    "original_name": "FUN_00426718",
+    "proposed_name": "crt_generate_temp_name",
+    "subsystem": "runtime_files",
+    "responsibility": "Construct a temporary filename in a selected directory.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:29983: Uses 0x426670, emits prefix t, hexadecimal digits via 0x42670c and extension .t followed by two digits; terminates at offset 12.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "00426788",
+    "original_name": "FUN_00426788",
+    "proposed_name": "crt_delete_generated_temp_file",
+    "subsystem": "runtime_files",
+    "responsibility": "Generate a temporary name from stream metadata and delete that path.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30015: Assembly reads the temporary-file byte from pointer at stream+8 then +0x14, supplies it to 0x426718 with a stack path buffer, and calls delete thunk 0x40cc80 to 0x4267c0. The latter calls DeleteFileA.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004267c0",
+    "original_name": "FUN_004267c0",
+    "proposed_name": "crt_delete_file",
+    "subsystem": "runtime_files",
+    "responsibility": "Delete a file and translate Win32 errors.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30029: Direct DeleteFileA followed by 0x42b238 on failure.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "004268f0",
+    "original_name": "FUN_004268f0",
+    "proposed_name": "crt_flush_all_streams",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Flush every active runtime stream.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30048: Canonical PE entry loads EAX=0xffffffff and falls through to 0x4268f8, whose implementation walks the active stream list, accepts every mode under this all-bits mask and invokes 0x426460.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "004268f8",
+    "original_name": "FUN_004268f8",
+    "proposed_name": "crt_flush_streams_by_mask",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Flush open streams matching a flag mask.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30075: Locks active stream list 0x449070, tests flags at stream+0xc, counts matches and flushes those with pending output via 0x426460.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "00426936",
+    "original_name": "FUN_00426936",
+    "proposed_name": "crt_math_zero_result",
+    "subsystem": "runtime_math",
+    "responsibility": "Return the 64-bit zero bit pattern for a floating result.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30102: Canonical PE is SUB EDX,EDX; SUB EAX,EAX; RET, verifying the EDX:EAX zero result. It is adjacent to the runtime floating infinity/error entries; no exact public libm branch alias is asserted.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "0042693b",
+    "original_name": "FUN_0042693b",
+    "proposed_name": "crt_math_infinity_result",
+    "subsystem": "runtime_math",
+    "responsibility": "Notify the math-error hook with code 0x83 and return infinity bits.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30110: Canonical PE loads EAX=0x83, calls 0x42d730, then jumps to 0x426964: keep EAX sign bit, OR 0x7ff00000, move high word to EDX and clear EAX. Default hook preserves 0x83 so result is positive infinity; a replacement hook can alter sign.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "00426947",
+    "original_name": "FUN_00426947",
+    "proposed_name": "crt_math_infinity_result_alternate",
+    "subsystem": "runtime_math",
+    "responsibility": "Alternate entry notifying the math-error hook with code 0x83 and returning infinity bits.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30121: Canonical PE body is identical in behavior to 0x42693b: load 0x83, call 0x42d730, jump to common infinity construction at 0x426964. Distinct entry preserved without inventing an original exception classification.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "00426953",
+    "original_name": "FUN_00426953",
+    "proposed_name": "crt_math_error_infinity_result",
+    "subsystem": "runtime_math",
+    "responsibility": "Set runtime error 14, notify math error 0x84 and return infinity with the incoming sign.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30132: Assembly saves incoming EAX, calls 0x424b24 which sets errno 14, calls 0x42d730 with EAX=0x84, restores incoming EAX, and constructs sign plus 0x7ff00000 in EDX with low EAX zero.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "004269a0",
+    "original_name": "FUN_004269a0",
+    "proposed_name": "crt_count_multibyte_characters",
+    "subsystem": "runtime_strings",
+    "responsibility": "Count complete multibyte characters within a byte budget.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30144: Checks NUL/incomplete sequence through 0x42d740, consumes width from 0x426ae0, increments count until next character exceeds remaining bytes.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "004269d0",
+    "original_name": "FUN_004269d0",
+    "proposed_name": "crt_copy_multibyte_characters",
+    "subsystem": "runtime_strings",
+    "responsibility": "Copy a bounded number of multibyte characters.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30170: Computes source byte length for character count via 0x4269f0 then calls multibyte-aware bounded copy 0x42d780.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "004269f0",
+    "original_name": "FUN_004269f0",
+    "proposed_name": "crt_measure_multibyte_prefix",
+    "subsystem": "runtime_strings",
+    "responsibility": "Compute byte length of up to a requested number of multibyte characters.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30185: Tests NUL and incomplete lead byte, accumulates one or two bytes, advances pointer through 0x426a90 and decrements character count.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426a50",
+    "original_name": "FUN_00426a50",
+    "proposed_name": "crt_read_multibyte_character",
+    "subsystem": "runtime_strings",
+    "responsibility": "Read one byte or a lead/trail pair as an integer.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30226: Uses lead-byte table 0x489b11 and returns one byte or CONCAT11(first,second).",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426a90",
+    "original_name": "FUN_00426a90",
+    "proposed_name": "crt_next_multibyte_character",
+    "subsystem": "runtime_strings",
+    "responsibility": "Advance one complete multibyte character.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30239: Returns pointer+1 for ordinary byte or terminal lead byte, otherwise pointer+2 according to table 0x489b11.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426ac0",
+    "original_name": "FUN_00426ac0",
+    "proposed_name": "crt_write_multibyte_character",
+    "subsystem": "runtime_strings",
+    "responsibility": "Store a one- or two-byte character value.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30252: Writes low byte alone when high byte is zero; otherwise writes high then low byte.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426ae0",
+    "original_name": "FUN_00426ae0",
+    "proposed_name": "crt_multibyte_character_width",
+    "subsystem": "runtime_strings",
+    "responsibility": "Return whether the next encoded character occupies one or two bytes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30270: Tests active multibyte mode and lead-byte table 0x489b11; returns 1 or 2.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426b10",
+    "original_name": "FUN_00426b10",
+    "proposed_name": "crt_previous_multibyte_character",
+    "subsystem": "runtime_strings",
+    "responsibility": "Find the preceding character boundary within a multibyte string.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30283: Walks backward through lead-byte runs, resolves parity, and returns previous one/two-byte boundary or null at start.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "00426b90",
+    "original_name": "FUN_00426b90",
+    "proposed_name": "codec_set_io_callbacks",
+    "subsystem": "codec_io",
+    "responsibility": "Install input and output buffer callbacks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30307: Stores incoming callback pointers in DAT_0043e6c0 and DAT_0043e6c4; used directly by refill/flush routines.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426ba0",
+    "original_name": "FUN_00426ba0",
+    "proposed_name": "codec_refill_input",
+    "subsystem": "codec_io",
+    "responsibility": "Refill codec input buffer and update progress checkpoints.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30319: Saves input/output progress, resets input cursor, invokes input callback 0x43e6c0 and sets codec error 3 when it returns zero.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426bf0",
+    "original_name": "FUN_00426bf0",
+    "proposed_name": "codec_ensure_input_lookahead",
+    "subsystem": "codec_io",
+    "responsibility": "Preserve unread bytes and fetch enough contiguous input for lookahead.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30335: Compares requested length to buffered remainder, moves unread bytes via 0x42d7e0, resets cursor and loops callback until enough data or error 3.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426d00",
+    "original_name": "FUN_00426d00",
+    "proposed_name": "codec_read_byte",
+    "subsystem": "codec_io",
+    "responsibility": "Read a byte from buffered codec input.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30365: Refills through 0x426ba0 at end, increments total input and cursor, returns byte from input base 0x43e4b8.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426d40",
+    "original_name": "FUN_00426d40",
+    "proposed_name": "codec_read_u16_le",
+    "subsystem": "codec_io",
+    "responsibility": "Read a little-endian 16-bit value from codec input.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30381: Calls 0x426d00 twice, concatenates second byte as high and first as low.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426d60",
+    "original_name": "FUN_00426d60",
+    "proposed_name": "codec_flush_output",
+    "subsystem": "codec_io",
+    "responsibility": "Flush codec output through its callback and validate written length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30395: Saves progress, invokes callback 0x43e6c4, compares returned count to 0x483fcc, resets pending count and sets error 4 on mismatch.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426e40",
+    "original_name": "FUN_00426e40",
+    "proposed_name": "codec_write_byte",
+    "subsystem": "codec_io",
+    "responsibility": "Append one byte to codec output and flush at capacity.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30414: Writes AL at output base+count, increments output total, calls 0x426d60 when pending reaches capacity.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426e80",
+    "original_name": "FUN_00426e80",
+    "proposed_name": "codec_write_byte_twice",
+    "subsystem": "codec_io",
+    "responsibility": "Append two repetitions of a byte.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30433: Ensures two-byte room, writes the same incoming byte at consecutive positions and increments total/count by 2.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426ee0",
+    "original_name": "FUN_00426ee0",
+    "proposed_name": "codec_write_byte_three_times",
+    "subsystem": "codec_io",
+    "responsibility": "Append three repetitions of a byte.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30458: Ensures three-byte room, writes the same byte at three consecutive positions and increments counters by 3.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00426f40",
+    "original_name": "FUN_00426f40",
+    "proposed_name": "codec_write_repeated_byte",
+    "subsystem": "codec_io",
+    "responsibility": "Write an arbitrary repetition count while flushing full buffers.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30484: Splits count by remaining/output capacity, fills each chunk with 0x40e3f0, updates output total and flushes through 0x426d60.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00427080",
+    "original_name": "FUN_00427080",
+    "proposed_name": "codec_write_buffer",
+    "subsystem": "codec_io",
+    "responsibility": "Copy an input memory span to codec output across buffer boundaries.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30534: Copies aligned words/bytes into available output space, flushes full chunks and updates output count/total.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00427220",
+    "original_name": "FUN_00427220",
+    "proposed_name": "codec_write_byte_pair",
+    "subsystem": "codec_io",
+    "responsibility": "Append two distinct byte arguments to output.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30674: Ensures capacity, writes incoming AL then DL and increments counters by 2.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00427280",
+    "original_name": "FUN_00427280",
+    "proposed_name": "codec_write_u16_le",
+    "subsystem": "codec_io",
+    "responsibility": "Write a little-endian 16-bit value through codec output.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30695: Canonical PE preserves EDX, copies incoming EAX to EDX, emits DL through 0x426e40 then DH through 0x426e40. This verifies low-byte-first order obscured by decompilation; RLE encoder uses it for long run lengths.",
+    "module": "codec_io"
+  },
+  {
+    "address": "004272a0",
+    "original_name": "FUN_004272a0",
+    "proposed_name": "codec_copy_stored_stream",
+    "subsystem": "codec_io",
+    "responsibility": "Copy an uncompressed stream through codec I/O callbacks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30705: Refills, assigns input length as output pending count, advances input/output totals equally, flushes and reports progress until target/error.",
+    "module": "codec_io"
+  },
+  {
+    "address": "00427300",
+    "original_name": "FUN_00427300",
+    "proposed_name": "rle_decode_stream",
+    "subsystem": "rle",
+    "responsibility": "Decode moving-escape run-length data.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30729: Initial escape byte 0xed, recognizes escape/escape+1; dispatches one/two/three-byte literals and 8/16-bit repetition counts, changes escape by -0x40. Matches uha_rle_decode in src/rle.c.",
+    "module": "rle"
+  },
+  {
+    "address": "00427410",
+    "original_name": "FUN_00427410",
+    "proposed_name": "rle_encode_stream",
+    "subsystem": "rle",
+    "responsibility": "Encode byte runs with a moving escape marker.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30794: Scans equal bytes, splits runs beyond 0xffff, emits 0xff plus 16-bit count for long runs, handles one/two/three-byte cases and escape shifts of -0x40. Matches uha_rle_encode in src/rle.c.",
+    "module": "rle"
+  },
+  {
+    "address": "00427660",
+    "original_name": "FUN_00427660",
+    "proposed_name": "lz78_initialize",
+    "subsystem": "lz78",
+    "responsibility": "Allocate LZ78 dictionary and optional decoder stack for orders 2 through 7.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30933: Validates 2..7, capacity=1<<(order+8), allocates five-byte nodes and optional extra byte per slot; zeros bit-buffer state. Corresponds to allocation in src/lz78.c.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427700",
+    "original_name": "FUN_00427700",
+    "proposed_name": "lz78_release",
+    "subsystem": "lz78",
+    "responsibility": "Release LZ78 dictionary and optional decoder stack.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30968: For orders 2..7 releases 0x43e6c8 and decoder-only 0x43e6cc through 0x40ca70.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427740",
+    "original_name": "FUN_00427740",
+    "proposed_name": "lz78_reset_decoder",
+    "subsystem": "lz78",
+    "responsibility": "Reset decoder dictionary roots and code width.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:30989: Seeds 0x102 five-byte nodes with child/parent sentinel 0x100 and byte labels, sets width 9, previous code 0x100, next code 0x101. Matches reset decoder path in src/lz78.c.",
+    "module": "lz78"
+  },
+  {
+    "address": "004277a0",
+    "original_name": "FUN_004277a0",
+    "proposed_name": "lz78_read_bits",
+    "subsystem": "lz78",
+    "responsibility": "Read a requested number of MSB-first bits.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31014: Refills accumulator by left-shift 8 and codec_read_byte, subtracts requested width and returns shifted masked bits. Corresponds to get_bits.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427800",
+    "original_name": "FUN_00427800",
+    "proposed_name": "lz78_read_long_run",
+    "subsystem": "lz78",
+    "responsibility": "Decode an extended repetition length and output its repeated byte.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31037: Reads nested selector/length fields through 0x4277a0 with bases 0x100/0x1000 and extended high word, then reads byte and calls repeated-byte writer. Mirrors write_run/get_bits decode path.",
+    "module": "lz78"
+  },
+  {
+    "address": "004278b0",
+    "original_name": "FUN_004278b0",
+    "proposed_name": "lz78_read_symbol",
+    "subsystem": "lz78",
+    "responsibility": "Decode a dictionary symbol using adaptive truncated-binary coding.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31092: Uses width, next-code boundary and literal bias 0x48400c; bias increases by 15 for literal branch and halves for dictionary branch. Corresponds to read_code in src/lz78.c.",
+    "module": "lz78"
+  },
+  {
+    "address": "004279c0",
+    "original_name": "FUN_004279c0",
+    "proposed_name": "lz78_decode_stream",
+    "subsystem": "lz78",
+    "responsibility": "Decode LZ78 codes, expand phrases and maintain/prune the dictionary.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31148: Starts decoder reset, reads symbols, handles reset/run markers, walks five-byte parent records, outputs expansion, grows width and calls 0x427ba0 at capacity. Corresponds to uha_lz78_decode.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427ba0",
+    "original_name": "FUN_00427ba0",
+    "proposed_name": "lz78_prune_decoder_dictionary",
+    "subsystem": "lz78",
+    "responsibility": "Prune unused decoder leaves, compact nodes and rebuild parent links.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31273: Marks leaf/parent state using sentinel 0x100, reconstructs child/sibling lists, relocates five-byte nodes into holes, then restores parent references. Matches rebuild_decoder/compact in src/lz78.c.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427db0",
+    "original_name": "FUN_00427db0",
+    "proposed_name": "lz78_reset_encoder",
+    "subsystem": "lz78",
+    "responsibility": "Reset encoder dictionary, code width and compression-rate counters.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31389: Same 0x102 root records as decoder, width=9, next=0x102, mask=0xff, clears bit/rate counters. Matches encoder reset path.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427e20",
+    "original_name": "FUN_00427e20",
+    "proposed_name": "lz78_write_long_run",
+    "subsystem": "lz78",
+    "responsibility": "Encode a long repeated-byte run with an extended length and value.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31416: Writes run symbol through 0x427fc0, chooses 9/14/19/extended-bit length using offsets 0x100/0x200/0x1200, appends repeated byte and updates rate counters. Matches write_run.",
+    "module": "lz78"
+  },
+  {
+    "address": "00427fc0",
+    "original_name": "FUN_00427fc0",
+    "proposed_name": "lz78_write_symbol",
+    "subsystem": "lz78",
+    "responsibility": "Encode a dictionary symbol using adaptive truncated-binary coding.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31474: Mirrors read_symbol's width/free-code boundary and literal bias transitions, packs code into bit accumulator and emits full bytes. Corresponds to write_code.",
+    "module": "lz78"
+  },
+  {
+    "address": "00428110",
+    "original_name": "FUN_00428110",
+    "proposed_name": "lz78_encode_stream",
+    "subsystem": "lz78",
+    "responsibility": "Encode source bytes into LZ78 phrases and long runs with adaptive resets.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31532: Starts encoder reset, follows child/sibling dictionary, emits symbols/runs, grows width, prunes via 0x428450 and resets based on compression-rate ratio. Corresponds to uha_lz78_encode.",
+    "module": "lz78"
+  },
+  {
+    "address": "00428450",
+    "original_name": "FUN_00428450",
+    "proposed_name": "lz78_prune_encoder_dictionary",
+    "subsystem": "lz78",
+    "responsibility": "Remove unused encoder leaves and compact child/sibling references.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31711: Prunes five-byte nodes whose child is sentinel 0x100, finds holes from index 0x102, relocates live nodes and rewrites both links. Corresponds to rebuild_encoder/compact in src/lz78.c.",
+    "module": "lz78"
+  },
+  {
+    "address": "00428620",
+    "original_name": "FUN_00428620",
+    "proposed_name": "lzp_initialize",
+    "subsystem": "lzp",
+    "responsibility": "Allocate and initialize LZP model banks and dictionary for orders 8 through 23.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31794: Rejects outside 8..0x17, derives ring size 1<<((order-8)%16+10), allocates hash/ring/frequency banks, seeds ten rank trees and clears LZP state. Corresponds to lzp_reset initialization in src/lzp.c; this is not LZ78.",
+    "module": "lzp"
+  },
+  {
+    "address": "004288e0",
+    "original_name": "FUN_004288e0",
+    "proposed_name": "lzp_release",
+    "subsystem": "lzp",
+    "responsibility": "Release all LZP model, hash and dictionary allocations.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31939: Eight allocator releases cover banks 0x43e6dc..0x43e6f8 and clear their pointers; matching allocated set of 0x428620.",
+    "module": "lzp"
+  },
+  {
+    "address": "00428970",
+    "original_name": "FUN_00428970",
+    "proposed_name": "lzp_reset_block_model",
+    "subsystem": "lzp",
+    "responsibility": "Reset LZP literal models and choose the next reset boundary.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:31971: Clears model banks, seeds escape context at offset 0x27c00 (context 318), fills words through 0x42aa50, rescales binary decision records and computes boundary from file-offset list. Matches model_init/model_seed_escape/lzp_next_boundary.",
+    "module": "lzp"
+  },
+  {
+    "address": "00428b20",
+    "original_name": "FUN_00428b20",
+    "proposed_name": "lzp_rescale_context",
+    "subsystem": "lzp",
+    "responsibility": "Halve a literal context and rebuild its Fenwick tree.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32071: Escape weight becomes (weight>>2)+1 for rows below 318; round-halves 256 frequencies, copies them and rebuilds cumulative sums. Matches model_rescale_context/model_rebuild_tree.",
+    "module": "lzp"
+  },
+  {
+    "address": "00428c60",
+    "original_name": "FUN_00428c60",
+    "proposed_name": "lzp_update_literal_model",
+    "subsystem": "lzp",
+    "responsibility": "Learn a literal in context, including escape-context learning on first observation.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32154: Cold symbol adds escape weight 32 and fallback frequency 16; ordinary context adds 32 through Fenwick tree, rescaling at 0x4000. Matches model_update_symbol.",
+    "module": "lzp"
+  },
+  {
+    "address": "00428d70",
+    "original_name": "FUN_00428d70",
+    "proposed_name": "lzp_decode_stream",
+    "subsystem": "lzp",
+    "responsibility": "Run LZP decoding until the requested output length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32204: Initializes range decoder, resets at boundaries, tries match decoder 0x429330 and otherwise literal 0x4291d0, with progress/error checks. Corresponds to uha_lzp_decode/lzp_decode_to.",
+    "module": "lzp"
+  },
+  {
+    "address": "00428dd0",
+    "original_name": "FUN_00428dd0",
+    "proposed_name": "lzp_decode_literal_kernel",
+    "subsystem": "lzp",
+    "responsibility": "Decode a modeled literal with exclusion and escape fallback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32248: Uses context frequency/Fenwick banks, optionally excludes predicted byte, falls back to context 0x13e, binary-searches cumulative mass and reads range bytes. Matches model_decode_symbol.",
+    "module": "lzp"
+  },
+  {
+    "address": "004291d0",
+    "original_name": "FUN_004291d0",
+    "proposed_name": "lzp_decode_literal",
+    "subsystem": "lzp",
+    "responsibility": "Choose literal context, decode and learn a byte, and append it to output/window.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32407: Special contexts for 0xffff/0xd1df/0xd3df/0xdf, calls 0x428dd0 and 0x428c60, complements output byte, maintains prediction exclusion and rolling ring. Matches lzp_decode_one_literal.",
+    "module": "lzp"
+  },
+  {
+    "address": "00429330",
+    "original_name": "FUN_00429330",
+    "proposed_name": "lzp_decode_predicted_match",
+    "subsystem": "lzp",
+    "responsibility": "Decode predicted-match decision and rank/length, then copy its bytes.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32472: Uses hash=(history>>13^history)&0x3ffff and pair evidence, adaptive decision/length trees, copies ring bytes to output complemented and updates match state. Matches lzp_try_lzp_or_match.",
+    "module": "lzp"
+  },
+  {
+    "address": "004299c0",
+    "original_name": "FUN_004299c0",
+    "proposed_name": "lzp_encode_stream",
+    "subsystem": "lzp",
+    "responsibility": "Run LZP encoding with lookahead and final range flush.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32693: Prefills 256 complemented source bytes, resets boundaries, tries 0x42a060 else 0x429eb0, and flushes five range bytes. Corresponds to uha_lzp_encode.",
+    "module": "lzp"
+  },
+  {
+    "address": "00429b20",
+    "original_name": "FUN_00429b20",
+    "proposed_name": "lzp_encode_literal_kernel",
+    "subsystem": "lzp",
+    "responsibility": "Range-encode a modeled literal with exclusions and escape fallback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32778: Encoder counterpart of 0x428dd0, same context-318 fallback and exclusion logic, writes arithmetic range via 0x426e40. Matches model_encode_symbol.",
+    "module": "lzp"
+  },
+  {
+    "address": "00429eb0",
+    "original_name": "FUN_00429eb0",
+    "proposed_name": "lzp_encode_literal",
+    "subsystem": "lzp",
+    "responsibility": "Encode and learn a literal, advance history and refill lookahead.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32922: Selects same special contexts as decoder, calls 0x429b20/0x428c60, updates prediction-exclusion pointer and rolling context, fetches next complemented byte. Matches literal branch of uha_lzp_encode.",
+    "module": "lzp"
+  },
+  {
+    "address": "0042a060",
+    "original_name": "FUN_0042a060",
+    "proposed_name": "lzp_encode_predicted_match",
+    "subsystem": "lzp",
+    "responsibility": "Find and range-encode a predicted match and its length.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:32984: Hash/pair/continuation search mirrors 0x429330, compares source ring, emits adaptive binary decision and rank-tree length, advances history and refills consumed source bytes. Matches lzp_try_encode_match.",
+    "module": "lzp"
+  },
+  {
+    "address": "0042a8a0",
+    "original_name": "FUN_0042a8a0",
+    "proposed_name": "crt_query_memory_status",
+    "subsystem": "runtime_heap",
+    "responsibility": "Refresh runtime memory-availability totals from Win32.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33288: Calls GlobalMemoryStatus, copies available/total physical, virtual and page-file fields to 0x489200 bank, combines allocator statistics from 0x42d900.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042a980",
+    "original_name": "FUN_0042a980",
+    "proposed_name": "crt_fill_repeated_dword_pattern",
+    "subsystem": "runtime_heap",
+    "responsibility": "Fill bytes with a repeated 32-bit pattern using aligned stores.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33320: Rotates pattern while aligning destination, writes repeated dwords in unrolled blocks, writes final bytes; word-fill helper 0x42aa50 passes duplicated halfword.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042aa50",
+    "original_name": "FUN_0042aa50",
+    "proposed_name": "crt_fill_words",
+    "subsystem": "runtime_heap",
+    "responsibility": "Fill a count of 16-bit elements with one value.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33396: For nonzero count passes count*2 and CONCAT22(AX,AX) to pattern fill 0x42a980; returns destination.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042aaa0",
+    "original_name": "FUN_0042aaa0",
+    "proposed_name": "crt_compare_multibyte_prefix",
+    "subsystem": "runtime_strings",
+    "responsibility": "Compare bounded multibyte character sequences.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33412: Calls end/incomplete check 0x42d740, per-character comparison 0x42db00, advances both via 0x426a90, decrements count. The exact public case/collation contract is not inferred.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042ab20",
+    "original_name": "FUN_0042ab20",
+    "proposed_name": "crt_duplicate_string",
+    "subsystem": "runtime_strings",
+    "responsibility": "Allocate and copy a NUL-terminated byte string.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33465: Scans string length, allocates length including NUL with 0x40def0 and copies words plus byte remainder.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042ab70",
+    "original_name": "FUN_0042ab70",
+    "proposed_name": "crt_build_character_bitmap",
+    "subsystem": "runtime_strings",
+    "responsibility": "Build a 256-bit membership bitmap from a NUL-terminated character set.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33504: Clears destination then sets bitmap[ch>>3] using bit masks 0x43639c[ch&7].",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042abd0",
+    "original_name": "FUN_0042abd0",
+    "proposed_name": "crt_lowercase_ascii_character",
+    "subsystem": "runtime_strings",
+    "responsibility": "Convert one uppercase ASCII character to lowercase, preserving other integer inputs.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33529: Canonical PE assembly is CMP EAX,0x41; JL return; CMP EAX,0x5a; JG return; ADD EAX,0x20; RET. Ghidra exported an empty body because the EAX input/result was not recovered. Caller 0x40d960 uses this character conversion.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042ac04",
+    "original_name": "FUN_0042ac04",
+    "proposed_name": "crt_open_variadic",
+    "subsystem": "runtime_files",
+    "responsibility": "Gather variadic open-mode arguments and dispatch file opening.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33538: Forms pointer to stack argument param_6 and calls open core 0x42ac2c with flags param_4.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042ac2c",
+    "original_name": "FUN_0042ac2c",
+    "proposed_name": "crt_open_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Open/create a file with runtime access, sharing, creation and text flags.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33555: Allocates descriptor, builds SECURITY_ATTRIBUTES, resolves create/exclusive/truncate flags, calls CreateFileA and installs HANDLE/mode; optional device hook branch.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042ae40",
+    "original_name": "FUN_0042ae40",
+    "proposed_name": "crt_detect_terminal_stream",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Mark a runtime stream as terminal-backed and choose terminal buffering flags.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33694: Calls 0x42db60 descriptor terminal check, sets flag 0x20 in high flags byte and enables line buffering when no explicit mode exists.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042ae80",
+    "original_name": "FUN_0042ae80",
+    "proposed_name": "crt_get_character",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Read one character from a buffered stream with text conversion.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33718: Validates read permission, decrements count or refills through 0x42af48; text mode skips carriage return and treats 0x1a as EOF.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042af48",
+    "original_name": "FUN_0042af48",
+    "proposed_name": "crt_refill_and_get_character",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Refill the stream buffer and return its first byte.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33789: Calls 0x42af78; returns -1 when empty, otherwise decrements count and advances byte pointer.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042af78",
+    "original_name": "FUN_0042af78",
+    "proposed_name": "crt_refill_stream",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Refill a FILE-style stream buffer and set EOF/error flags.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33810: Allocates missing buffer, may flush line-buffered output streams, reads through console or descriptor 0x42b4b0, stores count and flags 0x10/0x20.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042b040",
+    "original_name": "FUN_0042b040",
+    "proposed_name": "crt_initialize_heap_arena",
+    "subsystem": "runtime_heap",
+    "responsibility": "Link a new arena into the heap list and initialize its sentinel/free block.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33869: Inserts arena in address order under 0x437380, initializes free-list links at +0x20..+0x28, first block at +0x2c and terminal 0xffffffff marker.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b0b8",
+    "original_name": "FUN_0042b0b8",
+    "proposed_name": "crt_grow_heap",
+    "subsystem": "runtime_heap",
+    "responsibility": "Allocate and initialize another virtual-memory heap arena.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33908: Checks growth enable, rounds size through 0x42b188, VirtualAlloc with MEM_COMMIT and executable-read-write flags, initializes arena through 0x42b040 and releases initial block into allocator.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b174",
+    "original_name": "FUN_0042b174",
+    "proposed_name": "crt_prepare_and_grow_heap",
+    "subsystem": "runtime_heap",
+    "responsibility": "Run heap preparation then request virtual-memory growth.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33956: Calls 0x42d830 before 0x42b0b8; exact synchronization/maintenance behavior of preparation is outside this body.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b188",
+    "original_name": "FUN_0042b188",
+    "proposed_name": "crt_round_heap_growth_size",
+    "subsystem": "runtime_heap",
+    "responsibility": "Compute an aligned heap-growth size with overflow checks.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33970: Rounds to 8 bytes, includes 0x3c metadata and configured minimum, then rounds to 0x1000 pages; returns success/nonzero.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b1f0",
+    "original_name": "FUN_0042b1f0",
+    "proposed_name": "crt_decline_heap_allocation_retry",
+    "subsystem": "runtime_heap",
+    "responsibility": "Return false to decline another allocation attempt after heap growth fails.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:33999: Canonical PE bytes 31 c0 c3 are XOR EAX,EAX; RET. Allocator 0x40def0 calls this after block search and heap-growth 0x42b174 fail; zero branches to return failure, while nonzero would restart. Original public hook name is not inferred.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b20c",
+    "original_name": "FUN_0042b20c",
+    "proposed_name": "crt_map_win32_error",
+    "subsystem": "runtime_startup",
+    "responsibility": "Store Win32 error and corresponding runtime error, returning failure.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34007: Calls OS-error setter 0x424b48, caps table-selection range at 0x100 for errno setter 0x424b00 and returns -1. Register-only table lookup may be obscured by decompiler.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "0042b238",
+    "original_name": "FUN_0042b238",
+    "proposed_name": "crt_fail_with_last_error",
+    "subsystem": "runtime_startup",
+    "responsibility": "Read GetLastError and map it to a runtime failure.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34026: Calls GetLastError and 0x42b20c, returns the failure value.",
+    "module": "runtime_startup"
+  },
+  {
+    "address": "0042b250",
+    "original_name": "FUN_0042b250",
+    "proposed_name": "crt_filetime_to_dos_datetime",
+    "subsystem": "runtime_files",
+    "responsibility": "Convert UTC FILETIME to local DOS date/time.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34040: Direct FileTimeToLocalFileTime then FileTimeToDosDateTime.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b278",
+    "original_name": "FUN_0042b278",
+    "proposed_name": "crt_dos_datetime_to_filetime",
+    "subsystem": "runtime_files",
+    "responsibility": "Convert local DOS date/time to UTC FILETIME.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34054: Direct DosDateTimeToFileTime then LocalFileTimeToFileTime.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b2a8",
+    "original_name": "FUN_0042b2a8",
+    "proposed_name": "crt_convert_find_record",
+    "subsystem": "runtime_files",
+    "responsibility": "Convert a Win32 find record to runtime directory-entry layout.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34070: Calls timestamp converter 0x42b250, copies attributes and file-size low field, copies filename from WIN32_FIND_DATA+0x2c and terminates output at +0x11d.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b2e4",
+    "original_name": "FUN_0042b2e4",
+    "proposed_name": "crt_find_next_matching_attributes",
+    "subsystem": "runtime_files",
+    "responsibility": "Advance directory enumeration until requested attributes match.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34087: Normalizes zero attributes to 0x80, filters hidden/system/directory flags 2/4/0x10, repeatedly calls FindNextFileA.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b340",
+    "original_name": "FUN_0042b340",
+    "proposed_name": "crt_compare_ascii_case_insensitive",
+    "subsystem": "runtime_strings",
+    "responsibility": "Compare ASCII strings without letter case.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34111: Converts A..Z to lowercase by adding 0x20 in both inputs, compares until mismatch/NUL and returns unsigned-byte difference.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042b380",
+    "original_name": "FUN_0042b380",
+    "proposed_name": "crt_get_current_directory",
+    "subsystem": "runtime_files",
+    "responsibility": "Read the current directory into caller or allocated storage.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34136: Calls GetCurrentDirectoryA with 260-byte buffer, allocates if destination is null, verifies size and copies terminating NUL.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b420",
+    "original_name": "FUN_0042b420",
+    "proposed_name": "crt_allocate_stream_buffer",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Allocate an appropriately sized stream buffer with inline fallback.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34186: Detects terminal status, chooses sizes 0x1000/0x86/1, calls allocator; on failure uses inline byte at stream+0x18 and unbuffered flag, then initializes cursor/count.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042b4b0",
+    "original_name": "FUN_0042b4b0",
+    "proposed_name": "crt_read_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Read bytes from a runtime descriptor or device hook.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34231: Checks descriptor bounds, optionally dispatches device read hook, calls ReadFile and returns bytes read; handles broken-pipe code 0x6d.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b540",
+    "original_name": "FUN_0042b540",
+    "proposed_name": "crt_fill_pattern_aligned",
+    "subsystem": "runtime_heap",
+    "responsibility": "Align a destination then fill with a repeated 32-bit pattern.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34273: Byte-aligns while rotating pattern, calls dword worker 0x42b577 and writes remaining up to three bytes.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b577",
+    "original_name": "FUN_0042b577",
+    "proposed_name": "crt_fill_dwords_unrolled",
+    "subsystem": "runtime_heap",
+    "responsibility": "Fill a dword count with a repeated 32-bit value.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34306: Aligns to 32-byte boundary, writes repeated groups of four/eight dwords, then tail dwords. Worker of 0x42b540.",
+    "module": "runtime_heap"
+  },
+  {
+    "address": "0042b5f0",
+    "original_name": "FUN_0042b5f0",
+    "proposed_name": "crt_check_file_access",
+    "subsystem": "runtime_files",
+    "responsibility": "Check path existence and requested write access.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34364: Calls GetFileAttributesA; rejects write request when READONLY bit 1 is set; failures map Win32 error.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b630",
+    "original_name": "FUN_0042b630",
+    "proposed_name": "crt_write_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Write bytes to a runtime descriptor with append and device support.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34387: Checks flags, seeks to end for append under lock, invokes device hook or WriteFile, records short writes and maps errors.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b750",
+    "original_name": "FUN_0042b750",
+    "proposed_name": "crt_put_character",
+    "subsystem": "runtime_stdio",
+    "responsibility": "Write a character to a buffered stream with CRLF text translation.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34459: Validates output permission, allocates buffer, inserts CR before LF when text mode, appends byte, conditionally flushes and returns byte or EOF.",
+    "module": "runtime_stdio"
+  },
+  {
+    "address": "0042b870",
+    "original_name": "FUN_0042b870",
+    "proposed_name": "crt_tell_descriptor",
+    "subsystem": "runtime_files",
+    "responsibility": "Return the current file offset for a runtime descriptor.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34525: Bounds check then SetFilePointer(handle,0,NULL,FILE_CURRENT=1); errors mapped through 0x42b238.",
+    "module": "runtime_files"
+  },
+  {
+    "address": "0042b8c0",
+    "original_name": "FUN_0042b8c0",
+    "proposed_name": "crt_error_string",
+    "subsystem": "runtime_strings",
+    "responsibility": "Return a runtime error message by code.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34548: Bounds checks index against 0x43f0a8 and indexes message table 0x43f0ac; out-of-range returns literal unknown error.",
+    "module": "runtime_strings"
+  },
+  {
+    "address": "0042b9d8",
+    "original_name": "FUN_0042b9d8",
+    "proposed_name": "crt_check_extended_division_operands",
+    "subsystem": "runtime_math",
+    "responsibility": "Check or normalize extended-precision operands for adjusted x87 division.",
+    "confidence": "probable",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34564: Examines 80-bit significand/exponent, normalizes subnormal operand with multiplication, checks a significand pattern table 0x447574; called by existing __fdivp_sti_st/__fdivrp_sti_st. Full FPU operation is imperfectly recovered.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "0042bf8b",
+    "original_name": "__fdivp_sti_st",
+    "proposed_name": "__fdivp_sti_st",
+    "subsystem": "runtime_math",
+    "responsibility": "Existing runtime helper for adjusted x87 divide-and-pop.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34617: Existing meaningful symbol; forwards ST0/ST1 extended operands to 0x42b9d8. Preserve existing recognized runtime name.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "0042bf9e",
+    "original_name": "__fdivrp_sti_st",
+    "proposed_name": "__fdivrp_sti_st",
+    "subsystem": "runtime_math",
+    "responsibility": "Existing runtime helper for adjusted reverse x87 divide-and-pop.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34637: Existing meaningful symbol; forwards ST1/ST0 in reverse order to 0x42b9d8. Preserve existing recognized runtime name.",
+    "module": "runtime_math"
+  },
+  {
+    "address": "0042bfc4",
+    "original_name": "__adj_fdiv_m32",
+    "proposed_name": "__adj_fdiv_m32",
+    "subsystem": "runtime_math",
+    "responsibility": "Existing runtime helper for adjusted division by a 32-bit float.",
+    "confidence": "verified",
+    "evidence": "research/ghidra/exports/uharc-unpacked-decomp.c:34658: Checks single-precision exponent mask 0x7f800000 and FPU stack status before __fdivp_sti_st. Preserve recognized runtime name.",
+    "module": "runtime_math"
+  }
+]

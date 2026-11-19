@@ -1,0 +1,29 @@
+{
+  "archive": "build/bundle-diagnostics/ROSilicon-native-metadata-m3.uha",
+  "archive_bytes": 61328467,
+  "mode": "ALZ-m3 -md32768 -mm+",
+  "compression_seconds": 104.577,
+  "source": "build/macos-arm64/ROSilicon-original.app",
+  "restored": "build/bundle-diagnostics/native-metadata-m3-verified/ROSilicon-original.app",
+  "entries": 1869,
+  "entry_counts": {
+    "directory": 31,
+    "file": 1825,
+    "symlink": 13
+  },
+  "regular_file_bytes": 404050514,
+  "missing": [],
+  "extra_entries": [],
+  "content_or_original_metadata_mismatches": [],
+  "additional_xattrs": {
+    "com.apple.provenance": 1868
+  },
+  "codesign_verify_deep_strict_exit": 0,
+  "codesign_output": "",
+  "notes": [
+    "All original xattr names and values compared by size and SHA-256.",
+    "Birthtime compared by Python stat; extractor additionally verifies native nanoseconds and ACLs.",
+    "Access times excluded from independent post-hashing comparison because reading may update them.",
+    "macOS-added provenance retained and reported, not removed."
+  ]
+}

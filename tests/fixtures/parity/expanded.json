@@ -1,0 +1,6901 @@
+{
+  "version": 1,
+  "scope": "Expanded-v1: options, dictionaries, generated boundaries, media and solid streams; not the frozen pre-Rust gate.",
+  "original_sha256": [
+    "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+    "a73c1b5e13fcb5a0fb7210f03d41ca67db0ab9f4b4ac4191ac169c90f72d2ea3"
+  ],
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "fixed_mtime": 1720000000,
+  "input_sets": {
+    "single": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "empty": {
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "solid": {
+      "biased.bin": "corpus/input/biased.bin",
+      "code.c": "corpus/input/code.c",
+      "empty.dat": "corpus/input/empty.dat",
+      "eng.txt": "corpus/input/eng.txt",
+      "hello.txt": "corpus/input/hello.txt",
+      "image.raw": "corpus/input/image.raw",
+      "image24.raw": "corpus/input/image24.raw",
+      "mixed.bin": "corpus/input/mixed.bin",
+      "pattern.bin": "corpus/input/pattern.bin",
+      "random.bin": "corpus/input/random.bin",
+      "records.bin": "corpus/input/records.bin",
+      "zeros.bin": "corpus/input/zeros.bin"
+    },
+    "nested": {
+      "alpha/hello.txt": "corpus/input/hello.txt",
+      "beta/code.c": "corpus/input/code.c",
+      "beta/empty.dat": "corpus/input/empty.dat"
+    },
+    "pattern-one-m0": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-mr": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-mw": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-mz": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-mx": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-m1": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-m2": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-one-m3": {
+      "data.bin": "build/parity/expanded-v1/inputs/one.bin"
+    },
+    "pattern-alphabet-m0": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-mr": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-mw": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-mz": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-mx": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-m1": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-m2": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-alphabet-m3": {
+      "data.bin": "build/parity/expanded-v1/inputs/alphabet.bin"
+    },
+    "pattern-noise-m0": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-mr": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-mw": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-mz": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-mx": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-m1": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-m2": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-noise-m3": {
+      "data.bin": "build/parity/expanded-v1/inputs/noise.bin"
+    },
+    "pattern-mixed-m0": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-mr": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-mw": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-mz": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-mx": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-m1": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-m2": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "pattern-mixed-m3": {
+      "data.bin": "build/parity/expanded-v1/inputs/mixed.bin"
+    },
+    "lz78-one": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-one-data.bin"
+    },
+    "lz78-equal-size": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-equal_size-data.bin"
+    },
+    "lz78-kwkwk": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-kwkwk-data.bin"
+    },
+    "lz78-alphabet": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-alphabet-data.bin"
+    },
+    "lz78-random": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-random-data.bin"
+    },
+    "lz78-long-phrase": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-long_phrase-data.bin"
+    },
+    "lz78-mixed": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-mixed-data.bin"
+    },
+    "lz78-solid": {
+      "a.bin": "build/parity/expanded-v1/inputs/lz78-solid-a.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/lz78-solid-b.bin",
+      "empty": "build/parity/expanded-v1/inputs/lz78-solid-empty"
+    },
+    "lz78-empty": {
+      "empty": "build/parity/expanded-v1/inputs/lz78-empty-empty"
+    },
+    "lz78-embedded-runs": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-embedded_runs-data.bin"
+    },
+    "lz78-run-255": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_255-data.bin"
+    },
+    "lz78-run-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_256-data.bin"
+    },
+    "lz78-run-257": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_257-data.bin"
+    },
+    "lz78-run-511": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_511-data.bin"
+    },
+    "lz78-run-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_512-data.bin"
+    },
+    "lz78-run-4607": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_4607-data.bin"
+    },
+    "lz78-run-4608": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_4608-data.bin"
+    },
+    "lz78-run-70143": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_70143-data.bin"
+    },
+    "lz78-run-70144": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_70144-data.bin"
+    },
+    "lz78-run-70145": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-run_70145-data.bin"
+    },
+    "lz78-prune-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_1-data.bin"
+    },
+    "lz78-prune-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_2-data.bin"
+    },
+    "lz78-prune-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_4-data.bin"
+    },
+    "lz78-prune-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_8-data.bin"
+    },
+    "lz78-prune-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_16-data.bin"
+    },
+    "lz78-prune-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/lz78-prune_32-data.bin"
+    },
+    "rle-65-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-1.bin"
+    },
+    "rle-237-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-1.bin"
+    },
+    "rle-238-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-1.bin"
+    },
+    "rle-65-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-2.bin"
+    },
+    "rle-237-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-2.bin"
+    },
+    "rle-238-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-2.bin"
+    },
+    "rle-65-3": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-3.bin"
+    },
+    "rle-237-3": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-3.bin"
+    },
+    "rle-238-3": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-3.bin"
+    },
+    "rle-65-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-4.bin"
+    },
+    "rle-237-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-4.bin"
+    },
+    "rle-238-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-4.bin"
+    },
+    "rle-65-253": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-253.bin"
+    },
+    "rle-237-253": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-253.bin"
+    },
+    "rle-238-253": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-253.bin"
+    },
+    "rle-65-254": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-254.bin"
+    },
+    "rle-237-254": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-254.bin"
+    },
+    "rle-238-254": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-254.bin"
+    },
+    "rle-65-255": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-255.bin"
+    },
+    "rle-237-255": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-255.bin"
+    },
+    "rle-238-255": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-255.bin"
+    },
+    "rle-65-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-256.bin"
+    },
+    "rle-237-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-256.bin"
+    },
+    "rle-238-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-256.bin"
+    },
+    "rle-65-65534": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-65534.bin"
+    },
+    "rle-237-65534": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-65534.bin"
+    },
+    "rle-238-65534": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-65534.bin"
+    },
+    "rle-65-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-65535.bin"
+    },
+    "rle-237-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-65535.bin"
+    },
+    "rle-238-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-65535.bin"
+    },
+    "rle-65-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-65536.bin"
+    },
+    "rle-237-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-65536.bin"
+    },
+    "rle-238-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-65536.bin"
+    },
+    "rle-65-131071": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-65-131071.bin"
+    },
+    "rle-237-131071": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-237-131071.bin"
+    },
+    "rle-238-131071": {
+      "data.bin": "build/parity/expanded-v1/inputs/rle-238-131071.bin"
+    },
+    "dictionary-mz-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1.bin"
+    },
+    "dictionary-mx-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1.bin"
+    },
+    "dictionary-m1-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1.bin"
+    },
+    "dictionary-m2-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1.bin"
+    },
+    "dictionary-m3-1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1.bin"
+    },
+    "dictionary-mz-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2.bin"
+    },
+    "dictionary-mx-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2.bin"
+    },
+    "dictionary-m1-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2.bin"
+    },
+    "dictionary-m2-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2.bin"
+    },
+    "dictionary-m3-2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2.bin"
+    },
+    "dictionary-mz-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4.bin"
+    },
+    "dictionary-mx-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4.bin"
+    },
+    "dictionary-m1-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4.bin"
+    },
+    "dictionary-m2-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4.bin"
+    },
+    "dictionary-m3-4": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4.bin"
+    },
+    "dictionary-mz-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8.bin"
+    },
+    "dictionary-mx-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8.bin"
+    },
+    "dictionary-m1-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8.bin"
+    },
+    "dictionary-m2-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8.bin"
+    },
+    "dictionary-m3-8": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8.bin"
+    },
+    "dictionary-mz-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16.bin"
+    },
+    "dictionary-mx-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16.bin"
+    },
+    "dictionary-m1-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16.bin"
+    },
+    "dictionary-m2-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16.bin"
+    },
+    "dictionary-m3-16": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16.bin"
+    },
+    "dictionary-mz-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32.bin"
+    },
+    "dictionary-mx-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32.bin"
+    },
+    "dictionary-m1-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32.bin"
+    },
+    "dictionary-m2-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32.bin"
+    },
+    "dictionary-m3-32": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32.bin"
+    },
+    "dictionary-mz-64": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-64.bin"
+    },
+    "dictionary-mx-64": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-64.bin"
+    },
+    "dictionary-m1-64": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-64.bin"
+    },
+    "dictionary-m2-64": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-64.bin"
+    },
+    "dictionary-m3-64": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-64.bin"
+    },
+    "dictionary-mz-128": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-128.bin"
+    },
+    "dictionary-mx-128": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-128.bin"
+    },
+    "dictionary-m1-128": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-128.bin"
+    },
+    "dictionary-m2-128": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-128.bin"
+    },
+    "dictionary-m3-128": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-128.bin"
+    },
+    "dictionary-mz-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-256.bin"
+    },
+    "dictionary-mx-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-256.bin"
+    },
+    "dictionary-m1-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-256.bin"
+    },
+    "dictionary-m2-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-256.bin"
+    },
+    "dictionary-m3-256": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-256.bin"
+    },
+    "dictionary-mz-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-512.bin"
+    },
+    "dictionary-mx-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-512.bin"
+    },
+    "dictionary-m1-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-512.bin"
+    },
+    "dictionary-m2-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-512.bin"
+    },
+    "dictionary-m3-512": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-512.bin"
+    },
+    "dictionary-mz-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1024.bin"
+    },
+    "dictionary-mx-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1024.bin"
+    },
+    "dictionary-m1-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1024.bin"
+    },
+    "dictionary-m2-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1024.bin"
+    },
+    "dictionary-m3-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-1024.bin"
+    },
+    "dictionary-mz-2048": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2048.bin"
+    },
+    "dictionary-mx-2048": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2048.bin"
+    },
+    "dictionary-m1-2048": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2048.bin"
+    },
+    "dictionary-m2-2048": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2048.bin"
+    },
+    "dictionary-m3-2048": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-2048.bin"
+    },
+    "dictionary-mz-4096": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4096.bin"
+    },
+    "dictionary-mx-4096": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4096.bin"
+    },
+    "dictionary-m1-4096": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4096.bin"
+    },
+    "dictionary-m2-4096": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4096.bin"
+    },
+    "dictionary-m3-4096": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-4096.bin"
+    },
+    "dictionary-mz-8192": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "dictionary-mx-8192": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "dictionary-m1-8192": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "dictionary-m2-8192": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "dictionary-m3-8192": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "dictionary-mz-16384": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16384.bin"
+    },
+    "dictionary-mx-16384": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16384.bin"
+    },
+    "dictionary-m1-16384": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16384.bin"
+    },
+    "dictionary-m2-16384": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16384.bin"
+    },
+    "dictionary-m3-16384": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-16384.bin"
+    },
+    "dictionary-mz-32768": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32768.bin"
+    },
+    "dictionary-mx-32768": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32768.bin"
+    },
+    "dictionary-m1-32768": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32768.bin"
+    },
+    "dictionary-m2-32768": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32768.bin"
+    },
+    "dictionary-m3-32768": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-32768.bin"
+    },
+    "auto-mw-1023": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1023.bin"
+    },
+    "auto-mz-1023": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1023.bin"
+    },
+    "auto-mx-1023": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1023.bin"
+    },
+    "auto-m1-1023": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1023.bin"
+    },
+    "auto-m3-1023": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1023.bin"
+    },
+    "auto-mw-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1024.bin"
+    },
+    "auto-mz-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1024.bin"
+    },
+    "auto-mx-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1024.bin"
+    },
+    "auto-m1-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1024.bin"
+    },
+    "auto-m3-1024": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1024.bin"
+    },
+    "auto-mw-1025": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1025.bin"
+    },
+    "auto-mz-1025": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1025.bin"
+    },
+    "auto-mx-1025": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1025.bin"
+    },
+    "auto-m1-1025": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1025.bin"
+    },
+    "auto-m3-1025": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-1025.bin"
+    },
+    "auto-mw-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65535.bin"
+    },
+    "auto-mz-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65535.bin"
+    },
+    "auto-mx-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65535.bin"
+    },
+    "auto-m1-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65535.bin"
+    },
+    "auto-m3-65535": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65535.bin"
+    },
+    "auto-mw-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65536.bin"
+    },
+    "auto-mz-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65536.bin"
+    },
+    "auto-mx-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65536.bin"
+    },
+    "auto-m1-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65536.bin"
+    },
+    "auto-m3-65536": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65536.bin"
+    },
+    "auto-mw-65537": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65537.bin"
+    },
+    "auto-mz-65537": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65537.bin"
+    },
+    "auto-mx-65537": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65537.bin"
+    },
+    "auto-m1-65537": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65537.bin"
+    },
+    "auto-m3-65537": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-65537.bin"
+    },
+    "auto-mw-262143": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262143.bin"
+    },
+    "auto-mz-262143": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262143.bin"
+    },
+    "auto-mx-262143": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262143.bin"
+    },
+    "auto-m1-262143": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262143.bin"
+    },
+    "auto-m3-262143": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262143.bin"
+    },
+    "auto-mw-262144": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262144.bin"
+    },
+    "auto-mz-262144": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262144.bin"
+    },
+    "auto-mx-262144": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262144.bin"
+    },
+    "auto-m1-262144": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262144.bin"
+    },
+    "auto-m3-262144": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262144.bin"
+    },
+    "auto-mw-262145": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262145.bin"
+    },
+    "auto-mz-262145": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262145.bin"
+    },
+    "auto-mx-262145": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262145.bin"
+    },
+    "auto-m1-262145": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262145.bin"
+    },
+    "auto-m3-262145": {
+      "data.bin": "build/parity/expanded-v1/inputs/boundary-262145.bin"
+    },
+    "dictionary-mw-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-mw-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-mz-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-mz-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-mx-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-mx-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m1-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m1-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m2-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m2-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m3-off": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "dictionary-m3-on": {
+      "mixed.bin": "corpus/input/mixed.bin"
+    },
+    "default-large-mz": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "default-large-mx": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "default-large-m1": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "default-large-m2": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "default-large-m3": {
+      "data.bin": "build/parity/expanded-v1/inputs/dictionary-8192.bin"
+    },
+    "media-wav8-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav8-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav8.bin"
+    },
+    "media-wav16-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-wav16-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav16.bin"
+    },
+    "media-bmp24-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-bmp24-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp24.bin"
+    },
+    "media-x86-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-x86-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/x86.bin"
+    },
+    "media-wav-near-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-wav-near-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/wav-near.bin"
+    },
+    "media-bmp-near-mw-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-mw-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-mz-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-mz-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-mx-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-mx-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-m1-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-m1-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-m3-off": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "media-bmp-near-m3-on": {
+      "data.bin": "build/parity/expanded-v1/inputs/bmp-near.bin"
+    },
+    "ties-m0-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-m0-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-mr-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-mr-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-mw-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-mw-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-mz-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-mz-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-mx-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-mx-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-m1-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-m1-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-m2-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-m2-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "ties-m3-forward": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "ties-m3-reverse": {
+      "empty.dat": "corpus/input/empty.dat",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin"
+    },
+    "password-m0-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-m0-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mr-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mr-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mw-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mw-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mz-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mz-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mx-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-mx-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-m1-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-m1-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-m2-plain": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "password-m2-encrypted": {
+      "z.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "b.bin": "build/parity/expanded-v1/inputs/solid-tie-distinct.bin",
+      "a.bin": "build/parity/expanded-v1/inputs/solid-tie.bin",
+      "empty.dat": "corpus/input/empty.dat"
+    },
+    "compressed-input-m0": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-m0": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-mr": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-mr": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-mw": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-mw": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-mz": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-mz": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-mx": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-mx": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-m1": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-m1": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-m2": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-m2": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    },
+    "compressed-input-m3": {
+      "reference.uha": "corpus/archives/random.bin__m3.uha"
+    },
+    "source-input-m3": {
+      "decomp.c": "research/ghidra/exports/uharc-unpacked-decomp.c"
+    }
+  },
+  "cases": [
+    {
+      "id": "single-m0",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mr",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mw",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mz",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-mx",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m1",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m2",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m3",
+      "group": "single",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m0",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mr",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mw",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mz",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-mx",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m1",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m2",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "solid-m3",
+      "group": "solid",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m0",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mr",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mw",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mz",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-mx",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m1",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m2",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "empty-m3",
+      "group": "empty",
+      "inputs": "empty",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "single-m3-password-encrypted-header",
+      "group": "password",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "single-m3-password-plain-header",
+      "group": "password",
+      "inputs": "single",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "solid-m3-password-encrypted-header",
+      "group": "password",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "solid-m3-password-plain-header",
+      "group": "password",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "nested-m3-relative",
+      "group": "paths",
+      "inputs": "nested",
+      "options": [
+        "-m3",
+        "-pr"
+      ]
+    },
+    {
+      "id": "solid-m3-reversed",
+      "group": "order",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "reverse_order": true
+    },
+    {
+      "id": "solid-m3-md64",
+      "group": "dictionary",
+      "inputs": "solid",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md64"
+      ]
+    },
+    {
+      "id": "solid-mx-no-multimedia",
+      "group": "filters",
+      "inputs": "solid",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "pattern-one-m0",
+      "group": "patterns",
+      "inputs": "pattern-one-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-mr",
+      "group": "patterns",
+      "inputs": "pattern-one-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-mw",
+      "group": "patterns",
+      "inputs": "pattern-one-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-mz",
+      "group": "patterns",
+      "inputs": "pattern-one-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-mx",
+      "group": "patterns",
+      "inputs": "pattern-one-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-m1",
+      "group": "patterns",
+      "inputs": "pattern-one-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-m2",
+      "group": "patterns",
+      "inputs": "pattern-one-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-one-m3",
+      "group": "patterns",
+      "inputs": "pattern-one-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-m0",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-mr",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-mw",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-mz",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-mx",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-m1",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-m2",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-alphabet-m3",
+      "group": "patterns",
+      "inputs": "pattern-alphabet-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-m0",
+      "group": "patterns",
+      "inputs": "pattern-noise-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-mr",
+      "group": "patterns",
+      "inputs": "pattern-noise-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-mw",
+      "group": "patterns",
+      "inputs": "pattern-noise-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-mz",
+      "group": "patterns",
+      "inputs": "pattern-noise-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-mx",
+      "group": "patterns",
+      "inputs": "pattern-noise-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-m1",
+      "group": "patterns",
+      "inputs": "pattern-noise-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-m2",
+      "group": "patterns",
+      "inputs": "pattern-noise-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-noise-m3",
+      "group": "patterns",
+      "inputs": "pattern-noise-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-m0",
+      "group": "patterns",
+      "inputs": "pattern-mixed-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-mr",
+      "group": "patterns",
+      "inputs": "pattern-mixed-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-mw",
+      "group": "patterns",
+      "inputs": "pattern-mixed-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-mz",
+      "group": "patterns",
+      "inputs": "pattern-mixed-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-mx",
+      "group": "patterns",
+      "inputs": "pattern-mixed-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-m1",
+      "group": "patterns",
+      "inputs": "pattern-mixed-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-m2",
+      "group": "patterns",
+      "inputs": "pattern-mixed-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "pattern-mixed-m3",
+      "group": "patterns",
+      "inputs": "pattern-mixed-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "lz78-one",
+      "group": "lz78-oracle",
+      "inputs": "lz78-one",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-equal-size",
+      "group": "lz78-oracle",
+      "inputs": "lz78-equal-size",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-kwkwk",
+      "group": "lz78-oracle",
+      "inputs": "lz78-kwkwk",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-alphabet",
+      "group": "lz78-oracle",
+      "inputs": "lz78-alphabet",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-random",
+      "group": "lz78-oracle",
+      "inputs": "lz78-random",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md32",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-long-phrase",
+      "group": "lz78-oracle",
+      "inputs": "lz78-long-phrase",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md32",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-mixed",
+      "group": "lz78-oracle",
+      "inputs": "lz78-mixed",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md32",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-solid",
+      "group": "lz78-oracle",
+      "inputs": "lz78-solid",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md4",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-empty",
+      "group": "lz78-oracle",
+      "inputs": "lz78-empty",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-embedded-runs",
+      "group": "lz78-oracle",
+      "inputs": "lz78-embedded-runs",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md4",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-255",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-255",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-256",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-256",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-257",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-257",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-511",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-511",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-512",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-512",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-4607",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-4607",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-4608",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-4608",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-70143",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-70143",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-70144",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-70144",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-run-70145",
+      "group": "lz78-oracle",
+      "inputs": "lz78-run-70145",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-1",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-1",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md1",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-2",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-2",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md2",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-4",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-4",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md4",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-8",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-8",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md8",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-16",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-16",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md16",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "lz78-prune-32",
+      "group": "lz78-oracle",
+      "inputs": "lz78-prune-32",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md32",
+        "-mm-"
+      ]
+    },
+    {
+      "id": "rle-65-1",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-1",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-1",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-1",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-1",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-1",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-2",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-2",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-2",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-2",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-2",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-2",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-3",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-3",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-3",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-3",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-3",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-3",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-4",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-4",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-4",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-4",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-4",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-4",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-253",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-253",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-253",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-253",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-253",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-253",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-254",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-254",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-254",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-254",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-254",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-254",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-255",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-255",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-255",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-255",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-255",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-255",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-256",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-256",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-256",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-256",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-256",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-256",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-65534",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-65534",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-65534",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-65534",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-65534",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-65534",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-65535",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-65535",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-65535",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-65535",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-65535",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-65535",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-65536",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-65536",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-65536",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-65536",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-65536",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-65536",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-65-131071",
+      "group": "rle-boundaries",
+      "inputs": "rle-65-131071",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-237-131071",
+      "group": "rle-boundaries",
+      "inputs": "rle-237-131071",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "rle-238-131071",
+      "group": "rle-boundaries",
+      "inputs": "rle-238-131071",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "dictionary-mz-1",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-1",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md1"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 8
+      },
+      "coverage": {
+        "requested_kib": 1,
+        "window_bytes": 1024,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-1",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-1",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md1"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 24
+      },
+      "coverage": {
+        "requested_kib": 1,
+        "window_bytes": 1024,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-1",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-1",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md1"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 40
+      },
+      "coverage": {
+        "requested_kib": 1,
+        "window_bytes": 1024,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-1",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-1",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md1"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 56
+      },
+      "coverage": {
+        "requested_kib": 1,
+        "window_bytes": 1024,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-1",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-1",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md1"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 72
+      },
+      "coverage": {
+        "requested_kib": 1,
+        "window_bytes": 1024,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-2",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-2",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md2"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 9
+      },
+      "coverage": {
+        "requested_kib": 2,
+        "window_bytes": 2048,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-2",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-2",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md2"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 25
+      },
+      "coverage": {
+        "requested_kib": 2,
+        "window_bytes": 2048,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-2",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-2",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md2"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 41
+      },
+      "coverage": {
+        "requested_kib": 2,
+        "window_bytes": 2048,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-2",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-2",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md2"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 57
+      },
+      "coverage": {
+        "requested_kib": 2,
+        "window_bytes": 2048,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-2",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-2",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md2"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 73
+      },
+      "coverage": {
+        "requested_kib": 2,
+        "window_bytes": 2048,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-4",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-4",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md4"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 10
+      },
+      "coverage": {
+        "requested_kib": 4,
+        "window_bytes": 4096,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-4",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-4",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md4"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 26
+      },
+      "coverage": {
+        "requested_kib": 4,
+        "window_bytes": 4096,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-4",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-4",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md4"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 42
+      },
+      "coverage": {
+        "requested_kib": 4,
+        "window_bytes": 4096,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-4",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-4",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md4"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 58
+      },
+      "coverage": {
+        "requested_kib": 4,
+        "window_bytes": 4096,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-4",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-4",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md4"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 74
+      },
+      "coverage": {
+        "requested_kib": 4,
+        "window_bytes": 4096,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-8",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-8",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md8"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 11
+      },
+      "coverage": {
+        "requested_kib": 8,
+        "window_bytes": 8192,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-8",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-8",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md8"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 27
+      },
+      "coverage": {
+        "requested_kib": 8,
+        "window_bytes": 8192,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-8",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-8",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md8"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 43
+      },
+      "coverage": {
+        "requested_kib": 8,
+        "window_bytes": 8192,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-8",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-8",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md8"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 59
+      },
+      "coverage": {
+        "requested_kib": 8,
+        "window_bytes": 8192,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-8",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-8",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md8"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 75
+      },
+      "coverage": {
+        "requested_kib": 8,
+        "window_bytes": 8192,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-16",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-16",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md16"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 12
+      },
+      "coverage": {
+        "requested_kib": 16,
+        "window_bytes": 16384,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-16",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-16",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md16"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 28
+      },
+      "coverage": {
+        "requested_kib": 16,
+        "window_bytes": 16384,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-16",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-16",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md16"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 44
+      },
+      "coverage": {
+        "requested_kib": 16,
+        "window_bytes": 16384,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-16",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-16",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md16"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 60
+      },
+      "coverage": {
+        "requested_kib": 16,
+        "window_bytes": 16384,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-16",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-16",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md16"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 76
+      },
+      "coverage": {
+        "requested_kib": 16,
+        "window_bytes": 16384,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-32",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-32",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md32"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 13
+      },
+      "coverage": {
+        "requested_kib": 32,
+        "window_bytes": 32768,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-32",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-32",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md32"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 29
+      },
+      "coverage": {
+        "requested_kib": 32,
+        "window_bytes": 32768,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-32",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-32",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md32"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 45
+      },
+      "coverage": {
+        "requested_kib": 32,
+        "window_bytes": 32768,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-32",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-32",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md32"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 61
+      },
+      "coverage": {
+        "requested_kib": 32,
+        "window_bytes": 32768,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-32",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-32",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md32"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 77
+      },
+      "coverage": {
+        "requested_kib": 32,
+        "window_bytes": 32768,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-64",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-64",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md64"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 14
+      },
+      "coverage": {
+        "requested_kib": 64,
+        "window_bytes": 65536,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-64",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-64",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md64"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 30
+      },
+      "coverage": {
+        "requested_kib": 64,
+        "window_bytes": 65536,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-64",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-64",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md64"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 46
+      },
+      "coverage": {
+        "requested_kib": 64,
+        "window_bytes": 65536,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-64",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-64",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md64"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 62
+      },
+      "coverage": {
+        "requested_kib": 64,
+        "window_bytes": 65536,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-64",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-64",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md64"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 78
+      },
+      "coverage": {
+        "requested_kib": 64,
+        "window_bytes": 65536,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-128",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-128",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md128"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 15
+      },
+      "coverage": {
+        "requested_kib": 128,
+        "window_bytes": 131072,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-128",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-128",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md128"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 31
+      },
+      "coverage": {
+        "requested_kib": 128,
+        "window_bytes": 131072,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-128",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-128",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md128"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 47
+      },
+      "coverage": {
+        "requested_kib": 128,
+        "window_bytes": 131072,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-128",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-128",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md128"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 63
+      },
+      "coverage": {
+        "requested_kib": 128,
+        "window_bytes": 131072,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-128",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-128",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md128"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 79
+      },
+      "coverage": {
+        "requested_kib": 128,
+        "window_bytes": 131072,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-256",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-256",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md256"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 16
+      },
+      "coverage": {
+        "requested_kib": 256,
+        "window_bytes": 262144,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-256",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-256",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md256"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 32
+      },
+      "coverage": {
+        "requested_kib": 256,
+        "window_bytes": 262144,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-256",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-256",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md256"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 48
+      },
+      "coverage": {
+        "requested_kib": 256,
+        "window_bytes": 262144,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-256",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-256",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md256"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 64
+      },
+      "coverage": {
+        "requested_kib": 256,
+        "window_bytes": 262144,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-256",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-256",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md256"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 80
+      },
+      "coverage": {
+        "requested_kib": 256,
+        "window_bytes": 262144,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-512",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-512",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md512"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 17
+      },
+      "coverage": {
+        "requested_kib": 512,
+        "window_bytes": 524288,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-512",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-512",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md512"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 33
+      },
+      "coverage": {
+        "requested_kib": 512,
+        "window_bytes": 524288,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-512",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-512",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md512"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 49
+      },
+      "coverage": {
+        "requested_kib": 512,
+        "window_bytes": 524288,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-512",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-512",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md512"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 65
+      },
+      "coverage": {
+        "requested_kib": 512,
+        "window_bytes": 524288,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-512",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-512",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md512"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 81
+      },
+      "coverage": {
+        "requested_kib": 512,
+        "window_bytes": 524288,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-1024",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-1024",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md1024"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 18
+      },
+      "coverage": {
+        "requested_kib": 1024,
+        "window_bytes": 1048576,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-1024",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-1024",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md1024"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 34
+      },
+      "coverage": {
+        "requested_kib": 1024,
+        "window_bytes": 1048576,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-1024",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-1024",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md1024"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 50
+      },
+      "coverage": {
+        "requested_kib": 1024,
+        "window_bytes": 1048576,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-1024",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-1024",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md1024"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 66
+      },
+      "coverage": {
+        "requested_kib": 1024,
+        "window_bytes": 1048576,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-1024",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-1024",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md1024"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 82
+      },
+      "coverage": {
+        "requested_kib": 1024,
+        "window_bytes": 1048576,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-2048",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-2048",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md2048"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 19
+      },
+      "coverage": {
+        "requested_kib": 2048,
+        "window_bytes": 2097152,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-2048",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-2048",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md2048"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 35
+      },
+      "coverage": {
+        "requested_kib": 2048,
+        "window_bytes": 2097152,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-2048",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-2048",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md2048"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 51
+      },
+      "coverage": {
+        "requested_kib": 2048,
+        "window_bytes": 2097152,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-2048",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-2048",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md2048"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 67
+      },
+      "coverage": {
+        "requested_kib": 2048,
+        "window_bytes": 2097152,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-2048",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-2048",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md2048"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 83
+      },
+      "coverage": {
+        "requested_kib": 2048,
+        "window_bytes": 2097152,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-4096",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-4096",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md4096"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 20
+      },
+      "coverage": {
+        "requested_kib": 4096,
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-4096",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-4096",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md4096"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 36
+      },
+      "coverage": {
+        "requested_kib": 4096,
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-4096",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-4096",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md4096"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 52
+      },
+      "coverage": {
+        "requested_kib": 4096,
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-4096",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-4096",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md4096"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 68
+      },
+      "coverage": {
+        "requested_kib": 4096,
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-4096",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-4096",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md4096"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 84
+      },
+      "coverage": {
+        "requested_kib": 4096,
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-8192",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-8192",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md8192"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 21
+      },
+      "coverage": {
+        "requested_kib": 8192,
+        "window_bytes": 8388608,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-8192",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-8192",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md8192"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 37
+      },
+      "coverage": {
+        "requested_kib": 8192,
+        "window_bytes": 8388608,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-8192",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-8192",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md8192"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 53
+      },
+      "coverage": {
+        "requested_kib": 8192,
+        "window_bytes": 8388608,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-8192",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-8192",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md8192"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 69
+      },
+      "coverage": {
+        "requested_kib": 8192,
+        "window_bytes": 8388608,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-8192",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-8192",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md8192"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 85
+      },
+      "coverage": {
+        "requested_kib": 8192,
+        "window_bytes": 8388608,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-16384",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-16384",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md16384"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 22
+      },
+      "coverage": {
+        "requested_kib": 16384,
+        "window_bytes": 16777216,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-16384",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-16384",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md16384"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 38
+      },
+      "coverage": {
+        "requested_kib": 16384,
+        "window_bytes": 16777216,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-16384",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-16384",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md16384"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 54
+      },
+      "coverage": {
+        "requested_kib": 16384,
+        "window_bytes": 16777216,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-16384",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-16384",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md16384"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 70
+      },
+      "coverage": {
+        "requested_kib": 16384,
+        "window_bytes": 16777216,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-16384",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-16384",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md16384"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 86
+      },
+      "coverage": {
+        "requested_kib": 16384,
+        "window_bytes": 16777216,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mz-32768",
+      "group": "dictionary",
+      "inputs": "dictionary-mz-32768",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md32768"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 23
+      },
+      "coverage": {
+        "requested_kib": 32768,
+        "window_bytes": 33554432,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-mx-32768",
+      "group": "dictionary",
+      "inputs": "dictionary-mx-32768",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md32768"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 39
+      },
+      "coverage": {
+        "requested_kib": 32768,
+        "window_bytes": 33554432,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m1-32768",
+      "group": "dictionary",
+      "inputs": "dictionary-m1-32768",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md32768"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 55
+      },
+      "coverage": {
+        "requested_kib": 32768,
+        "window_bytes": 33554432,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m2-32768",
+      "group": "dictionary",
+      "inputs": "dictionary-m2-32768",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md32768"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 71
+      },
+      "coverage": {
+        "requested_kib": 32768,
+        "window_bytes": 33554432,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "dictionary-m3-32768",
+      "group": "dictionary",
+      "inputs": "dictionary-m3-32768",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md32768"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 87
+      },
+      "coverage": {
+        "requested_kib": 32768,
+        "window_bytes": 33554432,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "auto-mw-1023",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-1023",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1023,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-1023",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-1023",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1023,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-1023",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-1023",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1023,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-1023",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-1023",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1023,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-1023",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-1023",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1023,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-1024",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-1024",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1024,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-1024",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-1024",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1024,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-1024",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-1024",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1024,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-1024",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-1024",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1024,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-1024",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-1024",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1024,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-1025",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-1025",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1025,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-1025",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-1025",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1025,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-1025",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-1025",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1025,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-1025",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-1025",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1025,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-1025",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-1025",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 1025,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-65535",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-65535",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65535,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-65535",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-65535",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65535,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-65535",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-65535",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65535,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-65535",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-65535",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65535,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-65535",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-65535",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65535,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-65536",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-65536",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65536,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-65536",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-65536",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65536,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-65536",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-65536",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65536,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-65536",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-65536",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65536,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-65536",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-65536",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65536,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-65537",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-65537",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65537,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-65537",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-65537",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65537,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-65537",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-65537",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65537,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-65537",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-65537",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65537,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-65537",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-65537",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 65537,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-262143",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-262143",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262143,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-262143",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-262143",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262143,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-262143",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-262143",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262143,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-262143",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-262143",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262143,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-262143",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-262143",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262143,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-262144",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-262144",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262144,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-262144",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-262144",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262144,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-262144",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-262144",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262144,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-262144",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-262144",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262144,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-262144",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-262144",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262144,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mw-262145",
+      "group": "auto-boundaries",
+      "inputs": "auto-mw-262145",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262145,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mz-262145",
+      "group": "auto-boundaries",
+      "inputs": "auto-mz-262145",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262145,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-mx-262145",
+      "group": "auto-boundaries",
+      "inputs": "auto-mx-262145",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262145,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m1-262145",
+      "group": "auto-boundaries",
+      "inputs": "auto-m1-262145",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262145,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "auto-m3-262145",
+      "group": "auto-boundaries",
+      "inputs": "auto-m3-262145",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "input_bytes": 262145,
+        "boundary": "1 KiB / 64 KiB / 256 KiB, before-at-after"
+      }
+    },
+    {
+      "id": "dictionary-mw-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 2
+      }
+    },
+    {
+      "id": "dictionary-mw-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "dictionary-mz-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 8
+      }
+    },
+    {
+      "id": "dictionary-mz-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "dictionary-mx-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 24
+      }
+    },
+    {
+      "id": "dictionary-mx-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "dictionary-m1-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 40
+      }
+    },
+    {
+      "id": "dictionary-m1-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "dictionary-m2-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m2-off",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 56
+      }
+    },
+    {
+      "id": "dictionary-m2-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m2-on",
+      "options": [
+        "-m2",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "dictionary-m3-off",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 72
+      }
+    },
+    {
+      "id": "dictionary-m3-on",
+      "group": "dictionary-switches",
+      "inputs": "dictionary-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-md+"
+      ]
+    },
+    {
+      "id": "default-large-mz",
+      "group": "default-large",
+      "inputs": "default-large-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "expected_header": {
+        "family": 3,
+        "order": 20
+      },
+      "coverage": {
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "default-large-mx",
+      "group": "default-large",
+      "inputs": "default-large-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 36
+      },
+      "coverage": {
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "default-large-m1",
+      "group": "default-large",
+      "inputs": "default-large-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 52
+      },
+      "coverage": {
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "default-large-m2",
+      "group": "default-large",
+      "inputs": "default-large-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 68
+      },
+      "coverage": {
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "default-large-m3",
+      "group": "default-large",
+      "inputs": "default-large-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "expected_header": {
+        "family": 1,
+        "order": 84
+      },
+      "coverage": {
+        "window_bytes": 4194304,
+        "input_exceeds_window": true
+      }
+    },
+    {
+      "id": "media-wav8-mw-off",
+      "group": "media",
+      "inputs": "media-wav8-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav8-mw-on",
+      "group": "media",
+      "inputs": "media-wav8-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav8-mz-off",
+      "group": "media",
+      "inputs": "media-wav8-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav8-mz-on",
+      "group": "media",
+      "inputs": "media-wav8-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav8-mx-off",
+      "group": "media",
+      "inputs": "media-wav8-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav8-mx-on",
+      "group": "media",
+      "inputs": "media-wav8-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav8-m1-off",
+      "group": "media",
+      "inputs": "media-wav8-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav8-m1-on",
+      "group": "media",
+      "inputs": "media-wav8-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav8-m3-off",
+      "group": "media",
+      "inputs": "media-wav8-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav8-m3-on",
+      "group": "media",
+      "inputs": "media-wav8-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav8",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav16-mw-off",
+      "group": "media",
+      "inputs": "media-wav16-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav16-mw-on",
+      "group": "media",
+      "inputs": "media-wav16-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav16-mz-off",
+      "group": "media",
+      "inputs": "media-wav16-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav16-mz-on",
+      "group": "media",
+      "inputs": "media-wav16-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav16-mx-off",
+      "group": "media",
+      "inputs": "media-wav16-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav16-mx-on",
+      "group": "media",
+      "inputs": "media-wav16-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav16-m1-off",
+      "group": "media",
+      "inputs": "media-wav16-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav16-m1-on",
+      "group": "media",
+      "inputs": "media-wav16-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav16-m3-off",
+      "group": "media",
+      "inputs": "media-wav16-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav16-m3-on",
+      "group": "media",
+      "inputs": "media-wav16-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav16",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp24-mw-off",
+      "group": "media",
+      "inputs": "media-bmp24-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp24-mw-on",
+      "group": "media",
+      "inputs": "media-bmp24-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp24-mz-off",
+      "group": "media",
+      "inputs": "media-bmp24-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp24-mz-on",
+      "group": "media",
+      "inputs": "media-bmp24-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp24-mx-off",
+      "group": "media",
+      "inputs": "media-bmp24-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp24-mx-on",
+      "group": "media",
+      "inputs": "media-bmp24-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp24-m1-off",
+      "group": "media",
+      "inputs": "media-bmp24-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp24-m1-on",
+      "group": "media",
+      "inputs": "media-bmp24-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp24-m3-off",
+      "group": "media",
+      "inputs": "media-bmp24-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp24-m3-on",
+      "group": "media",
+      "inputs": "media-bmp24-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp24",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-x86-mw-off",
+      "group": "media",
+      "inputs": "media-x86-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-x86-mw-on",
+      "group": "media",
+      "inputs": "media-x86-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-x86-mz-off",
+      "group": "media",
+      "inputs": "media-x86-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-x86-mz-on",
+      "group": "media",
+      "inputs": "media-x86-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-x86-mx-off",
+      "group": "media",
+      "inputs": "media-x86-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-x86-mx-on",
+      "group": "media",
+      "inputs": "media-x86-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-x86-m1-off",
+      "group": "media",
+      "inputs": "media-x86-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-x86-m1-on",
+      "group": "media",
+      "inputs": "media-x86-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-x86-m3-off",
+      "group": "media",
+      "inputs": "media-x86-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-x86-m3-on",
+      "group": "media",
+      "inputs": "media-x86-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "x86",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav-near-mw-off",
+      "group": "media",
+      "inputs": "media-wav-near-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav-near-mw-on",
+      "group": "media",
+      "inputs": "media-wav-near-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav-near-mz-off",
+      "group": "media",
+      "inputs": "media-wav-near-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav-near-mz-on",
+      "group": "media",
+      "inputs": "media-wav-near-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav-near-mx-off",
+      "group": "media",
+      "inputs": "media-wav-near-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav-near-mx-on",
+      "group": "media",
+      "inputs": "media-wav-near-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav-near-m1-off",
+      "group": "media",
+      "inputs": "media-wav-near-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav-near-m1-on",
+      "group": "media",
+      "inputs": "media-wav-near-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-wav-near-m3-off",
+      "group": "media",
+      "inputs": "media-wav-near-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-wav-near-m3-on",
+      "group": "media",
+      "inputs": "media-wav-near-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "wav-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp-near-mw-off",
+      "group": "media",
+      "inputs": "media-bmp-near-mw-off",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp-near-mw-on",
+      "group": "media",
+      "inputs": "media-bmp-near-mw-on",
+      "options": [
+        "-mw",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp-near-mz-off",
+      "group": "media",
+      "inputs": "media-bmp-near-mz-off",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp-near-mz-on",
+      "group": "media",
+      "inputs": "media-bmp-near-mz-on",
+      "options": [
+        "-mz",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp-near-mx-off",
+      "group": "media",
+      "inputs": "media-bmp-near-mx-off",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp-near-mx-on",
+      "group": "media",
+      "inputs": "media-bmp-near-mx-on",
+      "options": [
+        "-mx",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp-near-m1-off",
+      "group": "media",
+      "inputs": "media-bmp-near-m1-off",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp-near-m1-on",
+      "group": "media",
+      "inputs": "media-bmp-near-m1-on",
+      "options": [
+        "-m1",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "media-bmp-near-m3-off",
+      "group": "media",
+      "inputs": "media-bmp-near-m3-off",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm-"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": false
+      }
+    },
+    {
+      "id": "media-bmp-near-m3-on",
+      "group": "media",
+      "inputs": "media-bmp-near-m3-on",
+      "options": [
+        "-m3",
+        "-p-",
+        "-mm+"
+      ],
+      "coverage": {
+        "recipe": "bmp-near",
+        "multimedia": true
+      }
+    },
+    {
+      "id": "ties-m0-forward",
+      "group": "solid-ties",
+      "inputs": "ties-m0-forward",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m0-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-m0-reverse",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mr-forward",
+      "group": "solid-ties",
+      "inputs": "ties-mr-forward",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mr-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-mr-reverse",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mw-forward",
+      "group": "solid-ties",
+      "inputs": "ties-mw-forward",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mw-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-mw-reverse",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mz-forward",
+      "group": "solid-ties",
+      "inputs": "ties-mz-forward",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mz-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-mz-reverse",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mx-forward",
+      "group": "solid-ties",
+      "inputs": "ties-mx-forward",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-mx-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-mx-reverse",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m1-forward",
+      "group": "solid-ties",
+      "inputs": "ties-m1-forward",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m1-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-m1-reverse",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m2-forward",
+      "group": "solid-ties",
+      "inputs": "ties-m2-forward",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m2-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-m2-reverse",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m3-forward",
+      "group": "solid-ties",
+      "inputs": "ties-m3-forward",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "ties-m3-reverse",
+      "group": "solid-ties",
+      "inputs": "ties-m3-reverse",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "password-m0-plain",
+      "group": "passwords",
+      "inputs": "password-m0-plain",
+      "options": [
+        "-m0",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-m0-encrypted",
+      "group": "passwords",
+      "inputs": "password-m0-encrypted",
+      "options": [
+        "-m0",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-mr-plain",
+      "group": "passwords",
+      "inputs": "password-mr-plain",
+      "options": [
+        "-mr",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-mr-encrypted",
+      "group": "passwords",
+      "inputs": "password-mr-encrypted",
+      "options": [
+        "-mr",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-mw-plain",
+      "group": "passwords",
+      "inputs": "password-mw-plain",
+      "options": [
+        "-mw",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-mw-encrypted",
+      "group": "passwords",
+      "inputs": "password-mw-encrypted",
+      "options": [
+        "-mw",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-mz-plain",
+      "group": "passwords",
+      "inputs": "password-mz-plain",
+      "options": [
+        "-mz",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-mz-encrypted",
+      "group": "passwords",
+      "inputs": "password-mz-encrypted",
+      "options": [
+        "-mz",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-mx-plain",
+      "group": "passwords",
+      "inputs": "password-mx-plain",
+      "options": [
+        "-mx",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-mx-encrypted",
+      "group": "passwords",
+      "inputs": "password-mx-encrypted",
+      "options": [
+        "-mx",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-m1-plain",
+      "group": "passwords",
+      "inputs": "password-m1-plain",
+      "options": [
+        "-m1",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-m1-encrypted",
+      "group": "passwords",
+      "inputs": "password-m1-encrypted",
+      "options": [
+        "-m1",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "password-m2-plain",
+      "group": "passwords",
+      "inputs": "password-m2-plain",
+      "options": [
+        "-m2",
+        "-p-",
+        "-pwParity42",
+        "-ph-"
+      ]
+    },
+    {
+      "id": "password-m2-encrypted",
+      "group": "passwords",
+      "inputs": "password-m2-encrypted",
+      "options": [
+        "-m2",
+        "-p-",
+        "-pwParity42",
+        "-ph+"
+      ]
+    },
+    {
+      "id": "compressed-input-m0",
+      "group": "compressed-input",
+      "inputs": "compressed-input-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-m0",
+      "group": "source-input",
+      "inputs": "source-input-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-mr",
+      "group": "compressed-input",
+      "inputs": "compressed-input-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-mr",
+      "group": "source-input",
+      "inputs": "source-input-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-mw",
+      "group": "compressed-input",
+      "inputs": "compressed-input-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-mw",
+      "group": "source-input",
+      "inputs": "source-input-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-mz",
+      "group": "compressed-input",
+      "inputs": "compressed-input-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-mz",
+      "group": "source-input",
+      "inputs": "source-input-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-mx",
+      "group": "compressed-input",
+      "inputs": "compressed-input-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-mx",
+      "group": "source-input",
+      "inputs": "source-input-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-m1",
+      "group": "compressed-input",
+      "inputs": "compressed-input-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-m1",
+      "group": "source-input",
+      "inputs": "source-input-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-m2",
+      "group": "compressed-input",
+      "inputs": "compressed-input-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-m2",
+      "group": "source-input",
+      "inputs": "source-input-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    },
+    {
+      "id": "compressed-input-m3",
+      "group": "compressed-input",
+      "inputs": "compressed-input-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "source-input-m3",
+      "group": "source-input",
+      "inputs": "source-input-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "coverage": {
+        "provenance": "Existing Ghidra export, independent of synthetic input generators"
+      }
+    }
+  ],
+  "input_sha256": {
+    "corpus/input/biased.bin": "a2e40523e3bcada46341099904439de3f92970c827d5f9928f216942ad7654c4",
+    "corpus/input/code.c": "8434a94656f53eeab4dd357f998dec9f174dde9e6dc114392c40c5586610d51d",
+    "corpus/input/empty.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corpus/input/eng.txt": "2ad832cec2c14f0fe6d6aa4fd9f9aefbfc4ae497f8b16fbe9c0fc6e354219786",
+    "corpus/input/hello.txt": "c0db5a81b64afad3eb4988596e7e9dcd3c2d5e8ee12ff2d7436376cdf4ff60a7",
+    "corpus/input/image.raw": "0cb91ad56c3968270986c9057f64573c5e011a5523ac18d1871aebff3931d5a3",
+    "corpus/input/image24.raw": "cd655449b73c7c060329d57e3073cfe72ab8e301c55cc421e464ff3cf8da1be4",
+    "corpus/input/mixed.bin": "beb2920ee28f81b77e0a3c5feca91437770c6ebb537c6d73b6b11c5aa4500905",
+    "corpus/input/pattern.bin": "c0494f56095032935d2181dbca9d9e8beaeac26a91a6fab87ef79088b79825d8",
+    "corpus/input/random.bin": "d70ac2f6d9c69d321d52b7693cab0d1f33a24eaf2b680f69c4e7e45aa73cf068",
+    "corpus/input/records.bin": "632c93fba25d5906d55b1dfb13195e45ecf8e4b5555a912600d65fdb81cb28b7",
+    "corpus/input/zeros.bin": "4cbbd9be0cba685835755f827758705db5a413c5494c34262cd25946a73e7582",
+    "build/parity/expanded-v1/inputs/one.bin": "f3df1f9c358ae8eceb8fce7c00614288d113ad55315f4ebb909774a7daadfc84",
+    "build/parity/expanded-v1/inputs/alphabet.bin": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+    "build/parity/expanded-v1/inputs/noise.bin": "f7c82e44d585126c4f1d573c3d47f3a90652d1a7a6ef42befe1b9a6cc9628721",
+    "build/parity/expanded-v1/inputs/mixed.bin": "a3743091de07a90a37436adec65ff451c15e7c25c8bfa59224e62d116af066c3",
+    "build/parity/expanded-v1/inputs/lz78-one-data.bin": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+    "build/parity/expanded-v1/inputs/lz78-equal_size-data.bin": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+    "build/parity/expanded-v1/inputs/lz78-kwkwk-data.bin": "fd54bf616f14f1fc138fb4b25b6fdd6ecf3dfd52a4647d95a23a9471de49fbba",
+    "build/parity/expanded-v1/inputs/lz78-alphabet-data.bin": "1333fecd12640fb14a1602358f3e1ac54f39104ceed8f73e44b2e51d36dd337b",
+    "build/parity/expanded-v1/inputs/lz78-random-data.bin": "b827727403827de2883ed940f756a097ccc5d02ee3bc94121f0b9b3d456b3013",
+    "build/parity/expanded-v1/inputs/lz78-long_phrase-data.bin": "0b63e56a6b36f189d0ddf4a3309a723ebab6e610cc6cf9e762134c40194b5931",
+    "build/parity/expanded-v1/inputs/lz78-mixed-data.bin": "beb2920ee28f81b77e0a3c5feca91437770c6ebb537c6d73b6b11c5aa4500905",
+    "build/parity/expanded-v1/inputs/lz78-solid-a.bin": "fff498bd3a50e1e72231d726797036a722913ab00e5825837cc26adb1e39511f",
+    "build/parity/expanded-v1/inputs/lz78-solid-b.bin": "d2a5d68ee43cd10d3ae5144eab5144a81a2e2d0503be77fdb524fc81611fe449",
+    "build/parity/expanded-v1/inputs/lz78-solid-empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/parity/expanded-v1/inputs/lz78-empty-empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/parity/expanded-v1/inputs/lz78-embedded_runs-data.bin": "d9826edf84595236769bce1c761d05071616f311144edb488a0a47a5ae46684e",
+    "build/parity/expanded-v1/inputs/lz78-run_255-data.bin": "90d7d525a462c285caf499f621daf6af5f76bec62be47a6ecce785661c444872",
+    "build/parity/expanded-v1/inputs/lz78-run_256-data.bin": "1d9916f5c839dcd37af837820c29319d21e612aada4d8ea10cdc452a3834a1b7",
+    "build/parity/expanded-v1/inputs/lz78-run_257-data.bin": "4b17e186af4b945541df424bc3dc83ae3c96f892f9113c9993a6390021980212",
+    "build/parity/expanded-v1/inputs/lz78-run_511-data.bin": "a100458c00b30925cd2e53cfa49c1eb29a01bb683c677122d36efe762bf05552",
+    "build/parity/expanded-v1/inputs/lz78-run_512-data.bin": "0786a1f2b6ec724f3de95d8991d7f63123ad91a7218ed19412c48ccfd78a23f2",
+    "build/parity/expanded-v1/inputs/lz78-run_4607-data.bin": "dcd8e45b6bcc7ba7b52d4e5ca6f6bc8525be30d6c1cede53f7937a647053fcc3",
+    "build/parity/expanded-v1/inputs/lz78-run_4608-data.bin": "6d85adc0864138d547b78f33ce716fdd59b1e3e4a8501a03afb5816d383de443",
+    "build/parity/expanded-v1/inputs/lz78-run_70143-data.bin": "11927f631e134b8efa2833eaf861c9224f9e5d07cf5691f6fbb9d79f6e6b34a1",
+    "build/parity/expanded-v1/inputs/lz78-run_70144-data.bin": "34b26cb5d920081173d8bbf00219d6b9fa5a34a01fe4024ce9b1e84b073ab526",
+    "build/parity/expanded-v1/inputs/lz78-run_70145-data.bin": "3bdfec45c1989f1da91b48032f713ce265b6f5a7cdb487cb09bd8026b8a2198b",
+    "build/parity/expanded-v1/inputs/lz78-prune_1-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/lz78-prune_2-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/lz78-prune_4-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/lz78-prune_8-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/lz78-prune_16-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/lz78-prune_32-data.bin": "915aeabcfde75e89400e4095bc3b798293704e09a85efbd8b893ca873c92e937",
+    "build/parity/expanded-v1/inputs/rle-65-1.bin": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+    "build/parity/expanded-v1/inputs/rle-237-1.bin": "f3df1f9c358ae8eceb8fce7c00614288d113ad55315f4ebb909774a7daadfc84",
+    "build/parity/expanded-v1/inputs/rle-238-1.bin": "94455e3ed9f716bea425ef99b51fae47128769a1a0cd04244221e4e14631ab83",
+    "build/parity/expanded-v1/inputs/rle-65-2.bin": "58bb119c35513a451d24dc20ef0e9031ec85b35bfc919d263e7e5d9868909cb5",
+    "build/parity/expanded-v1/inputs/rle-237-2.bin": "a0f4961ea32f9c08436513d8f0b9e2496e79c55f04541b04f22cffa7fc33e5e6",
+    "build/parity/expanded-v1/inputs/rle-238-2.bin": "85ad3ec7639dd80499f2a5ef88733b4169c1f929ef8c2eaa6562a0f540d6c1f2",
+    "build/parity/expanded-v1/inputs/rle-65-3.bin": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+    "build/parity/expanded-v1/inputs/rle-237-3.bin": "cdafc5a85e1f36c7c6ee4174a5c054cd36816cc22618da40c50a7c5f3480f4e5",
+    "build/parity/expanded-v1/inputs/rle-238-3.bin": "213e430624ef3d885c462c6734eaad1016abd366b2f2fe88babad3aa5ef5d431",
+    "build/parity/expanded-v1/inputs/rle-65-4.bin": "63c1dd951ffedf6f7fd968ad4efa39b8ed584f162f46e715114ee184f8de9201",
+    "build/parity/expanded-v1/inputs/rle-237-4.bin": "527e128dc8170737254987c34cfa33b7ce939ee04bbbad62579372f2bac7d397",
+    "build/parity/expanded-v1/inputs/rle-238-4.bin": "4eaa79a233e1a350bb8d1eba62966f0cf78fe5ae91744420f366d4f19ae268b7",
+    "build/parity/expanded-v1/inputs/rle-65-253.bin": "a30cab87c5e925710b9ecba28e957a9df53581092b626b5aab43ba8afe31c438",
+    "build/parity/expanded-v1/inputs/rle-237-253.bin": "7cb9f2c0d6c5655608071dabbf5f94729d31e70e8c079fd0a1e538bc957bec37",
+    "build/parity/expanded-v1/inputs/rle-238-253.bin": "99705cb39feb71dc89d099f54fe59e371595748165d07682f390e362f04b37b3",
+    "build/parity/expanded-v1/inputs/rle-65-254.bin": "9adfda9becb31c4fe960f340c20c2e4af6321f4029baefa8ee6d724eac240e65",
+    "build/parity/expanded-v1/inputs/rle-237-254.bin": "0cf30ffa7800297379cef18809f42d9c9471208fa3dfc1ffe00c3137aebc83cc",
+    "build/parity/expanded-v1/inputs/rle-238-254.bin": "2d2e30bc0a0b3232bb2445336a279e687e8febd7c170af2559d8fb9ffa2967d2",
+    "build/parity/expanded-v1/inputs/rle-65-255.bin": "ae53ef4fa49739df77cfc1f4074418f77bb99b00713f097514c8b404e458fedf",
+    "build/parity/expanded-v1/inputs/rle-237-255.bin": "02ac12d18f4a8c81ecd086cfdcb51a4a26c4c9ad6437da2e5ea38c1c3a94c226",
+    "build/parity/expanded-v1/inputs/rle-238-255.bin": "dc5ea3b9c8ce065c00183847034c91da0d0a3b668d9394c7703923d0039f8a20",
+    "build/parity/expanded-v1/inputs/rle-65-256.bin": "e075f2f51cad23d0537186cfcd50f911ea954f9c2e32a437f45327f1b7899bbb",
+    "build/parity/expanded-v1/inputs/rle-237-256.bin": "8caa010c9963213e4babe5c882b5820550a93979a80f88074125eb83f2f2109d",
+    "build/parity/expanded-v1/inputs/rle-238-256.bin": "2ea3be301e2b2cbc3a911984b5ec65bd381107a87b67dfb2095c26b45dae71ec",
+    "build/parity/expanded-v1/inputs/rle-65-65534.bin": "e20b91b9f04565ecc9175d3f03fdee8e5a6362c38efc30f68450d492f287afd3",
+    "build/parity/expanded-v1/inputs/rle-237-65534.bin": "ade207399446edbef4c8bf01c439631eb9923cbe2cae0f2d14da6d573a784482",
+    "build/parity/expanded-v1/inputs/rle-238-65534.bin": "974bdbcc635b93ec08bd332cfd3a77423b061d877ba9d03b41cd731c44fd85ef",
+    "build/parity/expanded-v1/inputs/rle-65-65535.bin": "51fecdc444f8748f49729feb8fb3c4fdcb84bd15b31e805c3f2280154a2489aa",
+    "build/parity/expanded-v1/inputs/rle-237-65535.bin": "728dd3044618f5e55741f538fead349a1eff2060e37c492117d93fd4795cb8cb",
+    "build/parity/expanded-v1/inputs/rle-238-65535.bin": "6e851b79242aeb57c37a6ee64afcf6594d0c76c0429e46d6e8f934e180be72a5",
+    "build/parity/expanded-v1/inputs/rle-65-65536.bin": "156c38442089c1323d3e3ba549a6ac24341c47e8b6367bec4740c9b8c865826e",
+    "build/parity/expanded-v1/inputs/rle-237-65536.bin": "9ab5475c4cd6bc0eda39b8438f2994e6d22a114db58ce3788973fe5c6b5cb4e8",
+    "build/parity/expanded-v1/inputs/rle-238-65536.bin": "7003a309e6fbfe9949bcc8922641f55f882c7be09ee951dd28421489700a44d6",
+    "build/parity/expanded-v1/inputs/rle-65-131071.bin": "66f59e6eb65382935caf68d0a3110f56fba3e187f7ebabc3cee883c652fd4cd2",
+    "build/parity/expanded-v1/inputs/rle-237-131071.bin": "7d623252496fbdce610e3f7aa60e9fa40c0279b6ba83a9c6ba1d2f132e66e93d",
+    "build/parity/expanded-v1/inputs/rle-238-131071.bin": "e7091c59a517f4a18f04a63894bef56419523404ba5ceac5fb17618dcc7c1f64",
+    "build/parity/expanded-v1/inputs/dictionary-1.bin": "cdd6cf3a4211200c1af7a21d035ef96ad78a536a71eda7d4b5ccccf641eba1d0",
+    "build/parity/expanded-v1/inputs/dictionary-2.bin": "8e98983c1a53c970d8fa15075f9aac0dba49b3d1d818ea276e2577ee6cf0cf69",
+    "build/parity/expanded-v1/inputs/dictionary-4.bin": "410e8bf7dc2fc7cbda82622575c70f46786f31ffaf3147290091197150de0184",
+    "build/parity/expanded-v1/inputs/dictionary-8.bin": "5dd6d2f071eee7b1bd96d6dbd5768dced3c8a2d73886dbc04929bfea0a877a24",
+    "build/parity/expanded-v1/inputs/dictionary-16.bin": "e06a21aae74991192141e20adbaf27597b083249d8c1142e2f0278d016c32e1a",
+    "build/parity/expanded-v1/inputs/dictionary-32.bin": "7f15efd9e52541bea75642e81b1ec1c408c07f1054f0cb675a2a9b16528e4bdb",
+    "build/parity/expanded-v1/inputs/dictionary-64.bin": "3c0de2bcdfd6faf929f75d1b98a1251585730323ebd50cf913fc1e197c6a1e00",
+    "build/parity/expanded-v1/inputs/dictionary-128.bin": "579b071bd55a947bb803cdd44364450383f987a1dd9d7832b0d4bf9a05f79362",
+    "build/parity/expanded-v1/inputs/dictionary-256.bin": "2a372e8ecc4cd0040b411bb1fa7ab6fdd8dcd3b993eb06f2bf1420994973eb63",
+    "build/parity/expanded-v1/inputs/dictionary-512.bin": "87d2a8a3916f3198e16740d48c811c92975b820468621a7b41e8a0dfbd364597",
+    "build/parity/expanded-v1/inputs/dictionary-1024.bin": "569ac897e40e94f16d20a222aad8f8a8607e523de9239facaf6e1b276ef92a00",
+    "build/parity/expanded-v1/inputs/dictionary-2048.bin": "ee28416a4e46ed6d61ab8493cb61804a944911ca7ecf5b5b8daf15a592e5d98a",
+    "build/parity/expanded-v1/inputs/dictionary-4096.bin": "0898f1b9740fa6afccf922a3b9377dca152e11a27e6cb2f119104e3ca8536f72",
+    "build/parity/expanded-v1/inputs/dictionary-8192.bin": "dec1441f21e35a2da93322832111adc25441b8fc66c37ddfd431153bba831491",
+    "build/parity/expanded-v1/inputs/dictionary-16384.bin": "8a6a07d92f41edae191d8d9a1676c73b1ad819a759cc416fc742a2f036cc6058",
+    "build/parity/expanded-v1/inputs/dictionary-32768.bin": "8ffa7f4009f10b3265b4286962cedd31ec5ab0d1018d5b6e12287823a20c8061",
+    "build/parity/expanded-v1/inputs/boundary-1023.bin": "a1bc5af3fd7bf1b613588531a0f354efa1ab6c841e191a119a3700da0b5c2818",
+    "build/parity/expanded-v1/inputs/boundary-1024.bin": "f442980102e0f625bff9f43bf10ccf099fd2d9e2e9b6c22d05082b2f9fbbc019",
+    "build/parity/expanded-v1/inputs/boundary-1025.bin": "041046d505524b4440bc96f113fcb64473132a100cb71bfeec329f927617bbec",
+    "build/parity/expanded-v1/inputs/boundary-65535.bin": "ccc435fff60edc7a5780ffe7a1671710aebc8295f430aabb3843d47370139e84",
+    "build/parity/expanded-v1/inputs/boundary-65536.bin": "97c15c65d61809c3e5ed37cce839014802420db2842f2fe8ffa106aeb8ae0e74",
+    "build/parity/expanded-v1/inputs/boundary-65537.bin": "884c757e06603ad34b6be7f03a930705389cfd766b4659fb6c77e11727625335",
+    "build/parity/expanded-v1/inputs/boundary-262143.bin": "95f6c66303f8922e88396b136ae6f1d20ad23f315dbbb9ccf5d9a007c55083ac",
+    "build/parity/expanded-v1/inputs/boundary-262144.bin": "3334ecaca36fe5e3bbafb16d334dcb9453e2339bb6ca443dad846a999d1c7822",
+    "build/parity/expanded-v1/inputs/boundary-262145.bin": "a6a1baf0b00fc47d42f4c2fdfa96a4fd9f280c23b2c254013eeebc2c37f267de",
+    "build/parity/expanded-v1/inputs/wav8.bin": "376ddb55791f6ebea788518394bfc7dc363f5aed73be4967c0c68873577a3c51",
+    "build/parity/expanded-v1/inputs/wav16.bin": "3a49a62a9d3bcd41c6076a47981e0f23e7f3d560f5860b3eea4cd671276b1197",
+    "build/parity/expanded-v1/inputs/bmp24.bin": "9801091aa0cb1d935533711cb6749193363f5b82aee0d027b536f87de36eb6ee",
+    "build/parity/expanded-v1/inputs/x86.bin": "952695a75cd3b836ab38d8fdb92860fc7cdd1d250255441131fe11b936170f5f",
+    "build/parity/expanded-v1/inputs/wav-near.bin": "6b046f2b69dc81178eb7fdd6bd526a79bb3bdc68b48e705b2387cc7ff14ea3c3",
+    "build/parity/expanded-v1/inputs/bmp-near.bin": "a1393bba66e1e932c34a261124588b4c80964cf15461da592c2a95f96d16fd80",
+    "build/parity/expanded-v1/inputs/solid-tie.bin": "884c757e06603ad34b6be7f03a930705389cfd766b4659fb6c77e11727625335",
+    "build/parity/expanded-v1/inputs/solid-tie-distinct.bin": "d66fed6aa79586b1709a9ccec6bd2de0ac91ae4570458997ffe0c331ca214867",
+    "corpus/archives/random.bin__m3.uha": "e9a4390409c917c506948c244da25bf34fc55a02fc7c1ca9b7747c658f2000e6",
+    "research/ghidra/exports/uharc-unpacked-decomp.c": "43adef58f1abdf0b5b0939ac559cd8e9083423400b85137e02b38971d18497c8"
+  },
+  "generator_version": 1,
+  "generated_inputs": {
+    "build/parity/expanded-v1/inputs/one.bin": {
+      "bytes": 1,
+      "recipe": {
+        "kind": "repeat",
+        "size": 1,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/alphabet.bin": {
+      "bytes": 4096,
+      "recipe": {
+        "kind": "cycle",
+        "size": 4096
+      }
+    },
+    "build/parity/expanded-v1/inputs/noise.bin": {
+      "bytes": 32769,
+      "recipe": {
+        "kind": "noise",
+        "size": 32769,
+        "seed": 20261119
+      }
+    },
+    "build/parity/expanded-v1/inputs/mixed.bin": {
+      "bytes": 131073,
+      "recipe": {
+        "kind": "mixed",
+        "size": 131073
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-one-data.bin": {
+      "bytes": 1,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "one",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-equal_size-data.bin": {
+      "bytes": 3,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "equal_size",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-kwkwk-data.bin": {
+      "bytes": 700,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "kwkwk",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-alphabet-data.bin": {
+      "bytes": 7680,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "alphabet",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-random-data.bin": {
+      "bytes": 65536,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "random",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-long_phrase-data.bin": {
+      "bytes": 450000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "long_phrase",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-mixed-data.bin": {
+      "bytes": 35003,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "mixed",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-solid-a.bin": {
+      "bytes": 10000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "solid",
+        "member": "a.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-solid-b.bin": {
+      "bytes": 27000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "solid",
+        "member": "b.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-solid-empty": {
+      "bytes": 0,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "solid",
+        "member": "empty"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-empty-empty": {
+      "bytes": 0,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "empty",
+        "member": "empty"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-embedded_runs-data.bin": {
+      "bytes": 100637,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "embedded_runs",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_255-data.bin": {
+      "bytes": 255,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_255",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_256-data.bin": {
+      "bytes": 256,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_256",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_257-data.bin": {
+      "bytes": 257,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_257",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_511-data.bin": {
+      "bytes": 511,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_511",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_512-data.bin": {
+      "bytes": 512,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_512",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_4607-data.bin": {
+      "bytes": 4607,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_4607",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_4608-data.bin": {
+      "bytes": 4608,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_4608",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_70143-data.bin": {
+      "bytes": 70143,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_70143",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_70144-data.bin": {
+      "bytes": 70144,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_70144",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-run_70145-data.bin": {
+      "bytes": 70145,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "run_70145",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_1-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_1",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_2-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_2",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_4-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_4",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_8-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_8",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_16-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_16",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/lz78-prune_32-data.bin": {
+      "bytes": 400000,
+      "recipe": {
+        "kind": "lz78-fixture",
+        "case": "prune_32",
+        "member": "data.bin"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-1.bin": {
+      "bytes": 1,
+      "recipe": {
+        "kind": "repeat",
+        "size": 1,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-1.bin": {
+      "bytes": 1,
+      "recipe": {
+        "kind": "repeat",
+        "size": 1,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-1.bin": {
+      "bytes": 1,
+      "recipe": {
+        "kind": "repeat",
+        "size": 1,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-2.bin": {
+      "bytes": 2,
+      "recipe": {
+        "kind": "repeat",
+        "size": 2,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-2.bin": {
+      "bytes": 2,
+      "recipe": {
+        "kind": "repeat",
+        "size": 2,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-2.bin": {
+      "bytes": 2,
+      "recipe": {
+        "kind": "repeat",
+        "size": 2,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-3.bin": {
+      "bytes": 3,
+      "recipe": {
+        "kind": "repeat",
+        "size": 3,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-3.bin": {
+      "bytes": 3,
+      "recipe": {
+        "kind": "repeat",
+        "size": 3,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-3.bin": {
+      "bytes": 3,
+      "recipe": {
+        "kind": "repeat",
+        "size": 3,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-4.bin": {
+      "bytes": 4,
+      "recipe": {
+        "kind": "repeat",
+        "size": 4,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-4.bin": {
+      "bytes": 4,
+      "recipe": {
+        "kind": "repeat",
+        "size": 4,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-4.bin": {
+      "bytes": 4,
+      "recipe": {
+        "kind": "repeat",
+        "size": 4,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-253.bin": {
+      "bytes": 253,
+      "recipe": {
+        "kind": "repeat",
+        "size": 253,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-253.bin": {
+      "bytes": 253,
+      "recipe": {
+        "kind": "repeat",
+        "size": 253,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-253.bin": {
+      "bytes": 253,
+      "recipe": {
+        "kind": "repeat",
+        "size": 253,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-254.bin": {
+      "bytes": 254,
+      "recipe": {
+        "kind": "repeat",
+        "size": 254,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-254.bin": {
+      "bytes": 254,
+      "recipe": {
+        "kind": "repeat",
+        "size": 254,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-254.bin": {
+      "bytes": 254,
+      "recipe": {
+        "kind": "repeat",
+        "size": 254,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-255.bin": {
+      "bytes": 255,
+      "recipe": {
+        "kind": "repeat",
+        "size": 255,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-255.bin": {
+      "bytes": 255,
+      "recipe": {
+        "kind": "repeat",
+        "size": 255,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-255.bin": {
+      "bytes": 255,
+      "recipe": {
+        "kind": "repeat",
+        "size": 255,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-256.bin": {
+      "bytes": 256,
+      "recipe": {
+        "kind": "repeat",
+        "size": 256,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-256.bin": {
+      "bytes": 256,
+      "recipe": {
+        "kind": "repeat",
+        "size": 256,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-256.bin": {
+      "bytes": 256,
+      "recipe": {
+        "kind": "repeat",
+        "size": 256,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-65534.bin": {
+      "bytes": 65534,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65534,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-65534.bin": {
+      "bytes": 65534,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65534,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-65534.bin": {
+      "bytes": 65534,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65534,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-65535.bin": {
+      "bytes": 65535,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65535,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-65535.bin": {
+      "bytes": 65535,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65535,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-65535.bin": {
+      "bytes": 65535,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65535,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-65536.bin": {
+      "bytes": 65536,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65536,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-65536.bin": {
+      "bytes": 65536,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65536,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-65536.bin": {
+      "bytes": 65536,
+      "recipe": {
+        "kind": "repeat",
+        "size": 65536,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-65-131071.bin": {
+      "bytes": 131071,
+      "recipe": {
+        "kind": "repeat",
+        "size": 131071,
+        "hex": "41"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-237-131071.bin": {
+      "bytes": 131071,
+      "recipe": {
+        "kind": "repeat",
+        "size": 131071,
+        "hex": "ed"
+      }
+    },
+    "build/parity/expanded-v1/inputs/rle-238-131071.bin": {
+      "bytes": 131071,
+      "recipe": {
+        "kind": "repeat",
+        "size": 131071,
+        "hex": "ee"
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-1.bin": {
+      "bytes": 1281,
+      "recipe": {
+        "kind": "mixed",
+        "size": 1281
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-2.bin": {
+      "bytes": 2305,
+      "recipe": {
+        "kind": "mixed",
+        "size": 2305
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-4.bin": {
+      "bytes": 4353,
+      "recipe": {
+        "kind": "mixed",
+        "size": 4353
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-8.bin": {
+      "bytes": 8449,
+      "recipe": {
+        "kind": "mixed",
+        "size": 8449
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-16.bin": {
+      "bytes": 16641,
+      "recipe": {
+        "kind": "mixed",
+        "size": 16641
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-32.bin": {
+      "bytes": 33025,
+      "recipe": {
+        "kind": "mixed",
+        "size": 33025
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-64.bin": {
+      "bytes": 65793,
+      "recipe": {
+        "kind": "mixed",
+        "size": 65793
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-128.bin": {
+      "bytes": 131329,
+      "recipe": {
+        "kind": "mixed",
+        "size": 131329
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-256.bin": {
+      "bytes": 262401,
+      "recipe": {
+        "kind": "mixed",
+        "size": 262401
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-512.bin": {
+      "bytes": 524545,
+      "recipe": {
+        "kind": "mixed",
+        "size": 524545
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-1024.bin": {
+      "bytes": 1048833,
+      "recipe": {
+        "kind": "mixed",
+        "size": 1048833
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-2048.bin": {
+      "bytes": 2097409,
+      "recipe": {
+        "kind": "mixed",
+        "size": 2097409
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-4096.bin": {
+      "bytes": 4194561,
+      "recipe": {
+        "kind": "mixed",
+        "size": 4194561
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-8192.bin": {
+      "bytes": 8388865,
+      "recipe": {
+        "kind": "mixed",
+        "size": 8388865
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-16384.bin": {
+      "bytes": 16777473,
+      "recipe": {
+        "kind": "mixed",
+        "size": 16777473
+      }
+    },
+    "build/parity/expanded-v1/inputs/dictionary-32768.bin": {
+      "bytes": 33554689,
+      "recipe": {
+        "kind": "mixed",
+        "size": 33554689
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-1023.bin": {
+      "bytes": 1023,
+      "recipe": {
+        "kind": "mixed",
+        "size": 1023
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-1024.bin": {
+      "bytes": 1024,
+      "recipe": {
+        "kind": "mixed",
+        "size": 1024
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-1025.bin": {
+      "bytes": 1025,
+      "recipe": {
+        "kind": "mixed",
+        "size": 1025
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-65535.bin": {
+      "bytes": 65535,
+      "recipe": {
+        "kind": "mixed",
+        "size": 65535
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-65536.bin": {
+      "bytes": 65536,
+      "recipe": {
+        "kind": "mixed",
+        "size": 65536
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-65537.bin": {
+      "bytes": 65537,
+      "recipe": {
+        "kind": "mixed",
+        "size": 65537
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-262143.bin": {
+      "bytes": 262143,
+      "recipe": {
+        "kind": "mixed",
+        "size": 262143
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-262144.bin": {
+      "bytes": 262144,
+      "recipe": {
+        "kind": "mixed",
+        "size": 262144
+      }
+    },
+    "build/parity/expanded-v1/inputs/boundary-262145.bin": {
+      "bytes": 262145,
+      "recipe": {
+        "kind": "mixed",
+        "size": 262145
+      }
+    },
+    "build/parity/expanded-v1/inputs/wav8.bin": {
+      "bytes": 8236,
+      "recipe": {
+        "kind": "wave",
+        "frames": 8192,
+        "channels": 1,
+        "bits": 8
+      }
+    },
+    "build/parity/expanded-v1/inputs/wav16.bin": {
+      "bytes": 32812,
+      "recipe": {
+        "kind": "wave",
+        "frames": 8192,
+        "channels": 2,
+        "bits": 16
+      }
+    },
+    "build/parity/expanded-v1/inputs/bmp24.bin": {
+      "bytes": 12794,
+      "recipe": {
+        "kind": "bmp",
+        "width": 65,
+        "height": 65
+      }
+    },
+    "build/parity/expanded-v1/inputs/x86.bin": {
+      "bytes": 16384,
+      "recipe": {
+        "kind": "x86",
+        "size": 16384
+      }
+    },
+    "build/parity/expanded-v1/inputs/wav-near.bin": {
+      "bytes": 32812,
+      "recipe": {
+        "kind": "wave",
+        "frames": 8192,
+        "channels": 2,
+        "bits": 16,
+        "near_miss": true
+      }
+    },
+    "build/parity/expanded-v1/inputs/bmp-near.bin": {
+      "bytes": 12794,
+      "recipe": {
+        "kind": "bmp",
+        "width": 65,
+        "height": 65,
+        "near_miss": true
+      }
+    },
+    "build/parity/expanded-v1/inputs/solid-tie.bin": {
+      "bytes": 65537,
+      "recipe": {
+        "kind": "mixed",
+        "size": 65537
+      }
+    },
+    "build/parity/expanded-v1/inputs/solid-tie-distinct.bin": {
+      "bytes": 65537,
+      "recipe": {
+        "kind": "tail-variant",
+        "base": {
+          "kind": "mixed",
+          "size": 65537
+        },
+        "last_byte_xor": 1
+      }
+    }
+  }
+}

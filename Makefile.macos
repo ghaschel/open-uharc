@@ -1,0 +1,98 @@
+# Native Apple Silicon build. Keep the upstream Linux/Windows build independent.
+# Usage: make -f Makefile.macos [all|test|sanitize|clean]
+.DEFAULT_GOAL := all
+
+CC = xcrun clang
+PYTHON ?= python3
+BUILD_DIR ?= build/macos-arm64
+TARGET = $(BUILD_DIR)/uharc
+LZ78_TEST = $(BUILD_DIR)/test_lz78_api
+PROGRESS_TEST = $(BUILD_DIR)/test_progress_api
+METADATA_TEST = $(BUILD_DIR)/test_metadata_format
+POSIX_METADATA_TEST = $(BUILD_DIR)/test_metadata_posix
+PPM_STATE_TEST = $(BUILD_DIR)/test_ppm_state
+ALZ_STATE_TEST = $(BUILD_DIR)/test_alz_state
+DEPLOYMENT_TARGET ?= 11.0
+OPT ?= -O3
+SANITIZERS ?=
+
+CPPFLAGS += -Isrc -Isrc/uha04
+CFLAGS += -std=c99 -Wall -Wextra $(OPT) -fno-strict-aliasing \
+          -arch arm64 -mmacosx-version-min=$(DEPLOYMENT_TARGET) $(SANITIZERS)
+LDFLAGS += -arch arm64 -mmacosx-version-min=$(DEPLOYMENT_TARGET) \
+           -Wl,-dead_strip $(SANITIZERS)
+LDLIBS += -lm
+
+SOURCES := $(sort $(wildcard src/*.c src/uha04/*.c))
+OBJECTS := $(patsubst %.c,$(BUILD_DIR)/obj/%.o,$(SOURCES))
+DEPS := $(OBJECTS:.o=.d)
+LIB_OBJECTS := $(filter-out $(BUILD_DIR)/obj/src/uharc.o $(patsubst %.c,$(BUILD_DIR)/obj/%.o,$(wildcard src/cli_*.c)),$(OBJECTS))
+
+.PHONY: all test sanitize clean
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(LDFLAGS) $(OBJECTS) $(LDLIBS) -o $@
+
+$(BUILD_DIR)/obj/%.o: %.c Makefile.macos
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(LZ78_TEST): tests/test_lz78_api.c src/lz78.c src/lz78.h src/uha.h src/progress.c src/progress.h Makefile.macos
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) tests/test_lz78_api.c src/lz78.c src/progress.c $(LDFLAGS) -o $@
+
+$(PROGRESS_TEST): tests/test_progress_api.c $(LIB_OBJECTS) Makefile.macos
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) tests/test_progress_api.c $(LIB_OBJECTS) $(LDFLAGS) $(LDLIBS) -o $@
+
+$(METADATA_TEST): tests/test_metadata_format.c $(LIB_OBJECTS) Makefile.macos
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB_OBJECTS) $(LDFLAGS) $(LDLIBS) -o $@
+
+$(POSIX_METADATA_TEST): tests/test_metadata_posix.c $(LIB_OBJECTS) Makefile.macos
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB_OBJECTS) $(LDFLAGS) $(LDLIBS) -o $@
+
+$(PPM_STATE_TEST): tests/test_ppm_state.c $(LIB_OBJECTS) Makefile.macos
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(filter-out $(BUILD_DIR)/obj/src/ppm_legacy_cost.o,$(LIB_OBJECTS)) $(LDFLAGS) $(LDLIBS) -o $@
+
+$(ALZ_STATE_TEST): tests/test_alz_state.c $(LIB_OBJECTS) Makefile.macos
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(filter-out $(BUILD_DIR)/obj/src/alz_live.o,$(LIB_OBJECTS)) $(LDFLAGS) $(LDLIBS) -o $@
+
+test: $(TARGET) $(LZ78_TEST) $(PROGRESS_TEST) $(METADATA_TEST) $(POSIX_METADATA_TEST) $(PPM_STATE_TEST) $(ALZ_STATE_TEST)
+	$(PYTHON) -m unittest discover -s tests -p test_ghidra_exports.py
+	$(PYTHON) -m unittest discover -s tests -p test_parity_harness.py
+	$(PYTHON) -m unittest discover -s tests -p test_parity_inputs.py
+	$(PYTHON) -m unittest discover -s tests -p test_filter_inputs.py
+	$(PYTHON) -m unittest discover -s tests -p test_corpus_fetch.py
+	$(PYTHON) -m unittest discover -s tests -p test_reference_freeze.py
+	$(TARGET) --selftest
+	$(PYTHON) tests/test_all.py $(TARGET)
+	$(PYTHON) tests/test_roundtrip.py $(TARGET)
+	$(PYTHON) tests/test_parity.py $(TARGET)
+	$(PYTHON) tests/test_legacy_timestamps.py $(TARGET)
+	$(PYTHON) tests/test_legacy_container.py $(TARGET)
+	$(PYTHON) tests/test_encoder_options.py $(TARGET)
+	$(PYTHON) tests/test_cli_selection.py $(TARGET)
+	$(PYTHON) tests/test_corrupt_archives.py $(TARGET)
+	$(PYTHON) tests/test_lz78.py $(TARGET)
+	$(LZ78_TEST)
+	$(PROGRESS_TEST)
+	$(PPM_STATE_TEST)
+	$(ALZ_STATE_TEST)
+	$(PYTHON) tests/test_cli_progress.py $(TARGET)
+	$(PYTHON) tests/test_directory_metadata.py $(TARGET)
+	$(PYTHON) tests/test_extraction_paths.py $(TARGET)
+	$(PYTHON) tests/test_wildcard_cli.py $(TARGET)
+	$(METADATA_TEST)
+	$(POSIX_METADATA_TEST)
+	$(PYTHON) tests/test_metadata_cli.py $(TARGET)
+
+sanitize:
+	$(MAKE) -f Makefile.macos BUILD_DIR=build/macos-arm64-sanitize \
+	    OPT='-O1 -g' \
+	    SANITIZERS='-fsanitize=address,undefined -fno-omit-frame-pointer' test
+
+clean:
+	$(RM) $(TARGET) $(LZ78_TEST) $(PROGRESS_TEST) $(METADATA_TEST) $(POSIX_METADATA_TEST) $(PPM_STATE_TEST) $(ALZ_STATE_TEST) $(OBJECTS) $(DEPS)
+
+-include $(DEPS)

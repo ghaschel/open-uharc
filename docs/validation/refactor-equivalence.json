@@ -1,0 +1,1279 @@
+{
+  "before": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/native/build/refactor-baseline/uharc",
+  "after": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/native/build/macos-arm64/uharc",
+  "before_sha256": "afa94f58b5c7a1714dd6cad77ebe6dc852c79f28a489284d3bff25ac1760e28a",
+  "after_sha256": "69d93a90fa3ac10295d291b9f93f204256ac0fed3173bc7c00845f20bdfec117",
+  "normalization": "v0.6 header creation timestamp and dependent checksum only",
+  "passed": 179,
+  "failed": 0,
+  "groups": {
+    "corpus-single": 96,
+    "corpus-solid": 8,
+    "shared-solid": 8,
+    "filter-single": 24,
+    "password-solid": 16,
+    "defaults": 3,
+    "pathnames": 4,
+    "multimedia-options": 8,
+    "lz78-dictionaries": 6,
+    "alz-dictionaries": 5,
+    "self-extractor": 1
+  },
+  "payload_bytes_compared": 9534829,
+  "cases": [
+    {
+      "case": "m0/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120074,
+      "payload_bytes": 120000,
+      "normalized_sha256": "711af046670cd805c09953b3e0448eb4a4ae70846940158a45295dd10e3c8c84"
+    },
+    {
+      "case": "m0/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 45340,
+      "payload_bytes": 45270,
+      "normalized_sha256": "b08ceb6c6cd523090c2f054688dffe5be16c24663afbbaf91a039b1db7eaa5fc"
+    },
+    {
+      "case": "m0/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "3ac60f914cb64bbaafb8371d80fa339190390a7421f0ab307cb25840b98188ef"
+    },
+    {
+      "case": "m0/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 20430,
+      "payload_bytes": 20359,
+      "normalized_sha256": "d003d2431dd3a5bfec4a669558fdedcc2ca521ccaafb9fa4ab60b64b4eba8ecb"
+    },
+    {
+      "case": "m0/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 140,
+      "payload_bytes": 67,
+      "normalized_sha256": "dc9d6b004a40eaff77c4e82e92c47e2722b14b684acd002c1ea04253d6bdb8c0"
+    },
+    {
+      "case": "m0/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 65608,
+      "payload_bytes": 65536,
+      "normalized_sha256": "cb5be468b35491374ef5f58f0a74b51da32822c03b3d4c102de76ffabbe76276"
+    },
+    {
+      "case": "m0/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 98380,
+      "payload_bytes": 98304,
+      "normalized_sha256": "9adcbaa5ff487c62c5f433c646791f1473056ab34adc4c32d490dd99526d7216"
+    },
+    {
+      "case": "m0/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35076,
+      "payload_bytes": 35003,
+      "normalized_sha256": "fdb3c8a1853e31ad1991546e4a3275ed8fce1c6bf53d3bc119dc2f3829d3ebc4"
+    },
+    {
+      "case": "m0/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 192075,
+      "payload_bytes": 192000,
+      "normalized_sha256": "a578e4ccdf8a5b0d02e7332d4b475af4fe32f859cab4e28b9b027a3d064f0fcd"
+    },
+    {
+      "case": "m0/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120074,
+      "payload_bytes": 120000,
+      "normalized_sha256": "7def31b7a5cddb99db409025f47bcdd61ab5dc1b68927d413fdd622d89a2d171"
+    },
+    {
+      "case": "m0/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 240075,
+      "payload_bytes": 240000,
+      "normalized_sha256": "25b72d19310e6f395efe7dd23902a0e248805d0f33d89618e8231185c1b0b1cc"
+    },
+    {
+      "case": "m0/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 200074,
+      "payload_bytes": 200000,
+      "normalized_sha256": "44d791f42bfd1dcc6555dfefb82343dd2b68a82330d80d9c99a79cd5239ef8f2"
+    },
+    {
+      "case": "m0/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 1136791,
+      "payload_bytes": 1136539,
+      "normalized_sha256": "e917f4aab7614ba1a462840d8b654ebfa9a1e1d1765e536bec91bee3fe07e348"
+    },
+    {
+      "case": "m0/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 24702,
+      "payload_bytes": 24576,
+      "normalized_sha256": "6e53c74b97b062ea9fdba44fb32eedbe3748f8c598148e6888f31ca913cfdae5"
+    },
+    {
+      "case": "m0/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 4171,
+      "payload_bytes": 4096,
+      "normalized_sha256": "af6c10a924924aa7c6c0b0e496606d06360a376bc3df7658cb02e79f295e10e3"
+    },
+    {
+      "case": "m0/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 4169,
+      "payload_bytes": 4096,
+      "normalized_sha256": "33b8a64674bccc41ffb388c1115c916e57dde5c64c43e97f18752a4ac6eb07ea"
+    },
+    {
+      "case": "m0/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 4169,
+      "payload_bytes": 4096,
+      "normalized_sha256": "23f6631ceb928e20c3d15543371fc52e50250f70b875694b2581d3a2ffa492f8"
+    },
+    {
+      "case": "m0/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 24702,
+      "payload_bytes": 24576,
+      "normalized_sha256": "4725fbabf07db790f7a912c7c006a08f7ffde0e3a823b3e7e160a8810df4e714"
+    },
+    {
+      "case": "m0/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 24702,
+      "payload_bytes": 24576,
+      "normalized_sha256": "f575ca78fc89253f692a43f7137b32745acb1e40d64917e7d68956012f8139f6"
+    },
+    {
+      "case": "mr/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 116025,
+      "payload_bytes": 115951,
+      "normalized_sha256": "461b76b2090e728bb1ef561654c1fddcb23c303c3125cc5ea586226251c515b5"
+    },
+    {
+      "case": "mr/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 45325,
+      "payload_bytes": 45255,
+      "normalized_sha256": "fc26689b8737568393ec5fd8a48406686524771d6720f839d32c20ed7e49edfc"
+    },
+    {
+      "case": "mr/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "fd9aed6ce2dc81bab989d8128393b7fb49b39aaeb023634692bc91f451ee3525"
+    },
+    {
+      "case": "mr/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 20430,
+      "payload_bytes": 20359,
+      "normalized_sha256": "857fa332c9d7e1629da9eb189d98868cd86aad3d973dd85f3a5f3babe6d757c3"
+    },
+    {
+      "case": "mr/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 140,
+      "payload_bytes": 67,
+      "normalized_sha256": "7267f89fbe83447cddb42421412c465bd592d21f305f055cb7b996782f407bce"
+    },
+    {
+      "case": "mr/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 59843,
+      "payload_bytes": 59771,
+      "normalized_sha256": "f595dda0c8cb3381a4bef9ec8d76d89e84487347871a6ac5dc02053bb9aad12f"
+    },
+    {
+      "case": "mr/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 99053,
+      "payload_bytes": 98977,
+      "normalized_sha256": "9799c9f4b64e5ad26ca1cd151ef5b370cc29133e5299f816d4db2295a59e46c6"
+    },
+    {
+      "case": "mr/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35112,
+      "payload_bytes": 35039,
+      "normalized_sha256": "16896469065b0c03325b1842895dc67b2d04d14dbc3adb9c4f8e5b70e426f498"
+    },
+    {
+      "case": "mr/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 192075,
+      "payload_bytes": 192000,
+      "normalized_sha256": "b7238afbb5da8b46023a1a262f7b45324aabfcb83e0ff1d0b94354aec648db17"
+    },
+    {
+      "case": "mr/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 121076,
+      "payload_bytes": 121002,
+      "normalized_sha256": "c780e62699e05c6ac26fc52390412ded891efe3fb50f62ff12b5eb003869c2b2"
+    },
+    {
+      "case": "mr/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 240493,
+      "payload_bytes": 240418,
+      "normalized_sha256": "f473d4b2f4b15fd3130c8e669ed7dd96f025204c772712c06dc3a600e460c3e8"
+    },
+    {
+      "case": "mr/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 94,
+      "payload_bytes": 20,
+      "normalized_sha256": "9dc81f383df679c65cdb834643deb31140fa1c810255bd101e1dbe92d596b528"
+    },
+    {
+      "case": "mr/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 929111,
+      "payload_bytes": 928859,
+      "normalized_sha256": "d523e2088dddcf2270243099a349d5335c88df7fe0730917516a1c0ba69665f7"
+    },
+    {
+      "case": "mr/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 16648,
+      "payload_bytes": 16522,
+      "normalized_sha256": "0504f6293b1e05dfc489bfd9d620906e77ade82b01ca0c4c3a12deb5434543f8"
+    },
+    {
+      "case": "mr/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 4232,
+      "payload_bytes": 4157,
+      "normalized_sha256": "ec7915cb449547c9fda1db1efd890d57e876034b0ff40a389680644ee153d073"
+    },
+    {
+      "case": "mr/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 4144,
+      "payload_bytes": 4071,
+      "normalized_sha256": "f105892c3adef4070aef8365000e328f781c6680e7ff3426f5b527ba628ed5e4"
+    },
+    {
+      "case": "mr/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 4221,
+      "payload_bytes": 4148,
+      "normalized_sha256": "8fd9a4d07e2bcfbcd41490d02b5ab195a22a00be354a2bbe1e2438e4acbfd317"
+    },
+    {
+      "case": "mr/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 16648,
+      "payload_bytes": 16522,
+      "normalized_sha256": "0b8126c1c16386eba93d796220d0674f3cee19278c7d6890ca0b665e2f14dfeb"
+    },
+    {
+      "case": "mr/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 16648,
+      "payload_bytes": 16522,
+      "normalized_sha256": "4c800e6674051723b890f5dd4228e916b4e3c1e8590b8da8af2fa410d6ac3a7c"
+    },
+    {
+      "case": "mw/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 38195,
+      "payload_bytes": 38121,
+      "normalized_sha256": "b3dcf5e847a24fde5c8459379f754fdc7f413cae574ab4f1cba261da90fa8e62"
+    },
+    {
+      "case": "mw/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 6153,
+      "payload_bytes": 6083,
+      "normalized_sha256": "9913c70b667c70bfb46ed6ac2999e8ab3dd6e92e3844fa94bf79613641c6fd1d"
+    },
+    {
+      "case": "mw/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "8b27ebd29cf4364bd5d6a44aca953504071bcdc72c0ac855babbc1e4b4aa3f10"
+    },
+    {
+      "case": "mw/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 5186,
+      "payload_bytes": 5115,
+      "normalized_sha256": "5b9f31aaeca1a9d2e14ec3acdecac267af9e46db9542e2d14be475d4ac648e5b"
+    },
+    {
+      "case": "mw/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 134,
+      "payload_bytes": 61,
+      "normalized_sha256": "1ece4446aeb458e6b5c781d5ba30afd80bb9ca28e45f64efe75675e09df758e8"
+    },
+    {
+      "case": "mw/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 25639,
+      "payload_bytes": 25567,
+      "normalized_sha256": "2666f8feec67a525ba8a18103a9635ec36eee851cdabd1f674e6ffb3e5db6adb"
+    },
+    {
+      "case": "mw/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 104874,
+      "payload_bytes": 104798,
+      "normalized_sha256": "dbfdd5eef46cde41ec820a312e99a6ff61071b7ccc08ed716aa056ecd8620f45"
+    },
+    {
+      "case": "mw/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 6600,
+      "payload_bytes": 6527,
+      "normalized_sha256": "bd4bee818cfb57e5386b61980545a4da84310fa46b28b135002db172fe22de3e"
+    },
+    {
+      "case": "mw/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 3425,
+      "payload_bytes": 3350,
+      "normalized_sha256": "881d94377f7ddd28f89e515f23322940f4d2e49f83ec6cd15378e85ada7d1942"
+    },
+    {
+      "case": "mw/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 127955,
+      "payload_bytes": 127881,
+      "normalized_sha256": "9913d64f0a601e0fb51fdb8b464f110459fb29a7bee654a915a77184a7e4efa0"
+    },
+    {
+      "case": "mw/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 180628,
+      "payload_bytes": 180553,
+      "normalized_sha256": "b644b7c2e9c75eeb0380c025509ea704a1109d021f502143f6bdace4b19c6cb7"
+    },
+    {
+      "case": "mw/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 82,
+      "payload_bytes": 8,
+      "normalized_sha256": "ef868181b96acf19283de041942ad81a03b000e3e48d2750ac6f4a8fcd3fc622"
+    },
+    {
+      "case": "mw/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 501384,
+      "payload_bytes": 501132,
+      "normalized_sha256": "4dbb86fb1a3ec808e8b35afa183065bed565452115db600cf6fd62db645b1508"
+    },
+    {
+      "case": "mw/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 17590,
+      "payload_bytes": 17464,
+      "normalized_sha256": "0f62b4ea9785f471e076e04b3c203dc722f7beedc0c435edc6cf36e6284c7fa8"
+    },
+    {
+      "case": "mw/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 4372,
+      "payload_bytes": 4297,
+      "normalized_sha256": "adacd02d2ab0f66d1bff32f88c2c73febcf7883c3b803633b1853d3d44e04409"
+    },
+    {
+      "case": "mw/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 97,
+      "payload_bytes": 24,
+      "normalized_sha256": "c04584288d3223bc49d9e6f8922960cfbc552f7ec58a791d921e3b3ee7cdf723"
+    },
+    {
+      "case": "mw/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 111,
+      "payload_bytes": 38,
+      "normalized_sha256": "d62a08a89030a8a40cd8e06af1228cd48849aef59ff692c64945a98c11958130"
+    },
+    {
+      "case": "mw/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 17590,
+      "payload_bytes": 17464,
+      "normalized_sha256": "1725d4daf959a3fdee902f47c209a33d0fd90e68d46370cc97ee58c872867046"
+    },
+    {
+      "case": "mw/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 17590,
+      "payload_bytes": 17464,
+      "normalized_sha256": "25ef84f49e82fd811a6919e88f9fc91db5d5c9840266298afabeb954b87dd708"
+    },
+    {
+      "case": "mz/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35149,
+      "payload_bytes": 35075,
+      "normalized_sha256": "eac5f7a8e31140dbd065ffbca509a00f1c274a61d3cdd6ea92202231302b3db1"
+    },
+    {
+      "case": "mz/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 2183,
+      "payload_bytes": 2113,
+      "normalized_sha256": "c485e14ef99a8dae56dd1c4ae22906d262c06b5ce9a1e98749553738936417d6"
+    },
+    {
+      "case": "mz/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "8b27ebd29cf4364bd5d6a44aca953504071bcdc72c0ac855babbc1e4b4aa3f10"
+    },
+    {
+      "case": "mz/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 3305,
+      "payload_bytes": 3234,
+      "normalized_sha256": "4e9328de393768e1d0d942f31d8ccad804ff968223f2b1425cff969973d498b6"
+    },
+    {
+      "case": "mz/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 134,
+      "payload_bytes": 61,
+      "normalized_sha256": "69c7816571f35dd903ba8596937533536646a0bab691ae8d66b36b21d321442a"
+    },
+    {
+      "case": "mz/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 9890,
+      "payload_bytes": 9818,
+      "normalized_sha256": "dd82dae9855fc90ae8069bc2c2c15fbf251a4a21b2d3e99898fa4ef779aa9529"
+    },
+    {
+      "case": "mz/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 78360,
+      "payload_bytes": 78284,
+      "normalized_sha256": "6965248974377120f4e92fe320bd3b944a6e2f5cb013a67cd51d52b012bce0c7"
+    },
+    {
+      "case": "mz/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 5693,
+      "payload_bytes": 5620,
+      "normalized_sha256": "016ccd057206fa257d4d306cb17cf30bd06bb1a84709edf90c2984ab70bb9012"
+    },
+    {
+      "case": "mz/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 149,
+      "payload_bytes": 74,
+      "normalized_sha256": "b375028eb4e3d53574dfb1fa25f8095a3f49bfddae44cfef82ef59e3b23ba5d6"
+    },
+    {
+      "case": "mz/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 124284,
+      "payload_bytes": 124210,
+      "normalized_sha256": "3952f311b46ad429f2c03a839ac2b860093ebd60060721182b5563e1f1046aee"
+    },
+    {
+      "case": "mz/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 174306,
+      "payload_bytes": 174231,
+      "normalized_sha256": "d66eeb57acf7305b6cfaedc4e744138897c0574490c546836979595f10e3ae13"
+    },
+    {
+      "case": "mz/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 127,
+      "payload_bytes": 53,
+      "normalized_sha256": "72e8033890de239b8d9c8f9b1333bc0466d037c172011fc4f4dddf8a0d37d21f"
+    },
+    {
+      "case": "mz/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 432725,
+      "payload_bytes": 432473,
+      "normalized_sha256": "6cb2a92ffe6daa395ec2eff10190eea51a52b13d8ee889951109a9e794dc109a"
+    },
+    {
+      "case": "mz/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 9216,
+      "payload_bytes": 9090,
+      "normalized_sha256": "9e16f8e95c71981de172cfaa065c283c7320a38637bb7a63fc76e0ba25b65638"
+    },
+    {
+      "case": "mz/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 421,
+      "payload_bytes": 346,
+      "normalized_sha256": "a5a30a984ac5a29614215c3dd29dc71454814ba8d493d78cd1320efe602e1f2d"
+    },
+    {
+      "case": "mz/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 106,
+      "payload_bytes": 33,
+      "normalized_sha256": "856a3511304c995621fd8ef2a5afcd89ce41800a4dd0dc91f4d3fb3ec1de6bd8"
+    },
+    {
+      "case": "mz/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 119,
+      "payload_bytes": 46,
+      "normalized_sha256": "68e835b54e3ab0208735a7f6d28f38516afba1e392fa672ad2c5345aab2a07ea"
+    },
+    {
+      "case": "mz/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 9216,
+      "payload_bytes": 9090,
+      "normalized_sha256": "02a7c231412c503eb44ad21f638943cb7d9f98b7e7745c5393bedcb39036eeba"
+    },
+    {
+      "case": "mz/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 9216,
+      "payload_bytes": 9090,
+      "normalized_sha256": "9345569c5bebdc08e85897a643f601c983957d4c7fb23e7f0695e4f9bcb2603d"
+    },
+    {
+      "case": "mx/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35992,
+      "payload_bytes": 35918,
+      "normalized_sha256": "971ca606d7f8648dd5f3b226794828a1c17ec7fa0c238daa054d10c2fb14d5ae"
+    },
+    {
+      "case": "mx/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 1308,
+      "payload_bytes": 1238,
+      "normalized_sha256": "884deba2ed80c1f48953aaf353492ff269268fb9c8385db1335654f333162c13"
+    },
+    {
+      "case": "mx/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "21f1d138c4ce0751698d0d02ae7671566028e6936bf96b897b5e581d5d7bb301"
+    },
+    {
+      "case": "mx/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 2564,
+      "payload_bytes": 2493,
+      "normalized_sha256": "3c3bd55eef7303332721f0e2f7655eaaf2608df32489a0ff62fda896809914aa"
+    },
+    {
+      "case": "mx/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 126,
+      "payload_bytes": 53,
+      "normalized_sha256": "d79d9a917dc81939debaedc0ba1fae7915f3e541f982e207665cc99fe254b9dd"
+    },
+    {
+      "case": "mx/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 6619,
+      "payload_bytes": 6547,
+      "normalized_sha256": "01ae658d21c6e245f5cace3e37a73835b77f2df02a07d16dadb72966aa0dd94e"
+    },
+    {
+      "case": "mx/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 447,
+      "payload_bytes": 371,
+      "normalized_sha256": "40106176e58146a73f17a0e1d2a041748411e13b0d81f07aae39d548e672235d"
+    },
+    {
+      "case": "mx/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 5113,
+      "payload_bytes": 5040,
+      "normalized_sha256": "e7fcc986ec5fce2b78352b73ce9d0eaf9b5ccbd186c49d0072edc06dd92bfe23"
+    },
+    {
+      "case": "mx/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 98,
+      "payload_bytes": 23,
+      "normalized_sha256": "ccd2ecea9c0791624174eaa6dea656fd1617ae6fa1b2dbf4a40c55e474e8de9b"
+    },
+    {
+      "case": "mx/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120090,
+      "payload_bytes": 120016,
+      "normalized_sha256": "be63435d416c1803c9b9f0e2990cfe517a82e20665c49936367457d9b08831b6"
+    },
+    {
+      "case": "mx/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 19083,
+      "payload_bytes": 19008,
+      "normalized_sha256": "7a42faf284f491cf6779d6df9785550f2c578100623f93bf35fa2b3ea4cc2934"
+    },
+    {
+      "case": "mx/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 92,
+      "payload_bytes": 18,
+      "normalized_sha256": "626a531ccd6a2e490d20a042843a692c38f7088b1c6bda93ee091a8c3b2d8a3a"
+    },
+    {
+      "case": "mx/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 191160,
+      "payload_bytes": 190909,
+      "normalized_sha256": "42e3119b552ccb12204ba1452fb119604256e4afc4ca7975e39591f43d61c366"
+    },
+    {
+      "case": "mx/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 8355,
+      "payload_bytes": 8229,
+      "normalized_sha256": "17e1a0382cbb68070c66c47a89e4bf53a809668c5dfcadbf4b93c47272296fdf"
+    },
+    {
+      "case": "mx/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 146,
+      "payload_bytes": 71,
+      "normalized_sha256": "9b797fff8f5252f8f69191736ee71b9ff049f54d085260843be841cdad109f0a"
+    },
+    {
+      "case": "mx/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 108,
+      "payload_bytes": 35,
+      "normalized_sha256": "7d16f18075729ce4bc3063be55887790bb576b0542cc9206d86eee5c7d995172"
+    },
+    {
+      "case": "mx/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 118,
+      "payload_bytes": 45,
+      "normalized_sha256": "e0afeccb1ec9336b0863c196c6c0e05143fedca1fa29b2cdf99dfc6ac3333f86"
+    },
+    {
+      "case": "mx/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 8355,
+      "payload_bytes": 8229,
+      "normalized_sha256": "3580ee4db2333f0e66437785921548862241c5e9ced597aa5edacd055f5cb4e8"
+    },
+    {
+      "case": "mx/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 8355,
+      "payload_bytes": 8229,
+      "normalized_sha256": "b6f098a04bea97f67dd7d3040f95543cb14890aaa41cba967dd604e51d302605"
+    },
+    {
+      "case": "m1/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35052,
+      "payload_bytes": 34978,
+      "normalized_sha256": "d19fbe65f8b16e7b537045c1422ca02ab34f977c3d98bd3ec67104e2608a916e"
+    },
+    {
+      "case": "m1/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 1232,
+      "payload_bytes": 1162,
+      "normalized_sha256": "30829da34f9ee23894e5c265f399b3b8312af4ac716835775170e061734d0972"
+    },
+    {
+      "case": "m1/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "1b8b708f976930618e8923c7e1c26d03ae366cad037bc9b2a4828129e8af2b61"
+    },
+    {
+      "case": "m1/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 4659,
+      "payload_bytes": 4588,
+      "normalized_sha256": "79aecae5a80c89fb4ae1693387d9b45bd553ec6bbaadbffe887a15fd5ed2e964"
+    },
+    {
+      "case": "m1/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 135,
+      "payload_bytes": 62,
+      "normalized_sha256": "b060fbd5bdaa92059a340d39178844f99cbf6c262a24492ec9061c932583113d"
+    },
+    {
+      "case": "m1/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 7166,
+      "payload_bytes": 7094,
+      "normalized_sha256": "36b45200f0de3f675134d66f584a6d5160baaeca94135dfe513dfecf5edf33a5"
+    },
+    {
+      "case": "m1/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 446,
+      "payload_bytes": 370,
+      "normalized_sha256": "bf74f1f766cac67352a10d2ba8f6d5783e5fd043dd2d2067dc09665e0c1f1bb1"
+    },
+    {
+      "case": "m1/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 5125,
+      "payload_bytes": 5052,
+      "normalized_sha256": "43dca114ca1ea63b5402bf915c72087d4d262d6ada826d4bd28eef69c4efaadd"
+    },
+    {
+      "case": "m1/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 125,
+      "payload_bytes": 50,
+      "normalized_sha256": "789aa89e365908201c92f67f40c5334b59f43e43f18c1f6e353a8956b86501b0"
+    },
+    {
+      "case": "m1/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120094,
+      "payload_bytes": 120020,
+      "normalized_sha256": "9b1f3f5819d5310fb027eb1ab98b5511e1da0a1c02b1832d1db0768e4c0a7172"
+    },
+    {
+      "case": "m1/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 97633,
+      "payload_bytes": 97558,
+      "normalized_sha256": "88addca5b01d1ac9253ee53d14a8e95361e94d41fed5ec29bb9e5518a37dedaf"
+    },
+    {
+      "case": "m1/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 109,
+      "payload_bytes": 35,
+      "normalized_sha256": "e9f1c8e25e3ce8350e5bd451c7b8d1954bccbbdd1c67e73fdc779bd60721df3d"
+    },
+    {
+      "case": "m1/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 271040,
+      "payload_bytes": 270788,
+      "normalized_sha256": "4476a18728ad6be28938f76e53909e44dc4a51048725510c28e715e05702d9ff"
+    },
+    {
+      "case": "m1/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "3c9483f0c54d0f6fbe60ff6e5f3feecea0d8d94d10243495d01f64237d4749da"
+    },
+    {
+      "case": "m1/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 142,
+      "payload_bytes": 67,
+      "normalized_sha256": "d1f5284832fbad1db3687ffb87d45a1cc0177d1d128ac2954037c9a211b287e3"
+    },
+    {
+      "case": "m1/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 150,
+      "payload_bytes": 77,
+      "normalized_sha256": "68c8488ef8a20535cae9dc2a350787087ec734da1679c96ca121b60f816ce3c0"
+    },
+    {
+      "case": "m1/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 122,
+      "payload_bytes": 49,
+      "normalized_sha256": "0897a465826d5323f7037d4b92cf0063e2267f6893aeaae0db2cfb4ba7a48ab8"
+    },
+    {
+      "case": "m1/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "5bb94f9fd9fba8a449a77c773ccae5bccc98d89bb3305d3dbfcd7df7c3f0846f"
+    },
+    {
+      "case": "m1/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "7b82d9eaa1e6e3a72a474210fce9da81ae5e5805d5dec89e4ec3233ef44d9f81"
+    },
+    {
+      "case": "m2/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35043,
+      "payload_bytes": 34969,
+      "normalized_sha256": "ae8bbefc4c369c29e2c2561cdb201b586a10a44c2b34f30a4675ad6008f32a58"
+    },
+    {
+      "case": "m2/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 1232,
+      "payload_bytes": 1162,
+      "normalized_sha256": "ae960685c0a2e239139276aafb02093b44683602cd0dabb938cf58a478dd9aec"
+    },
+    {
+      "case": "m2/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "b40bddd8aa20550a99f26a9653ee414d4376f803c51a05f1fe2f99398186f6c5"
+    },
+    {
+      "case": "m2/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 4143,
+      "payload_bytes": 4072,
+      "normalized_sha256": "1d1ba3e3ee912963ea38e304a1ede687db38f6d462eb85c300aa70c9a4cf1e46"
+    },
+    {
+      "case": "m2/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 135,
+      "payload_bytes": 62,
+      "normalized_sha256": "3cedca2db4efdef6084552cc6fd0b4ba2cb39ee6807147e454a16c7142bb4930"
+    },
+    {
+      "case": "m2/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 7075,
+      "payload_bytes": 7003,
+      "normalized_sha256": "eb7d31d2f0ea478d8116e026d1c965b561ec1eab599937d4adddfb87d1105820"
+    },
+    {
+      "case": "m2/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 446,
+      "payload_bytes": 370,
+      "normalized_sha256": "d517ea63e263791ef10fb18a7ea5f219ba442f42d6d5eee34c690558ca4cff2f"
+    },
+    {
+      "case": "m2/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 5125,
+      "payload_bytes": 5052,
+      "normalized_sha256": "4e3ff41d7e645915281afb1380962391523e3e8976bdc80201ba6711b04e1cb1"
+    },
+    {
+      "case": "m2/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 125,
+      "payload_bytes": 50,
+      "normalized_sha256": "09a10efeecd2da9b055aa2b2432a7f276580d65e26b2737514906b6bdf19e741"
+    },
+    {
+      "case": "m2/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120094,
+      "payload_bytes": 120020,
+      "normalized_sha256": "89ad92e9f6f12a7e74ec988ab7e536fa807d9cbb86a259ec30b0dfc9373cc31c"
+    },
+    {
+      "case": "m2/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 97629,
+      "payload_bytes": 97554,
+      "normalized_sha256": "c556a5b8ea576a9211977af595dd74767b343741fa508056dc8a77fac5898345"
+    },
+    {
+      "case": "m2/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 109,
+      "payload_bytes": 35,
+      "normalized_sha256": "88f7f0ebce3e81f356f33d189735a54d4c1e58a42f21e99b5389263c899da4b9"
+    },
+    {
+      "case": "m2/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 270487,
+      "payload_bytes": 270235,
+      "normalized_sha256": "d83e1a7eda3973d094b6f2c7ceb64762ef07f5aae1d00349a665c5118064321f"
+    },
+    {
+      "case": "m2/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "6a0aa56d8ef5a95a5e2bb172bae5c68fc6e6bd9610bbb1cf3a2ddcbe7e171494"
+    },
+    {
+      "case": "m2/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 142,
+      "payload_bytes": 67,
+      "normalized_sha256": "82564b28623d355cb8e37c0051b025331fe120ce0aca6d4b5e653294c7d57e40"
+    },
+    {
+      "case": "m2/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 111,
+      "payload_bytes": 38,
+      "normalized_sha256": "3ce0a83bf374896c14f2ed65f6161c76248ecfc4b0d755d82eb9d403ce5fd855"
+    },
+    {
+      "case": "m2/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 122,
+      "payload_bytes": 49,
+      "normalized_sha256": "a1dd4f112ef0bf68cfd86d0c5d492a2daeb19e243c0bc625c78f6fa77197d017"
+    },
+    {
+      "case": "m2/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "cdfc401e623f89a5e201f42f146d02f9a2f6b86ed044a99914247840b46b2df1"
+    },
+    {
+      "case": "m2/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "75c8aaccbf7f2bf8515452d4bd6381811510c3f0c461af1e36e45f2893f08389"
+    },
+    {
+      "case": "m3/biased.bin",
+      "group": "corpus-single",
+      "archive_bytes": 35042,
+      "payload_bytes": 34968,
+      "normalized_sha256": "2eaaaeb2c4b1776ebbd648c2cad59093884568adb1bba3508af3370ab7478691"
+    },
+    {
+      "case": "m3/code.c",
+      "group": "corpus-single",
+      "archive_bytes": 1232,
+      "payload_bytes": 1162,
+      "normalized_sha256": "ea33cbaa44223e9ddb1994476c3ab7dfc3d0c81592068c28f371f75a355ee3d4"
+    },
+    {
+      "case": "m3/empty.dat",
+      "group": "corpus-single",
+      "archive_bytes": 71,
+      "payload_bytes": 0,
+      "normalized_sha256": "6b17acb707e864fd6c10a347ae1a9edfa30041bb3f8806df74913aeb13541b30"
+    },
+    {
+      "case": "m3/eng.txt",
+      "group": "corpus-single",
+      "archive_bytes": 4055,
+      "payload_bytes": 3984,
+      "normalized_sha256": "9428d795eaa6e952d83436609e3a9d1ce4b51d26f07c30cf1e166b69b40fcd58"
+    },
+    {
+      "case": "m3/hello.txt",
+      "group": "corpus-single",
+      "archive_bytes": 135,
+      "payload_bytes": 62,
+      "normalized_sha256": "8ada311ce19ea50f8e2d8306909bd76a831efda3cf6b8d1eab3457a97c844bcd"
+    },
+    {
+      "case": "m3/image.raw",
+      "group": "corpus-single",
+      "archive_bytes": 7002,
+      "payload_bytes": 6930,
+      "normalized_sha256": "19e2ff6d87ac5bb92a02bbe7881718d6f1c0eccfce56e74bb716d440e9becc97"
+    },
+    {
+      "case": "m3/image24.raw",
+      "group": "corpus-single",
+      "archive_bytes": 446,
+      "payload_bytes": 370,
+      "normalized_sha256": "252326eecb60a5238b5065a84bb001e6bfecd722d8ac7d8e6be780d6afe1d325"
+    },
+    {
+      "case": "m3/mixed.bin",
+      "group": "corpus-single",
+      "archive_bytes": 5125,
+      "payload_bytes": 5052,
+      "normalized_sha256": "32307c88843c64ea092250d659bababdb14d79fc0c3b1c5b0996368a5c86da84"
+    },
+    {
+      "case": "m3/pattern.bin",
+      "group": "corpus-single",
+      "archive_bytes": 125,
+      "payload_bytes": 50,
+      "normalized_sha256": "fc4e77797161d34b90068fb5f1704ed066f1835c8221b5f3594941415decaa09"
+    },
+    {
+      "case": "m3/random.bin",
+      "group": "corpus-single",
+      "archive_bytes": 120094,
+      "payload_bytes": 120020,
+      "normalized_sha256": "668c28a1b1cfe83f3542392ab97ec6915b925854847abc91755f781b4b035500"
+    },
+    {
+      "case": "m3/records.bin",
+      "group": "corpus-single",
+      "archive_bytes": 97629,
+      "payload_bytes": 97554,
+      "normalized_sha256": "3b09db4a2c11f7d6859bf77a1ef679b0b4a8e1f702e1c829775122576e2900fd"
+    },
+    {
+      "case": "m3/zeros.bin",
+      "group": "corpus-single",
+      "archive_bytes": 109,
+      "payload_bytes": 35,
+      "normalized_sha256": "816476b1b2bb2c2ecd65ebb87f8965efc0ab40121621a8dcac8e48dfe63b0229"
+    },
+    {
+      "case": "m3/all-corpus",
+      "group": "corpus-solid",
+      "archive_bytes": 270251,
+      "payload_bytes": 269999,
+      "normalized_sha256": "2c30904cd162dca41c17153b49292cdba17b433859e43932f3fdcf9c964f5d75"
+    },
+    {
+      "case": "m3/shared-boundaries",
+      "group": "shared-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "2bc19e034a7b062bc14987dca0c8f5308499fe9f70bd39265a6a7422917ec698"
+    },
+    {
+      "case": "m3/program.exe",
+      "group": "filter-single",
+      "archive_bytes": 142,
+      "payload_bytes": 67,
+      "normalized_sha256": "a5cb5c969efcc146d3d81581276acfcb5b54bcf5b2729846c5ccab22e06db069"
+    },
+    {
+      "case": "m3/image.bmp",
+      "group": "filter-single",
+      "archive_bytes": 111,
+      "payload_bytes": 38,
+      "normalized_sha256": "19da0da790611c0bf7039d1f5dca230d482e1e0488796472dc17dce46526d53b"
+    },
+    {
+      "case": "m3/audio.wav",
+      "group": "filter-single",
+      "archive_bytes": 122,
+      "payload_bytes": 49,
+      "normalized_sha256": "fb50f307b459fd503416872647bd4e772b7964c72e3f0ffdffbfdab22a831734"
+    },
+    {
+      "case": "m3/password/-ph+",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "ce74984bcb8beb4247e7160d37431efef9922ca998545da765bbeb26a5c187c4"
+    },
+    {
+      "case": "m3/password/-ph-",
+      "group": "password-solid",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "4b57e6cb3ce0044723bcb246c2cb5271858dc7330badde7daab79f31dbfbf5ca"
+    },
+    {
+      "case": "default/single",
+      "group": "defaults",
+      "archive_bytes": 4143,
+      "payload_bytes": 4072,
+      "normalized_sha256": "1d1ba3e3ee912963ea38e304a1ede687db38f6d462eb85c300aa70c9a4cf1e46"
+    },
+    {
+      "case": "default/solid",
+      "group": "defaults",
+      "archive_bytes": 270487,
+      "payload_bytes": 270235,
+      "normalized_sha256": "d83e1a7eda3973d094b6f2c7ceb64762ef07f5aae1d00349a665c5118064321f"
+    },
+    {
+      "case": "default/environment",
+      "group": "defaults",
+      "archive_bytes": 8353,
+      "payload_bytes": 8233,
+      "normalized_sha256": "48366207d2c8a2b20285f968eb788b9926a303036ab9b7b59bf6882cd0422bb2"
+    },
+    {
+      "case": "paths/-p-",
+      "group": "pathnames",
+      "archive_bytes": 8354,
+      "payload_bytes": 8234,
+      "normalized_sha256": "eb5b4a442a0024b9cac4637a5fbcae19e2bd9210447e536538efdd46ecdc9063"
+    },
+    {
+      "case": "paths/-pr",
+      "group": "pathnames",
+      "archive_bytes": 8371,
+      "payload_bytes": 8234,
+      "normalized_sha256": "08fd321407942dd9ed602d24c9124b2d9c1a98f66d9fe1cb8a217fb035b84550"
+    },
+    {
+      "case": "paths/-pf",
+      "group": "pathnames",
+      "archive_bytes": 8447,
+      "payload_bytes": 8234,
+      "normalized_sha256": "ccb80994f59651f994aaa515039b2fcd0bf11f3571022e6a1f2427c2e4d44c5a"
+    },
+    {
+      "case": "paths/-pe",
+      "group": "pathnames",
+      "archive_bytes": 8371,
+      "payload_bytes": 8234,
+      "normalized_sha256": "08fd321407942dd9ed602d24c9124b2d9c1a98f66d9fe1cb8a217fb035b84550"
+    },
+    {
+      "case": "mw/-mm-",
+      "group": "multimedia-options",
+      "archive_bytes": 9526,
+      "payload_bytes": 9412,
+      "normalized_sha256": "70fc2ab0372b9938e9607fcf5ba1603e4fea22a73391fc99b85933c873b58e6e"
+    },
+    {
+      "case": "mw/-mm+",
+      "group": "multimedia-options",
+      "archive_bytes": 4472,
+      "payload_bytes": 4358,
+      "normalized_sha256": "b8bb1fa1fb5c9fd7ded31b524fc81123fb358dbb5c78d074f75c21b6cd0b177e"
+    },
+    {
+      "case": "mz/-mm-",
+      "group": "multimedia-options",
+      "archive_bytes": 861,
+      "payload_bytes": 747,
+      "normalized_sha256": "e6573bc67cfdfb9c32fba8a7ccf6505d0c6ff07877212b3e22e31b06e7b36753"
+    },
+    {
+      "case": "mz/-mm+",
+      "group": "multimedia-options",
+      "archive_bytes": 525,
+      "payload_bytes": 411,
+      "normalized_sha256": "6de56a3582c249234d9277ba881741e29105078a5a17655aec2a7cf6533c3e17"
+    },
+    {
+      "case": "m2/-mm-",
+      "group": "multimedia-options",
+      "archive_bytes": 787,
+      "payload_bytes": 673,
+      "normalized_sha256": "ca862ac682830acb883f18d6ba5245279453c76a559a2d5489016ba38ddf8106"
+    },
+    {
+      "case": "m2/-mm+",
+      "group": "multimedia-options",
+      "archive_bytes": 253,
+      "payload_bytes": 139,
+      "normalized_sha256": "ddb2d77afb8b81f3461536f7cfa63515db07c54d7ef4a56231f3202938a1cf56"
+    },
+    {
+      "case": "mx/-mm-",
+      "group": "multimedia-options",
+      "archive_bytes": 432,
+      "payload_bytes": 318,
+      "normalized_sha256": "4cf111342baa739953edeb87f77581c05c9fb87be0c84b7369119dc49d67d2d8"
+    },
+    {
+      "case": "mx/-mm+",
+      "group": "multimedia-options",
+      "archive_bytes": 246,
+      "payload_bytes": 132,
+      "normalized_sha256": "660ab0748b3a4ae32d41c31f94120c0a0c45384d114740e2b951896f51508a69"
+    },
+    {
+      "case": "mw/md1",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 133356,
+      "payload_bytes": 133259,
+      "normalized_sha256": "a400790067ffb3fc487159d060048e2df529c18f6705f3390ff22cfdb47b4474"
+    },
+    {
+      "case": "mw/md2",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 131464,
+      "payload_bytes": 131367,
+      "normalized_sha256": "d3f5a2b9cc8e12b7b147e1eeaa0d59b48c91e568dd5f35c618f569ca612d2242"
+    },
+    {
+      "case": "mw/md4",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 131374,
+      "payload_bytes": 131277,
+      "normalized_sha256": "9960098da9e2128c4344ac991fca250b47caa2bd653848c039148f42ba9aa7ab"
+    },
+    {
+      "case": "mw/md8",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 131374,
+      "payload_bytes": 131277,
+      "normalized_sha256": "e3cd50161b60ca691457e186a45c25b43e5bf635ce7861b2007fd54b30b51e97"
+    },
+    {
+      "case": "mw/md16",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 131374,
+      "payload_bytes": 131277,
+      "normalized_sha256": "2c09361a9265c3b882a615822df327ed8aba55a7c3c29bda0ff427ee0ff8e2a7"
+    },
+    {
+      "case": "mw/md32",
+      "group": "lz78-dictionaries",
+      "archive_bytes": 131374,
+      "payload_bytes": 131277,
+      "normalized_sha256": "0439e8b3eb7a1e1c47871a8b4bade16f0f8b437885783af3ee53eab9229f842b"
+    },
+    {
+      "case": "m2/md-",
+      "group": "alz-dictionaries",
+      "archive_bytes": 16613,
+      "payload_bytes": 16487,
+      "normalized_sha256": "7cd04d07bd83022421e91e0c62f56cb022395ce89ca445d7ab461ae2c1cb77bd"
+    },
+    {
+      "case": "m2/md+",
+      "group": "alz-dictionaries",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "6a0aa56d8ef5a95a5e2bb172bae5c68fc6e6bd9610bbb1cf3a2ddcbe7e171494"
+    },
+    {
+      "case": "m2/md1",
+      "group": "alz-dictionaries",
+      "archive_bytes": 16542,
+      "payload_bytes": 16416,
+      "normalized_sha256": "0ef441bd5d1b31409d9d98c2cfae1bee8ecc86bba877a1818ca87f0df798ae8e"
+    },
+    {
+      "case": "m2/md32",
+      "group": "alz-dictionaries",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "6a0aa56d8ef5a95a5e2bb172bae5c68fc6e6bd9610bbb1cf3a2ddcbe7e171494"
+    },
+    {
+      "case": "m2/md4096",
+      "group": "alz-dictionaries",
+      "archive_bytes": 8360,
+      "payload_bytes": 8234,
+      "normalized_sha256": "6a0aa56d8ef5a95a5e2bb172bae5c68fc6e6bd9610bbb1cf3a2ddcbe7e171494"
+    },
+    {
+      "case": "store/sfx",
+      "group": "self-extractor",
+      "archive_bytes": 24830,
+      "payload_bytes": 24576,
+      "normalized_sha256": "5e526c51a8401541bbdb1f20643bde7c23acd6aeea2dd0d115d36797d373369f"
+    }
+  ],
+  "failures": []
+}

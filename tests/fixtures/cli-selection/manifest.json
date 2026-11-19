@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "fixed_mtime": 1720000000,
+  "original_sha256": [
+    "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+    "a73c1b5e13fcb5a0fb7210f03d41ca67db0ab9f4b4ac4191ac169c90f72d2ea3"
+  ],
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "input_sha256": {
+    "build/parity/gate-v1/inputs/mixed-1048575.bin": "49004b0f07c60bef36aeb6a04bea984793ca2ffe5c51c2aaee106d0458b54f31",
+    "build/parity/gate-v1/inputs/mixed-1048576.bin": "4d51cf8e715cd80cd908a9746421a6e1df9ae75066eeabe8a621a4b8efaee41e",
+    "build/parity/gate-v1/inputs/mixed-1048577.bin": "831d1037d13a6f46702cc6375492104b6b20019e7496478969d6296488b595a3",
+    "build/parity/gate-v1/inputs/mixed-16383.bin": "9d194f2869eee1ac2207397ac098b2d796a0bdaef981f6a466afe79ab4a92c2f",
+    "build/parity/gate-v1/inputs/mixed-16384.bin": "cfd44d55eb73c7a59f9a615e2c1e5e706e02569140f88c6d0aab56ea6418a671",
+    "build/parity/gate-v1/inputs/mixed-16385.bin": "ad5e7b820dc5669b0c489822d2454afcdd6d0fc8728164fbb7eb0b0eee38ff77",
+    "build/parity/gate-v1/inputs/mixed-51199.bin": "2b722292323f63ea72d4a7ac0853e6afdb1b67e48482a2677bd8248a8a89e024",
+    "build/parity/gate-v1/inputs/mixed-51200.bin": "1f03806f1abef95c6615e53091cf0e576d410672d5d677914bf0f7ff6fa22e5b",
+    "build/parity/gate-v1/inputs/mixed-51201.bin": "ce31a27e4553203062716640b98e4e9d7d6afb592fb3aba83d3ea24aa197116c",
+    "build/parity/gate-v1/inputs/wave-16372.wav": "0c71933b677f4636f6f126bb37194dc03c26a5124bd46a3364d70026a877a841",
+    "build/parity/gate-v1/inputs/wave-16373.wav": "a0a0807cf48ef5f29e2c45a15e57abae018878f7b5c5eb080076ea898ad87910",
+    "build/parity/gate-v1/inputs/wave-16374.wav": "37394ea21b4531b0cfaafda278a1a5b9d25e6ccfbeba772bbf8d030d61db999f",
+    "build/parity/gate-v1/inputs/wave-65536.wav": "82f4bd3986d8e2044ada37db8c7e2c2a06f3af76915f1ae052a2522decdf8539",
+    "build/parity/gate-v1/inputs/x86-near.bin": "2895adbca6f793ca93484cd6310ee7734c218c7b7cae3537be7cdb5b298770b6",
+    "corpus/input/code.c": "8434a94656f53eeab4dd357f998dec9f174dde9e6dc114392c40c5586610d51d",
+    "corpus/input/empty.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corpus/input/hello.txt": "c0db5a81b64afad3eb4988596e7e9dcd3c2d5e8ee12ff2d7436376cdf4ff60a7",
+    "corpus/input/mixed.bin": "beb2920ee28f81b77e0a3c5feca91437770c6ebb537c6d73b6b11c5aa4500905",
+    "tests/fixtures/cli-selection/stereo-channel-bias.bin": "0956e3a78c5e2ae929fb6b8dee9da894f69fa7d62fe9e0f76ed8679ad683663e"
+  },
+  "cases": [
+    {
+      "id": "cli-explicit-pe-m0",
+      "group": "cli-selection",
+      "inputs": "cli-explicit-pe-m0",
+      "options": [
+        "-m0",
+        "-pe",
+        "-r+"
+      ],
+      "arguments": [
+        "tree/alpha.txt",
+        "tree/sub/beta.bin",
+        "tree/sub/empty.dat",
+        "tree/sub/note.txt",
+        "tree/space name.txt"
+      ],
+      "outputs": {
+        "alpha.txt": "tree/alpha.txt",
+        "beta.bin": "tree/sub/beta.bin",
+        "empty.dat": "tree/sub/empty.dat",
+        "note.txt": "tree/sub/note.txt",
+        "space name.txt": "tree/space name.txt"
+      },
+      "listfiles": {},
+      "files": {
+        "tree/alpha.txt": "corpus/input/hello.txt",
+        "tree/sub/beta.bin": "corpus/input/mixed.bin",
+        "tree/sub/empty.dat": "corpus/input/empty.dat",
+        "tree/sub/note.txt": "corpus/input/code.c",
+        "tree/space name.txt": "corpus/input/hello.txt"
+      },
+      "archive_sha256": "a5d62d822c10acbb444672e902af8f1b76cd7ba80e9e77c9105dc10d879f8d32"
+    },
+    {
+      "id": "cli-exclude-path-pr-m0",
+      "group": "cli-selection",
+      "inputs": "cli-exclude-path-pr-m0",
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+"
+      ],
+      "arguments": [
+        "tree/*",
+        "!tree/sub/*"
+      ],
+      "outputs": {
+        "tree/alpha.txt": "tree/alpha.txt",
+        "tree/space name.txt": "tree/space name.txt"
+      },
+      "listfiles": {},
+      "files": {
+        "tree/alpha.txt": "corpus/input/hello.txt",
+        "tree/sub/beta.bin": "corpus/input/mixed.bin",
+        "tree/sub/empty.dat": "corpus/input/empty.dat",
+        "tree/sub/note.txt": "corpus/input/code.c",
+        "tree/space name.txt": "corpus/input/hello.txt"
+      },
+      "archive_sha256": "b6a7681eac70447f8eb9736281e6eba2ea0507e3d954c710f5993e9754ba7146"
+    },
+    {
+      "id": "empty-directory-off",
+      "files": {
+        "tree/file.txt": "corpus/input/hello.txt"
+      },
+      "directories": [
+        "tree/empty"
+      ],
+      "outputs": {
+        "tree/file.txt": "tree/file.txt"
+      },
+      "expected_directories": [
+        "tree"
+      ],
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+",
+        "-ed-"
+      ],
+      "arguments": [
+        "tree/*"
+      ],
+      "archive_sha256": "f6e60d1596b93c312dc0a23a2d1a20d81d8ecbda867b6f97b2ad34c5258ca319"
+    },
+    {
+      "id": "empty-directory-on",
+      "files": {
+        "tree/file.txt": "corpus/input/hello.txt"
+      },
+      "directories": [
+        "tree/empty"
+      ],
+      "outputs": {
+        "tree/file.txt": "tree/file.txt"
+      },
+      "expected_directories": [
+        "tree",
+        "tree/empty"
+      ],
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+",
+        "-ed+"
+      ],
+      "arguments": [
+        "tree/*"
+      ],
+      "archive_sha256": "4a92e016f842cd8d8a3b352f19ba49a967cb8dfa7fbdac4b5a5bb5b3c5a10712"
+    },
+    {
+      "id": "ppm-solid-class-clock-0",
+      "files": {
+        "tree/one.txt": "corpus/input/hello.txt",
+        "tree/sub/two.bin": "corpus/input/mixed.bin"
+      },
+      "outputs": {
+        "tree/one.txt": "tree/one.txt",
+        "tree/sub/two.bin": "tree/sub/two.bin"
+      },
+      "arguments": [
+        "tree/one.txt",
+        "tree/sub/two.bin"
+      ],
+      "options": [
+        "-mx",
+        "-pr"
+      ],
+      "archive_sha256": "485d1ebbe065e4f99a5b650c79ce35029a9b9aff78b3e5e84c859bbeef6e7df7"
+    },
+    {
+      "id": "ppm-solid-class-clock-4",
+      "files": {
+        "tree/one.txt": "corpus/input/hello.txt",
+        "tree/sub/two.bin": "corpus/input/mixed.bin"
+      },
+      "outputs": {
+        "tree/one.txt": "tree/one.txt",
+        "tree/sub/two.bin": "tree/sub/two.bin"
+      },
+      "arguments": [
+        "tree/one.txt",
+        "tree/sub/two.bin"
+      ],
+      "options": [
+        "-mx",
+        "-pr",
+        "-md64"
+      ],
+      "archive_sha256": "1760f5b0e80967d711ba444da56083da5db5787549675148cc0c28cbff15479b"
+    },
+    {
+      "id": "stereo-channel-bias",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "arguments": [
+        "data.bin"
+      ],
+      "files": {
+        "data.bin": "tests/fixtures/cli-selection/stereo-channel-bias.bin"
+      },
+      "outputs": {
+        "data.bin": "data.bin"
+      },
+      "archive_sha256": "031efda5da7b0da68eb42a9ac7237dcc8762ae388ac697e83bf366c28535430c"
+    },
+    {
+      "id": "hidden-pe-0",
+      "files": {
+        ".settings": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        ".settings": ".settings"
+      },
+      "options": [
+        "-m0",
+        "-pe"
+      ],
+      "arguments": [
+        ".settings"
+      ],
+      "archive_sha256": "dac4ef48891af731893eedcd660657b97b1aaa1bcb7fd4d2c9b8e18a1d24e93a",
+      "comparison": "posix-hidden-attribute",
+      "native_attributes_hex": "713519a29e0cbc88de5c09461503ea"
+    },
+    {
+      "id": "hidden-pe-1",
+      "files": {
+        ".settings": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        ".settings": ".settings"
+      },
+      "options": [
+        "-m0",
+        "-pe"
+      ],
+      "arguments": [
+        "./.settings"
+      ],
+      "archive_sha256": "dac4ef48891af731893eedcd660657b97b1aaa1bcb7fd4d2c9b8e18a1d24e93a",
+      "comparison": "posix-hidden-attribute",
+      "native_attributes_hex": "713519a29e0cbc88de5c09461503ea"
+    },
+    {
+      "id": "hidden-pe-2",
+      "files": {
+        ".settings": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        ".settings": ".settings"
+      },
+      "options": [
+        "-m0",
+        "-pe"
+      ],
+      "arguments": [
+        ".*"
+      ],
+      "archive_sha256": "dac4ef48891af731893eedcd660657b97b1aaa1bcb7fd4d2c9b8e18a1d24e93a",
+      "comparison": "posix-hidden-attribute",
+      "native_attributes_hex": "713519a29e0cbc88de5c09461503ea"
+    },
+    {
+      "id": "hidden-pe-3",
+      "files": {
+        ".settings": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        ".settings": ".settings"
+      },
+      "options": [
+        "-m0",
+        "-pe"
+      ],
+      "arguments": [
+        "./.*"
+      ],
+      "archive_sha256": "dac4ef48891af731893eedcd660657b97b1aaa1bcb7fd4d2c9b8e18a1d24e93a",
+      "comparison": "posix-hidden-attribute",
+      "native_attributes_hex": "713519a29e0cbc88de5c09461503ea"
+    },
+    {
+      "id": "redundant-directory-0",
+      "files": {
+        "a/sub/data": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        "a/sub/data": "a/sub/data"
+      },
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "arguments": [
+        "a/./sub/data"
+      ],
+      "archive_sha256": "42290daf352a3779be48d64f4d1210618b69ff0081182bbd5e7358edb7b168bd"
+    },
+    {
+      "id": "redundant-directory-1",
+      "files": {
+        "a/sub/data": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        "a/sub/data": "a/sub/data"
+      },
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "arguments": [
+        "a//sub/data"
+      ],
+      "archive_sha256": "cb62b3e462b849acbf6c32aa5b1d7ba2d34446297a04f1ee2db194927240cd82"
+    },
+    {
+      "id": "redundant-directory-2",
+      "files": {
+        "a/sub/data": "corpus/input/hello.txt"
+      },
+      "outputs": {
+        "a/sub/data": "a/sub/data"
+      },
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "arguments": [
+        "./a/sub/data"
+      ],
+      "archive_sha256": "e4f520247378b7ed80bed96f63281202ca3df9f25d7ebdf15403110a19521ea8",
+      "comparison": "canonical-leading-dot"
+    },
+    {
+      "id": "excluded-empty-off",
+      "files": {
+        "tree/file": "corpus/input/hello.txt",
+        "tree/sub/skip": "corpus/input/code.c"
+      },
+      "outputs": {
+        "tree/file": "tree/file"
+      },
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+",
+        "-ed-"
+      ],
+      "arguments": [
+        "tree/*",
+        "!tree/sub/*"
+      ],
+      "expected_directories": [
+        "tree"
+      ],
+      "archive_sha256": "029e26d5b7bd9cec46341877abb374ed409527ea189be1b245f3a235f58bea31"
+    },
+    {
+      "id": "excluded-empty-on",
+      "files": {
+        "tree/file": "corpus/input/hello.txt",
+        "tree/sub/skip": "corpus/input/code.c"
+      },
+      "outputs": {
+        "tree/file": "tree/file"
+      },
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+",
+        "-ed+"
+      ],
+      "arguments": [
+        "tree/*",
+        "!tree/sub/*"
+      ],
+      "expected_directories": [
+        "tree",
+        "tree/sub"
+      ],
+      "archive_sha256": "6938b578f06c6ee7dda3577f01d28a47c23369ba2762610f29d0ff688cc2e4d6"
+    }
+  ]
+}

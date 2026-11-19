@@ -1,0 +1,22 @@
+# Documentation
+
+| Read this | When you want to… |
+| --- | --- |
+| [Development and validation](development.md) | Build, test, reproduce original-binary comparisons, or review the LZ78 fix |
+| [Directory metadata fix](directory-metadata-fix.md) | Understand the entry-count bug, corrected path tables and regression coverage |
+| [macOS application bundles](macos-bundles.md) | Understand missing files/metadata and preserve a bundle directly and review macOS-managed attributes |
+| [Filesystem metadata](filesystem-metadata.md) | Use metadata preservation, check platform support and interpret partial results |
+| [Metadata extension format](metadata-format.md) | Review framing, validation, encryption and legacy compatibility |
+| [Windows metadata backend](windows-metadata.md) | Review Windows-specific support, test setup and remaining runtime validation |
+| [Code map](code-map.md) | Find the implementation responsible for a behavior |
+| [Function catalog and module organization](refactoring/README.md) | Look up old/new names and source locations for every native function |
+| [Project roadmap](roadmap.md) | Follow the parity, Rust migration, and larger-limit stages |
+| [Original-compression parity](original-compression-parity.md) | See the exact comparison rules, planned coverage, and Rust baseline acceptance gate |
+| [Saved validation records](validation/README.md) | Inspect reports retained after removing old test builds |
+| [UHARC format](format.md) | Study the upstream container and codec reconstruction notes |
+| [Ghidra workspace](../research/ghidra/README.md) | Open a project or regenerate the decompiler exports |
+| [Upstream README snapshot](upstream/README.md) | Consult the original project's documentation and claims |
+
+Commands in these documents are run from the repository root, not `docs/`.
+The format notes and upstream snapshot retain historical claims; the locally
+verified results and current workflow are in `development.md`.

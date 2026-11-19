@@ -1,0 +1,280 @@
+{
+  "native_sha256": "69d93a90fa3ac10295d291b9f93f204256ac0fed3173bc7c00845f20bdfec117",
+  "original_sha256": "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cases": [
+    {
+      "case": "single_m0",
+      "options": [
+        "-m0"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.004809833999999999,
+      "native_archive_bytes": 35076,
+      "original_encode_seconds": 0.03980870799999997,
+      "original_archive_bytes": 35076,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_m1",
+      "options": [
+        "-m1"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.008705999999999992,
+      "native_archive_bytes": 5125,
+      "original_encode_seconds": 0.056572500000000026,
+      "original_archive_bytes": 5125,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_m2",
+      "options": [
+        "-m2"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.008842833999999966,
+      "native_archive_bytes": 5125,
+      "original_encode_seconds": 0.04759416599999999,
+      "original_archive_bytes": 5125,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_m3",
+      "options": [
+        "-m3"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.008972167000000031,
+      "native_archive_bytes": 5125,
+      "original_encode_seconds": 0.050806999999999936,
+      "original_archive_bytes": 5125,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_mx",
+      "options": [
+        "-mx"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.011703750000000013,
+      "native_archive_bytes": 5113,
+      "original_encode_seconds": 0.05467725000000012,
+      "original_archive_bytes": 5113,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_mz",
+      "options": [
+        "-mz"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.006463166999999936,
+      "native_archive_bytes": 5693,
+      "original_encode_seconds": 0.042883833999999954,
+      "original_archive_bytes": 5693,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_mr",
+      "options": [
+        "-mr"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.004470709000000017,
+      "native_archive_bytes": 35112,
+      "original_encode_seconds": 0.03830433299999991,
+      "original_archive_bytes": 35112,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "single_mw",
+      "options": [
+        "-mw"
+      ],
+      "status": "PASS",
+      "input_bytes": 35003,
+      "input_files": 1,
+      "native_encode_seconds": 0.0060732920000001744,
+      "native_archive_bytes": 6600,
+      "original_encode_seconds": 0.04818445799999993,
+      "original_archive_bytes": 6600,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m0",
+      "options": [
+        "-m0"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.006255000000000122,
+      "native_archive_bytes": 1136776,
+      "original_encode_seconds": 0.08291483399999988,
+      "original_archive_bytes": 1136776,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m1",
+      "options": [
+        "-m1"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.12992899999999996,
+      "native_archive_bytes": 271025,
+      "original_encode_seconds": 0.3393445420000001,
+      "original_archive_bytes": 271025,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m2",
+      "options": [
+        "-m2"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.1390293749999998,
+      "native_archive_bytes": 270472,
+      "original_encode_seconds": 0.37517599999999973,
+      "original_archive_bytes": 270472,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m3",
+      "options": [
+        "-m3"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.15719129100000018,
+      "native_archive_bytes": 270236,
+      "original_encode_seconds": 0.4534817499999999,
+      "original_archive_bytes": 270236,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_mx",
+      "options": [
+        "-mx"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.48001891699999977,
+      "native_archive_bytes": 191146,
+      "original_encode_seconds": 0.5161642500000001,
+      "original_archive_bytes": 191146,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_mz",
+      "options": [
+        "-mz"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.11327837500000015,
+      "native_archive_bytes": 432710,
+      "original_encode_seconds": 0.20748108300000023,
+      "original_archive_bytes": 432710,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_mr",
+      "options": [
+        "-mr"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.008032249999999408,
+      "native_archive_bytes": 929096,
+      "original_encode_seconds": 0.08949283399999963,
+      "original_archive_bytes": 929096,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_mw",
+      "options": [
+        "-mw"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.015378125000000686,
+      "native_archive_bytes": 501369,
+      "original_encode_seconds": 0.09768820800000011,
+      "original_archive_bytes": 501369,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m3_password",
+      "options": [
+        "-m3",
+        "-pwtest42",
+        "-ph+"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.15502220900000108,
+      "native_archive_bytes": 270236,
+      "original_encode_seconds": 0.4242937499999986,
+      "original_archive_bytes": 270236,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_m3_small_dictionary",
+      "options": [
+        "-m3",
+        "-md64"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.14592133399999874,
+      "native_archive_bytes": 270419,
+      "original_encode_seconds": 0.41843066700000087,
+      "original_archive_bytes": 270419,
+      "archive_delta_bytes": 0
+    },
+    {
+      "case": "solid_mx_no_multimedia",
+      "options": [
+        "-mx",
+        "-mm-"
+      ],
+      "status": "PASS",
+      "input_bytes": 1136539,
+      "input_files": 12,
+      "native_encode_seconds": 0.4480664169999997,
+      "native_archive_bytes": 260209,
+      "original_encode_seconds": 0.4684624159999995,
+      "original_archive_bytes": 260209,
+      "archive_delta_bytes": 0
+    }
+  ],
+  "passed": 19,
+  "total": 19,
+  "notes": "Timings are single runs; original runs through Wibo/Rosetta and are not native speed comparisons. Corpus is upstream's small reference corpus, not a broad compression benchmark."
+}

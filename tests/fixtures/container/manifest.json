@@ -1,0 +1,92 @@
+{
+  "original_sha256": "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "timezone": "UTC",
+  "fixed_mtime": 1720000000,
+  "cases": [
+    {
+      "id": "empty",
+      "files": {
+        "empty.dat": ""
+      },
+      "arguments": [
+        "empty.dat"
+      ],
+      "options": [
+        "-m0",
+        "-p-"
+      ],
+      "archive_sha256": "e8fe2aa0129eb86057fd212802be3253b66ab1f620ac2c7a4ab72c1d23a0b486"
+    },
+    {
+      "id": "nested-explicit",
+      "files": {
+        "alpha/a.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "beta/b.txt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "beta/empty.dat": ""
+      },
+      "arguments": [
+        "alpha/a.txt",
+        "beta/b.txt",
+        "beta/empty.dat"
+      ],
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "archive_sha256": "4c6d92801ba576187c1949691a6c4eb8727c6a38edaddba9a3cc94387d7bf222"
+    },
+    {
+      "id": "nested-wildcards",
+      "files": {
+        "alpha/a.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "beta/b.txt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "beta/empty.dat": ""
+      },
+      "arguments": [
+        "alpha/*",
+        "beta/*"
+      ],
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "archive_sha256": "1374804ef7151bd364597b4bbcd9b6f812f36600ec8b14477427fb6dc7fa3fb1"
+    },
+    {
+      "id": "nested-recursive",
+      "files": {
+        "alpha/a.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "beta/b.txt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "beta/empty.dat": ""
+      },
+      "arguments": [
+        "*"
+      ],
+      "options": [
+        "-m0",
+        "-pr",
+        "-r+"
+      ],
+      "archive_sha256": "052bde23595c558f92c7e19c805b01a0c95ff055ba251e31cc636117528dc472"
+    },
+    {
+      "id": "nested-reversed",
+      "files": {
+        "alpha/a.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "beta/b.txt": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "beta/empty.dat": ""
+      },
+      "arguments": [
+        "beta/empty.dat",
+        "beta/b.txt",
+        "alpha/a.txt"
+      ],
+      "options": [
+        "-m0",
+        "-pr"
+      ],
+      "archive_sha256": "0247991a0bf2770905a85d13dcdc594e83e08d7200e4f10303d5cc509dc98fd8"
+    }
+  ]
+}

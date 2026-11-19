@@ -1,0 +1,1778 @@
+{
+  "version": 1,
+  "scope": "All 12 full Silesia files in all 8 modes, mixed solid and already-compressed ZIP",
+  "original_sha256": [
+    "a473281bce53d0dae8dc563eb2e20aee99476833dc3d4b2929bf576b8e368e1c",
+    "a73c1b5e13fcb5a0fb7210f03d41ca67db0ab9f4b4ac4191ac169c90f72d2ea3"
+  ],
+  "runner_sha256": "5576a5088c13d05f2d37dbb6ac92f96eb16ba6d94399ae5917ade88f9b22742c",
+  "fixed_mtime": 1720000000,
+  "input_sets": {
+    "silesia-dickens-m0": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-mr": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-mw": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-mz": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-mx": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-m1": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-m2": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-dickens-m3": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens"
+    },
+    "silesia-mozilla-m0": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-mr": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-mw": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-mz": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-mx": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-m1": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-m2": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mozilla-m3": {
+      "mozilla": "build/parity/corpus-v1/inputs/mozilla"
+    },
+    "silesia-mr-m0": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-mr": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-mw": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-mz": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-mx": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-m1": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-m2": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-mr-m3": {
+      "mr": "build/parity/corpus-v1/inputs/mr"
+    },
+    "silesia-nci-m0": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-mr": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-mw": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-mz": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-mx": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-m1": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-m2": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-nci-m3": {
+      "nci": "build/parity/corpus-v1/inputs/nci"
+    },
+    "silesia-ooffice-m0": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-mr": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-mw": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-mz": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-mx": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-m1": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-m2": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-ooffice-m3": {
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice"
+    },
+    "silesia-osdb-m0": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-mr": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-mw": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-mz": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-mx": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-m1": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-m2": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-osdb-m3": {
+      "osdb": "build/parity/corpus-v1/inputs/osdb"
+    },
+    "silesia-reymont-m0": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-mr": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-mw": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-mz": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-mx": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-m1": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-m2": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-reymont-m3": {
+      "reymont": "build/parity/corpus-v1/inputs/reymont"
+    },
+    "silesia-samba-m0": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-mr": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-mw": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-mz": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-mx": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-m1": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-m2": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-samba-m3": {
+      "samba": "build/parity/corpus-v1/inputs/samba"
+    },
+    "silesia-sao-m0": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-mr": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-mw": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-mz": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-mx": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-m1": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-m2": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-sao-m3": {
+      "sao": "build/parity/corpus-v1/inputs/sao"
+    },
+    "silesia-webster-m0": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-mr": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-mw": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-mz": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-mx": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-m1": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-m2": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-webster-m3": {
+      "webster": "build/parity/corpus-v1/inputs/webster"
+    },
+    "silesia-x-ray-m0": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-mr": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-mw": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-mz": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-mx": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-m1": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-m2": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-x-ray-m3": {
+      "x-ray": "build/parity/corpus-v1/inputs/x-ray"
+    },
+    "silesia-xml-m0": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-mr": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-mw": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-mz": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-mx": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-m1": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-m2": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-xml-m3": {
+      "xml": "build/parity/corpus-v1/inputs/xml"
+    },
+    "silesia-solid-m0": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-m0": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-mr": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-mr": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-mw": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-mw": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-mz": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-mz": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-mx": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-mx": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-m1": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-m1": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-m2": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-m2": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "silesia-solid-m3": {
+      "dickens": "build/parity/corpus-v1/inputs/dickens",
+      "ooffice": "build/parity/corpus-v1/inputs/ooffice",
+      "mr": "build/parity/corpus-v1/inputs/mr",
+      "empty": "corpus/input/empty.dat"
+    },
+    "silesia-zip-m3": {
+      "silesia.zip": "build/parity/corpus-v1/downloads/silesia.zip"
+    },
+    "mozilla-prefix-630000": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-prefix-630000.bin"
+    },
+    "mozilla-prefix-650000": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-prefix-650000.bin"
+    },
+    "mozilla-prefix-700000": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-prefix-700000.bin"
+    },
+    "mozilla-prefix-1048577": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-prefix-1048577.bin"
+    },
+    "mozilla-slice-500000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-500000-8192.bin"
+    },
+    "mozilla-slice-500000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-500000-32768.bin"
+    },
+    "mozilla-slice-580000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-580000-8192.bin"
+    },
+    "mozilla-slice-580000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-580000-32768.bin"
+    },
+    "mozilla-slice-600000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-600000-8192.bin"
+    },
+    "mozilla-slice-600000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-600000-32768.bin"
+    },
+    "mozilla-slice-610000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-610000-8192.bin"
+    },
+    "mozilla-slice-610000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-610000-32768.bin"
+    },
+    "mozilla-slice-617000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-617000-8192.bin"
+    },
+    "mozilla-slice-617000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-617000-32768.bin"
+    },
+    "mozilla-slice-617445-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-617445-8192.bin"
+    },
+    "mozilla-slice-617445-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-617445-32768.bin"
+    },
+    "mozilla-slice-620000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-620000-8192.bin"
+    },
+    "mozilla-slice-620000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-620000-32768.bin"
+    },
+    "mozilla-slice-622000-8192": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-622000-8192.bin"
+    },
+    "mozilla-slice-622000-32768": {
+      "data.bin": "build/parity/corpus-v1/witnesses/mozilla-slice-622000-32768.bin"
+    },
+    "samba-prefix-7000000": {
+      "data.bin": "build/parity/corpus-v1/witnesses/samba-prefix-7000000.bin"
+    }
+  },
+  "cases": [
+    {
+      "id": "silesia-dickens-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-dickens-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-dickens-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mozilla-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-mozilla-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-mr-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-mr-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-nci-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-nci-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-ooffice-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-ooffice-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-osdb-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-osdb-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-reymont-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-reymont-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-samba-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-samba-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-sao-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-sao-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-webster-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-webster-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-x-ray-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-x-ray-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-m0",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-mr",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-mw",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-mz",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-mx",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-m1",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-m2",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-xml-m3",
+      "group": "silesia-full",
+      "inputs": "silesia-xml-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-m0",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-m0",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-m0",
+      "options": [
+        "-m0",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-mr",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-mr",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-mr",
+      "options": [
+        "-mr",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-mw",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-mw",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-mw",
+      "options": [
+        "-mw",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-mz",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-mz",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-mz",
+      "options": [
+        "-mz",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-mx",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-mx",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-mx",
+      "options": [
+        "-mx",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-m1",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-m1",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-m1",
+      "options": [
+        "-m1",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-m2",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-m2",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-m2",
+      "options": [
+        "-m2",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-solid-m3",
+      "group": "silesia-solid",
+      "inputs": "silesia-solid-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "silesia-zip-m3",
+      "group": "already-compressed-full",
+      "inputs": "silesia-zip-m3",
+      "options": [
+        "-m3",
+        "-p-"
+      ]
+    },
+    {
+      "id": "mozilla-prefix-630000",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-prefix-630000",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 0,
+        "bytes": 630000
+      }
+    },
+    {
+      "id": "mozilla-prefix-650000",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-prefix-650000",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 0,
+        "bytes": 650000
+      }
+    },
+    {
+      "id": "mozilla-prefix-700000",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-prefix-700000",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 0,
+        "bytes": 700000
+      }
+    },
+    {
+      "id": "mozilla-prefix-1048577",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-prefix-1048577",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 0,
+        "bytes": 1048577
+      }
+    },
+    {
+      "id": "mozilla-slice-500000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-500000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 500000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-500000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-500000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 500000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-580000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-580000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 580000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-580000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-580000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 580000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-600000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-600000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 600000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-600000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-600000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 600000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-610000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-610000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 610000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-610000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-610000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 610000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-617000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-617000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 617000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-617000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-617000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 617000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-617445-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-617445-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 617445,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-617445-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-617445-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 617445,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-620000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-620000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 620000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-620000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-620000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 620000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "mozilla-slice-622000-8192",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-622000-8192",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 622000,
+        "bytes": 8192
+      }
+    },
+    {
+      "id": "mozilla-slice-622000-32768",
+      "group": "ppm-transition-witness",
+      "inputs": "mozilla-slice-622000-32768",
+      "options": [
+        "-mx",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "mozilla",
+        "offset": 622000,
+        "bytes": 32768
+      }
+    },
+    {
+      "id": "samba-prefix-7000000",
+      "group": "alz-fallback-witness",
+      "inputs": "samba-prefix-7000000",
+      "options": [
+        "-m3",
+        "-p-"
+      ],
+      "derivation": {
+        "member": "samba",
+        "offset": 0,
+        "bytes": 7000000
+      }
+    }
+  ],
+  "input_sha256": {
+    "build/parity/corpus-v1/downloads/silesia.zip": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af",
+    "build/parity/corpus-v1/inputs/dickens": "b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a",
+    "build/parity/corpus-v1/inputs/mozilla": "657fc3764b0c75ac9de9623125705831ebbfbe08fed248df73bc2dc66e2a963b",
+    "build/parity/corpus-v1/inputs/mr": "68637ed52e3e4860174ed2dc0840ac77d5f1a60abbcb13770d5754e3774d53e6",
+    "build/parity/corpus-v1/inputs/nci": "fc63a31770947b8c2062d3b19ca94c00485a232bb91b502021948fee983e1635",
+    "build/parity/corpus-v1/inputs/ooffice": "e7ee013880d34dd5208283d0d3d91b07f442e067454276095ded14f322a656eb",
+    "build/parity/corpus-v1/inputs/osdb": "60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3",
+    "build/parity/corpus-v1/inputs/reymont": "0eac0114a3dfe6e2ee1f345a0f79d653cb26c3bc9f0ed79238af4933422b7578",
+    "build/parity/corpus-v1/inputs/samba": "93ba07bc44d8267789c1d911992f40b089ffa2140b4a160fac11ccae9a40e7b2",
+    "build/parity/corpus-v1/inputs/sao": "c2d0ea2cc59d4c21b7fe43a71499342a00cbe530a1d5548770e91ecd6214adcc",
+    "build/parity/corpus-v1/inputs/webster": "6a68f69b26daf09f9dd84f7470368553194a0b294fcfa80f1604efb11143a383",
+    "build/parity/corpus-v1/inputs/x-ray": "7de9fce1405dc44ae5e6813ed21cd5751e761bd4265655a005d39b9685d1c9ad",
+    "build/parity/corpus-v1/inputs/xml": "0e82e54e695c1938e4193448022543845b33020c8be6bf3bf3ead2224903e08c",
+    "build/parity/corpus-v1/witnesses/mozilla-prefix-1048577.bin": "0249cd4ac5b15802237326b03eadf3a1901035cb0422e02c156a548559a00a2d",
+    "build/parity/corpus-v1/witnesses/mozilla-prefix-630000.bin": "7bb3790deb77d811dff6d0b177040b97511c8e729e97f444b2125f4c88e6052e",
+    "build/parity/corpus-v1/witnesses/mozilla-prefix-650000.bin": "1bb3b92aea7d95ff2a03a2f486c9e23b33eb82a652f746c61cceab02254b5b1c",
+    "build/parity/corpus-v1/witnesses/mozilla-prefix-700000.bin": "b842d5db7921d5c95ed923d84b5b12942110faf1dc97be2c9d4a70db8970e850",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-500000-32768.bin": "ece60b549ece093e92352e3142be15f46b2f84b8913e22c6c856a10b1fc6bc2b",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-500000-8192.bin": "0df4949a17d44096ccb184e12c1885b4feae5c8a2a060c201b4bc067682415fb",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-580000-32768.bin": "73e598090c9320968c4fe2de140d8202cf673e7fbd3615be6b4863d2ff427408",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-580000-8192.bin": "ca8f3637903200872135f3daf80749fd8a0438e8202006ff0e413ac9fc3233ed",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-600000-32768.bin": "b9c7abdb8624e066a3b6a5974cd21659b0463ec8d2c550d5268cd2e5841f5992",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-600000-8192.bin": "c05532bdad90f10abc6ed90c8a67deb0746e82f86966640737e3120157b8048b",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-610000-32768.bin": "9ad4a3eb54405770b0cbd7ca7b54b9b1505e2910becc6f438d89a623b1142935",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-610000-8192.bin": "7fd7c98695a878669dee61749bb6ced9bfb579c8ca4c50067abaa48e6da915b1",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-617000-32768.bin": "14d3270b7c203cdc9f17013a356f31326b0aa2102fcf267d3654c6dc9eaf3f0c",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-617000-8192.bin": "71ea07c4c726155eb361ffd1cca66b0443748b388b160ed5e37b89174cf21ce6",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-617445-32768.bin": "4dc27dd9828034d4d44366cee0bd3e8c00039c65d6c4921985afbf61b58f89e2",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-617445-8192.bin": "d4f51937733f3a54f0204f7d31a6bd144195ec92008cf4290cf9db39227c0b98",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-620000-32768.bin": "52bbf7d9d667479778f213b7c90198b69a4cb6ae9de7d5c679f1d7ba898318a8",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-620000-8192.bin": "0ebb38a3c1640a66005491f4f069a82497d946abc8e5c822e1912fbc8c4d1dd8",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-622000-32768.bin": "d6276e27f34c336af48146d9eb4ce0a2e1e710bb6333841f91e662ad8ed398fa",
+    "build/parity/corpus-v1/witnesses/mozilla-slice-622000-8192.bin": "3910fff56e3afa367f01eaaefb5bd6684231cc3b0c66d5580dac59503bcedb2e",
+    "build/parity/corpus-v1/witnesses/samba-prefix-7000000.bin": "a1dab1440ad2593f921d3335460babdd5450f0bd3e330e469491b14deb3a92b2",
+    "corpus/input/empty.dat": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "corpus_lock": "tests/fixtures/parity/silesia.lock.json",
+  "corpus_lock_sha256": "06003e5b7ffa40e002ae2b7c3e2893052be2241eafc34d1e2a7c288dd9ab4a89"
+}
