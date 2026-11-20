@@ -3,5 +3,19 @@
 version = 4
 
 [[package]]
+name = "uharc-cli"
+version = "0.1.0"
+dependencies = [
+ "uharc-compat",
+]
+
+[[package]]
+name = "uharc-compat"
+version = "0.1.0"
+dependencies = [
+ "uharc-core",
+]
+
+[[package]]
 name = "uharc-core"
 version = "0.1.0"

@@ -1,0 +1,12 @@
+[package]
+name = "uharc-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "uharc"
+path = "src/main.rs"
+
+[dependencies]
+uharc-compat = { path = "../uharc-compat" }

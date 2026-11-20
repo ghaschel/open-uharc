@@ -30,8 +30,8 @@ const fn make_table() -> [[u32; 256]; 16] {
 
 /// Update an unfinalized state. Callers select the initial state and final XOR.
 pub fn update(mut state: u32, input: &[u8]) -> u32 {
-    let mut chunks = input.chunks_exact(16);
-    for bytes in &mut chunks {
+    let (chunks, tail) = input.as_chunks::<16>();
+    for bytes in chunks {
         let first = u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]) ^ state;
         let mut next = 0;
         for (index, byte) in first.to_le_bytes().into_iter().enumerate() {
@@ -42,7 +42,7 @@ pub fn update(mut state: u32, input: &[u8]) -> u32 {
         }
         state = next;
     }
-    for &byte in chunks.remainder() {
+    for &byte in tail {
         state = (state >> 8) ^ TABLE[0][((state ^ u32::from(byte)) & 255) as usize];
     }
     state
