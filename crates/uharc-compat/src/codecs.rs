@@ -8,6 +8,7 @@
 //! legacy engine or reenter it. Invalid non-null pointers remain caller errors.
 use std::{
     ffi::{c_char, c_int, c_void},
+    mem::MaybeUninit,
     panic::{AssertUnwindSafe, catch_unwind},
     ptr, slice,
 };
@@ -122,9 +123,12 @@ unsafe extern "C" fn uha_rle_decode(
     let Some(bytes) = (unsafe { input_slice(input, length) }) else {
         return -2;
     };
+    // C may supply uninitialized malloc storage. MaybeUninit permits making
+    // a slice without asserting that its elements already contain valid bytes.
     // The output is writable, disjoint from input, and has the checked length.
-    let buffer = unsafe { slice::from_raw_parts_mut(output, output_length) };
-    match catch_unwind(AssertUnwindSafe(|| decoder::decode(bytes, buffer))) {
+    let buffer =
+        unsafe { slice::from_raw_parts_mut(output.cast::<MaybeUninit<u8>>(), output_length) };
+    match catch_unwind(AssertUnwindSafe(|| decoder::decode_uninit(bytes, buffer))) {
         Ok(Ok(())) => 0,
         _ => -1,
     }

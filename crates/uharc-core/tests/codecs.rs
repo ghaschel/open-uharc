@@ -115,3 +115,19 @@ fn rle_reports_progress_inside_a_single_long_run() {
     );
     assert!(updates.windows(2).all(|pair| pair[0].0 <= pair[1].0));
 }
+
+#[test]
+fn rle_uninitialized_buffer_interface_preserves_decoded_prefix_on_error() {
+    use std::mem::MaybeUninit;
+    let mut output = [MaybeUninit::new(0xa5); 4];
+    assert_eq!(
+        decoder::decode_uninit(&[7, 0xee, 4, 8], &mut output),
+        Err(CodecError::InvalidData)
+    );
+    // Storage starts initialized so even a broken decoder can be inspected safely.
+    // Failed runs must preserve the untouched suffix, rather than zero-filling it.
+    let bytes = output.map(|byte| unsafe { byte.assume_init() });
+    assert_eq!(bytes, [7, 0xa5, 0xa5, 0xa5]);
+    decoder::decode_uninit(&[0xee, 4, 9], &mut output).unwrap();
+    assert_eq!(output.map(|byte| unsafe { byte.assume_init() }), [9; 4]);
+}
