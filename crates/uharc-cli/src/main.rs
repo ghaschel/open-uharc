@@ -1,11 +1,13 @@
-fn main() {
-    let arguments: Vec<_> = std::env::args_os().collect();
-    // This is the process entry point, before any engine call or worker thread.
-    match unsafe { uharc_compat::run_cli(&arguments) } {
-        Ok(code) => std::process::exit(code),
-        Err(error) => {
-            eprintln!("uharc: {error}");
-            std::process::exit(1);
-        }
-    }
+// Keep C runtime initialization: Rust's normal startup changes inherited SIGPIPE.
+#![cfg_attr(not(test), no_main)]
+
+#[cfg(not(test))]
+#[unsafe(no_mangle)]
+unsafe extern "C" fn main(
+    argc: std::ffi::c_int,
+    argv: *mut *mut std::ffi::c_char,
+) -> std::ffi::c_int {
+    // The C runtime provides valid writable argv strings and pointer slots.
+    // This is the first and only engine invocation, before any worker thread.
+    unsafe { uharc_compat::run_cli(argc, argv) }
 }

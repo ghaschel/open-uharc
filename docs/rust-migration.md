@@ -67,13 +67,15 @@ the safe core writes each validated run without reading untouched storage.
 Encoder output uses C `malloc`, so existing C callers can use `free`; a Rust
 `Vec` never crosses that ownership boundary. Empty successful encodes return a
 non-null C allocation. Allocation failures return the legacy error code.
-RLE catches Rust unwinding at the boundary; invalid CRC pointer arguments abort
-because the legacy CRC interface has no error channel. No raw-pointer interface
+RLE catches Rust unwinding at the boundary. CRC preserves the C API convention
+that a null input is empty for any length; oversized non-null CRC slices abort
+because that interface has no error channel. No raw-pointer interface
 can validate whether a non-null pointer actually refers to live memory.
 
 `run_cli` is explicitly unsafe: call once, on the main thread, with exclusive
-access to the process-global C engine. The Rust executable satisfies that
-contract and preserves Unix argument bytes and C exit codes. It is not a
+access to the process-global C engine. The Rust executable uses a minimal C-ABI `main` without Rust process startup,
+so the inherited signal dispositions (including SIGPIPE), raw argument bytes
+and C exit status are preserved. It satisfies that single-call contract. It is not a
 thread-safe library API. The temporary bridge copies the Rust-encoded RLE buffer
 into C-owned storage; performance should be measured after migration boundaries
 are removed, not assumed from the language change.
@@ -94,7 +96,9 @@ python3 tools/validation/test_rust_cli.py target/release/uharc \
 under different names for test-only comparisons. Normal builds exclude them.
 The tests cover fixed vectors, 582 deterministic raw-codec inputs, CRC initial
 states, both decoding directions, malformed streams and partial output, ABI
-empty/null/length handling, CLI status, Unicode filenames and non-UTF8 arguments.
+empty/null/length handling, final progress publication order, CLI status,
+Unicode filenames, non-UTF8 arguments and inherited SIGPIPE behavior. Cargo
+integration tests use Python 3 for the signal-disposition checks.
 
 The existing [frozen reference replay](validation/c-reference.md) accepts
 `--binary target/release/uharc` directly. It needs the pinned generated/corpus

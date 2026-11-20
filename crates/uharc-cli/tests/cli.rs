@@ -80,3 +80,15 @@ fn non_utf8_arguments_reach_c_without_rust_unicode_panic() {
             .any(|value| value == b"invalid-\xff")
     );
 }
+
+#[cfg(unix)]
+#[test]
+fn inherited_sigpipe_behavior_matches_the_c_process_entry() {
+    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/test_rust_process.py");
+    let output = Command::new("python3")
+        .arg(script)
+        .arg(env!("CARGO_BIN_EXE_uharc"))
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{output:?}");
+}

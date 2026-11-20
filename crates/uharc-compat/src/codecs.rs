@@ -1,7 +1,9 @@
 //! C ABI replacements. Buffers returned to C must use its allocator.
 //!
-//! Raw-pointer contract: each nonempty input is readable for its length; each
-//! output is writable for its length and disjoint from the input. Encoder output
+//! Raw-pointer contract: each non-null, nonempty input contains initialized
+//! bytes in one readable allocation and cannot be mutated (including through
+//! progress callback aliases) during the call. Each decoder output has exclusive
+//! writable access for its length and is disjoint from the input. Encoder output
 //! slots are aligned, writable and disjoint from each other and from the input.
 //! Callers retain all input/output storage for the duration of the call. Encoding
 //! uses the C process-wide progress callback and cannot run concurrently with the
@@ -37,7 +39,11 @@ unsafe fn input_slice<'a>(input: *const u8, length: usize) -> Option<&'a [u8]> {
 
 #[unsafe(no_mangle)]
 unsafe extern "C" fn uha_crc32_update(state: u32, input: *const u8, length: usize) -> u32 {
-    // CRC has no error channel. Reject invalid null/size arguments before a read.
+    // The C CRC API treats any null pointer as empty, regardless of length.
+    if input.is_null() {
+        return state;
+    }
+    // CRC has no error channel for an oversized non-null slice.
     let bytes = unsafe { input_slice(input, length) }.unwrap_or_else(|| std::process::abort());
     crc32::update(state, bytes)
 }
@@ -74,13 +80,15 @@ unsafe extern "C" fn uha_rle_encode(
         let packed = encoder::encode_with_progress(bytes, |done, packed| {
             // The existing C callback consumes the static stage immediately.
             // The ABI caller guarantees exclusive access and no reentrancy.
-            unsafe {
-                uha_progress_report(
-                    c"Compressing RLE".as_ptr(),
-                    done as u64,
-                    length as u64,
-                    packed as u64,
-                );
+            if done < length {
+                unsafe {
+                    uha_progress_report(
+                        c"Compressing RLE".as_ptr(),
+                        done as u64,
+                        length as u64,
+                        packed as u64,
+                    );
+                }
             }
         })?;
         // C callers free this with free(), so a Rust Vec must never cross ownership.
@@ -98,6 +106,17 @@ unsafe extern "C" fn uha_rle_encode(
             }
             *output = allocation;
             *output_length = packed.len();
+        }
+        if length != 0 {
+            // Match C: publish the completed allocation before final observation.
+            unsafe {
+                uha_progress_report(
+                    c"Compressing RLE".as_ptr(),
+                    length as u64,
+                    length as u64,
+                    packed.len() as u64,
+                );
+            }
         }
         Ok(())
     }));
@@ -138,9 +157,11 @@ unsafe extern "C" fn uha_rle_decode(
 mod tests {
     use super::*;
     use std::ptr;
+    static ENGINE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
     #[test]
     fn abi_checks_empty_null_and_oversized_arguments() {
+        let _engine = ENGINE_LOCK.lock().unwrap();
         // Every non-null pointer below refers to a live, correctly sized buffer.
         unsafe {
             assert_eq!(uha_crc32(ptr::null(), 0), 0);
@@ -175,7 +196,23 @@ mod tests {
     }
 
     #[test]
+    fn crc_null_input_preserves_c_empty_input_behavior_for_any_length() {
+        let _engine = ENGINE_LOCK.lock().unwrap();
+        for length in [0, 1, 16, usize::MAX] {
+            unsafe {
+                assert_eq!(
+                    uha_crc32_update(0x1234_5678, ptr::null(), length),
+                    0x1234_5678
+                );
+                assert_eq!(uha_crc32(ptr::null(), length), 0);
+                assert_eq!(uha_crc32_uharc(ptr::null(), length), 0xb941_d671);
+            }
+        }
+    }
+
+    #[test]
     fn abi_uses_rust_crc_and_c_owned_rle_buffers() {
+        let _engine = ENGINE_LOCK.lock().unwrap();
         unsafe {
             assert_eq!(uha_crc32_uharc(b"123456789".as_ptr(), 9), 0x72b5_ef57);
             let mut output = ptr::null_mut();
@@ -195,6 +232,59 @@ mod tests {
             assert_eq!(&decoded, b"aaaa");
             free(output.cast());
         }
+    }
+
+    #[test]
+    fn final_progress_observes_published_c_output() {
+        let _engine = ENGINE_LOCK.lock().unwrap();
+        struct Observation {
+            output: *mut *mut u8,
+            length: *mut usize,
+            finished: usize,
+            published: bool,
+        }
+        unsafe extern "C" fn observe(
+            _stage: *const c_char,
+            done: u64,
+            total: u64,
+            packed: u64,
+            context: *mut c_void,
+        ) {
+            // Synchronous callback; the live context and slots outlast encoding.
+            let observation = unsafe { &mut *context.cast::<Observation>() };
+            if done == total {
+                observation.finished += 1;
+                observation.published = unsafe {
+                    !(*observation.output).is_null() && *observation.length == packed as usize
+                };
+            }
+        }
+        unsafe extern "C" {
+            fn uha_progress_set_callback(
+                callback: Option<unsafe extern "C" fn(*const c_char, u64, u64, u64, *mut c_void)>,
+                context: *mut c_void,
+            );
+        }
+        let mut output = ptr::null_mut();
+        let mut length = 0;
+        let mut observation = Observation {
+            output: &raw mut output,
+            length: &raw mut length,
+            finished: 0,
+            published: false,
+        };
+        unsafe {
+            uha_progress_set_callback(Some(observe), (&raw mut observation).cast());
+            let status = uha_rle_encode(b"aaaa".as_ptr(), 4, &raw mut output, &raw mut length);
+            uha_progress_set_callback(None, ptr::null_mut());
+            assert_eq!(status, 0);
+            free(output.cast());
+        }
+        assert_eq!(observation.finished, 1);
+        assert!(
+            observation.published,
+            "final callback ran before C output slots were populated"
+        );
     }
 
     #[cfg(feature = "c-oracle")]
@@ -218,6 +308,7 @@ mod tests {
 
         #[test]
         fn raw_codecs_match_c_on_boundaries_and_generated_streams() {
+            let _engine = ENGINE_LOCK.lock().unwrap();
             // A single test serializes access to the C oracle's lazy CRC tables.
             let mut cases: Vec<Vec<u8>> = [
                 0, 1, 2, 3, 4, 15, 16, 17, 254, 255, 256, 65534, 65535, 65536, 65537, 131070,

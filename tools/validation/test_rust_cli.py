@@ -15,7 +15,7 @@ SUITES = (
     'test_legacy_container', 'test_encoder_options', 'test_cli_selection',
     'test_corrupt_archives', 'test_lz78', 'test_cli_progress',
     'test_directory_metadata', 'test_extraction_paths', 'test_wildcard_cli',
-    'test_metadata_cli',
+    'test_metadata_cli', 'test_rust_process',
 )
 
 
