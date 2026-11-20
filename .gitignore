@@ -130,6 +130,9 @@ research/ghidra/projects/**/*.lock~
 # User inputs and repository connection awaiting the final manual move
 /local-inputs/
 
+# Isolated development checkouts
+/.worktrees/
+
 # Ghidra reference inputs and databases are source material, not build output.
 !research/ghidra/libraries/*.dll
 !research/ghidra/projects/**
