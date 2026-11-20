@@ -10,6 +10,13 @@ DLLs, Wine, Wibo, or Rosetta. The DLLs under `research/ghidra/` are analysis
 references only. Original UHARC executables are supplied externally when running
 optional original-binary comparisons or creating Windows self-extractors.
 
+## Rust migration branch
+
+This branch starts the staged Rust port. Build it with `cargo build --release -p uharc-cli`
+and run `./target/release/uharc`. CRC32 and RLE encode/decode are Rust; the
+remaining engine currently uses a temporary C bridge. See the
+[Rust folder map, commands and remaining stages](docs/rust-migration.md).
+
 ## Build and use
 
 Install Apple's command-line developer tools. Python 3 is needed for tests.
@@ -27,7 +34,8 @@ make test
 other systems. `make -f Makefile.macos` remains available explicitly. Generated
 binaries and reports belong in `build/` and are excluded from Git.
 
-The macOS executable is always `build/macos-arm64/uharc`. The former `native/`
+The C macOS executable is `build/macos-arm64/uharc`; the Cargo executable is
+`target/release/uharc`. The former `native/`
 directory has been flattened into this repository root. User apps and archives
 are kept separately in the ignored `local-inputs/` directory.
 
@@ -55,6 +63,7 @@ or differs after restoration; it does not silently claim a perfect copy.
 
 | Location | What belongs here |
 | --- | --- |
+| [crates/](docs/rust-migration.md) | Rust core, compatibility bridge, and CLI |
 | [src/](src/) | Compilable C source, headers, and codec tables |
 | [tests/](tests/README.md) | Regression tests and additional original-binary fixtures |
 | [corpus/](corpus/README.md) | Reference input files and original archives used by the tests |

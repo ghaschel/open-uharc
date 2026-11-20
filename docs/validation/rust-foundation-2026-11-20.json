@@ -1,0 +1,20 @@
+{
+  "status": "validation_in_progress",
+  "date": "2026-11-20",
+  "platform": "macOS ARM64",
+  "source_code_commit": "3e81ab7b6b1fcc049097ec17929690e27528ed0e",
+  "stage": "CRC32 and RLE in Rust; remaining C engine via compatibility bridge",
+  "workspace_tests": {
+    "debug": {
+      "passed": 14,
+      "exit_code": 0
+    },
+    "release": {
+      "passed": 14,
+      "exit_code": 0
+    },
+    "raw_differential_inputs": 582
+  },
+  "frozen_reference_index": "docs/validation/c-reference-2026-11-19.json",
+  "note": "Final replay and review pending. Preliminary reports are not the final validation record."
+}

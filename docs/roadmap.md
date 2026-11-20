@@ -14,7 +14,7 @@ successful macOS results do not establish validation on the deferred platforms.
 | --- | --- | --- |
 | 1. Names and modules | Meaningful function names, responsibility-based C modules, traceable Ghidra analysis | Completed; [catalog and remaining large functions](refactoring/README.md) |
 | 2. Exact C baseline | Fully passing, explicitly defined macOS compatibility matrix against original UHARC | Completed: 731 normalized matches, 16 full-path cases, verified freeze and 66-case offline replay; [evidence and scope](validation/c-reference.md) |
-| 3. Rust migration | The same CLI/format/codec behavior, migrated module by module | Planned; no Rust port has been started |
+| 3. Rust migration | The same CLI/format/codec behavior, migrated module by module | In progress: safe Rust CRC32/RLE and a runnable CLI with a temporary C bridge; [migration map](rust-migration.md) |
 | 4. Larger limits | Deliberate support for larger inputs, allocations, or dictionaries | Planned; requires format and arithmetic review |
 | 5. Compression improvements | Measured reduction in archive bytes with stated speed/memory costs | Planned; no improvement over original UHARC claimed |
 
