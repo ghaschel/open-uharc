@@ -2,6 +2,7 @@
 
 A native macOS ARM64 compressor and extractor, based on the independent
 [seb3773/uharc](https://github.com/seb3773/uharc) C99 reconstruction of UHARC 0.6b.
+See [how this fork differs from upstream](docs/upstream-comparison.md).
 The project goals are to understand UHARC, preserve lossless interoperability,
 and then investigate improvements to compression ratio.
 

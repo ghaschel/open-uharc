@@ -25,8 +25,8 @@ you do not need to select a binary from them.
 
 The initial bridge builds on macOS ARM64 with Apple's command-line tools and
 Rust/Cargo. It has no external Cargo dependencies and requires no Wine, Wibo,
-Rosetta, downloaded compressor executable or separately installed runtime. The portable core has no OS
-APIs; the bridge deliberately rejects unconfigured targets. Windows/Linux
+Rosetta, downloaded compressor executable or separately installed runtime.
+The portable core has no OS APIs; the bridge deliberately rejects unconfigured targets. Windows/Linux
 build integration and runtime validation remain deferred as agreed.
 
 ## Folder map
@@ -61,8 +61,8 @@ an error. Input validation improvements do not silently change format semantics.
 
 The C bridge exports the original codec symbol names. It checks null/length
 arguments before making slices and documents the remaining caller guarantees:
-valid storage, correct lifetimes, and non-overlapping input/output buffers. C decoder output
-is represented as `MaybeUninit<u8>` because `malloc` does not initialize it;
+valid storage, correct lifetimes, and non-overlapping input/output buffers.
+C decoder output is represented as `MaybeUninit<u8>` because `malloc` does not initialize it;
 the safe core writes each validated run without reading untouched storage.
 Encoder output uses C `malloc`, so existing C callers can use `free`; a Rust
 `Vec` never crosses that ownership boundary. Empty successful encodes return a
@@ -73,14 +73,22 @@ because that interface has no error channel. No raw-pointer interface
 can validate whether a non-null pointer actually refers to live memory.
 
 `run_cli` is explicitly unsafe: call once, on the main thread, with exclusive
-access to the process-global C engine. The Rust executable uses a minimal C-ABI `main` without Rust process startup,
+access to the process-global C engine. The Rust executable uses a minimal
+C-ABI `main` without Rust process startup,
 so the inherited signal dispositions (including SIGPIPE), raw argument bytes
-and C exit status are preserved. It satisfies that single-call contract. It is not a
-thread-safe library API. The temporary bridge copies the Rust-encoded RLE buffer
+and C exit status are preserved. It satisfies that single-call contract.
+It is not a thread-safe library API. The temporary bridge copies the Rust-encoded RLE buffer
 into C-owned storage; performance should be measured after migration boundaries
 are removed, not assumed from the language change.
 
 ## Validation
+
+The first milestone passes **731/731 release** normalized archive comparisons,
+**66/66 debug** comparisons, **17 Rust tests** in each profile, **16 CLI suites**
+and **four C API suites** linked against the Rust library. Corpus/debug runs
+interrupted by a disconnected Mac were resumed from verified completed cases;
+the report records both execution segments. Only timestamp/checksum fields are
+normalized. These are explicit test results, not a universal compatibility claim.
 
 ```sh
 cargo test --workspace --all-features

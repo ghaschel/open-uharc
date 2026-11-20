@@ -1,20 +1,207 @@
 {
-  "status": "validation_in_progress",
+  "status": "complete",
   "date": "2026-11-20",
   "platform": "macOS ARM64",
-  "source_code_commit": "3e81ab7b6b1fcc049097ec17929690e27528ed0e",
-  "stage": "CRC32 and RLE in Rust; remaining C engine via compatibility bridge",
-  "workspace_tests": {
-    "debug": {
-      "passed": 14,
-      "exit_code": 0
-    },
-    "release": {
-      "passed": 14,
-      "exit_code": 0
-    },
-    "raw_differential_inputs": 582
+  "source_code_commit": "0d5901c56b03acaf8a596ebb0cc30d5648f723d8",
+  "source_manifest_sha256": "9c6afcfee98580a757d4167d75750957a8aebe298e8db6d228656cf30d80dd54",
+  "source_files_sha256": {
+    "Cargo.toml": "6e27d002ea28e0295c1dc892ce68290414d5ac003e93de0b40a274381f08c454",
+    "Cargo.lock": "7a979f2d5cd8d3273efe79321095a470103e9faced5d2b15b7c7ea678a5776f6",
+    "crates/uharc-cli/Cargo.toml": "5d78591b4b299eaf9f9c95f007393c39c21e08a6909aa85c7050006a4ca427e3",
+    "crates/uharc-cli/src/main.rs": "7a5a7b11f27b816f4378b395b574f4b5386d07d67af78dd309ae45fbbd84acaa",
+    "crates/uharc-cli/tests/cli.rs": "87a07dad1c6fad254d1a2a728774163f2fc3b7166c5c960ccf56ca4d88d7150d",
+    "crates/uharc-compat/Cargo.toml": "02285f66fa0e6bfa1c02449657ee9524bb442543b0808296534aac8f70dd880e",
+    "crates/uharc-compat/build.rs": "20269e6f8eff1a981fc8a8088e21e5e094e356402a53041b51f19478dab8f44b",
+    "crates/uharc-compat/src/cli.rs": "89d2b9dd03495ebdf2f1080d89742ad3086fe430622aa4c0151cfbadf040da3f",
+    "crates/uharc-compat/src/codecs.rs": "5b2cda7d4f6a41c066fea29e20ead2278ed5b5b5ecd7a4729600a78d0e9049a5",
+    "crates/uharc-compat/src/lib.rs": "6e946acd653b750ff9c10b5f93e3cab99712f0a1685e130a374a06e213a9a7f4",
+    "crates/uharc-compat/tests/oracle.c": "c5b4eb99d5a8af4b395068cee2ad632ba78f44836bc3f765ad5cd095956106ca",
+    "crates/uharc-core/Cargo.toml": "6dff76460156a5092a6d26523edc493e5068ea4fd81d95c29a9c56e0efc3c58f",
+    "crates/uharc-core/src/decoders/mod.rs": "5686021b4b4f2664cba1206e03c5ec4cf51b25005599f789fbc7017c67e20cde",
+    "crates/uharc-core/src/decoders/rle.rs": "f75d7418f8b3c1d1c1c59bfb4370660a89413b78dedeea8d5d90b887a761a097",
+    "crates/uharc-core/src/encoders/mod.rs": "386945242fae7505e3267a5e293286d37bcbf9f4edb90b0c783c505c11687678",
+    "crates/uharc-core/src/encoders/rle.rs": "e7fdc5645a4474e25cd974382478e98a7210e09d71e9221e21b2602174d7a357",
+    "crates/uharc-core/src/error.rs": "e049b1474bc0811f921bb6ab3fdf2aab19a9c0aead3bd1dbd4f900f283445a1e",
+    "crates/uharc-core/src/lib.rs": "28e6b25b41497305200cbf483a4dbd5d6697a619a0b26dcf2d5bd643cf8b04ca",
+    "crates/uharc-core/src/shared/crc32.rs": "f5c98b9f4dc8ee0eb57fe0f0b013544586ef81d2ef926ade3c11aeba06e39d2d",
+    "crates/uharc-core/src/shared/mod.rs": "7625dcf2204c4e0196dba29a805f384064b76c054166e6996236207bf9e0cf1d",
+    "crates/uharc-core/tests/codecs.rs": "681ed27a94c381050a209b0917528916f40dc690b9ff93a20fad1fbabb2cafcf"
   },
-  "frozen_reference_index": "docs/validation/c-reference-2026-11-19.json",
-  "note": "Final replay and review pending. Preliminary reports are not the final validation record."
+  "stage": "CRC32 and RLE encoding/decoding in safe Rust; remaining C engine via temporary compatibility bridge",
+  "release_binary": {
+    "path": "target/release/uharc",
+    "sha256": "09f3221b0e8ce813a7029da1863c6cdcdbd1c9aae919ef8185e9a4c06430917b"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01) (Homebrew)",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05) (Homebrew)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "target": "aarch64-apple-darwin",
+    "c_deployment_target": "11.0"
+  },
+  "frozen_reference_index": {
+    "path": "docs/validation/c-reference-2026-11-19.json",
+    "sha256": "7adb104cbf0111fcd8dc6bfe4409c3bfb89183a8eedc1aeb069848373388e442"
+  },
+  "c_sources_unchanged_from_frozen_commit": true,
+  "workspace_tests": {
+    "debug_passed": 17,
+    "release_passed": 17,
+    "raw_differential_inputs": 582,
+    "raw_crc_initial_states_per_input": 3,
+    "malformed_decode_comparisons": 3342,
+    "includes": [
+      "known CRC/RLE vectors",
+      "run boundaries and escape rotation",
+      "partial writes and MaybeUninit output",
+      "null CRC and invalid RLE ABI lengths",
+      "final progress output publication",
+      "Unicode filenames and raw argument bytes",
+      "inherited default and ignored SIGPIPE"
+    ]
+  },
+  "replay": {
+    "release_normalized_archive_matches": 731,
+    "debug_normalized_archive_matches": 66,
+    "normalization": "Archive creation timestamp and dependent header checksum only",
+    "reports": [
+      {
+        "path": "build/parity/rust-accepted-expanded.json",
+        "sha256": "d6556b9af3f27ec04498301f3493e2a2df1261dc462ef3fdf106405c42658d2b",
+        "suite": "expanded",
+        "cases": 374,
+        "passed": 374,
+        "candidate_sha256": "09f3221b0e8ce813a7029da1863c6cdcdbd1c9aae919ef8185e9a4c06430917b",
+        "candidate_test_and_extract_checks": 1496,
+        "execution": "Single completed run",
+        "successful_process_exit_code": 0
+      },
+      {
+        "path": "build/parity/rust-accepted-gate.json",
+        "sha256": "7b0581875f8092892fd2d0664c62f7e404530f3dacfe82bf124d62e9d488325a",
+        "suite": "gate",
+        "cases": 224,
+        "passed": 224,
+        "candidate_sha256": "09f3221b0e8ce813a7029da1863c6cdcdbd1c9aae919ef8185e9a4c06430917b",
+        "candidate_test_and_extract_checks": 896,
+        "execution": "Single completed run",
+        "successful_process_exit_code": 0
+      },
+      {
+        "path": "build/parity/rust-accepted-corpus-complete.json",
+        "sha256": "69a9bbfa96e841c058bcedc096bec7d0ab984ef4f92e6191f0c72ec5d386ae50",
+        "suite": "corpus",
+        "cases": 133,
+        "passed": 133,
+        "candidate_sha256": "09f3221b0e8ce813a7029da1863c6cdcdbd1c9aae919ef8185e9a4c06430917b",
+        "candidate_test_and_extract_checks": 532,
+        "execution": "Recovered completed checkpoints plus successful remaining-case run",
+        "successful_process_exit_code": 0
+      },
+      {
+        "path": "build/parity/rust-accepted-debug-complete.json",
+        "sha256": "33e8e5102d7d95ac0313d0ac688c8eeedd75f355ff2395e7dc3205fef7e866af",
+        "suite": "debug",
+        "cases": 66,
+        "passed": 66,
+        "candidate_sha256": "0b126c521016cc85e8afe28bddc9b70ce9f7f1c9e4ef8197a5ac97b667358640",
+        "candidate_test_and_extract_checks": 264,
+        "execution": "Recovered completed checkpoints plus successful remaining-case run",
+        "successful_process_exit_code": 0
+      }
+    ]
+  },
+  "cli_suites": {
+    "path": "build/parity/rust-accepted-cli/report.json",
+    "sha256": "54253bae07745e2a024e48c1ece8b3f12524adc51aa3f235b735452ca370751b",
+    "passed": 16,
+    "candidate_unchanged": true,
+    "exit_code": 0
+  },
+  "c_api_suites": [
+    {
+      "suite": "progress_api",
+      "path": "build/parity/rust-accepted-c-api/progress_api.log",
+      "sha256": "f32712d31970a5757f23acb8593398c1afc0a717f8e70c218270444e3d64120f",
+      "exit_code": 0,
+      "linked_against": "target/release/libuharc_compat.a"
+    },
+    {
+      "suite": "metadata_format",
+      "path": "build/parity/rust-accepted-c-api/metadata_format.log",
+      "sha256": "10603aa83199a39d039abbf7884991f7cdc5c8b2cf06f08be984851b5b75785b",
+      "exit_code": 0,
+      "linked_against": "target/release/libuharc_compat.a"
+    },
+    {
+      "suite": "metadata_posix",
+      "path": "build/parity/rust-accepted-c-api/metadata_posix.log",
+      "sha256": "3ddf3ce9973202600f8591c5eab58f86391e666d23711aaa5f5c219882faf91c",
+      "exit_code": 0,
+      "linked_against": "target/release/libuharc_compat.a"
+    },
+    {
+      "suite": "lz78_api",
+      "path": "build/parity/rust-accepted-c-api/lz78_api.log",
+      "sha256": "c2824c0c09dbfa3d03564ead1784a6899b30c533e7f2c5ecdacb7236a8816f4b",
+      "exit_code": 0,
+      "linked_against": "target/release/libuharc_compat.a"
+    }
+  ],
+  "checks": {
+    "c_baseline": {
+      "path": "build/parity/rust-foundation/logs/c_baseline.log",
+      "sha256": "41b0bf136c3cd7f8a344f997a4627a06302bd87a77e27b29c22bc5ecf18bd5cd",
+      "exit_code": 0
+    },
+    "rust_debug": {
+      "path": "build/parity/rust-foundation/logs/rust_debug.log",
+      "sha256": "8e1f1edaaf553e0d54bbbb2e6c81336b1441518e7557f20a31ad2595a4461b02",
+      "exit_code": 0
+    },
+    "rust_release": {
+      "path": "build/parity/rust-foundation/logs/rust_release.log",
+      "sha256": "92922f91b8c1631c5c215451e30eba26fdf2ef3c70a5ef62a5c26bd903a79e3d",
+      "exit_code": 0
+    },
+    "clippy": {
+      "path": "build/parity/rust-foundation/logs/clippy.log",
+      "sha256": "027a0474f0d90ba5218b3461e62171b90653f868096a2844f66939842df5f43c",
+      "exit_code": 0
+    },
+    "release_build": {
+      "path": "build/parity/rust-foundation/logs/release_build.log",
+      "sha256": "11da9f0d5b4d51d85dd745311480f84c46bd4b4e47f8644d8c30c42b3e5446cb",
+      "exit_code": 0
+    },
+    "debug_build": {
+      "path": "build/parity/rust-foundation/logs/debug_build.log",
+      "sha256": "3484d9e1bbe184c1fa77f61702cd53675d83e537855892aa1c4a2f05d16f7d8e",
+      "exit_code": 0
+    },
+    "static_library_build": {
+      "path": "build/parity/rust-foundation/logs/static_library_build.log",
+      "sha256": "d7d4ba6119b3a57ed2a916198f54750f32e191a17db40bbdeaa4285ba01b7f68",
+      "exit_code": 0
+    }
+  },
+  "review": {
+    "whole_branch_reviews": 1,
+    "findings_fixed": [
+      "Null CRC input semantics",
+      "Inherited SIGPIPE disposition",
+      "Final progress publication order",
+      "Input initialization and aliasing contract"
+    ],
+    "regressions_observed_failing_before_fixes": true
+  },
+  "limits": [
+    "This is a staged migration, not a complete Rust implementation.",
+    "Windows/Linux build integration and runtime validation are deferred.",
+    "Original executable was not rerun; replay compares saved original bytes and tests/extracts them with the candidate.",
+    "Full-path naming differences retain their separate C-baseline contract; no new 16-case original-run claim.",
+    "No allocation-failure injection or new sanitizer run on the mixed Rust/C executable.",
+    "Bridge retains process-global C state and a copy into C-owned RLE output.",
+    "No compression-ratio or performance improvement is claimed."
+  ]
 }

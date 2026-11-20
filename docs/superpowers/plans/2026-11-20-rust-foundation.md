@@ -53,3 +53,30 @@ Files: `tools/validation/test_rust_cli.py`, `docs/rust-migration.md`, `docs/road
 
 - The existing roadmap and explicit instruction to start authorize this staged implementation without an additional design approval step.
 - The initial milestone is CRC/RLE plus a working transitional executable; CLI/container and the other codec families are subsequent stages, not claimed complete here.
+
+## Completed execution
+
+All three tasks are complete. The worktree and local branch are retained for the next migration stage. The final validation record pins the production Rust/C source, executable, reports and recovered execution segments.
+
+Task 1: complete (commits 4da260d..483379e, tests: cargo clippy -p uharc-core --all-targets -- -D warnings →     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s)
+
+Task 1 evidence: baseline make -j8 test exited 0; all 7 behavioral core tests failed against placeholders, then passed in debug and release. Corrected one CRC literal using independent Python zlib before implementing it. Clippy requested array chunks; used as_chunks and reran the suite.
+Task 2 evidence: CLI and ABI tests failed against placeholders, then 13 workspace tests passed in debug and release, including 582 differential inputs and malformed streams. A test initially tried to create an invalid UTF-8 filename, which APFS rejected; split Unicode filesystem roundtrip from raw non-UTF8 command-argument preservation. Clippy passed with warnings denied.
+Task 2: complete (commits 483379e..929f6d0, tests: cargo fmt --all --check → (no output))
+
+Task 3: Ruling: C decoder destinations can be uninitialized malloc memory, so constructing &mut [u8] imposes an invalid initialization precondition. Added a safe MaybeUninit output API sharing the same run parser, then used it at the ABI. A sentinel-prefix regression failed before implementation and passed after. Initial replay reports are preliminary; final candidates are rebuilt and retested.
+Task 3: Ruling: The Mac disconnected during final validation and reconnected on user request. The interrupted edit did not reach disk; read-back confirmed this before resuming. The AIN URL is a separate archiver; documented reference methodology without importing algorithms or changing frozen C sources.
+
+Final review: one fresh whole-branch review of 4da260d..48cfdfe identified null CRC semantics (high), inherited SIGPIPE (medium), final progress publication (low), and unsafe-contract wording (low). Confirmed each against C. Null CRC regression aborted before fix; progress regression observed unpublished slots; closed-pipe regression returned 0 rather than SIGPIPE. All now pass. C ABI main preserves inherited signals and arguments without Rust process initialization. Input aliasing/initialization requirements documented. No second review requested.
+Task 3: Ruling: Additional reviewer fixes require final build identity and validation reruns. Earlier reports remain preliminary and are excluded from the final aggregate. The one final review ran while independent preliminary long corpus checks completed, to expose defects before the authoritative final run.
+
+Task 3: Ruling: A further connection loss interrupted accepted corpus/debug runs after 37/44 completed cases. Saved immutable checkpoint copies; verified unchanged candidate hashes; launched only remaining 96/22 cases. Aggregates require exact case-ID union, matching baseline/candidate identities, checkpoint artifact hashes and zero exit from the resumed process. No partial run is presented as a successful full process.
+
+Final: fixed null CRC semantics — crc_null_input_preserves_c_empty_input_behavior_for_any_length RED→GREEN; workspace 17/17 in debug and release.
+Final: fixed SIGPIPE inheritance — test_rust_process.py and inherited_sigpipe_behavior_matches_the_c_process_entry RED→GREEN; workspace 17/17 in debug and release.
+Final: fixed final progress publication — final_progress_observes_published_c_output RED→GREEN; workspace 17/17 in debug and release. Treated as an API contract defect because callbacks may inspect the completed allocation.
+Final: clarified unsafe input initialization, single-allocation and aliasing obligations; this is a safety contract correction rather than behavior needing a text-assertion test. No review findings deferred.
+Task 3: workspace verification complete; archive replay still pending (commits 929f6d0..0d5901c, tests: env CARGO_TARGET_DIR=target/review-fixes cargo test --workspace --all-features → test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s)
+Task 3: complete (commits 929f6d0..0d5901c, tests: python3 /tmp/uharc-finalize-rust-record.py → Validated record: 731 release + 66 debug archive matches; 16 CLI suites; 4 C API suites; 17 Rust tests per profile)
+
+Decisions and remaining costs: the C bridge preserves a usable executable but retains C global state and one RLE buffer copy; its unsafe contract requires valid and non-mutating input storage. Interrupted tests are accepted only from completed, successful cases with matching binary/baseline hashes and an exact case-ID union. AIN supplies methodological references only; its format and newer upstream UHARC features are not silently incorporated. Full Rust conversion, wider format limits, performance claims and other-platform validation remain separate stages.
