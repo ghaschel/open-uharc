@@ -1,0 +1,15 @@
+[package]
+name = "uharc-dev"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+uharc-core = { path = "../../crates/uharc-core" }
+uharc-engine = { path = "../../crates/uharc-engine" }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+sha2 = "0.10"
+miniz_oxide = "0.8.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.174"

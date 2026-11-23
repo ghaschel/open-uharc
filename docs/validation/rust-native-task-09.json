@@ -1,0 +1,17 @@
+{
+  "task": 9,
+  "status": "complete",
+  "reconciled_during_task27": true,
+  "evidence": "Original task9 report had 100/100 frozen comparisons and passing debug/release LZP tests. Owned codec/models are integrated and translated adapters removed in task22. Current workspace165tests and isolation tests pass. Old metadata API harness failure is superseded by the safe Rust archive/metadata tests; it is not counted as passing.",
+  "sha256": {
+    "build/parity/rust-native-09-13/lzp-replay.json": "d6628b8f4616091dc80b20bddb5e830a9f6b26dea4220ec94931ddc590a2beb0",
+    "build/parity/rust-native-09-13/lzp-debug.log": "249a3a29ee24769a76bb53115b5146bc67ffc5841b17cf260a1382c02193dfa1",
+    "build/parity/rust-native-09-13/lzp-release.log": "15a7062b2bf9f17c73df621cf095f50a1250b111c8c5efe6a01d5c842f414985"
+  },
+  "final_reconfirmation": {
+    "report": "rust-native-redesign.json",
+    "release_replay": 731,
+    "debug_replay": 66,
+    "benchmark_case": "mz; both nine-case matrices, six measured repetitions; exact normalized archives and extracted trees match; measured compression regression retained"
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "scope": "Remaining legacy progress/configuration call sites after Tasks 3\u20138; lexical imports/declarations included. Not whole-engine reentrancy.",
+  "sites": [
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 11,
+      "removal_task": 22,
+      "text": "use crate::shared::progress::uha_progress_pause;"
+    },
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 12,
+      "removal_task": 22,
+      "text": "use crate::shared::progress::uha_progress_resume;"
+    },
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 1214,
+      "removal_task": 22,
+      "text": "uha_progress_pause();"
+    },
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 1224,
+      "removal_task": 22,
+      "text": "uha_progress_resume();"
+    },
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 1655,
+      "removal_task": 22,
+      "text": "uha_progress_pause();"
+    },
+    {
+      "path": "crates/uharc-engine/src/metadata/format.rs",
+      "line": 1666,
+      "removal_task": 22,
+      "text": "uha_progress_resume();"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/entry.rs",
+      "line": 22,
+      "removal_task": 21,
+      "text": "use crate::encoders::dispatch::uha_set_dict_kb;"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/entry.rs",
+      "line": 23,
+      "removal_task": 21,
+      "text": "use crate::encoders::dispatch::uha_set_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/entry.rs",
+      "line": 353,
+      "removal_task": 21,
+      "text": "uha_set_dict_kb(opts.dict_kb);"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/entry.rs",
+      "line": 356,
+      "removal_task": 21,
+      "text": "uha_set_nomm(opts.nomm);"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 4,
+      "removal_task": 15,
+      "text": "use crate::encoders::dispatch::uha_get_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 46,
+      "removal_task": 15,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 1389,
+      "removal_task": 15,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 1446,
+      "removal_task": 15,
+      "text": "blklaw = if uha_get_nomm() != 0 {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 1497,
+      "removal_task": 15,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/ppm.rs",
+      "line": 1642,
+      "removal_task": 15,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress.rs",
+      "line": 13,
+      "removal_task": 22,
+      "text": "pub unsafe extern \"C\" fn uha_progress_set_callback("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress.rs",
+      "line": 23,
+      "removal_task": 22,
+      "text": "pub unsafe extern \"C\" fn uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress.rs",
+      "line": 42,
+      "removal_task": 22,
+      "text": "pub unsafe extern \"C\" fn uha_progress_pause() {"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress.rs",
+      "line": 50,
+      "removal_task": 22,
+      "text": "pub unsafe extern \"C\" fn uha_progress_resume() {"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/entry.rs",
+      "line": 21,
+      "removal_task": 21,
+      "text": "use crate::encoders::dispatch::uha_set_dict_kb;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/entry.rs",
+      "line": 22,
+      "removal_task": 21,
+      "text": "use crate::encoders::dispatch::uha_set_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/entry.rs",
+      "line": 353,
+      "removal_task": 21,
+      "text": "uha_set_dict_kb(opts.dict_kb);"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/entry.rs",
+      "line": 356,
+      "removal_task": 21,
+      "text": "uha_set_nomm(opts.nomm);"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/progress.rs",
+      "line": 4,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_set_callback;"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/progress.rs",
+      "line": 317,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/progress.rs",
+      "line": 367,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback(None, NULL);"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/create.rs",
+      "line": 41,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/create.rs",
+      "line": 902,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/create.rs",
+      "line": 1154,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/create.rs",
+      "line": 1241,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/progress.rs",
+      "line": 3,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_set_callback;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/progress.rs",
+      "line": 316,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/progress.rs",
+      "line": 366,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback(None, NULL);"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/read.rs",
+      "line": 31,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/read.rs",
+      "line": 859,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/read.rs",
+      "line": 980,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/read.rs",
+      "line": 1327,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/cli/read.rs",
+      "line": 1373,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 4,
+      "removal_task": 12,
+      "text": "use crate::encoders::dispatch::uha_get_dict_kb;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 5,
+      "removal_task": 12,
+      "text": "use crate::encoders::dispatch::uha_get_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 135,
+      "removal_task": 12,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 622,
+      "removal_task": 12,
+      "text": "let mut live_nomm: ::core::ffi::c_int = uha_get_nomm();"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 624,
+      "removal_task": 12,
+      "text": "(uha_get_dict_kb() < 0 as ::core::ffi::c_int) as ::core::ffi::c_int;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 1716,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 1741,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 7731,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/alz.rs",
+      "line": 7749,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/lzp.rs",
+      "line": 7,
+      "removal_task": 9,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/lzp.rs",
+      "line": 588,
+      "removal_task": 9,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/lzp.rs",
+      "line": 596,
+      "removal_task": 9,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/lzp.rs",
+      "line": 687,
+      "removal_task": 9,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 15,
+      "removal_task": 19,
+      "text": "use crate::shared::progress::uha_progress_pause;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 16,
+      "removal_task": 19,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 17,
+      "removal_task": 19,
+      "text": "use crate::shared::progress::uha_progress_resume;"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 51,
+      "removal_task": 19,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 57,
+      "removal_task": 19,
+      "text": "uha_progress_pause();"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 68,
+      "removal_task": 19,
+      "text": "uha_progress_resume();"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 75,
+      "removal_task": 19,
+      "text": "pub unsafe extern \"C\" fn uha_set_dict_kb(mut dict_kb: ::core::ffi::c_int) {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 81,
+      "removal_task": 19,
+      "text": "pub unsafe extern \"C\" fn uha_get_dict_kb() -> ::core::ffi::c_int {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 87,
+      "removal_task": 19,
+      "text": "pub unsafe extern \"C\" fn uha_set_nomm(mut nomm: ::core::ffi::c_int) {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 97,
+      "removal_task": 19,
+      "text": "pub unsafe extern \"C\" fn uha_get_nomm() -> ::core::ffi::c_int {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 196,
+      "removal_task": 19,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 218,
+      "removal_task": 19,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 317,
+      "removal_task": 19,
+      "text": "let mut family: uint8_t = (if uha_get_nomm() != 0 {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 626,
+      "removal_task": 19,
+      "text": "if hdr_bc == 0 as ::core::ffi::c_int || uha_get_nomm() != 0 {"
+    },
+    {
+      "path": "crates/uharc-engine/src/encoders/dispatch.rs",
+      "line": 715,
+      "removal_task": 19,
+      "text": "uha_progress_pause();let status=uha_archive_wrap_payload(members,count,family,order,packed.as_ptr(),packed.len()as u32,out,outlen);uha_progress_resume();status"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/selector.rs",
+      "line": 6,
+      "removal_task": 12,
+      "text": "use crate::encoders::dispatch::uha_get_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/selector.rs",
+      "line": 716,
+      "removal_task": 12,
+      "text": "if uha_get_nomm() != 0 {"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/create.rs",
+      "line": 40,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/create.rs",
+      "line": 931,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/create.rs",
+      "line": 1183,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/windows/create.rs",
+      "line": 1270,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/literal_prepass.rs",
+      "line": 5,
+      "removal_task": 12,
+      "text": "use crate::encoders::dispatch::uha_get_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/literal_prepass.rs",
+      "line": 49,
+      "removal_task": 12,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/literal_prepass.rs",
+      "line": 731,
+      "removal_task": 12,
+      "text": "} else if uha_get_nomm() != 0 {"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/literal_prepass.rs",
+      "line": 1297,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/literal_prepass.rs",
+      "line": 2362,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 15,
+      "removal_task": 22,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 84,
+      "removal_task": 22,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 108,
+      "removal_task": 22,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 248,
+      "removal_task": 22,
+      "text": "fn uha_progress_set_callback("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 262,
+      "removal_task": 22,
+      "text": "uha_progress_set_callback(Some(observe), (&raw mut observation).cast());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/codecs.rs",
+      "line": 264,
+      "removal_task": 22,
+      "text": "uha_progress_set_callback(None, ptr::null_mut());"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/progress.rs",
+      "line": 3,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_set_callback;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/progress.rs",
+      "line": 305,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/progress.rs",
+      "line": 355,
+      "removal_task": 21,
+      "text": "uha_progress_set_callback(None, NULL);"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/ppm/mf.rs",
+      "line": 4,
+      "removal_task": 15,
+      "text": "use crate::encoders::dispatch::uha_get_dict_kb;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/ppm/mf.rs",
+      "line": 761,
+      "removal_task": 15,
+      "text": "if uha_get_dict_kb() >= 0 as ::core::ffi::c_int"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/create.rs",
+      "line": 40,
+      "removal_task": 21,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/create.rs",
+      "line": 912,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/create.rs",
+      "line": 1166,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/platform/linux/create.rs",
+      "line": 1253,
+      "removal_task": 21,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 115,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(Some(observe), (sink as *mut Observation).cast());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 165,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(None, std::ptr::null_mut());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 249,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(Some(observe), (&raw mut observation).cast());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 261,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(None, std::ptr::null_mut());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 278,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(Some(observe), (&raw mut observation).cast());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/progress_tests.rs",
+      "line": 280,
+      "removal_task": 23,
+      "text": "uha_progress_set_callback(None, std::ptr::null_mut());"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 5,
+      "removal_task": 12,
+      "text": "use crate::encoders::dispatch::uha_get_nomm;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 16,
+      "removal_task": 12,
+      "text": "use crate::shared::progress::uha_progress_report;"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 132,
+      "removal_task": 12,
+      "text": "uha_progress_report(stage, done, total, UHA_PROGRESS_SIZE_UNKNOWN as uint64_t);"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 15425,
+      "removal_task": 12,
+      "text": "let mut nclass: uint32_t = if uha_get_nomm() == 1 as ::core::ffi::c_int {"
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 15485,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 16426,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    },
+    {
+      "path": "crates/uharc-engine/src/shared/alz/parse_score.rs",
+      "line": 16638,
+      "removal_task": 12,
+      "text": "uha_progress_report("
+    }
+  ]
+}

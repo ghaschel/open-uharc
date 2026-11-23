@@ -1,16 +1,14 @@
-# Supporting tools
+# Developer tools
 
-| Location | Purpose |
-| --- | --- |
-| `ghidra/ExportUharc.java` | Exports analyzed C/header files and a function index from Ghidra |
-| `ghidra/ApplyFunctionNames.java` | Applies the reviewed address/name map and evidence comments; verifies program memory is unchanged |
-| `ghidra/organize_exports.py` | Validates complete function-map coverage and splits a named export into responsibility modules |
-| `build/Makefile.portable` | Upstream GCC/Linux and MinGW/Windows build rules, included by root `Makefile` outside macOS |
-| `build/build-linux.sh` | Upstream Linux build wrapper; requires GNU tools such as `nproc` |
-| `packaging/build_deb.sh` | Optional Debian package builder; requires Linux packaging tools |
-| `packaging/build_dist.sh` | Optional upstream Linux/Windows release packaging |
+`uharc-dev/` contains the maintained Rust fixture, validation, benchmark and
+packaging commands. See its [guide](uharc-dev/README.md).
 
-For ordinary Apple Silicon development, use `make`, `make test`, and
-`make sanitize` at the repository root. These helpers are not runtime
-dependencies. Packaging scripts retain upstream metadata and should be reviewed
-before publishing this project's own releases.
+The two Java files in `ghidra/` are research-only Ghidra API hooks: they assign
+names and export decompiler results. Java is required by that host integration;
+neither runs in production or ordinary validation. The one-time Python export
+regrouper is retired; committed exports and their catalog are preserved.
+
+One-time translation/AST reorganization, C freeze, package shell scripts and
+Python verification harnesses were retired after their replacements passed.
+Their exact source is in the [verified checkpoint](../docs/validation/rust-native-retirement.json).
+No tool here downloads or publishes release packages automatically.

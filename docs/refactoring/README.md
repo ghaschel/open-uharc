@@ -1,5 +1,9 @@
 # Native function and module map
 
+For the current implementation, use [the Rust code map](../code-map.md).
+The C source is retired and recoverable from the verified checkpoint. For historical planning, use the [Rust-native redesign inventory](rust-native-inventory.md)
+and its pinned baseline. The catalogs below describe the historical C organization.
+
 The [combined native catalog](native-functions.tsv) maps **1,035 function
 definitions** from their original names and locations to their current names
 and locations. It covers every definition currently present in `src/`, including

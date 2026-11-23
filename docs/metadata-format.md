@@ -153,14 +153,9 @@ The test covers plain/password/`-ph-` round trips, SFX CRC boundaries, negative
 timestamps, binary and empty attributes, empty-directory archives, every-byte
 trailer corruption/truncation, missing trailers, resource limits, malformed
 records, traversal, duplicate paths, non-directory ancestors, hard-link targets,
-and member coverage/mismatches. From the repository root, a standalone build is:
+and member coverage/mismatches. The maintained Rust tests use independent C
+fixtures. From the repository root:
 
 ```sh
-mkdir -p build/metadata-development
-cc -std=c99 -O1 -g -Wall -Wextra -Isrc -Isrc/uha04 \
-  tests/test_metadata_format.c src/metadata.c src/crypto.c src/crc32.c \
-  src/progress.c src/archive_writer.c src/container.c src/lzp.c \
-  src/lzp_model.c src/rangecoder.c src/rle.c src/uha04/*.c -lm \
-  -o build/metadata-development/test_metadata_format
-build/metadata-development/test_metadata_format
+cargo test --locked -p uharc-engine --test metadata_format --test archive_write
 ```

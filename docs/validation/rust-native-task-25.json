@@ -1,0 +1,190 @@
+{
+  "task": 25,
+  "status": "complete",
+  "method": "one excluded warmup per binary/operation; sequential alternating pairs; per-child wait4 CPU/RSS; verification outside timed interval; warm OS cache; no fsync or affinity",
+  "tests": "14 developer-tool tests pass; two ignored child fixtures are exercised by parent tests. Strict tool Clippy passed. Known 64-MiB child then small child verifies independent RSS and positive CPU.",
+  "identical_binary_control": {
+    "binary": {
+      "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+      "bytes": 1312464,
+      "sha256": "e6c3f1e85a694394ad7889cf408027878f309cd6d3aa165918493510ad179714"
+    },
+    "repetitions": 4,
+    "cases": [
+      {
+        "name": "m0",
+        "summary": {
+          "compress": {
+            "baseline": {
+              "wall_seconds": {
+                "median": 0.013620312499999999,
+                "min": 0.013111917,
+                "max": 0.01557825
+              },
+              "cpu_seconds": {
+                "median": 0.012062,
+                "min": 0.011691,
+                "max": 0.012168
+              },
+              "peak_rss_bytes": {
+                "median": 56803328.0,
+                "min": 56803328.0,
+                "max": 56803328.0
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "median": 0.015494563,
+                "min": 0.013621958,
+                "max": 0.018688291
+              },
+              "cpu_seconds": {
+                "median": 0.012103,
+                "min": 0.012004,
+                "max": 0.012223
+              },
+              "peak_rss_bytes": {
+                "median": 56811520.0,
+                "min": 56803328.0,
+                "max": 56819712.0
+              }
+            }
+          },
+          "extract": {
+            "baseline": {
+              "wall_seconds": {
+                "median": 0.0127996255,
+                "min": 0.011981792,
+                "max": 0.017360666
+              },
+              "cpu_seconds": {
+                "median": 0.0114175,
+                "min": 0.011064,
+                "max": 0.011961
+              },
+              "peak_rss_bytes": {
+                "median": 31490048.0,
+                "min": 31490048.0,
+                "max": 31490048.0
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "median": 0.0127491245,
+                "min": 0.011850875,
+                "max": 0.019969208
+              },
+              "cpu_seconds": {
+                "median": 0.0116035,
+                "min": 0.010843,
+                "max": 0.011988
+              },
+              "peak_rss_bytes": {
+                "median": 31490048.0,
+                "min": 31490048.0,
+                "max": 31506432.0
+              }
+            }
+          }
+        },
+        "verification": {
+          "all_normalized_archives_equal": true,
+          "all_extracted_hashes_equal": true
+        },
+        "status": "complete"
+      },
+      {
+        "name": "mx",
+        "summary": {
+          "compress": {
+            "baseline": {
+              "wall_seconds": {
+                "median": 2.678370583,
+                "min": 2.6738373749999997,
+                "max": 2.693286209
+              },
+              "cpu_seconds": {
+                "median": 2.6766889999999997,
+                "min": 2.672203,
+                "max": 2.6914860000000003
+              },
+              "peak_rss_bytes": {
+                "median": 85950464.0,
+                "min": 85917696.0,
+                "max": 89358336.0
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "median": 2.6734460835,
+                "min": 2.668185708,
+                "max": 2.697300667
+              },
+              "cpu_seconds": {
+                "median": 2.6718015,
+                "min": 2.666547,
+                "max": 2.694795
+              },
+              "peak_rss_bytes": {
+                "median": 86605824.0,
+                "min": 85917696.0,
+                "max": 89407488.0
+              }
+            }
+          },
+          "extract": {
+            "baseline": {
+              "wall_seconds": {
+                "median": 2.2303151875,
+                "min": 2.2125567090000002,
+                "max": 2.316438084
+              },
+              "cpu_seconds": {
+                "median": 2.228322,
+                "min": 2.211159,
+                "max": 2.312855
+              },
+              "peak_rss_bytes": {
+                "median": 57556992.0,
+                "min": 57556992.0,
+                "max": 57606144.0
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "median": 2.2169169579999997,
+                "min": 2.198409208,
+                "max": 2.278171
+              },
+              "cpu_seconds": {
+                "median": 2.2154115,
+                "min": 2.197063,
+                "max": 2.276792
+              },
+              "peak_rss_bytes": {
+                "median": 57573376.0,
+                "min": 57556992.0,
+                "max": 57606144.0
+              }
+            }
+          }
+        },
+        "verification": {
+          "all_normalized_archives_equal": true,
+          "all_extracted_hashes_equal": true
+        },
+        "status": "complete"
+      }
+    ]
+  },
+  "interpretation": "PPM medians differ less than 1%; ~13-ms store wall measurements show scheduling noise while CPU and RSS agree. No speed claim.",
+  "retirement": "Historical wrappers preserved pending verified retirement with task26. Raw reports retained.",
+  "sha256": {
+    "build/parity/rust-native-25/identical/results.json": "36c4a403b4f8cae859ade029eafff163f6e383bfd3982975efc34aeb60a3fcf5",
+    "build/parity/rust-native-25/identical.log": "bd0daa2c4e1fee6ce08081a5638198f3e60dd8fd5b74c4a0206ebe48a349de25",
+    "build/parity/rust-native-25/tests.log": "43164ce393c5b7dde27a9e0e77ac5a8d197a67f85da4d2e062a43267d499d1f2",
+    "tools/uharc-dev/src/benchmark.rs": "49dc1e7ab16e0e30822a945ce29cb266a89a6782ede8aed9617d449c3049a55a",
+    "tools/uharc-dev/src/platform.rs": "dc96826ad5f876602f86aa49cebfabf2b4330a4a54bda02ac8ed165e76db68aa",
+    "tools/uharc-dev/tests/benchmark.rs": "eca6b90d973bef9a651bafd450fe4350ce80823011030df01b216111fa5149b4"
+  }
+}

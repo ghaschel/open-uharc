@@ -2,6 +2,16 @@
 
 | Read this | When you want to… |
 | --- | --- |
+| [Rust implementation](rust-migration.md) | Build the production Rust CLI and locate encoders, decoders, shared models and OS backends |
+| [C comparison baseline](../references/c/README.md) | Reuse the pinned executable, recover C source and preserve benchmark/parity evidence |
+| [Rust-native final acceptance](validation/rust-native-redesign.md) | Review tests, parity, performance, dependencies and remaining platform limits |
+| [Performance steps 1–2](validation/rust-performance-01-02.md) | Review codec profiling, the LZP optimization and paired C/Rust measurements |
+| [Performance step 3](validation/rust-performance-03.md) | Review PPM cost evaluation, decoding gains and preserved archive parity |
+| [Performance step 4](validation/rust-performance-04.md) | Review RLE literal copying, run handling and paired extraction measurements |
+| [Performance step 5](validation/rust-performance-05.md) | Review range-output experiments and why the existing writer was retained |
+| [Performance step 6](validation/rust-performance-06.md) | Review archive buffer ownership, copy reduction, memory measurements and parity |
+| [Rust-native redesign tasks](superpowers/plans/2026-11-20-rust-native-redesign.md) | Follow the numbered ownership, codec, CLI, test and tooling redesign tasks |
+| [Rust-native baseline and inventory](refactoring/rust-native-inventory.md) | Find accepted hashes, effective options, ownership/reset contracts and per-file migration assignments |
 | [Development and validation](development.md) | Build, test, reproduce original-binary comparisons, or review the LZ78 fix |
 | [Directory metadata fix](directory-metadata-fix.md) | Understand the entry-count bug, corrected path tables and regression coverage |
 | [macOS application bundles](macos-bundles.md) | Understand missing files/metadata and preserve a bundle directly and review macOS-managed attributes |

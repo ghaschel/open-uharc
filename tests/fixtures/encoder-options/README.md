@@ -15,7 +15,8 @@ effective header. Inputs use mode `0644`, mtime `1720000000` and `TZ=UTC`.
 - Five cases reproduce PPM still selecting an initial multimedia class with
   `-mm-`, on audio, bitmap, executable and near-miss inputs.
 
-`tests/test_encoder_options.py` checks the complete normalized archive against
+`cargo test --locked -p uharc-cli --test reference_fixtures` checks the complete
+normalized archive against
 these fixtures. Only archive creation date/time and their dependent header
-checksum are normalized. Ordinary `make test` runs this check without original
+checksum are normalized. Ordinary Cargo tests run this check without original
 executables, Wibo or the expanded generated corpus.

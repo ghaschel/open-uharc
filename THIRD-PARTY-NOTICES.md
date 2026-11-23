@@ -1,6 +1,7 @@
 # LZ78 decoder reference
 
-The LZ78 decoder and dictionary rebuild in `src/lz78.c` were adapted from
+The LZ78 decoder and dictionary rebuild in
+`crates/uharc-core/src/{decoders,shared}/lz78.rs` were adapted from
 [jamescarruthers/uharc-rs](https://github.com/jamescarruthers/uharc-rs),
 `src/codec/lz78.rs` (Git blob `d7217c33e51b2f99502cd051b2cfb14e879803d5`),
 and checked against the original UHARC 0.6b executable. The encoder follows

@@ -1,0 +1,12 @@
+{
+  "source_manifest": "docs/validation/c-reference-2026-11-19.json",
+  "reference_source": {
+    "src/frontier.c": "1a804f7d18212e7ea109700cb2313255db3fb19b0930d862b9a3c57621afaeb7",
+    "src/frontier_tables.h": "75556a39cdeb68c96496a6d78ae43726a9e10c40404250f5ab947230540921f9"
+  },
+  "generator": "build/parity/rust-native-21/frontier_witness.c",
+  "generator_sha256": "3af3a03299c3144aaf249db523436ac41bb4b10eb2e0157e9f3a970a3ba4b525",
+  "binary_sha256": "6fc45339d471e43d9c2ef834bea11150f4a9bd909c0510f236ca5624e67652e7",
+  "fixture_sha256": "a9f453c6d9ead6770c53925f5ff9de608e694dde2b0007c60e014d6e23b2a0eb",
+  "cases": 720
+}

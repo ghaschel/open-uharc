@@ -1,0 +1,85 @@
+{
+  "task": 24,
+  "date": "2026-11-21",
+  "runner_equivalence": [
+    {
+      "set": "small",
+      "cases": 18,
+      "passed": 18,
+      "identical_comparator_records": true
+    },
+    {
+      "set": "selection",
+      "cases": 14,
+      "passed": 14,
+      "identical_comparator_records": true
+    },
+    {
+      "set": "mismatch",
+      "cases": 1,
+      "passed": 0,
+      "identical_comparator_records": true
+    }
+  ],
+  "original_cross_comparison": {
+    "cases": 5,
+    "decoding_directions": 20,
+    "original_repeatability": true
+  },
+  "tool_tests": {
+    "passed": 11,
+    "ignored": 1,
+    "ignored_reason": "explicit child fixture invoked by parent timeout tests"
+  },
+  "fixtures": {
+    "expanded_inputs": 115,
+    "portable_recipe_pins": 86,
+    "corpus_inputs": 35,
+    "silesia_members": 12
+  },
+  "scope": "Rust tool code only; full731 replay remains Task27",
+  "limitations": [
+    "Native Windows/Linux execution deferred",
+    "Corpus download acquisition is separate; pinned ZIP import and validation run entirely in Rust",
+    "Legacy scripts retained until Task26/27 checkpoint and retirement"
+  ],
+  "sha256": {
+    "tools/uharc-dev/Cargo.toml": "4235d4ff78bb2141fa00de180e2064c1f20fb81840200324852a37e1028fa2ef",
+    "tools/uharc-dev/README.md": "3da1f7f6d3c1b89af9dc99beb11373a6a6d9d029d0472558890e3c52c3779b56",
+    "tools/uharc-dev/src/audit.rs": "7746502106ffc6e7383af1ecd87259c2cb9bc28e40d8ebaf5ce1d338659292a5",
+    "tools/uharc-dev/src/comparator.rs": "a6e1f7ffec3cae4dd13d4e6be1f2c74a0079500b81b25bcef6a5df70afbe272f",
+    "tools/uharc-dev/src/corpus.rs": "f25b7ff029f0964105ddca57ecf4a732f27b30b27f7229dec46debe357e4c517",
+    "tools/uharc-dev/src/fixtures.rs": "518392be2f8c3100e6cc2a74cc451b774f3023646d7795e83045cc635340bcbe",
+    "tools/uharc-dev/src/lib.rs": "ecdf7859e011e895d8fec72d43e7a70be658f3aa3d987e41f6a5f9b8b5e4c027",
+    "tools/uharc-dev/src/main.rs": "fd70757ef37ce46b5adbb0c24507103a58d9b38bb27cd9c9d3df1ee91a952607",
+    "tools/uharc-dev/src/manifest.rs": "10289329be02c0a539cdb94de302d4913979b46704064c099b59e72a95878c96",
+    "tools/uharc-dev/src/parity.rs": "ff80fc96b94540087b34d98c0d5155ff28931d3b10f59534277908e671976fe1",
+    "tools/uharc-dev/src/paths.rs": "b89f0d3d3d8bf8401087699fb3c007c3bd3802b1671980dd3b9fec1daf61cfec",
+    "tools/uharc-dev/src/platform.rs": "a9167d17e0107acb14d6e0000f1aec340b27cdb127f6925155cacf7f4e243455",
+    "tools/uharc-dev/src/process.rs": "5cd51398fc1fd7404f1e7874974921c2e811e3c22d461aa4029e4fd509e2d959",
+    "tools/uharc-dev/tests/corpus.rs": "84830d9c4e6d9784db79f55c739d5dfc52f4da5ad8210a62c593706c1f9a43f5",
+    "tools/uharc-dev/tests/fixtures.rs": "bd94b9bae97a88ac1c7ce9290e18dc6674537a5130755e4e5d83524c153e757d",
+    "tools/uharc-dev/tests/parity.rs": "0246eeba21b298400ed562ee384e351bdf25aedde4dc5c1793825379bc9c6fa5",
+    "build/parity/rust-native-24/original-corrected.json": "056538283a6baf5d23f5963d0b07198cd9aa00a881c18599693915a3225dfc65",
+    "build/parity/rust-native-24/original-small.json": "0fadf90650683afae0a42b83332b4b7f7c5fb28057d6d7266e433a7939f4290d",
+    "build/parity/rust-native-24/python-mismatch.json": "ff74a3ac0ff103140ee2e0e1bc63eeb76f5d04a6d9a0b5712a4e764e7c731e98",
+    "build/parity/rust-native-24/python-selection.json": "af544dd737d63ef8e6b0f31eba91f106355ad292759077f4da604c5eee7669f9",
+    "build/parity/rust-native-24/python-small.json": "366d23bec14aef4881c3b072947711da540d4cb519fabb8e6a4d9a5b16a4bd63",
+    "build/parity/rust-native-24/rust-mismatch.json": "f2e955b730327c5298815c8e410dea18a44642f7a81ad5c820a79601e2d8a7a2",
+    "build/parity/rust-native-24/rust-selection.json": "0092f09e66bc1c85f6272e514c57f3823a8e14d821d6ab4b420d7161a25d9df3",
+    "build/parity/rust-native-24/rust-small.json": "c59d9612bb54c1e81381d135d0d94d3cdd2e3b37e911ba206ade5319ad5fe201",
+    "build/parity/rust-native-24/clippy.log": "3d42b3f4ac55f725cda144d66657ba99155da7d59a851d80f9b4b3440895ea0c",
+    "build/parity/rust-native-24/corpus-import.log": "8ef687c31f4bfc62ab7c5a76691838c73833631eeeccea6e2d5df4f24b9fd033",
+    "build/parity/rust-native-24/dev-tests.log": "f77c5ea5a0e3d4edc8178cc6cf162a3e4f03efe40d970e064528dec3882c934d",
+    "build/parity/rust-native-24/original-corrected.log": "369c720f3581c50bcd1a51c3ce511a02311aab2d7b34404f2df0b92332875dbd",
+    "build/parity/rust-native-24/original-small.log": "1a0603135f69acd021bd6063d55af29d485b96342d83f2029fe3638f13b18a1d",
+    "build/parity/rust-native-24/python-mismatch.log": "fbf71970b5e476c43f9b66f6c7a9296a714a698d655ddf858188c9e3fdd059e7",
+    "build/parity/rust-native-24/python-selection.log": "6c8613dc8272000bdf4da9de94e145625c782ef40d41cfc717837f2a440a12fd",
+    "build/parity/rust-native-24/python-small.log": "e4ed5037f5289ad9a339fb498a9f95c551c9ba8f18d8e3ac2e06d90440835a83",
+    "build/parity/rust-native-24/rust-mismatch.log": "42761ed116fb33f4e325375a1d3dd8ac5dd1466a599d41b9a8d15ed28d94947e",
+    "build/parity/rust-native-24/rust-selection.log": "6c8613dc8272000bdf4da9de94e145625c782ef40d41cfc717837f2a440a12fd",
+    "build/parity/rust-native-24/rust-small.log": "e4ed5037f5289ad9a339fb498a9f95c551c9ba8f18d8e3ac2e06d90440835a83",
+    "Cargo.lock": "4a37a86be6a76ed808a4b1da5f9e00c5ad83392e12b24e5a3ea5f46696b1dc81",
+    "target/release/uharc-dev": "99a94111de97ac002ed69c3c491fea544d4ca746078b108306d2c109ad377187"
+  }
+}

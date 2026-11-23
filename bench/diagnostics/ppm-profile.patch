@@ -1,0 +1,447 @@
+--- a/src/decoders/ppm.rs
++++ b/src/decoders/ppm.rs
+@@ -29,6 +29,7 @@
+         ends: &[u32],
+         context: &mut DecodeContext<'_>,
+     ) -> Result<(), CodecError> {
++        let _profile = crate::diagnostics::enter(0, 1, true);
+         self.decode_with(input, output.len(), ends, context, |bytes| {
+             output.copy_from_slice(bytes)
+         })
+--- /dev/null
++++ b/src/diagnostics.rs
+@@ -0,0 +1,79 @@
++//! Scratch-only diagnostic sampling. Inclusive timings overlap and are not benchmark results.
++use std::{cell::RefCell, time::Instant};
++#[derive(Clone, Copy, Default)]
++struct Row {
++    calls: u64,
++    work: u64,
++    samples: u64,
++    nanos: u128,
++}
++thread_local! { static DATA: RefCell<[Row;26]> = RefCell::new([Row::default();26]); }
++pub struct Span {
++    index: usize,
++    start: Option<Instant>,
++}
++pub fn enter(index: usize, work: u64, always: bool) -> Span {
++    let sample = DATA.with(|data| {
++        let mut data = data.borrow_mut();
++        data[index].calls += 1;
++        data[index].work += work;
++        always || data[index].calls % 1024 == 1
++    });
++    Span {
++        index,
++        start: sample.then(Instant::now),
++    }
++}
++impl Drop for Span {
++    fn drop(&mut self) {
++        if let Some(start) = self.start {
++            let nanos = start.elapsed().as_nanos();
++            DATA.with(|data| {
++                let mut data = data.borrow_mut();
++                data[self.index].samples += 1;
++                data[self.index].nanos += nanos;
++            });
++        }
++    }
++}
++pub fn reset() {
++    DATA.with(|data| *data.borrow_mut() = [Row::default(); 26]);
++}
++pub fn snapshot() -> Vec<(&'static str, u64, u64, u64, u128)> {
++    DATA.with(|data| {
++        data.borrow()
++            .iter()
++            .enumerate()
++            .filter(|(_, r)| r.calls > 0)
++            .map(|(i, r)| (LABELS[i], r.calls, r.work, r.samples, r.nanos))
++            .collect()
++    })
++}
++const LABELS: [&str; 26] = [
++    "ppm_decode",
++    "literal",
++    "literal_core",
++    "finish_literal",
++    "emit_record",
++    "match_maintain",
++    "reweighted_first",
++    "reweighted_second",
++    "adaptive_literal",
++    "kernel",
++    "search_row",
++    "remaining_context",
++    "evaluate_cost",
++    "novel_weights",
++    "entry_update",
++    "apply_fenwick",
++    "first_record",
++    "second_record",
++    "byte_predecode",
++    "byte_finish",
++    "byte_post_update",
++    "class_delta",
++    "class_phase",
++    "range_threshold",
++    "range_remove",
++    "match_decode",
++];
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -8,3 +8,5 @@
+ pub mod options;
+ pub mod progress;
+ pub mod shared;
++
++pub mod diagnostics;
+--- a/src/shared/lzp/model.rs
++++ b/src/shared/lzp/model.rs
+@@ -11,6 +11,7 @@
+     trees: Vec<[u16; 256]>,
+     escapes: Vec<u16>,
+ }
++
+ impl LiteralModel {
+     pub fn prepare(&mut self) -> Result<(), CodecError> {
+         reset_vec(&mut self.frequencies, 319, [0; 256])?;
+@@ -42,6 +43,13 @@
+             index -= index.isolate_lowest_one();
+         }
+         total
++    }
++    fn above(&self, ctx: usize, symbol: usize) -> u32 {
++        // The wire order descends. Reuse the maintained prefix tree instead of
++        // scanning every frequency above this symbol (including the 255 edge).
++        u32::from(self.trees[ctx][0])
++            - self.prefix(ctx, symbol)
++            - u32::from(self.frequencies[ctx][symbol])
+     }
+     fn add(&mut self, ctx: usize, symbol: usize, delta: u16) {
+         self.frequencies[ctx][symbol] = self.frequencies[ctx][symbol].saturating_add(delta);
+@@ -100,10 +108,7 @@
+         if direct != 0 {
+             let combined = direct + u32::from(self.escapes[ctx]);
+             if prev != Some(sym) && self.frequencies[ctx][sym] != 0 {
+-                let mut low = self.frequencies[ctx][sym + 1..]
+-                    .iter()
+-                    .map(|&f| u32::from(f))
+-                    .sum::<u32>();
++                let mut low = self.above(ctx, sym);
+                 if let Some(p) = prev.filter(|&p| p > sym) {
+                     low -= u32::from(self.frequencies[ctx][p]);
+                 }
+@@ -232,3 +237,65 @@
+         Err(CodecError::InvalidData)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::{ESCAPE, LiteralModel};
++
++    fn check_suffixes(model: &LiteralModel, ctx: usize) {
++        let mut expected = 0;
++        for symbol in (0..256).rev() {
++            assert_eq!(
++                model.above(ctx, symbol),
++                expected,
++                "context {ctx}, symbol {symbol}"
++            );
++            expected += u32::from(model.frequencies[ctx][symbol]);
++        }
++        assert_eq!(u32::from(model.trees[ctx][0]), expected);
++    }
++
++    #[test]
++    fn cumulative_suffixes_match_frequencies_across_updates_rescales_and_reset() {
++        let mut model = LiteralModel::default();
++        model.prepare().unwrap();
++        check_suffixes(&model, 7);
++        check_suffixes(&model, ESCAPE);
++        let mut seed = 1u32;
++        let mut rescales = [0, 0];
++        for step in 0..60_000 {
++            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
++            let ctx = if step % 2 == 0 {
++                7
++            } else {
++                (seed as usize >> 8) % ESCAPE
++            };
++            let symbol = match step % 5 {
++                0 => 0,
++                1 => 255,
++                _ => (seed >> 24) as u8,
++            };
++            let before = [model.trees[7][0], model.trees[ESCAPE][0]];
++            model.update(ctx, symbol);
++            for (index, context) in [7, ESCAPE].into_iter().enumerate() {
++                if model.trees[context][0] < before[index] {
++                    rescales[index] += 1;
++                    check_suffixes(&model, context);
++                }
++            }
++            if step % 257 == 0 {
++                for context in [0, 7, ctx, ESCAPE] {
++                    check_suffixes(&model, context);
++                }
++            }
++        }
++        assert!(rescales.into_iter().all(|count| count > 1));
++        for ctx in 0..=ESCAPE {
++            check_suffixes(&model, ctx);
++        }
++        model.reset();
++        for ctx in 0..=ESCAPE {
++            check_suffixes(&model, ctx);
++        }
++    }
++}
+--- a/src/shared/ppm/bc1.rs
++++ b/src/shared/ppm/bc1.rs
+@@ -25,6 +25,7 @@
+         Ok(())
+     }
+     pub(crate) fn byte_predecode(&mut self) -> bool {
++        let _profile = crate::diagnostics::enter(18, 1, false);
+         let (r0, r1) = (self.roll_ctx0, self.roll_ctx1);
+         let b0 = r0 & 255;
+         let b1 = (r0 >> 8) & 255;
+@@ -142,6 +143,7 @@
+         (miss, hit)
+     }
+     pub(crate) fn byte_post_update(&mut self, symbol: u8) {
++        let _profile = crate::diagnostics::enter(20, 1, false);
+         let s = &mut self.byte_state;
+         for level in 0..8 {
+             let p = &mut s.lvl[record(level, s.ctx[level])..][..4];
+@@ -201,6 +203,7 @@
+         }
+     }
+     pub(crate) fn byte_finish(&mut self, ctx: u8, symbol: u8) {
++        let _profile = crate::diagnostics::enter(19, 1, false);
+         let s = &mut self.byte_state;
+         let i = ctx as usize;
+         if symbol == s.pred[i] {
+--- a/src/shared/ppm/cascade.rs
++++ b/src/shared/ppm/cascade.rs
+@@ -203,6 +203,7 @@
+         out: &mut Vec<u8>,
+         target: Option<u8>,
+     ) -> Result<u8, CodecError> {
++        let _profile = crate::diagnostics::enter(1, 1, false);
+         let mut scratch = Scratch::default();
+         let mut byte_ctx = 0;
+         if self.byte_class != 0 {
+@@ -273,6 +274,7 @@
+         s: &mut Scratch,
+         target: Option<u8>,
+     ) -> Result<u8, CodecError> {
++        let _profile = crate::diagnostics::enter(2, 1, false);
+         if self.byte_class != 0 {
+             self.rank_small[self.rank_ptr_small as usize] = s.rank_before;
+         }
+--- a/src/shared/ppm/cost.rs
++++ b/src/shared/ppm/cost.rs
+@@ -38,6 +38,7 @@
+         self.clamped_cost((u32::from(self.freq[ctx][symbol as usize]) << 14) / total)
+     }
+     pub(crate) fn evaluate_cost(&self, ctx: usize, symbol: u8) -> Result<SymbolCost, CodecError> {
++        let _profile = crate::diagnostics::enter(12, 1, false);
+         let mut result = SymbolCost {
+             acc_add: 0,
+             sse_idx: -1,
+--- a/src/shared/ppm/fenwick.rs
++++ b/src/shared/ppm/fenwick.rs
+@@ -26,6 +26,7 @@
+         total
+     }
+     pub(crate) fn apply_fenwick(&mut self, symbol: u8, order: usize) {
++        let _profile = crate::diagnostics::enter(15, 1, false);
+         let ctx = self.work_ctx as usize;
+         let step = self.tstep[order];
+         self.add_frequency(ctx, symbol, step);
+@@ -60,6 +61,7 @@
+         }
+     }
+     pub(crate) fn entry_update(&mut self, ctx: usize, symbol: u8) {
++        let _profile = crate::diagnostics::enter(14, 1, false);
+         let step = self.tstep2[ctx];
+         let frequency = u32::from(self.freq[ctx][symbol as usize]);
+         let combined = u32::from(self.ent_wt[ctx]) + frequency;
+--- a/src/shared/ppm/kernel.rs
++++ b/src/shared/ppm/kernel.rs
+@@ -75,6 +75,7 @@
+         threshold: u32,
+         excluded: &[u8],
+     ) -> Result<(u8, u32), CodecError> {
++        let _profile = crate::diagnostics::enter(10, excluded.len() as u64 * 8, false);
+         let mut remaining = total.wrapping_sub(threshold) & 65535;
+         let mut base = 0;
+         let mut step = 128;
+@@ -156,6 +157,7 @@
+         target: Option<u8>,
+         excluded: &[u8],
+     ) -> Result<u8, CodecError> {
++        let _profile = crate::diagnostics::enter(11, 1, false);
+         if remaining == 0 {
+             return self.work_context(coder, state, target, excluded);
+         }
+@@ -243,6 +245,7 @@
+         ctx: usize,
+         target: Option<u8>,
+     ) -> Result<(u8, KernelState), CodecError> {
++        let _profile = crate::diagnostics::enter(9, 1, false);
+         let mut state = KernelState {
+             weight: 0,
+             last_total: 0,
+--- a/src/shared/ppm/mf.rs
++++ b/src/shared/ppm/mf.rs
+@@ -300,6 +300,7 @@
+         Ok(result)
+     }
+     pub(crate) fn match_decode(&mut self, coder: &mut Coding<'_, '_>) -> Result<Match, CodecError> {
++        let _profile = crate::diagnostics::enter(25, 1, false);
+         let mut result = Match {
+             lzp_ctx: -1,
+             ..Default::default()
+--- a/src/shared/ppm/post.rs
++++ b/src/shared/ppm/post.rs
+@@ -33,6 +33,7 @@
+ }
+ impl PpmModel {
+     pub(crate) fn class_delta(&mut self, symbol: u8, scan: bool) {
++        let _profile = crate::diagnostics::enter(21, 1, false);
+         if self.flag3934 == 0 {
+             return;
+         }
+@@ -85,6 +86,7 @@
+         }
+     }
+     pub(crate) fn class_phase(&mut self) {
++        let _profile = crate::diagnostics::enter(22, 1, false);
+         if self.flag3934 == 0 {
+             return;
+         }
+@@ -174,6 +176,7 @@
+         marker: bool,
+         out: &mut Vec<u8>,
+     ) -> Result<(), CodecError> {
++        let _profile = crate::diagnostics::enter(5, 1, false);
+         self.emit(symbol, out)?;
+         self.post_symbol(symbol, marker);
+         self.put_window(symbol);
+@@ -206,6 +209,7 @@
+         out: &mut Vec<u8>,
+         update: RecordUpdate,
+     ) -> Result<(), CodecError> {
++        let _profile = crate::diagnostics::enter(4, 1, false);
+         self.put_window(symbol);
+         self.emit(symbol, out)?;
+         self.update_predicted_byte(self.context(), symbol);
+@@ -256,6 +260,7 @@
+         u: LiteralUpdate,
+         out: &mut Vec<u8>,
+     ) -> Result<(), CodecError> {
++        let _profile = crate::diagnostics::enter(3, 1, false);
+         let symbol = result.sym as u8;
+         let age_index = ((self.age_ctr + 1) & 255) as usize;
+         let (
+--- a/src/shared/ppm/predict.rs
++++ b/src/shared/ppm/predict.rs
+@@ -135,6 +135,7 @@
+         next: usize,
+         target: Option<u8>,
+     ) -> Result<AdaptiveLiteral, CodecError> {
++        let _profile = crate::diagnostics::enter(8, 1, false);
+         let mut result = AdaptiveLiteral {
+             sse2_idx: -1,
+             sse2_up_idx: -1,
+--- a/src/shared/ppm/records.rs
++++ b/src/shared/ppm/records.rs
+@@ -130,6 +130,7 @@
+         self.link_tab[self.link_ptr as usize] = row[26];
+     }
+     pub(crate) fn first_record(&mut self, symbol: u8, record: u32, hint: u8) {
++        let _profile = crate::diagnostics::enter(16, 1, false);
+         if record >= 0x40000 {
+             self.replace_first(symbol, record);
+             return;
+@@ -175,6 +176,7 @@
+         self.link_tab[self.link_ptr as usize] = self.rec1s[record as usize][26];
+     }
+     pub(crate) fn second_record(&mut self, symbol: u8, heavy: bool) {
++        let _profile = crate::diagnostics::enter(17, 1, false);
+         let row = &mut self.rec2s[self.c40 as usize];
+         let increment = if heavy { 4u8 } else { 1u8 };
+         if row[0] == 0 {
+--- a/src/shared/ppm/rw1.rs
++++ b/src/shared/ppm/rw1.rs
+@@ -41,6 +41,7 @@
+         ctx: usize,
+         target: Option<u8>,
+     ) -> Result<Option<u8>, CodecError> {
++        let _profile = crate::diagnostics::enter(6, 1, false);
+         let row = self.rec1s[first];
+         let marker = self.rec2s[second][19];
+         let predicted = self.pred_byte[ctx];
+--- a/src/shared/ppm/rw2.rs
++++ b/src/shared/ppm/rw2.rs
+@@ -35,6 +35,7 @@
+         selected: usize,
+         target: Option<u8>,
+     ) -> Result<Option<u8>, CodecError> {
++        let _profile = crate::diagnostics::enter(7, 1, false);
+         let (row, active, flags, base_total) = self.second_record_flags(record);
+         self.c4c = base_total;
+         let primary = if self.a8g >= self.dcg {
+--- a/src/shared/probability.rs
++++ b/src/shared/probability.rs
+@@ -7,6 +7,7 @@
+     fallback: &[u16; 256],
+     excluded: &[u8],
+ ) -> ([u16; 256], u32, u32) {
++        let _profile = crate::diagnostics::enter(13, 256, false);
+     let mut weights = std::array::from_fn(|i| if context[i] == 0 { fallback[i] } else { 0 });
+     for &symbol in excluded {
+         weights[usize::from(symbol)] = 0;
+--- a/src/shared/rangecoder.rs
++++ b/src/shared/rangecoder.rs
+@@ -179,6 +179,7 @@
+         Err(error)
+     }
+     pub fn threshold(&mut self, total: u32) -> Result<u32, CodecError> {
++        let _profile = crate::diagnostics::enter(23, 1, false);
+         if let Some(error) = self.error {
+             return Err(error);
+         }
+@@ -200,6 +201,7 @@
+         self.threshold(4096)
+     }
+     pub fn remove(&mut self, cumulative: u32, frequency: u32) -> Result<(), CodecError> {
++        let _profile = crate::diagnostics::enter(24, 1, false);
+         if let Some(error) = self.error {
+             return Err(error);
+         }
+--- a/codec_timing.rs
++++ b/codec_timing.rs
+@@ -109,6 +109,7 @@
+         if plain.len() != header.unpacked_size as usize {
+             return Err("input size differs".into());
+         }
++        uharc_core::diagnostics::reset();
+         let mut measurements = Vec::new();
+         let mut warmup = 0.0;
+         for iteration in 0..=repetitions {
+@@ -133,7 +134,7 @@
+             })
+             .collect();
+         let summary = summarize(&samples)?["wall_seconds"].clone();
+-        let detailed = json!([]); // Optional diagnostic instrumentation patches this in a scratch copy.
++        let detailed = json!(uharc_core::diagnostics::snapshot()); // Optional diagnostic instrumentation patches this in a scratch copy.
+         println!("{name}: {}", summary["median"]);
+         report["cases"]
+             .as_array_mut()

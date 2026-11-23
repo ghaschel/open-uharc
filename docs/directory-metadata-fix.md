@@ -37,16 +37,16 @@ recursive and reversed directory searches.
 
 ## Validation
 
-The regression command below passes 15 cases: 14 CLI scenarios, each checked
+The original C regression run passed 15 cases: 14 CLI scenarios, each checked
 and extracted by both native and original UHARC, plus direct writer API limits.
+The maintained Rust regression checks directory boundaries and the 1,815-member
+bundle through the writer and CLI:
 
 ```sh
-python3 tests/test_directory_metadata.py build/macos-arm64/uharc \
-  --runner /opt/homebrew/opt/muharc/libexec/muharc/wibo \
-  --original /path/to/uharc-original.exe
+cargo test --locked -p uharc-cli --test directory_limits
 ```
 
-CLI cases cover 255, 256, and 257 directories; flat/default archives; sorted
+The historical CLI cases cover 255, 256, and 257 directories; flat/default archives; sorted
 members with repeated basenames, empty files, nested directories, and root
 files; all explicit path modes; and 300 members sharing one directory.
 A synthetic 1,815-file tree in 19 directories also passes with the reported

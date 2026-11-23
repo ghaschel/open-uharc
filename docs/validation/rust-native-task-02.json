@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "task": 2,
+  "status": "complete",
+  "created_utc": "2026-11-20T19:39:29.009226+00:00",
+  "title": "Typed Rust codec interfaces",
+  "branch": "rust/migration",
+  "base_commit": "7248be551b1bd9eff31788d1095fde9778de513b",
+  "checkpoint": "Working-tree changes; no commit attempted because Git metadata is protected.",
+  "baseline": {
+    "path": "docs/validation/rust-native-baseline.json",
+    "sha256": "8e8aab0bce61ecaa8dd623afdf02aa3965df560dbd6fc5b4d4d0a2171ea60cea"
+  },
+  "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01) (Homebrew)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "source_files_sha256": {
+    "crates/uharc-core/src/options.rs": "9beeb3253ca350cef0fdf822a40c06e33313ee0cfbc06509b36a9d0007305b14",
+    "crates/uharc-core/src/context.rs": "eac242c141c5f6ff16abd4f0207315130a04a0492258ebea3ce800b5226ffca9",
+    "crates/uharc-core/src/progress.rs": "da0bef6a66fc91d5ade8db8e59db82d3a8f917fa43440af41216f4a109e79397",
+    "crates/uharc-core/src/error.rs": "ac418f6fd9a73076708acae4940cd31805169cadc293aed9b7d3b91b02c28458",
+    "crates/uharc-core/src/lib.rs": "0c5f8e2e409d73fad1e98df2ca37ac415414fd564b1e2374a655ad713a3047a3",
+    "crates/uharc-core/tests/options.rs": "8db3cf48bfb0714e4ef60352d98c1630e1ac2ec6e0ac2fd8932b66e8aacabd9c"
+  },
+  "accepted_manifest_comparison": {
+    "checked": 164,
+    "unchanged": 162,
+    "changed": [
+      "crates/uharc-core/src/error.rs",
+      "crates/uharc-core/src/lib.rs"
+    ],
+    "new_files": [
+      "crates/uharc-core/src/options.rs",
+      "crates/uharc-core/src/context.rs",
+      "crates/uharc-core/src/progress.rs",
+      "crates/uharc-core/tests/options.rs"
+    ]
+  },
+  "contracts": [
+    "Eight compression modes; default Alz2, default dictionary and enabled multimedia.",
+    "Validated power-of-two dictionary size 1..32768 KiB; distinct default/disabled/explicit policies, LZ78 cap32KiB, other default cap4096KiB.",
+    "Exact <= input boundary rule; preserve disabled ALZ matching versus explicit1KiB; reject inputs beyond existing u32 payload limit before narrowing.",
+    "Validated order0..87; preserve legacy version4 versus6 and complete family byte; no default decoder settings.",
+    "codec_order selects algorithm settings; decoder_options applies final all-mode empty descriptor order0/family1.",
+    "LZ78/LZP family3 when multimedia enabled, family1 when disabled; ALZ/PPM family1; Store/RLE nonempty family0.",
+    "Borrowed operation options and exclusive progress sink; typed stage/unknown total; no globals, C ABI or unsafe code introduced.",
+    "Typed errors with Display/Error; existing codec errors and CLI mapping are unchanged."
+  ],
+  "verification": [
+    {
+      "command": "cargo test --locked --offline -p uharc-core --test options",
+      "phase": "before implementation",
+      "exit_code": 101,
+      "result": "Expected missing context/options/progress module imports before implementing the new interface"
+    },
+    {
+      "command": "cargo test --locked --offline -p uharc-core",
+      "phase": "final debug verification",
+      "exit_code": 0,
+      "passed": 20,
+      "new_options_tests": 11,
+      "existing_codec_probability_tests": 9
+    },
+    {
+      "command": "cargo test --locked --offline --release -p uharc-core --test options",
+      "phase": "final release verification",
+      "exit_code": 0,
+      "passed": 11
+    },
+    {
+      "command": "cargo check --locked --offline --workspace --all-targets",
+      "exit_code": 0,
+      "scope": "Native host libraries, executable and test targets; not cross-OS runtime or compilation checks"
+    },
+    {
+      "command": "cargo clippy --locked --offline -p uharc-core --all-targets -- -D warnings",
+      "exit_code": 0
+    },
+    {
+      "command": "cargo fmt --package uharc-core -- --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check -- crates/uharc-core",
+      "exit_code": 0
+    }
+  ],
+  "preserved_binaries": [
+    {
+      "path": "target/release/uharc",
+      "sha256": "5da55083b03b56182c83cb1a539771654dd5189a477f115ae728e455ce87195e",
+      "matched": true
+    },
+    {
+      "path": "target/debug/uharc",
+      "sha256": "1676bc8d516f1fc64351e00eb3436b84f800480be9444a9212329b233dba666e",
+      "matched": true
+    }
+  ],
+  "historical_evidence_unchanged": true,
+  "tests_not_run": {
+    "engine_cli_runtime_suites": "Only additive core interfaces/shared error declarations changed; workspace consumers compiled successfully. Existing core tests cover the shared-error consumers.",
+    "compressed_archive_replay": "New option/context/progress APIs are not routed into engine or CLI yet; actual compression algorithms and dispatch sources are unchanged.",
+    "benchmarks": "No performance change requested or claimed.",
+    "cross_os_runtime": "Deferred by user; native macOS host verification only."
+  },
+  "review": {
+    "performed": "Direct source/contract review",
+    "scope": "Overflow bounds, dictionary cap/equality, empty-header normalization, legacy format/family preservation, progress borrowing, production integration scope",
+    "open_findings": []
+  },
+  "remaining_work": "Task3 integrates operation-local progress/configuration. Legacy engine globals, C-shaped interfaces and codec implementations remain for their numbered tasks."
+}

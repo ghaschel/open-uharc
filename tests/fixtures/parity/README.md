@@ -1,7 +1,7 @@
 # Direct-encoder parity matrices
 
 `cases.json` is the versioned, initial 32-case matrix for
-`tests/test_original_parity.py`. It pins the original UHARC and Wibo identities,
+the original-binary mode of `uharc-dev parity`. It pins the original UHARC and Wibo identities,
 the 12 existing corpus inputs, a fixed member timestamp, explicit member order
 and options. It references existing fixtures without duplicating their bytes.
 
@@ -21,18 +21,23 @@ requesting an option without exercising that effective setting cannot pass.
 Recreate its 101 generated inputs (72,817,019 bytes) before running it:
 
 ```sh
-python3 tests/generate_parity_matrix.py
+cargo build --release --locked -p uharc-dev
+target/release/uharc-dev fixtures --manifest tests/fixtures/parity/expanded.json
 ```
 
 Inputs are written beneath `build/parity/expanded-v1/inputs/`. The checked-in
 manifest pins their hashes, sizes and recipes; regeneration verifies existing
 bytes and refuses to replace a changed fixture. Synthetic generators use integer
-arithmetic and SHA-256 counter noise. LZ78 inputs reuse the existing oracle
-generator. The source sample is the pinned Ghidra C export; the already-compressed
+arithmetic and SHA-256 counter noise. LZ78 inputs reproduce the pinned oracle
+generator recipes. The source sample is the pinned Ghidra C export; the already-compressed
 sample is an existing original reference archive. Neither sample requires an
-external download. This is not yet a large, independently sourced public corpus.
+external download. The separate `corpus.json` matrix adds the pinned Silesia corpus and regression
+slices; `gate.json` adds CLI and boundary cases.
 
-Use `--manifest tests/fixtures/parity/expanded.json` with the direct harness.
+Use `--manifest tests/fixtures/parity/expanded.json` with direct original-binary
+comparison, or replay the 731 frozen cases without original binaries. The
+[developer guide](../../../tools/uharc-dev/README.md) gives both commands and the
+[C reference guide](../../../references/c/README.md) describes the saved bundle.
 Allow `--timeout 600` for the largest translated original-binary commands; the
 timeout is per command. All cases still run original twice, native once, and
 test/extract both archives with both decoders. Large generated inputs and passing

@@ -1,0 +1,13 @@
+{
+  "source": "src/uha04/uha04_dec4_tables.c",
+  "source_sha256": "7fc8084bbc77cdb643f49006848f04e452630099a7be21f560fdb63457838eb8",
+  "generator_sha256": "d4ba9ddb74333fcde79664efa96985770bd04aada9a68bf53a2258cfd0eefb0e",
+  "price_initialized_state_sha256": "514a6bcf4e8007e4a392d45080665f33696c7f13c49d05c36c864b5a7dd0342f",
+  "tables": 31,
+  "price_elements": 16384,
+  "words": {
+    "count": 99,
+    "source": "initialized C model image and d4v_t4362C0/d4v_t436450",
+    "sha256": "d23534c9355d7b9e53c3e08e6b0606eaad2ecba9276536b5c54656788468f09b"
+  }
+}

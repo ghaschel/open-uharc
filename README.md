@@ -2,6 +2,7 @@
 
 A native macOS ARM64 compressor and extractor, based on the independent
 [seb3773/uharc](https://github.com/seb3773/uharc) C99 reconstruction of UHARC 0.6b.
+See [how this fork differs from upstream](docs/upstream-comparison.md).
 The project goals are to understand UHARC, preserve lossless interoperability,
 and then investigate improvements to compression ratio.
 
@@ -10,26 +11,46 @@ DLLs, Wine, Wibo, or Rosetta. The DLLs under `research/ghidra/` are analysis
 references only. Original UHARC executables are supplied externally when running
 optional original-binary comparisons or creating Windows self-extractors.
 
+## Rust implementation
+
+The production implementation is Rust with owned operation state and safe portable
+codecs. The core forbids unsafe code; OS calls are isolated in platform modules.
+Internal C adapters, mutable codec globals and linked C test helpers are removed.
+See the [source map and development guide](docs/rust-migration.md).
+All 27 redesign tasks are complete within the macOS ARM64 acceptance scope.
+See [final validation and measured performance](docs/validation/rust-native-redesign.md).
+Subsequent [profiling and LZP performance results](docs/validation/rust-performance-01-02.md)
+compare the optimized encoder with that committed Rust baseline and frozen C.
+[PPM performance results](docs/validation/rust-performance-03.md) cover the next
+optimization to shared encoding/decoding cost evaluation.
+[RLE performance results](docs/validation/rust-performance-04.md) cover bounded
+literal copying and extraction measurements.
+[Range-output experiments](docs/validation/rust-performance-05.md) document
+the measured decision to retain the current buffer strategy.
+[Archive buffer results](docs/validation/rust-performance-06.md) cover owned
+archive assembly, reduced copying and measured memory use.
+
 ## Build and use
 
-Install Apple's command-line developer tools. Python 3 is needed for tests.
-Run these commands from this directory:
+Install stable Rust/Cargo and your platform linker/SDK. From this worktree:
 
 ```sh
-make -j8
-./build/macos-arm64/uharc a -m3 -r archive.uha input-directory
-./build/macos-arm64/uharc t archive.uha
-./build/macos-arm64/uharc x -toutput-directory archive.uha
-make test
+cargo build --release --locked -p uharc-cli
+./target/release/uharc a -m3 -r archive.uha input-directory
+./target/release/uharc t archive.uha
+./target/release/uharc x -toutput-directory archive.uha
 ```
 
-`make` selects the macOS build on macOS and the upstream portable build on
-other systems. `make -f Makefile.macos` remains available explicitly. Generated
-binaries and reports belong in `build/` and are excluded from Git.
+**The Rust executable is `target/release/uharc`.** Debug builds use
+`target/debug/uharc`; the other Cargo subdirectories are compiler artifacts.
 
-The macOS executable is always `build/macos-arm64/uharc`. The former `native/`
-directory has been flattened into this repository root. User apps and archives
-are kept separately in the ignored `local-inputs/` directory.
+Tests run with `cargo test --workspace --all-features --locked`.
+[Developer commands](tools/uharc-dev/README.md) provide Rust fixture generation,
+parity replay, benchmarks and packaging. The large C parity bundle is stored
+separately; its retired source is recoverable from a verified checkpoint. The
+exact measured C executable and its provenance are retained under [references/c/](references/c/README.md)
+for ongoing comparisons; the full C source remains pinned in Git history.
+Generated Cargo artifacts and reports in `target/` and `build/` are ignored.
 
 Compression displays live percentage, throughput, elapsed time and ETA. Use
 `-d2` to include packed bytes or `-d0` for quiet output. The final report includes
@@ -55,14 +76,15 @@ or differs after restoration; it does not silently claim a perfect copy.
 
 | Location | What belongs here |
 | --- | --- |
-| [src/](src/) | Compilable C source, headers, and codec tables |
+| [crates/](docs/rust-migration.md) | Rust core, complete engine, and CLI |
 | [tests/](tests/README.md) | Regression tests and additional original-binary fixtures |
 | [corpus/](corpus/README.md) | Reference input files and original archives used by the tests |
 | [docs/](docs/README.md) | Development workflow, code map, format notes, and validation results |
 | [research/ghidra/](research/ghidra/README.md) | Ghidra projects, decompiler exports, and imported Windows DLL references |
 | [docs/upstream/](docs/upstream/) | Original manual, license, binary checksums, and upstream README snapshot |
-| [bench/](bench/README.md) | Upstream performance and corpus-generation tools; several require Linux/GNU tools |
-| [tools/](tools/README.md) | Ghidra export script and optional Linux/Windows build and packaging helpers |
+| [bench/](bench/README.md) | Rust benchmark guide and historical optimization reports |
+| [references/c/](references/c/README.md) | Frozen C benchmark executable, hashes and source/build checkpoint |
+| [tools/](tools/README.md) | Rust developer commands and research-only Ghidra hooks |
 
 Start with [the code map](docs/code-map.md) to understand the implementation.
 The [function catalog](docs/refactoring/README.md) records the 1,035 native
@@ -77,9 +99,9 @@ For reverse engineering, open
 [`research/ghidra/projects/unpacked/uharc-unpacked.gpr`](research/ghidra/projects/unpacked/uharc-unpacked.gpr).
 The decompiler's `.c` exports are analysis material, not buildable source.
 
-## Current verification
+## C reference verification
 
-The declared macOS ARM64 parity gate passes **731/731 complete normalized
+The frozen C reference macOS ARM64 parity gate passes **731/731 complete normalized
 archive comparisons** against original UHARC 0.6b. Sixteen additional full-path
 cases pass their separate interoperability contract. Together these provide
 **2,988 passing cross-decoding checks**. Only archive creation time and its
@@ -89,7 +111,7 @@ Silesia files, mixed solid archives, ZIP inputs and retained failure witnesses.
 See the [C reference record](docs/validation/c-reference.md) for reports and
 intentional platform/CLI differences. Windows/Linux execution remains deferred.
 
-The Apple Silicon build passes 89 reference-archive tests, 24 round trips,
+The historical C Apple Silicon build passed 89 reference-archive tests, 24 round trips,
 72 exact payload/CRC/name comparisons, and the focused LZ78 suite. Independent
 cross-checks against original UHARC passed all 19 general cases and all 52
 LZ78 checks. The full macOS suite also passed ASan/UBSan, and a clean source
@@ -115,5 +137,6 @@ Its README is preserved as a [historical snapshot](docs/upstream/README.md).
 The LZ78 decoder reference and MIT notice are recorded in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The original executable's
 license is preserved separately in [docs/upstream/LICENSE.DOC](docs/upstream/LICENSE.DOC).
-The original executables and old test builds have been removed; saved validation
+The original Windows executables and obsolete test builds have been removed;
+the frozen native C comparison binary is retained separately. Saved validation
 reports are in [docs/validation/](docs/validation/README.md).

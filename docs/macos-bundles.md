@@ -6,12 +6,13 @@ ACLs and timestamps. A versioned extension stores that information inside `.uha`
 See [cross-platform support and limits](filesystem-metadata.md).
 
 From `local-inputs/`, use the intact original bundle and a fresh output. The
-executable is `../build/macos-arm64/uharc`:
+Rust executable, built with `cargo build --release --locked -p uharc-cli`
+from the checkout root, is `../target/release/uharc`:
 
 ```sh
-../build/macos-arm64/uharc a -m3 -md32768 -mm+ -r+ ROSilicon-preserved.uha ROSilicon-original.app
-../build/macos-arm64/uharc t ROSilicon-preserved.uha
-../build/macos-arm64/uharc x -trestored-native ROSilicon-preserved.uha
+../target/release/uharc a -m3 -md32768 -mm+ -r+ ROSilicon-preserved.uha ROSilicon-original.app
+../target/release/uharc t ROSilicon-preserved.uha
+../target/release/uharc x -trestored-native ROSilicon-preserved.uha
 /usr/bin/codesign --verify --deep --strict restored-native/ROSilicon-original.app
 ```
 
@@ -19,7 +20,7 @@ The output directory is created by extraction. This needs a new archive: metadat
 that was omitted from an older archive cannot be reconstructed from its file
 bytes. Avoid `*.*` for complete bundles because extensionless files remain excluded.
 
-## Direct native verification on 2026-11-19
+## Historical C verification on 2026-11-19
 
 A fresh direct archive/extraction of the intact ROSilicon bundle restored all
 1,825 regular files, 13 symlinks, and 31 directories including the bundle root.
@@ -72,8 +73,8 @@ This changes input layout and compression behavior compared with direct files.
 
 ```sh
 /usr/bin/tar --format=pax --mac-metadata -cf ROSilicon.tar ROSilicon-original.app
-../build/macos-arm64/uharc a --metadata=off -m3 -md32768 ROSilicon-bundle.uha ROSilicon.tar
-../build/macos-arm64/uharc x -trestored ROSilicon-bundle.uha
+../target/release/uharc a --metadata=off -m3 -md32768 ROSilicon-bundle.uha ROSilicon.tar
+../target/release/uharc x -trestored ROSilicon-bundle.uha
 /usr/bin/tar --mac-metadata -xpf restored/ROSilicon.tar -C restored
 ```
 

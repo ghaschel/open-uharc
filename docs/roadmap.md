@@ -14,7 +14,8 @@ successful macOS results do not establish validation on the deferred platforms.
 | --- | --- | --- |
 | 1. Names and modules | Meaningful function names, responsibility-based C modules, traceable Ghidra analysis | Completed; [catalog and remaining large functions](refactoring/README.md) |
 | 2. Exact C baseline | Fully passing, explicitly defined macOS compatibility matrix against original UHARC | Completed: 731 normalized matches, 16 full-path cases, verified freeze and 66-case offline replay; [evidence and scope](validation/c-reference.md) |
-| 3. Rust migration | The same CLI/format/codec behavior, migrated module by module | Planned; no Rust port has been started |
+| 3. Rust migration | The same CLI/format/codec behavior, migrated module by module | Completed: production engine entirely Rust; 731 release and 66 debug parity cases passed; [migration map](rust-migration.md) |
+| 3b. Rust-native redesign | Owned state/buffers, safe portable codecs, Rust APIs, tests and tooling; retire internal C compatibility | Completed all 27 tasks: [final acceptance and performance](validation/rust-native-redesign.md); native runtime scope remains macOS ARM64 |
 | 4. Larger limits | Deliberate support for larger inputs, allocations, or dictionaries | Planned; requires format and arithmetic review |
 | 5. Compression improvements | Measured reduction in archive bytes with stated speed/memory costs | Planned; no improvement over original UHARC claimed |
 
@@ -48,22 +49,13 @@ requirements in [original-compression parity](original-compression-parity.md):
 correctness for every possible input. See the [C reference record](validation/c-reference.md)
 for the current evidence, replay and limits.
 
-## Rust migration order
+## Rust migration status
 
-Retain the C implementation as an executable reference throughout migration.
-Start with the container/CLI and small isolated components such as CRC and RLE,
-then migrate codecs individually; defer tightly coupled ALZ/PPM state machines
-until their surrounding behavior is well covered. A temporary C ABI bridge
-allows both implementations to coexist, with ownership and lifetimes explicit.
-Rust's official [FFI guide](https://doc.rust-lang.org/nomicon/ffi.html) documents
-this interoperability mechanism; the staged order is this project's plan.
-
-Compare C and Rust results after each module, in debug and release builds.
-Preserve fixed-width state, update order, byte order, rounding and intended
-wrapping arithmetic. Rust's [overflow behavior](https://doc.rust-lang.org/reference/expressions/operator-expr.html#overflow)
-must be handled explicitly where the codec relies on wraparound. Use safe
-interfaces around any necessary `unsafe` boundary. Port the understood native
-implementation; the Ghidra export is supporting evidence, not Rust input.
+Production and maintained tooling are Rust. Owned codecs and safe portable APIs
+replace the original translation; internal C compatibility is retired. See the
+[final acceptance](validation/rust-native-redesign.md) and completed
+[task plan](superpowers/plans/2026-11-20-rust-native-redesign.md).
+Larger format limits and compression experiments remain separate future work.
 
 ## 64-bit execution versus larger limits
 
@@ -72,7 +64,7 @@ also be 64-bit from the start. There is no remaining CPU-width conversion that
 needs to precede the Rust work.
 
 This does not make every format field or codec counter 64-bit. For example,
-`src/uha.h` currently represents member sizes and total packed/unpacked sizes
+the historical `src/uha.h` represented member sizes and total packed/unpacked sizes
 as `uint32_t`, while memory offsets use `size_t`. Rust similarly distinguishes
 fixed-width integers from pointer-sized `usize` in its
 [numeric types](https://doc.rust-lang.org/reference/types/numeric.html).

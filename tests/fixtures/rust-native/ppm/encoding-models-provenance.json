@@ -1,0 +1,54 @@
+{
+  "generator": "#include <stdio.h>\n#include <stdlib.h>\n#include \"ppm_priv.h\"\n#include \"ppm_legacy_cost.h\"\n#include \"ppm_blocklen.h\"\nextern uint32_t ppm_bc_law(const uint8_t*,uint32_t);\nextern void ppm_cost_set_avail(size_t);\nextern int ppm_detr_forward(const uint8_t*,uint32_t,uint32_t,uint8_t*,uint32_t*);\nint main(int argc,char**argv){\n if(argc!=3)return 2;FILE*f=fopen(argv[1],\"rb\");if(!f)return 3;fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);uint8_t*data=malloc(n+512),*out=malloc(n*2+32);if(!data||!out)return 4;if(fread(data,1,n,f)!=(size_t)n)return 5;fclose(f);uha_ppm_gen_tables();\n printf(\"bc %u\\n\",ppm_bc_law(data,n));ppm_cost_set_avail(n);size_t length=n<0x3100?n:0x3100;for(unsigned c=0;c<5;c++)printf(\"cost %u %llu\\n\",c,(unsigned long long)ppm_legacy_cost(data,length,c,0xffffffffu));\n uint64_t cost=0;unsigned cls=ppm_legacy_cost_select_class(data,length,0,ppm_legacy_cost,&cost);printf(\"selected %u %llu\\n\",cls,(unsigned long long)cost);\n ppm_blocklen_ctx *block=calloc(1,sizeof(*block));for(unsigned i=0;i<3;i++){ppm_blocklen_roll(block);unsigned at=i*256;unsigned len=n>at?n-at:0;if(len>0x3100)len=0x3100;unsigned count=ppm_blocklen(block,data+at,len);printf(\"block %u %u\",i,count);for(unsigned c=0;c<5;c++)printf(\" %u\",block->t[c]);puts(\"\");}\n for(unsigned i=0;i<3;i++){unsigned thr=i==0?0:i==1?n/2:n,count=0;if(!ppm_detr_forward(data,n,thr,out,&count))return 6;uint64_t hash=1469598103934665603ULL;for(unsigned k=0;k<count;k++)hash=(hash^out[k])*1099511628211ULL;printf(\"symbols %u %u %llu\\n\",i,count,(unsigned long long)hash);char path[4096];snprintf(path,sizeof(path),\"%s.%u.symbols\",argv[2],i);f=fopen(path,\"wb\");if(!f)return 7;fwrite(out,1,count,f);fclose(f);}free(block);free(data);free(out);return 0;\n}\n",
+  "reference_source_sha256": {
+    "src/ppm_priv.h": "e672c5d5246725551856d0f5202e3bd72c3acad06d88996ca1a15676a886bd41",
+    "src/ppm_legacy_cost.h": "f5ab14b4750f2b4539cb84ae2565d7d37fb99eb0484bb399879561d6867c0e94",
+    "src/ppm_legacy_cost.c": "96891ea7dd503f2c4fc247f45170af47f801325b85289827b8ab8151ec23f765",
+    "src/ppm_cost_tables.h": "8018b390db914877df913eac3eaec1522ca3dcd6a80cb761407cfa6c712abd11",
+    "src/ppm_class_select.c": "6c2edbc0be56097e3c20a2678fa491c530863b6bd543b90aa664165107e0afe1",
+    "src/ppm_blocklen.c": "ba00577be7c07f5ef0ac6ceaaacfef9e61a988fae67e9d2d262403c152c44a43",
+    "src/ppm_blocklen.h": "95d11f221f7876a82ff00ee96cd6bfdd2c7c8723019d4caa2df98223f7e153d1",
+    "src/ppm_detr_fwd.c": "a7775c5d26fd8ed6d5621119deecff4657e4706cec622857db496d26c1594855",
+    "src/ppm_detr_fwd_tables.inc": "4eb1fc5348ce89e7a20a1dbc5e02b254de1b9649f3f178b8891c0366f8407896",
+    "src/ppm_tables.c": "f3bb4bdfec23396cd2bd2dbcc9637947505346f419b2d5d128c3ab7917a2b92a",
+    "src/ppm_tables.h": "4026862083b8515408d865f702ac39475bd905088d898085fc182f96ed7cedcf",
+    "src/alz_score.c": "76e5592b32c60ca4c7984475d82780f61117ce0ae7713f943c37bb4374002cda",
+    "src/alz_score.h": "55d3c1e0016c37019a164bb9c552084ff82d0d3e979ae8d2f5ef2a7192c458fe",
+    "src/alz_tables.c": "f7cd71a4681b95b6a24b39b5d5cc2fb92898dc06e9791a9525a70ba868d0c5ec",
+    "src/alz_tables.h": "689ad14a5fb9bc934e92d78be9672a33708d2cad12ddab8c3e15f9ebcf5202d1"
+  },
+  "cases": {
+    "solid-mx": {
+      "input_sha256": "47850af160472d2b784f017dac02fc0acd4c2d0bacc25340d43a7bff953541dd",
+      "expected_sha256": "989889311ba48c11c47cc91545edcf3c7242738045077d87a11fec4cc6f9edbe"
+    },
+    "pattern-alphabet-mx": {
+      "input_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "expected_sha256": "778f574c86def416e1ea0381c47abc1b53ace90c1a0013689292ee034490112e"
+    },
+    "pattern-noise-mx": {
+      "input_sha256": "f7c82e44d585126c4f1d573c3d47f3a90652d1a7a6ef42befe1b9a6cc9628721",
+      "expected_sha256": "37548499f5c2254edc5bb599f16c264a93af5536ab7e9590cfe7be4b5932acc4"
+    },
+    "pattern-mixed-mx": {
+      "input_sha256": "a3743091de07a90a37436adec65ff451c15e7c25c8bfa59224e62d116af066c3",
+      "expected_sha256": "07f587faad29a0f11d8716a33efe2a8d04369b715fc9d2b8ba2e9894d28f308a"
+    },
+    "source-input-mx": {
+      "input_sha256": "43adef58f1abdf0b5b0939ac559cd8e9083423400b85137e02b38971d18497c8",
+      "expected_sha256": "6659d4fec46168c5fb91b82d27052a047d669d52ea7b5414b3ef569620d6999d"
+    },
+    "media-wav8-mx-on": {
+      "input_sha256": "376ddb55791f6ebea788518394bfc7dc363f5aed73be4967c0c68873577a3c51",
+      "expected_sha256": "a012c3dd7bc367d350ecc1b5a4d126ea47ac0acaeec5e998dc88a9e190a61abd"
+    },
+    "media-wav16-mx-on": {
+      "input_sha256": "3a49a62a9d3bcd41c6076a47981e0f23e7f3d560f5860b3eea4cd671276b1197",
+      "expected_sha256": "08c1381ad47e646ad81cf902123875bff8997fb08f778d537b5bb7fcae82eba1"
+    },
+    "mozilla-prefix-630000": {
+      "input_sha256": "7bb3790deb77d811dff6d0b177040b97511c8e729e97f444b2125f4c88e6052e",
+      "expected_sha256": "4493da79504af1f0aa9aff958c26fdb2518b1ef8c7160f9443c9272349a44953"
+    }
+  }
+}
