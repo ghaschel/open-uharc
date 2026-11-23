@@ -6,7 +6,8 @@ Its native runtime tests require Windows. The recorded development runs are on
 macOS and do not establish a Windows preservation guarantee.
 [Rust CI](../.github/workflows/rust.yml) is configured to build and test with
 stable Rust on native Windows, Linux and macOS runners; configuration alone is
-not evidence of a passing Windows run.
+not evidence of a passing Windows run. GitHub Actions is currently disabled for
+all branches; see the [hosted automation policy](development.md#hosted-automation).
 
 ## Implemented scope
 

@@ -27,8 +27,16 @@ Keep failed outputs and exact executable/input identities.
 
 The supported source targets are macOS ARM64/x86_64, Linux ARM64/x86_64 and
 Windows x86_64 MSVC. Runtime evidence is currently macOS ARM64; other native
-platform runs remain deferred. CI is configured to exercise native hosts when
-run, but configuration alone is not a recorded passing run.
+platform runs remain deferred.
+
+## Hosted automation
+
+GitHub Actions is intentionally disabled repository-wide, for all branches.
+Validation currently runs locally. Hosted automation is reserved for production
+builds when a new release is generated, and will be configured and enabled only
+after an explicit maintainer request. Do not enable push/PR checks or automatic
+re-enabling. The checked-in workflow is dormant configuration; it is not evidence
+of passing native Linux/Windows runs.
 
 [Source map](code-map.md), [assertion mapping](validation/rust-native-test-map.md),
 [retirement inventory](validation/rust-native-retirement.json), and
