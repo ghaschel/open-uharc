@@ -1,0 +1,22 @@
+{
+  "task": 26,
+  "status": "complete",
+  "package_contract": "Only binary0755, README/FORMAT/notices0644. Deterministic tar.gz, ZIP and optional Debian ar; target signature verified; new output required; Cargo failures propagated. Original filenames/version0.6b.1 preserved; macOS/ARM64 names added. Debian runtime dependencies explicitly supplied for selected binary.",
+  "verification": "Rust tool tests pass; strict workspace Clippy pass; independent Python stdlib readers verified tar/ZIP/DEB member bytes/modes/checksums. Real macOS unpacked binary self-tests pass. ZIP/DEB structure checks use synthetic architecture fixtures, not cross-platform executables/runtime claims.",
+  "full_path": {
+    "cases": 16,
+    "decoding_directions": 64,
+    "normalized_archive_matches": 0
+  },
+  "retirement": "250 files checkpointed and every archived member hash verified before deletion. Frozen reference audit741files/731cases passed. Research Java hooks retained; one-time Python regrouper and migration AST tools retired. Source/fixture provenance and historical reports preserved.",
+  "sha256": {
+    "build/parity/rust-native-26/full-path.json": "3ee6dc388a287dc900af6adbbaf861194cec2312f4c50b0f106a681dba4bce0b",
+    "build/parity/rust-native-26/frozen-audit.log": "125b8efe50ea7cff34b0099372811fd62185b44f14951c078ed242ade1d8529c",
+    "build/parity/rust-native-26/dev-tests.log": "4c7f744449712315a2f0d26720d4c485b934376f0f96dd464b9b43e1566b3f64",
+    "build/parity/rust-native-26/clippy.log": "43b7b10966dbda602d717fdcb8c23771b7e88f42b45c89b520f87de0d47860bb",
+    "build/parity/rust-native-26/macos-package/package.json": "4981093daf3a87b85ab534f8ee19355693d88ee4d8da1b0a0b1676681582754d",
+    "build/parity/rust-native-26/x86_64-unknown-linux-gnu-containers/package.json": "f3b15ee192bc0a61a01aaf8b8dc844c718d692242f356f41a784e74f115220ad",
+    "build/parity/rust-native-26/x86_64-pc-windows-msvc-containers/package.json": "706d01c743ed333b3bc73c8e410149d527cfde8e729bac482fb9e4a7d65e85e4",
+    "docs/validation/rust-native-retirement.json": "392717693595f0a0d4e4f8874fe8d0eca35d85ab9c03877069f5f89a477f0006"
+  }
+}

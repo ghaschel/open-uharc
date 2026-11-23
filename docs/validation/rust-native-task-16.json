@@ -1,0 +1,938 @@
+{
+  "task": 16,
+  "status": "complete",
+  "scope": "Owned 0.4 store/RLE/LZ78/LZP dispatch and production integration; old dec2/dec3 removed.",
+  "raw_payloads": 15,
+  "original_archives": {
+    "basic_passed": 40,
+    "basic_total": 40,
+    "all_passed": 89,
+    "all_total": 103,
+    "report": "build/parity/rust-native-16-17/archives-basic-second.json"
+  },
+  "task17_preexisting_failures": {
+    "binary_sha256": "17c6c99917fe30c3a632960be53cbfe83f860acebc4dba4c00e63d838892efa2",
+    "cases": [
+      {
+        "name": "filt_exe_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/filt_exe_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x23)\n"
+      },
+      {
+        "name": "filt_fax_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/filt_fax_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x22)\n"
+      },
+      {
+        "name": "filt_media_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/filt_media_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x21)\n"
+      },
+      {
+        "name": "full_mx_mmoff",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/full_mx_mmoff.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x23)\n"
+      },
+      {
+        "name": "full_mx_mmon",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/full_mx_mmon.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x23)\n"
+      },
+      {
+        "name": "ppm_cant",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_cant.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x24)\n"
+      },
+      {
+        "name": "ppm_kennedy",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_kennedy.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x22)\n"
+      },
+      {
+        "name": "ppm_md1",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_md1.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x18)\n"
+      },
+      {
+        "name": "ppm_md32m",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_md32m.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x22)\n"
+      },
+      {
+        "name": "ppm_md64",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_md64.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x1E)\n"
+      },
+      {
+        "name": "ppm_media",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/ppm_media.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x21)\n"
+      },
+      {
+        "name": "pwph_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret",
+          "build/parity/rust-native-16-17/archives/pwph_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x21)\n"
+      },
+      {
+        "name": "single_image_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/single_image_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x1F)\n"
+      },
+      {
+        "name": "single_text_mx",
+        "argv": [
+          "build/parity/rust-native-11-15/start/starting-uharc",
+          "t",
+          "-d0",
+          "-pwsecret42",
+          "build/parity/rust-native-16-17/archives/single_text_mx.uha"
+        ],
+        "status": 1,
+        "message": "Error: payload decoding error -1 (codec=PPM order=0x20)\n"
+      }
+    ]
+  },
+  "source_reference": "docs/validation/c-reference-2026-11-19.json",
+  "archive_provenance": {
+    "source": "https://github.com/roytam1/unuharc_recon/tree/master/uharc-rs-04/arc",
+    "archives": [
+      {
+        "name": "alz2_md64.uha",
+        "sha256": "f6af4cdf854ad7ddd53aab106c458fdc5473f197e7239615e42562fe48303f43",
+        "git_blob_sha1": "bd9ee511999800605ad6f3c974df457802507484",
+        "size": 221765,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz2_md64.uha"
+      },
+      {
+        "name": "alz_mm_all.uha",
+        "sha256": "7b8fb48edff54a65dff9d0a7f6e48f322ee786d76d6f0a4f404acd3c207381d4",
+        "git_blob_sha1": "00f52a8ade8591ec8699765bbf9e44a3ce9d506b",
+        "size": 449214,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_all.uha"
+      },
+      {
+        "name": "alz_mm_b24_wav.uha",
+        "sha256": "b4abf64789e7411e39984744537c2bf45c856dcabf6230d3b6d05b4f44f84d19",
+        "git_blob_sha1": "33efdac33e9c5f1a682f7c16c6aa212ae3ae5641",
+        "size": 26852,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_b24_wav.uha"
+      },
+      {
+        "name": "alz_mm_c32_bmp.uha",
+        "sha256": "85108153ae2b8f944f8be8018a1285a421a3f19edfa3a707f1cc5639ec1ea345",
+        "git_blob_sha1": "9ac2b39c223a793ee5b40cd8046d905130b35127",
+        "size": 8689,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_c32_bmp.uha"
+      },
+      {
+        "name": "alz_mm_c3_wav.uha",
+        "sha256": "53212ebbf1fc7e3215131ffe32112b2b7f78ec0ddfaa53c2688c750ab49c70c1",
+        "git_blob_sha1": "063190b510c89034eefe8369a5ab66b87ac3c187",
+        "size": 59949,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_c3_wav.uha"
+      },
+      {
+        "name": "alz_mm_g16_bmp.uha",
+        "sha256": "48ee611be0f6e13d8146a3b359db32a0ba3a7d931287091c9c1d2b8b1171c45c",
+        "git_blob_sha1": "5956fe2a181274d2a058cf85de5f8bca69d74b3b",
+        "size": 15076,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_g16_bmp.uha"
+      },
+      {
+        "name": "alz_mm_g8_bmp.uha",
+        "sha256": "6927da0bb894c0e76ff5a23b0dd77661e8ad22d6fcf6669421ff7ab406a6006d",
+        "git_blob_sha1": "366d0406537c9866116123cbd7f639f0c1f58b48",
+        "size": 28834,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_g8_bmp.uha"
+      },
+      {
+        "name": "alz_mm_m16_wav.uha",
+        "sha256": "c7bce5803dd03da6391a7b004a43393115801ad323793a27a255d067a7e839a7",
+        "git_blob_sha1": "607f38e9e7ab8f8f9411c399af659fdccbeb7a5a",
+        "size": 46398,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_m16_wav.uha"
+      },
+      {
+        "name": "alz_mm_m16b_wav.uha",
+        "sha256": "b8cd4b749dcdd071686e81924980034d5bc7c297496845aaa14596efd7c77160",
+        "git_blob_sha1": "9c6a3c392ed09da32dd1dcbb71ac40a0fd27b4a1",
+        "size": 41235,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_m16b_wav.uha"
+      },
+      {
+        "name": "alz_mm_m8_wav.uha",
+        "sha256": "4717686cbb918f1d1907d40f1afa9e98ab3b3f49347b93f3787f73929ee724be",
+        "git_blob_sha1": "84dfb5f5c0fb830da6db8bbed6481a3aacd38d1b",
+        "size": 15994,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_m8_wav.uha"
+      },
+      {
+        "name": "alz_mm_pic24_bmp.uha",
+        "sha256": "41bef2e69f5347ea7e3e81910db25fc4666e93ff7b41f025ebc6664a6d56af68",
+        "git_blob_sha1": "895b90ce66ce0f5450b5fa54ee8296dfefabaaa2",
+        "size": 18764,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_pic24_bmp.uha"
+      },
+      {
+        "name": "alz_mm_pic8_bmp.uha",
+        "sha256": "946b842e4bcc525d149169bcb0e04365ade7a4756ddfb4fc35b4e414c9468007",
+        "git_blob_sha1": "b42d7a296a7f0b8975c06f2410249d2200d39d28",
+        "size": 231,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_pic8_bmp.uha"
+      },
+      {
+        "name": "alz_mm_s8_wav.uha",
+        "sha256": "1e7ee0427effc8e16cfade8ba4fdafa8668607f213f06078b112959bf78715c0",
+        "git_blob_sha1": "6a2a659382f79c688cd39d3d2597865c05b112b9",
+        "size": 31761,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_s8_wav.uha"
+      },
+      {
+        "name": "alz_mm_small_wav.uha",
+        "sha256": "9585edd47114f2afd04743d1d5a377fdf944d82abb33c141b4e78f7f3b357dcd",
+        "git_blob_sha1": "5251271fb509584f3ed66e99d975e7b8c2fa5904",
+        "size": 877,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_small_wav.uha"
+      },
+      {
+        "name": "alz_mm_snd_voc.uha",
+        "sha256": "0e00aeb15cd483ee3187444916133f90fffb72a8f8b8639dfcc877dae12befe5",
+        "git_blob_sha1": "f553be4c932c2e1c862a7eabb25dca704a83a1e0",
+        "size": 23905,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_snd_voc.uha"
+      },
+      {
+        "name": "alz_mm_sound_wav.uha",
+        "sha256": "c798e5f52d2deef9ff2a43433298d2c6baf50ce07147af986e4e47a23f7c3809",
+        "git_blob_sha1": "dba53d1902f203af18e0c9fee890847168db077a",
+        "size": 68250,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_sound_wav.uha"
+      },
+      {
+        "name": "alz_mm_st8_wav.uha",
+        "sha256": "8f02a4d2c738c47057d7fa23bd76279de2c7fff825cb6c90a6686b66dad0ba3e",
+        "git_blob_sha1": "72bc8b5f0483b05525aeb3be703370a1fc68ef03",
+        "size": 24101,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/alz_mm_st8_wav.uha"
+      },
+      {
+        "name": "filt_exe_mw.uha",
+        "sha256": "3a27d89a35e8f9392ea97ba77230acc9c1188e6e616562b5e93b2246506b9861",
+        "git_blob_sha1": "51d9fb3c9f6bc05ca6e64d4f72819ec11db89627",
+        "size": 1280362,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_exe_mw.uha"
+      },
+      {
+        "name": "filt_exe_mx.uha",
+        "sha256": "56d2f3c93aa7ea0d86e7a2160ee8840929553243d02a9d858644fbfde44a4767",
+        "git_blob_sha1": "6e7beee27823ada818b27350bf9fe7d5232e0c4c",
+        "size": 511354,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_exe_mx.uha"
+      },
+      {
+        "name": "filt_exe_mz.uha",
+        "sha256": "c403531a4e906a1a0ea70ac5ecebe6713e0733f771e01d791137d3fa522f9ffc",
+        "git_blob_sha1": "c710e3c6f54477e83d75ee7dead6759be16cd704",
+        "size": 613114,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_exe_mz.uha"
+      },
+      {
+        "name": "filt_fax_mw.uha",
+        "sha256": "db107c2f467320faf1a74f0aaab05db36ab89d26990a9a4eccccfae6c2f238f2",
+        "git_blob_sha1": "2018d44d180835d9a336ac7cccbf7a3dbe23844c",
+        "size": 85817,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_fax_mw.uha"
+      },
+      {
+        "name": "filt_fax_mx.uha",
+        "sha256": "b225e16fceb17dea118c6a72c11f3da7ddc5d7685bb23c10ed47c0bd0b621a97",
+        "git_blob_sha1": "857303f2cc92c1d16c82c24865649ee75a4c37a0",
+        "size": 58818,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_fax_mx.uha"
+      },
+      {
+        "name": "filt_fax_mz.uha",
+        "sha256": "369f6ff936bc41f438d16747e5b14d0fdb6b1fd7daa6fc619d90024cc316e8a6",
+        "git_blob_sha1": "a591d4b8a68db4f1037e9d52e64b004d971e0ea7",
+        "size": 66788,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_fax_mz.uha"
+      },
+      {
+        "name": "filt_media_mw.uha",
+        "sha256": "9548859d5b74ad41d30afcec184e1556be601a1b60d0a4f87767b3457e0e1926",
+        "git_blob_sha1": "bf23f66d3a22d27c0ab4b9344c64c228a3a55f3d",
+        "size": 372309,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_media_mw.uha"
+      },
+      {
+        "name": "filt_media_mx.uha",
+        "sha256": "e854c16b63d46c4aa1438d922d865d7c33fa1348f3c22791a1d0018144679c9c",
+        "git_blob_sha1": "3a88c242823710545eec71984c13fcca183c0d9f",
+        "size": 276549,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_media_mx.uha"
+      },
+      {
+        "name": "filt_media_mz.uha",
+        "sha256": "5205d0ac528445f5cb8df2c72b87ceb1a81340b30c9554553a6c3705842a957e",
+        "git_blob_sha1": "64a22fa1a38a4accaa373ac720f684e15370f45b",
+        "size": 306333,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/filt_media_mz.uha"
+      },
+      {
+        "name": "full_m0_mmoff.uha",
+        "sha256": "6d1adb9bb8a242f84d8749da02bb2f5569005a84cda3263ab418cac036bf3294",
+        "git_blob_sha1": "fc3f69c7b208d5d9cf6a3c84909bef4268205e08",
+        "size": 1263004,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m0_mmoff.uha"
+      },
+      {
+        "name": "full_m0_mmon.uha",
+        "sha256": "6d1adb9bb8a242f84d8749da02bb2f5569005a84cda3263ab418cac036bf3294",
+        "git_blob_sha1": "fc3f69c7b208d5d9cf6a3c84909bef4268205e08",
+        "size": 1263004,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m0_mmon.uha"
+      },
+      {
+        "name": "full_m1_mmoff.uha",
+        "sha256": "cbe8dcd982f738c9b30a2e321a4ad28ee3fe2fe6aa297603eba38cd0fd9f119f",
+        "git_blob_sha1": "deb8eb97ecc570b7608904277b0274a4015dc610",
+        "size": 534672,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m1_mmoff.uha"
+      },
+      {
+        "name": "full_m1_mmon.uha",
+        "sha256": "1f23799d0a65922f781bd3adc1713016b85ab69ff86902120089a4013d2e2dd9",
+        "git_blob_sha1": "02a15db3f94067609eac34556200b3cbc36142b4",
+        "size": 369444,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m1_mmon.uha"
+      },
+      {
+        "name": "full_m2_mmoff.uha",
+        "sha256": "31d911462243aee2b4b5698e931b83df7f3650033d8de6a15cc62848aed890ce",
+        "git_blob_sha1": "63b8c3607a4fa7f10572014df753c08215d4727a",
+        "size": 530925,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m2_mmoff.uha"
+      },
+      {
+        "name": "full_m2_mmon.uha",
+        "sha256": "abb87524d9d43e77abff39ffd626f0fdc0688c69d86ff51175418e1a7112909a",
+        "git_blob_sha1": "34e3f95c1c3f0d25221f7f90ede1e15bed5bc93d",
+        "size": 365950,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m2_mmon.uha"
+      },
+      {
+        "name": "full_m3_mmoff.uha",
+        "sha256": "590f7947257127e7a74a1be4caad9b9b0d47f73e39a7ca779e39a8f4611de415",
+        "git_blob_sha1": "f39a0f7411c01ea22de06acc7083a5c3040f4e99",
+        "size": 528266,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m3_mmoff.uha"
+      },
+      {
+        "name": "full_m3_mmon.uha",
+        "sha256": "a992801c818dc69c1e29dedadd4ae71d56c1a077d2c72c1b76bfc65754b94c08",
+        "git_blob_sha1": "b642e6c0611414666dcfb20b0bc432204624a02a",
+        "size": 363338,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_m3_mmon.uha"
+      },
+      {
+        "name": "full_mr.uha",
+        "sha256": "249a219d71348523ebe0dc99aea84676f6a5afdc127e465159f11c0bdd41acaa",
+        "git_blob_sha1": "e50a1ae7a0906e9675f769eeccf79b1b42cbedef",
+        "size": 1128738,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mr.uha"
+      },
+      {
+        "name": "full_mw.uha",
+        "sha256": "170b12480993b8b4bf82518c84b4bbfed6ced29d65d01224314898f7d84487a0",
+        "git_blob_sha1": "92637b60dbd2fd3a2990c494d60c9b6828dfff10",
+        "size": 582222,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mw.uha"
+      },
+      {
+        "name": "full_mx_mmoff.uha",
+        "sha256": "ac82a560be9aaf049753b9705e177486b4269427cf2221dbaff4cc71f3f761d3",
+        "git_blob_sha1": "434c95bc64ba20942541fe6a6ec872856d507cea",
+        "size": 363983,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mx_mmoff.uha"
+      },
+      {
+        "name": "full_mx_mmon.uha",
+        "sha256": "c5a8b1e88a127c5ecb1db04ebdc346d4310e142130f6e7021233fc9bb9a7bfb2",
+        "git_blob_sha1": "4081792274fe333d9f921952266453a30b48bfa4",
+        "size": 328976,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mx_mmon.uha"
+      },
+      {
+        "name": "full_mz_mmoff.uha",
+        "sha256": "54af685bbb0e069b06af2dbd58ac332477a492197ed7b6bcdf12564233c794bc",
+        "git_blob_sha1": "15f8a9900d7f0e792a351785b285f1057c12348f",
+        "size": 582321,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mz_mmoff.uha"
+      },
+      {
+        "name": "full_mz_mmon.uha",
+        "sha256": "20a1a357d003aba0a6601e93bab987802daa1a6aebef3817ae57db720329dce8",
+        "git_blob_sha1": "df30e006db1aa1cafa62ff519c133df1e939c927",
+        "size": 436661,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/full_mz_mmon.uha"
+      },
+      {
+        "name": "lz78_md1.uha",
+        "sha256": "bbf87af6aba8ccd053f291d4a003fe4f0643daf8ae22684f70e3e105fb00004e",
+        "git_blob_sha1": "779238cb6742dc22a4d8d24d351f6806659a7b35",
+        "size": 392237,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lz78_md1.uha"
+      },
+      {
+        "name": "lz78_md1024.uha",
+        "sha256": "162ea8cf46306ce5e6505875e34c1ef9413cf916d2a78aa2ac3256689f2e0dfd",
+        "git_blob_sha1": "cf93811d8156e2d3d81510f8531083cfd3f34ee9",
+        "size": 338587,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lz78_md1024.uha"
+      },
+      {
+        "name": "lz78_md4.uha",
+        "sha256": "a46829fec7ec52c82b5406bcaadea478ec611ffbe89f14d5d7addcd9fe4b16d7",
+        "git_blob_sha1": "26f2d0dceb33b9b0f7de3372c49803e689f17b17",
+        "size": 356594,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lz78_md4.uha"
+      },
+      {
+        "name": "lz78_md64.uha",
+        "sha256": "162ea8cf46306ce5e6505875e34c1ef9413cf916d2a78aa2ac3256689f2e0dfd",
+        "git_blob_sha1": "cf93811d8156e2d3d81510f8531083cfd3f34ee9",
+        "size": 338587,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lz78_md64.uha"
+      },
+      {
+        "name": "lzp_md1.uha",
+        "sha256": "ad682ebdab99bd25be16c72360f07333d19bb48fe3467aaf53e951cf142e8b76",
+        "git_blob_sha1": "c53ecafe945bb4fa915901234fd782e6d6b9538d",
+        "size": 34066,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lzp_md1.uha"
+      },
+      {
+        "name": "lzp_md32m.uha",
+        "sha256": "09cb5cf0030864aeb51336c8ba35ebe27bb540b7cee5b9049e0633125b59e838",
+        "git_blob_sha1": "73310c847992b384cd1b225ad1e8583cd7f129d9",
+        "size": 323846,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lzp_md32m.uha"
+      },
+      {
+        "name": "lzp_small.uha",
+        "sha256": "d0f839d875fe5c6400e7377bcb79001df1ea448f66205ab376a9cae1ab4aef6b",
+        "git_blob_sha1": "e00dbb89240a31225590a5b70dbf78775e184f7c",
+        "size": 43036,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lzp_small.uha"
+      },
+      {
+        "name": "lzp_small_md1.uha",
+        "sha256": "11e880bb3b5ef443ce1c986939f572ee517f9ee690b7dcd2fc8a2852080f5fbf",
+        "git_blob_sha1": "27a3dc6c2ae467f8e5fdc53674c9a208cd5e9eb3",
+        "size": 51937,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/lzp_small_md1.uha"
+      },
+      {
+        "name": "md1_m1.uha",
+        "sha256": "4a2ef7e54c6c90b9b4f9a359db432d8b6ff07ac14984e776b8f420028464d170",
+        "git_blob_sha1": "1d1eaa90366a77a5e311c19b7492b026b3d81330",
+        "size": 45835,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/md1_m1.uha"
+      },
+      {
+        "name": "md32m_m3.uha",
+        "sha256": "648c2bb69ec3e8ea47f5aadfc77880562dec561fae0b678cd9a35518407318d3",
+        "git_blob_sha1": "cebe910174b9a91366fe4fd56af860ce3b24f16f",
+        "size": 216716,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/md32m_m3.uha"
+      },
+      {
+        "name": "ppm_cant.uha",
+        "sha256": "8f39ed9b10bcfce42e2d511b289d090f73c3f5d9f0567e6f31b7aefe72158e70",
+        "git_blob_sha1": "7f3d717924dad8fda4a4982047f9977d4b5ab169",
+        "size": 376846,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_cant.uha"
+      },
+      {
+        "name": "ppm_kennedy.uha",
+        "sha256": "0cd630ecc41fc169a76cb10ff23ffcc5a2082da198ca276889c6255cd89c96f9",
+        "git_blob_sha1": "0271224a589140bc76a70a3e2d0b4b9563edbebc",
+        "size": 22193,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_kennedy.uha"
+      },
+      {
+        "name": "ppm_md1.uha",
+        "sha256": "9a79144e0748180dd1dbe88d7fb199cd58ed9197870d28db02d86a3464270989",
+        "git_blob_sha1": "d4474189c042b2b67c1ca272206d86c7632ea30d",
+        "size": 139422,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_md1.uha"
+      },
+      {
+        "name": "ppm_md32m.uha",
+        "sha256": "4bd7893d91380be4e58f29cdfe65a9758b26414cbad8a4f20657eb189ecd90a4",
+        "git_blob_sha1": "7517c7f8de00ad1b32d13c41200e5bce92e67cc7",
+        "size": 203740,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_md32m.uha"
+      },
+      {
+        "name": "ppm_md64.uha",
+        "sha256": "080e7f5692c3afdad4dbab6ded2c85d4ce0e06e0157eda6690c911fdc15f2520",
+        "git_blob_sha1": "77e06a882295f733641799bad3f27b72e612a2aa",
+        "size": 204113,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_md64.uha"
+      },
+      {
+        "name": "ppm_media.uha",
+        "sha256": "a2aabd26b5dd61341e1c88143e7381774e3ed1cbf4a9f24b1a196a51c0e20f84",
+        "git_blob_sha1": "d3f5206cf640d404e2e0652b9dc274d19e474dc9",
+        "size": 276549,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/ppm_media.uha"
+      },
+      {
+        "name": "pw_m2.uha",
+        "sha256": "b9b0ecb5a92b9b739011653a7467e09bba26b8d99d0d7ec4aedd6215d7528250",
+        "git_blob_sha1": "48d240a18d154f800e838da52d89139309802e05",
+        "size": 33180,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/pw_m2.uha"
+      },
+      {
+        "name": "pwph_m2.uha",
+        "sha256": "b9b0ecb5a92b9b739011653a7467e09bba26b8d99d0d7ec4aedd6215d7528250",
+        "git_blob_sha1": "48d240a18d154f800e838da52d89139309802e05",
+        "size": 33180,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/pwph_m2.uha"
+      },
+      {
+        "name": "pwph_mx.uha",
+        "sha256": "7ba39ab7b60be7c2ecb1ae1ea4c4897c24770399f4e687e79cbdbd70c1c223f1",
+        "git_blob_sha1": "fd30fc293b2ccb6f8ca26e75711898f9cbb9015f",
+        "size": 86391,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/pwph_mx.uha"
+      },
+      {
+        "name": "single_image_m0.uha",
+        "sha256": "86813ba07ad36e9d0c6c29a276680715c492d246a4d746c9391535c5681c1364",
+        "git_blob_sha1": "7bbab5aa8ceefe5729b59e7073f21ffa1a604826",
+        "size": 90129,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_m0.uha"
+      },
+      {
+        "name": "single_image_m1.uha",
+        "sha256": "9c19bcd253c2686cc0d42bb97e54802565b474ec0db051a35f2ede1406033daa",
+        "git_blob_sha1": "80696a7cf8941eb48491d52487be95b926cf4876",
+        "size": 3488,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_m1.uha"
+      },
+      {
+        "name": "single_image_m2.uha",
+        "sha256": "916944057f7f706b28127fbf4163264da83603a70ccd4835ace16a1b14811d38",
+        "git_blob_sha1": "e5c031772a0647cab10bf88b50ddaba731cfdb3d",
+        "size": 3488,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_m2.uha"
+      },
+      {
+        "name": "single_image_m3.uha",
+        "sha256": "09eaef01f59cff06ca6424fad5e58eadf47b86321ab22f2df233dd53f8301237",
+        "git_blob_sha1": "feb27457930ca8786737ba1d77a72aa787863cd0",
+        "size": 3488,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_m3.uha"
+      },
+      {
+        "name": "single_image_mx.uha",
+        "sha256": "d70d2e25c33ff37d9e2220fb7d0493e37e58463aae85f8ab1978e4d8b9e8fb33",
+        "git_blob_sha1": "e992218bce34536f5e546a5fcc6bf7ce87c9944d",
+        "size": 3475,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_mx.uha"
+      },
+      {
+        "name": "single_image_mz.uha",
+        "sha256": "920dddb655d138995fdcf832c898af0101c598e9626bf3c2d11cff4b230d51cf",
+        "git_blob_sha1": "ce86b510b2b0213fc8d79e1ae81b7fe9c6bd4982",
+        "size": 181,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_image_mz.uha"
+      },
+      {
+        "name": "single_one_m0.uha",
+        "sha256": "8a029dc10b59680054df0ac1f664402ee0b08243ab0f5eeeb2520c3e3a782e14",
+        "git_blob_sha1": "c3e3012864ee871dfc5075b844195dfe1aa6e53b",
+        "size": 73,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_m0.uha"
+      },
+      {
+        "name": "single_one_m1.uha",
+        "sha256": "5d4487b120e98eecb2e38b1b6e052c318bbf66a9251637c1b135d3d4e8a14fe7",
+        "git_blob_sha1": "c21724d1a6a1b3e992534971a0e44bc35279d33c",
+        "size": 78,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_m1.uha"
+      },
+      {
+        "name": "single_one_m2.uha",
+        "sha256": "3cd1e81d3d11890a6acacff615411e9541db5615abe02ee1954c1c79cfa3242a",
+        "git_blob_sha1": "3cdf6720059cf1bccdcf5b4283518c4b6d6052e8",
+        "size": 78,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_m2.uha"
+      },
+      {
+        "name": "single_one_m3.uha",
+        "sha256": "cb634f3159162804f3235575202b7c2f0744767f7bf516fd490f4e4b3f041318",
+        "git_blob_sha1": "2f7f5b60e6e560aaac33fb92af87b678d3b16a09",
+        "size": 78,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_m3.uha"
+      },
+      {
+        "name": "single_one_mr.uha",
+        "sha256": "a495b31170d20934b1c8c9820390f95f399e45da31ce2d690743c8e02e314e57",
+        "git_blob_sha1": "7723f7d982d03114f5186d9deedba41234dec7eb",
+        "size": 73,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_mr.uha"
+      },
+      {
+        "name": "single_one_mw.uha",
+        "sha256": "724379a0ffb11391dac9236450dcac2a75e8d5c2774788b25085205289f7c6c6",
+        "git_blob_sha1": "f7b17360b8faebe26ab4694c0a524c13528627ba",
+        "size": 73,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_mw.uha"
+      },
+      {
+        "name": "single_one_mx.uha",
+        "sha256": "40d4576d7ca5176bb9c546a45478391f2e07d950720389befa9f8160f188fdf2",
+        "git_blob_sha1": "04e6a43e132cc5227cd9257bc69e1b97f6fe8768",
+        "size": 78,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_mx.uha"
+      },
+      {
+        "name": "single_one_mz.uha",
+        "sha256": "d084f2b93d179383b710d34582a6df5e5d89613a9033c22b69471b40655e29a9",
+        "git_blob_sha1": "128e53bcdbad7c515c04236bd527ce3dde04b8cb",
+        "size": 78,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_one_mz.uha"
+      },
+      {
+        "name": "single_random_m0.uha",
+        "sha256": "ac2181025c0b83d38e0ee0b19c49285ac28e36838e71ea90d590900801c1ef85",
+        "git_blob_sha1": "6e3bfe855d2457900054e78d62155dd160b8a7ef",
+        "size": 50076,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_m0.uha"
+      },
+      {
+        "name": "single_random_m1.uha",
+        "sha256": "f9ca2e1f654dfe7f4b764359af01c0f71e7c07420bd50eb6b9f2dff1c1e5179c",
+        "git_blob_sha1": "5ee9c72fa12a4b5fca3c858cac091432257d47a9",
+        "size": 50091,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_m1.uha"
+      },
+      {
+        "name": "single_random_m2.uha",
+        "sha256": "dcf58755d13cc49b3f0dab2c3f46a4101a8c1b4414455d17ef21c21c46421ad9",
+        "git_blob_sha1": "78d31ed829d18a0cca8524cf9c81c43d04164978",
+        "size": 50091,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_m2.uha"
+      },
+      {
+        "name": "single_random_m3.uha",
+        "sha256": "15595500ede39b530b9d6e8cc3872fd21b0262f07dbba75b7fee8c7bb96f076e",
+        "git_blob_sha1": "3a0ba92cf9980bb740510136f66bf6a522a1dcc9",
+        "size": 50091,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_m3.uha"
+      },
+      {
+        "name": "single_random_mr.uha",
+        "sha256": "ed316c6fd31727ee4908d84caa86e3007d397e5819903bccca10001248d78f25",
+        "git_blob_sha1": "ccc1a2aea938129431948b6d6e2196f1bf56c4a6",
+        "size": 50459,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_mr.uha"
+      },
+      {
+        "name": "single_random_mw.uha",
+        "sha256": "0d86d164ccc05fe9b1500504401ea105f40b91d37b19424f6597bda825d3e4ef",
+        "git_blob_sha1": "6e476c5df94fb34784c2698af7f7ecaa1971c470",
+        "size": 53371,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_mw.uha"
+      },
+      {
+        "name": "single_random_mx.uha",
+        "sha256": "119082991affaa0fe65f91509a05cc32c79ec3d6030beb7599fd15b441996fdb",
+        "git_blob_sha1": "0a58e531d99269ae1b1c7740b1ecc29aa2027c9c",
+        "size": 50086,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_mx.uha"
+      },
+      {
+        "name": "single_random_mz.uha",
+        "sha256": "2485aec6341a4675b4ed768111ea16e0305f38824584a8ae279c5139fdb9f717",
+        "git_blob_sha1": "56d3a2c2aea0cdb33b85710f3d20baf1a3fb112b",
+        "size": 52569,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_random_mz.uha"
+      },
+      {
+        "name": "single_sound_m0.uha",
+        "sha256": "e75809397b34debcb60fb55b794ef287694dbf2966b9a06c7ab3bf6a303ad2aa",
+        "git_blob_sha1": "23a1b9e1967d3cbe86eb1ab365af9b41778fb69c",
+        "size": 160120,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_m0.uha"
+      },
+      {
+        "name": "single_sound_m1.uha",
+        "sha256": "e6f552127736594e08f031cc89970d0af77e8b90c979483d5c511c24b00a75e7",
+        "git_blob_sha1": "bd5dc694fcffcd618e6dd37477178439455ad345",
+        "size": 68240,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_m1.uha"
+      },
+      {
+        "name": "single_sound_m2.uha",
+        "sha256": "3829e065c0d90a6f078e1e8a33490c3ecb08b4f4e02b252dabeb04f8bea6c896",
+        "git_blob_sha1": "78a4fc1a7e02045803fde496413834f54862b142",
+        "size": 68240,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_m2.uha"
+      },
+      {
+        "name": "single_sound_m3.uha",
+        "sha256": "632985f9d8198e4d017654ff0b5407a087aefc048cc9e8868f82f65687ce9c95",
+        "git_blob_sha1": "ee45bf2ca4eb0b73220b4e74c9c590880be89dbd",
+        "size": 68240,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_m3.uha"
+      },
+      {
+        "name": "single_sound_mx.uha",
+        "sha256": "37b45421823014179fce09cab27da1a79cf03b4c023c56e5f5bcc83bb2a64fe6",
+        "git_blob_sha1": "797ce2f127f12396068ee834662e6ee0c58ee62d",
+        "size": 66360,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_mx.uha"
+      },
+      {
+        "name": "single_sound_mz.uha",
+        "sha256": "f2f13df732d4ff1310256d8ed011a49c81fafa678d0db3e4d786cde88829fb65",
+        "git_blob_sha1": "898695db1f03e65d81fba7881d8335e67969dffe",
+        "size": 96184,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_sound_mz.uha"
+      },
+      {
+        "name": "single_text_m0.uha",
+        "sha256": "fbf3cac8dd76a0fa6c5ad61c815b44afa2d14f2783f95469bbd3a05317fb6913",
+        "git_blob_sha1": "683e7b4fa2cc7602e42b38e7fd1924756eb7ed91",
+        "size": 246534,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_m0.uha"
+      },
+      {
+        "name": "single_text_m1.uha",
+        "sha256": "9eba6463c53384180b86d606c2fe89f230b6f9a9d4bb20f6affb188bdcd4ee14",
+        "git_blob_sha1": "3e60427734c57ad1aecf01d763f139ba6771a31a",
+        "size": 34980,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_m1.uha"
+      },
+      {
+        "name": "single_text_m2.uha",
+        "sha256": "01443baa9fadd020af2efdf90cadd9f4cb915d62cd6026a599e665853c3761f9",
+        "git_blob_sha1": "c1e9404641e4f8d35cff8a4f448fc89959473483",
+        "size": 33157,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_m2.uha"
+      },
+      {
+        "name": "single_text_m3.uha",
+        "sha256": "d1a3003e10dc0203195a40fdf48be08e67ab8865bcbcca394d3a2e5886dd51d8",
+        "git_blob_sha1": "060d04f67d73d191f890a1bf15cced96a3937d87",
+        "size": 31119,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_m3.uha"
+      },
+      {
+        "name": "single_text_mr.uha",
+        "sha256": "32e080120d9d1e1f9ed9f308a167eb80404de174e1f4401ee046128786c4c913",
+        "git_blob_sha1": "6288b40162d238c9c8b923421ba7efb9b1040c00",
+        "size": 246534,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_mr.uha"
+      },
+      {
+        "name": "single_text_mw.uha",
+        "sha256": "3405116fc22f07f251c1e7e2f77b175254436cc46fb4e05cea1d4e6d9bda9614",
+        "git_blob_sha1": "ca3735ca058d4920e31c2a8bc314bde17727de8e",
+        "size": 38006,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_mw.uha"
+      },
+      {
+        "name": "single_text_mx.uha",
+        "sha256": "7e211275e9ba97456393508f9241c09f9a69a6358647233cce2e7af65950be0b",
+        "git_blob_sha1": "8cface72be58bccbd0c61bb7a46f7e2d0b9699e6",
+        "size": 20105,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_mx.uha"
+      },
+      {
+        "name": "single_text_mz.uha",
+        "sha256": "51629a452003c3481e4cf3ff5e0a01ffc19dd8d9cc48b728382ccb1b5634121c",
+        "git_blob_sha1": "3663654f3941aca4e9d54d045fd78b504fccdd5d",
+        "size": 26591,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_text_mz.uha"
+      },
+      {
+        "name": "single_zeros_m0.uha",
+        "sha256": "32dc78fca1c3a823c2348d22ae654e6236466c4d12e4fafa10608a67148090f7",
+        "git_blob_sha1": "065b51ffa65e71ef9ef2c976049463d6847a80a5",
+        "size": 100076,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_m0.uha"
+      },
+      {
+        "name": "single_zeros_m1.uha",
+        "sha256": "348f71c955d3dfa6bb09d18ffada1b2582d26d6778c7efc5f28b11ce2b1c15f1",
+        "git_blob_sha1": "716ef4522f008a6fe945d716ccaf183892214312",
+        "size": 91,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_m1.uha"
+      },
+      {
+        "name": "single_zeros_m2.uha",
+        "sha256": "3f753a4d36fde770120c14de4368a3bfb2ae4e99009cc3abeecd7970333c3a9a",
+        "git_blob_sha1": "ad85b1c0d16efbc9e68677587f9b8be95ff2caca",
+        "size": 91,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_m2.uha"
+      },
+      {
+        "name": "single_zeros_m3.uha",
+        "sha256": "dec191d2c4ada766f86472820e7a0fd3b1f1f10d1b40fbbb080b43ae224afff4",
+        "git_blob_sha1": "60ddda02414ac40943d67fab4d0c213c857979ea",
+        "size": 91,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_m3.uha"
+      },
+      {
+        "name": "single_zeros_mr.uha",
+        "sha256": "2964e7b8aa15126c1954a46d12b50bee0b44a751d6a1185eb0ae203d0d4cdccd",
+        "git_blob_sha1": "f340778843964aa970b0649a273dde9f1aa69fcf",
+        "size": 86,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_mr.uha"
+      },
+      {
+        "name": "single_zeros_mw.uha",
+        "sha256": "04b266ba038a29edd069b949aabe803ca3a97862059cfa88aa2883d38aa73083",
+        "git_blob_sha1": "b30dd57724aeac6390706939c3507700161c6434",
+        "size": 88,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_mw.uha"
+      },
+      {
+        "name": "single_zeros_mx.uha",
+        "sha256": "7c9effa6ca6a7858584fec9e8558ed76c3540f3f57fdc17c169078669685fbd3",
+        "git_blob_sha1": "6dc3062cbf835110a00fbcf70dd7aa03643ad56e",
+        "size": 90,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_mx.uha"
+      },
+      {
+        "name": "single_zeros_mz.uha",
+        "sha256": "54d1c9ad0d87395668406c69bce97a496a066278aed5b0a8444fdeb17b50342c",
+        "git_blob_sha1": "7ffda1ee06114d0f45d79a2a07a197c34ca89135",
+        "size": 90,
+        "url": "https://raw.githubusercontent.com/roytam1/unuharc_recon/master/uharc-rs-04/arc/single_zeros_mz.uha"
+      }
+    ]
+  },
+  "checks": [
+    "Debug/release legacy04_basic: 3 tests each, exact independent payloads, error/reset/concurrent and successive different modes",
+    "Core Clippy: no legacy04 diagnostics; six existing modern LZP warnings remain",
+    "Release CLI builds with core bridge integrated"
+  ],
+  "evidence": {
+    "build/parity/rust-native-16-17/basic-initial.log": "d4ea9acc376e8465233e1c38a8654968bdbf093e520fc3909a093003b00e400b",
+    "build/parity/rust-native-16-17/basic-release.log": "c8c5e40f88ad8c2da643e5d44e9ce5c86083b543b8b274f1433456417b911277",
+    "build/parity/rust-native-16-17/basic-final-debug.log": "1bdd11ba11c99021df633fd34e9e42e94d392ad56d98d8c4eab39b22955e1db5",
+    "build/parity/rust-native-16-17/basic-clippy-final.jsonl": "ece08c95450a01ed8150fae1abeee6896914c05f49be4f84f2978019860f0ec2",
+    "build/parity/rust-native-16-17/basic-build-final.log": "a805777fc9a9ffbe4c616f7cdffc9a54d2794a6984a90549c8f4d4216f148c85",
+    "build/parity/rust-native-16-17/payload-manifest.json": "f27b0718d5a8400bbe9cfec85e800818ba8869bccea35cf2e4c8c9e1fac4f75a",
+    "build/parity/rust-native-16-17/archives-basic-second.json": "87a730ceb474b7443dad50ad76416fced454d6affffd3d1964d472fd9604aa9f",
+    "build/parity/rust-native-16-17/starting-legacy-failures.json": "06ba7b8ac255e617d3db85c43056be35853ed6ae996922623b7144e8833b0b0c"
+  },
+  "remaining_boundaries": [
+    "Legacy PPM/ALZ until Task17",
+    "Private archive allocation bridge until Task18"
+  ],
+  "limitations": [
+    "Original 0.4 files are independently produced archives fetched from the historical test source; reconstructed C raw output and archive CRCs serve as reference.",
+    "Initial full replay harness failed to remove its per-case extraction directory after a failing case. Corrected harness reran all103 in a new report.",
+    "14 legacy PPM failures reproduced in the pinned starting Rust binary; C reference passes. These must be resolved in Task17, not hidden as parity."
+  ],
+  "committed": false
+}

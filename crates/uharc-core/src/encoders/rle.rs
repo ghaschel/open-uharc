@@ -70,3 +70,30 @@ fn append(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), CodecError> {
     output.extend_from_slice(bytes);
     Ok(())
 }
+
+/// Encode a complete payload with this operation's explicit configuration.
+pub fn encode_with_context(
+    input: &[u8],
+    context: &mut crate::context::EncodeContext<'_>,
+) -> Result<Vec<u8>, CodecError> {
+    use crate::{
+        options::CompressionMode,
+        progress::{ProgressEvent, Stage},
+    };
+    if context.options.mode != CompressionMode::Rle {
+        return Err(CodecError::InvalidData);
+    }
+    context.options.codec_order(input.len() as u64)?;
+    let mut report = |completed: usize, packed: usize| {
+        context.progress.update(ProgressEvent {
+            stage: Stage::Compressing(CompressionMode::Rle),
+            completed: completed as u64,
+            total: Some(input.len() as u64),
+            packed: packed as u64,
+        })
+    };
+    if input.is_empty() {
+        report(0, 0);
+    }
+    encode_with_progress(input, report)
+}

@@ -1,0 +1,52 @@
+{
+  "task": 23,
+  "completed": "2026-11-21",
+  "tests": [
+    {
+      "command": "cargo test --workspace --all-features --locked --offline",
+      "passed": 151,
+      "log": "build/parity/rust-native-23/workspace-debug.log"
+    },
+    {
+      "command": "cargo test --workspace --all-features --locked --offline --release",
+      "passed": 151,
+      "log": "build/parity/rust-native-23/workspace-release.log"
+    }
+  ],
+  "coverage_map": "docs/validation/rust-native-test-map.md",
+  "host": "macOS ARM64",
+  "native_windows_linux_runtime": "deferred",
+  "cross_check": "Windows x86_64 MSVC all targets, local standard-library build, no warnings",
+  "scope": "Rust behavior-test ports, shared fixture/comparator helpers and formatting; no codec changes or performance claim",
+  "source_and_evidence_sha256": {
+    "crates/uharc-cli/tests/cli.rs": "8fb544756b90fbefe2abfed21f00360ec11485cfd7b1a96c953334cf1329d23f",
+    "crates/uharc-cli/tests/commands.rs": "88f48c5cf2e83a86220154bf62205349255808fa38cb50248dfac1e23e5daaa4",
+    "crates/uharc-cli/tests/corpus.rs": "647d4ee8d0c9880dc2beca0bc9b19d54e281271e315688501ee9161530134f4b",
+    "crates/uharc-cli/tests/directory_limits.rs": "4176480c1d446794893d17d08ee507ffd1ffd8e5e8c9374e046145733895151c",
+    "crates/uharc-cli/tests/lz78_fixtures.rs": "dfd904e7ff674e417774d041bbc5e5308bd72920e9bcdfa968fb05bd68260c8a",
+    "crates/uharc-cli/tests/metadata_cli.rs": "e43745e891d80d43cd7996f36002ce353724228a12b4d0f1e40a611ffe23ea05",
+    "crates/uharc-cli/tests/options.rs": "4a6e6f3dc34fa81da0d782aa3de0b96ad5dcab1d22733bba4aaefb7672bba300",
+    "crates/uharc-cli/tests/process.rs": "0dd09682c5025790dfaa39641ca2abf0a22305699f3a8c0d69c37c7b810bafbe",
+    "crates/uharc-cli/tests/reference_fixtures.rs": "e65d47231fea62cb0afae6ea4a352e77c2555950ea493309115956fe2626dfa7",
+    "crates/uharc-cli/tests/selection.rs": "790e81fa8677eaa0c0fbf6cd0f1f98ef5a057858eedf1d07e6498fc19757cc20",
+    "crates/uharc-cli/tests/support/mod.rs": "a1daba8cbae65248dca0c3d7ca026df7bc74d0c8ba0fb8fb9b6df38d859c7097",
+    "crates/uharc-cli/tests/terminal_progress.rs": "01a2198b61c75c7f8becdfcf7197359923460863394fd4d723adb1a175a37443",
+    "crates/uharc-cli/tests/windows_metadata.rs": "e0504e88dff73b993269c00187b1cef2b46a6be0eb36c1962202244ce769ecbb",
+    "tools/uharc-dev/Cargo.toml": "325ef32f4677d81a40a360f0ecb867034e717ecf3ef0165cf60c96561779cb8a",
+    "tools/uharc-dev/src/comparator.rs": "a6e1f7ffec3cae4dd13d4e6be1f2c74a0079500b81b25bcef6a5df70afbe272f",
+    "tools/uharc-dev/src/fixtures.rs": "675bddc2128114811d2f700d2ddf04dc79fa34ebe7eb213c1bda520f50bf1880",
+    "tools/uharc-dev/src/lib.rs": "e4d9f6ac80b17365970db65c8d853d741715c119f1610b650a2e8a80d1cd00f2",
+    "tools/uharc-dev/src/main.rs": "57941973746764bbc7ea6142f2b7c313afc0d1af428cb44d10042c4909a57a89",
+    "tools/uharc-dev/tests/fixtures.rs": "bd94b9bae97a88ac1c7ce9290e18dc6674537a5130755e4e5d83524c153e757d",
+    "build/parity/rust-native-23/workspace-debug.log": "bbefc3f9f28844c0d490444603c4fbc9975edb3c27f3c385791eaf9490b75f16",
+    "build/parity/rust-native-23/workspace-release.log": "b910cfeeb533e66a493e1dbf2a94ad80f68db354e828a9b983f5924c025e8d47",
+    "build/parity/rust-native-23/windows-check.log": "172b8bad763327b7f80e05b36cd440125e6e205b4c55d74e9e1d380791c29f2e",
+    "Cargo.toml": "afa4cfea84b27304efb7f927f9df0dc86c6f13918700d180cd15e94be29f1e99",
+    "Cargo.lock": "410c125a043849c29fb397723c0f0cc6ca6cd681fd0d55d8e9f132f93f6cdbcb",
+    "crates/uharc-cli/Cargo.toml": "b9e83622f3d839139a521fb2907309618581472118c6427e1eecc1c13cafdbb9",
+    "target/debug/uharc": "b7ad9c289f752420fad0613b07cdcda89167f4b1c4efff11ba80fff822f4b7ad",
+    "target/release/uharc": "e6c3f1e85a694394ad7889cf408027878f309cd6d3aa165918493510ad179714",
+    "docs/validation/rust-native-test-map.md": "48f4d99ab796c2ad96300dc1fee3ae6be3ab6048c04ff580be15817c8d189cf5"
+  },
+  "git": "uncommitted; protected metadata"
+}

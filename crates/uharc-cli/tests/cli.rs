@@ -69,7 +69,7 @@ fn archive_roundtrip_preserves_unicode_filename_and_data() {
 
 #[cfg(unix)]
 #[test]
-fn non_utf8_arguments_reach_c_without_rust_unicode_panic() {
+fn non_utf8_arguments_remain_lossless() {
     use std::os::unix::ffi::OsStrExt;
     let output = invoke(&std::env::temp_dir(), &[OsStr::from_bytes(b"invalid-\xff")]);
     assert_eq!(output.status.code(), Some(255));
@@ -79,16 +79,4 @@ fn non_utf8_arguments_reach_c_without_rust_unicode_panic() {
             .windows(9)
             .any(|value| value == b"invalid-\xff")
     );
-}
-
-#[cfg(unix)]
-#[test]
-fn inherited_sigpipe_behavior_matches_the_c_process_entry() {
-    let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/test_rust_process.py");
-    let output = Command::new("python3")
-        .arg(script)
-        .arg(env!("CARGO_BIN_EXE_uharc"))
-        .output()
-        .unwrap();
-    assert!(output.status.success(), "{output:?}");
 }

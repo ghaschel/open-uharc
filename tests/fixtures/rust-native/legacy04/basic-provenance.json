@@ -1,0 +1,263 @@
+{
+  "generator_sha256": "c44594972cd0cf97f6f4843da34228af57206850a19179d339b21e124638f74f",
+  "reference_binary_sha256": "50058df21d765369bccd8b94e8ee135224bed5881a250b18dcc4433629a4d668",
+  "source_manifest": "docs/validation/c-reference-2026-11-19.json",
+  "cases": [
+    {
+      "name": "full_mz_mmoff",
+      "order": 19,
+      "flags": 1,
+      "size": 1262732,
+      "ends": [
+        0,
+        246461,
+        256461,
+        752589,
+        852589,
+        902589,
+        902590,
+        982590,
+        1142634,
+        1172678,
+        1262732
+      ],
+      "password": "secret42",
+      "archive_sha256": "54af685bbb0e069b06af2dbd58ac332477a492197ed7b6bcdf12564233c794bc",
+      "packed_sha256": "03fe3ee1c4b59915ffb9f3d9bd4f48dd3ea89698f86075d34c63eb2cf0eb4213",
+      "plain_sha256": "fa1b45d52aea316f6914369d007e33d1259a3dc10803e2e0d570358c7deac374"
+    },
+    {
+      "name": "lz78_md1",
+      "order": 2,
+      "flags": 3,
+      "size": 742589,
+      "ends": [
+        246461,
+        742589
+      ],
+      "password": "secret42",
+      "archive_sha256": "bbf87af6aba8ccd053f291d4a003fe4f0643daf8ae22684f70e3e105fb00004e",
+      "packed_sha256": "4b7dda39f36b9a6b4a4e4e4a0e2e38682c3bd3384e25cd24062c15c9e72b8365",
+      "plain_sha256": "0f95757d3163353646a117c94738071537d61b3b152877e5d0d0d943fffd02a2"
+    },
+    {
+      "name": "lz78_md4",
+      "order": 4,
+      "flags": 3,
+      "size": 742589,
+      "ends": [
+        246461,
+        742589
+      ],
+      "password": "secret42",
+      "archive_sha256": "a46829fec7ec52c82b5406bcaadea478ec611ffbe89f14d5d7addcd9fe4b16d7",
+      "packed_sha256": "9c7279669e44c25742eaebef23d84c526b28069a72678bdc8293db3585ef92c5",
+      "plain_sha256": "0f95757d3163353646a117c94738071537d61b3b152877e5d0d0d943fffd02a2"
+    },
+    {
+      "name": "lzp_md1",
+      "order": 8,
+      "flags": 3,
+      "size": 246461,
+      "ends": [
+        246461
+      ],
+      "password": "secret42",
+      "archive_sha256": "ad682ebdab99bd25be16c72360f07333d19bb48fe3467aaf53e951cf142e8b76",
+      "packed_sha256": "773de66c264d5ff6af0bdab5a8485b84cc808e88a03f4d5bfc99785998252860",
+      "plain_sha256": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+    },
+    {
+      "name": "lzp_small",
+      "order": 17,
+      "flags": 3,
+      "size": 279651,
+      "ends": [
+        0,
+        70000,
+        140000,
+        170000,
+        186000,
+        201000,
+        216000,
+        228000,
+        237000,
+        246000,
+        254000,
+        260000,
+        265000,
+        269000,
+        272000,
+        274500,
+        276500,
+        278000,
+        278800,
+        279200,
+        279400,
+        279500,
+        279600,
+        279650,
+        279651
+      ],
+      "password": "secret42",
+      "archive_sha256": "d0f839d875fe5c6400e7377bcb79001df1ea448f66205ab376a9cae1ab4aef6b",
+      "packed_sha256": "7bf1ef28d7a90aa0e34a41c0580e8f6be327f849b87e7fde6e67b05ca23ba5ff",
+      "plain_sha256": "86ddc70fb7d926c2bde200bf9dfb0d18a1f7f186ea75be11cb78db1a0fba03ea"
+    },
+    {
+      "name": "lzp_small_md1",
+      "order": 8,
+      "flags": 3,
+      "size": 279651,
+      "ends": [
+        0,
+        70000,
+        140000,
+        170000,
+        186000,
+        201000,
+        216000,
+        228000,
+        237000,
+        246000,
+        254000,
+        260000,
+        265000,
+        269000,
+        272000,
+        274500,
+        276500,
+        278000,
+        278800,
+        279200,
+        279400,
+        279500,
+        279600,
+        279650,
+        279651
+      ],
+      "password": "secret42",
+      "archive_sha256": "11e880bb3b5ef443ce1c986939f572ee517f9ee690b7dcd2fc8a2852080f5fbf",
+      "packed_sha256": "f9b421e9cc9d9734efa3432df4b4f13641ce2a0bcc86778f8831fd354d5993e5",
+      "plain_sha256": "86ddc70fb7d926c2bde200bf9dfb0d18a1f7f186ea75be11cb78db1a0fba03ea"
+    },
+    {
+      "name": "single_image_mz",
+      "order": 15,
+      "flags": 3,
+      "size": 90054,
+      "ends": [
+        90054
+      ],
+      "password": "secret42",
+      "archive_sha256": "920dddb655d138995fdcf832c898af0101c598e9626bf3c2d11cff4b230d51cf",
+      "packed_sha256": "52c301ed36eff6de0d2bb6d84339ad26f03bfc58d29ffcdfbb3d01a9d636d2e8",
+      "plain_sha256": "04018f9429397ce42ea83d5ef62d306e6d2c16f584a4247f902a0f3220047422"
+    },
+    {
+      "name": "single_one_m0",
+      "order": 0,
+      "flags": 0,
+      "size": 1,
+      "ends": [
+        1
+      ],
+      "password": "secret42",
+      "archive_sha256": "8a029dc10b59680054df0ac1f664402ee0b08243ab0f5eeeb2520c3e3a782e14",
+      "packed_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "plain_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "name": "single_random_mr",
+      "order": 1,
+      "flags": 0,
+      "size": 50000,
+      "ends": [
+        50000
+      ],
+      "password": "secret42",
+      "archive_sha256": "ed316c6fd31727ee4908d84caa86e3007d397e5819903bccca10001248d78f25",
+      "packed_sha256": "58e4f26a2d58be775d9c76ab40cfc140d0377967da949521fa654506f2b392be",
+      "plain_sha256": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+    },
+    {
+      "name": "single_random_mz",
+      "order": 14,
+      "flags": 3,
+      "size": 50000,
+      "ends": [
+        50000
+      ],
+      "password": "secret42",
+      "archive_sha256": "2485aec6341a4675b4ed768111ea16e0305f38824584a8ae279c5139fdb9f717",
+      "packed_sha256": "9a6ae13e78a64cac604034c8f5103070faa7c11bd963c185faf009208e551b2a",
+      "plain_sha256": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+    },
+    {
+      "name": "single_sound_mz",
+      "order": 16,
+      "flags": 3,
+      "size": 160044,
+      "ends": [
+        160044
+      ],
+      "password": "secret42",
+      "archive_sha256": "f2f13df732d4ff1310256d8ed011a49c81fafa678d0db3e4d786cde88829fb65",
+      "packed_sha256": "5bc1edd4b4ce814ee1a596bcf4b0f32b65abf4f5ea6f74a523cdf795352a7e79",
+      "plain_sha256": "866983f7a5474191f0b7baa7c9096e0b9100656d2a1d7bfabca9a23cc4983f2c"
+    },
+    {
+      "name": "single_text_mw",
+      "order": 7,
+      "flags": 3,
+      "size": 246461,
+      "ends": [
+        246461
+      ],
+      "password": "secret42",
+      "archive_sha256": "3405116fc22f07f251c1e7e2f77b175254436cc46fb4e05cea1d4e6d9bda9614",
+      "packed_sha256": "c6c783e71a68f88767e48eea56144745fa7158fa5c2976344f9ed46a31d0832f",
+      "plain_sha256": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+    },
+    {
+      "name": "single_text_mz",
+      "order": 16,
+      "flags": 3,
+      "size": 246461,
+      "ends": [
+        246461
+      ],
+      "password": "secret42",
+      "archive_sha256": "51629a452003c3481e4cf3ff5e0a01ffc19dd8d9cc48b728382ccb1b5634121c",
+      "packed_sha256": "32015adc559f7a8ba6da0e4cd848019b8fe673c7dda2c4efee3abacd6b012ef9",
+      "plain_sha256": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+    },
+    {
+      "name": "single_zeros_mr",
+      "order": 1,
+      "flags": 0,
+      "size": 100000,
+      "ends": [
+        100000
+      ],
+      "password": "secret42",
+      "archive_sha256": "2964e7b8aa15126c1954a46d12b50bee0b44a751d6a1185eb0ae203d0d4cdccd",
+      "packed_sha256": "4fd4a6e5f3966e838cf200bba7d80815139a8b65301e84ef70338dbb28a4ffbb",
+      "plain_sha256": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+    },
+    {
+      "name": "single_zeros_mw",
+      "order": 7,
+      "flags": 3,
+      "size": 100000,
+      "ends": [
+        100000
+      ],
+      "password": "secret42",
+      "archive_sha256": "04b266ba038a29edd069b949aabe803ca3a97862059cfa88aa2883d38aa73083",
+      "packed_sha256": "d9f84f9f8adeefb383748ece4b19d8b5e3d440253b0e68b7c11b37b534590e99",
+      "plain_sha256": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+    }
+  ],
+  "generator_source": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include \"uha.h\"\n#include \"crypto.h\"\n#include \"uha04/uha04_codec.h\"\nstatic void save(const char *prefix,const char *suffix,const void *bytes,size_t length) {\n char path[4096];snprintf(path,sizeof(path),\"%s.%s\",prefix,suffix);FILE *f=fopen(path,\"wb\");if(!f||fwrite(bytes,1,length,f)!=length||fclose(f))exit(10);\n}\nint main(int argc,char **argv){\n if(argc!=4)return 2;FILE *f=fopen(argv[1],\"rb\");if(!f)return 3;fseek(f,0,SEEK_END);long length=ftell(f);rewind(f);unsigned char *raw=malloc(length);if(!raw||fread(raw,1,length,f)!=(size_t)length)return 3;fclose(f);\n uha_header h;uha_entrylist entries={0};if(uha_parse_header(raw,length,&h)||h.version!=4)return 4;\n if(uha_needs_password(&h)&&uha_decrypt(raw,length,&h,argv[3]))return 5;\n int er=uha_read_entries(raw,length,&entries);if(er<0){fprintf(stderr,\"entries=%d flags=%u method=%u\\n\",er,h.flags,h.order);return 6;}\n unsigned *ends=calloc(entries.count+1,sizeof(unsigned));unsigned end=0;for(int i=0;i<entries.count;i++){end+=entries.items[i].size;ends[i]=end;}\n unsigned char *out=malloc(h.usize?h.usize:1);\n if(uha04_decode_stream(h.order,h.family,raw+h.data_ofs,h.psize,ends,entries.count,out,h.usize))return 7;\n save(argv[2],\"packed\",raw+h.data_ofs,h.psize);save(argv[2],\"plain\",out,h.usize);\n printf(\"%u\\t%u\\t%u\\t\",h.order,h.family,h.usize);for(int i=0;i<entries.count;i++)printf(\"%s%u\",i?\",\":\"\",ends[i]);puts(\"\");\n free(out);free(ends);uha_entrylist_free(&entries);free(raw);return 0;\n}\n"
+}

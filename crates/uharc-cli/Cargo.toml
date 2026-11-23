@@ -9,4 +9,12 @@ name = "uharc"
 path = "src/main.rs"
 
 [dependencies]
-uharc-compat = { path = "../uharc-compat" }
+uharc-engine = { path = "../uharc-engine" }
+
+[dev-dependencies]
+uharc-core = { path = "../uharc-core" }
+uharc-dev = { path = "../../tools/uharc-dev" }
+serde_json = "1.0"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+libc = "0.2.174"

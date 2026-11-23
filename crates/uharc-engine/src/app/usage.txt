@@ -1,0 +1,22 @@
+Usage: UHARC command [-switches..] archive[.uha] [files..@listfile..!exclude..]
+---< Commands >----------------------------------------------------------------
+ a  create archive and Add files         e  Extract files to current directory
+ m  create archive and Move files        x  eXtract files with full pathname
+ l  List files in archive                t  Test files in archive
+---< Switches >----------------------------------------------------------------
+ d<0..2>     Set display mode (0 = quiet, 1 = default, 2 = verbose)
+ m<0..3,x,z> Set cmp.mode (0 = STORE, 1..3 = ALZ:fast..best, x = PPM, z = LZP)
+ md<n>       Set dictionary size in KByte (must be power of 2 : 1 .. 32768)
+ mm[-,+]     Disable/enable built-in multimedia detection/compression
+ o[-,+,p]    Overwrite existing files (- = never, + = always, p = prompt)
+ p<-,r,f,e>  Store (- = no, r = relative, f = full, e = excluded) pathnames
+ ph[-,+]     Archive header encryption   |  ac[-,+]    Clear file archive attr
+ pw[passwd]  Set password                |  ae<attr>   Set attr exclusion mask
+ r[-,+]      Recurse subdirectories      |  b<n>       Set max filebuffer size
+ t<dir>      Set extract target dir      |  bpb[-,+]   bpb instead of % ratio
+ vm[-,+]     Set virtual memory usage    |  ed[-,+]    Store empty directories
+ y[-,+]      Assume yes on all queries   |  lg<file>   Log output to <file>
+ --metadata=on   Preserve filesystem metadata and links (default)
+ --metadata=off  Create legacy archives / skip metadata attribute restoration
+-------------------------------------------------------------------------------
+

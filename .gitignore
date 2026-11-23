@@ -139,3 +139,6 @@ research/ghidra/projects/**/*.lock~
 research/ghidra/projects/**/*.lock
 research/ghidra/projects/**/*.lock~
 research/ghidra/projects/**/.DS_Store
+
+# Independent Rust migration archives are test inputs, not generated output.
+!tests/fixtures/rust-native/**/*.uha

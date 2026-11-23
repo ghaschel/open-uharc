@@ -1,22 +1,15 @@
 //! UHARC RLE decoding into a caller-sized buffer.
 use crate::error::CodecError;
-use std::mem::MaybeUninit;
 
 /// Fill exactly `output.len()` bytes. As in UHARC, any trailing input is ignored.
 /// On failure, successfully decoded prefixes remain in the output buffer.
 pub fn decode(input: &[u8], output: &mut [u8]) -> Result<(), CodecError> {
     decode_runs(input, output.len(), |start, end, value| {
-        output[start..end].fill(value)
-    })
-}
-
-/// Decode into storage that may be uninitialized, such as a C malloc buffer.
-/// On success every output byte is initialized. On error only complete prefix
-/// runs were written; callers must not read the remaining uninitialized bytes.
-/// The untouched suffix is preserved if the caller supplied initialized storage.
-pub fn decode_uninit(input: &[u8], output: &mut [MaybeUninit<u8>]) -> Result<(), CodecError> {
-    decode_runs(input, output.len(), |start, end, value| {
-        output[start..end].fill(MaybeUninit::new(value));
+        if end - start == 1 {
+            output[start] = value;
+        } else {
+            output[start..end].fill(value)
+        }
     })
 }
 

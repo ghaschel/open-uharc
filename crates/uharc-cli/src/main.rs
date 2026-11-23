@@ -1,13 +1,13 @@
-// Keep C runtime initialization: Rust's normal startup changes inherited SIGPIPE.
-#![cfg_attr(not(test), no_main)]
+use std::{io::Write, process::ExitCode};
 
-#[cfg(not(test))]
-#[unsafe(no_mangle)]
-unsafe extern "C" fn main(
-    argc: std::ffi::c_int,
-    argv: *mut *mut std::ffi::c_char,
-) -> std::ffi::c_int {
-    // The C runtime provides valid writable argv strings and pointer slots.
-    // This is the first and only engine invocation, before any worker thread.
-    unsafe { uharc_compat::run_cli(argc, argv) }
+fn main() -> ExitCode {
+    uharc_engine::platform::process::restore_inherited_sigpipe();
+    let code = match uharc_engine::app::run(std::env::args_os()) {
+        Ok(outcome) => outcome.exit_code(),
+        Err(error) => {
+            let _ = writeln!(std::io::stderr().lock(), "Error: {error}");
+            error.exit_code()
+        }
+    };
+    ExitCode::from(code)
 }

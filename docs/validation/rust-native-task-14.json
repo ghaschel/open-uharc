@@ -1,0 +1,2532 @@
+{
+  "task": 14,
+  "status": "implemented; correctness validated; performance regression recorded",
+  "base": "7248be551b1bd9eff31788d1095fde9778de513b",
+  "extraction": {
+    "binary_sha256": "679aa0d68618fc116f5f6c004cc1e6850e3dcbebf1a01002245b76029d53d347",
+    "kind": "frozen reference test/extract only; encoder unchanged",
+    "cases": [
+      {
+        "id": "expanded/single-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/single-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/single-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.20672283400000002
+      },
+      {
+        "id": "expanded/solid-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/solid-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/solid-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.34429308300000017
+      },
+      {
+        "id": "expanded/empty-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/empty-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/empty-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.008325166999999967
+      },
+      {
+        "id": "expanded/solid-mx-no-multimedia",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/solid-mx-no-multimedia.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/solid-mx-no-multimedia.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.38176933300000004
+      },
+      {
+        "id": "expanded/pattern-one-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-one-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-one-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01222600000000007
+      },
+      {
+        "id": "expanded/pattern-alphabet-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-alphabet-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-alphabet-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011908499999999878
+      },
+      {
+        "id": "expanded/pattern-noise-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-noise-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-noise-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.03425624999999988
+      },
+      {
+        "id": "expanded/pattern-mixed-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-mixed-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/pattern-mixed-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.019389749999999983
+      },
+      {
+        "id": "expanded/dictionary-mx-1",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-1.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-1.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011476249999999855
+      },
+      {
+        "id": "expanded/dictionary-mx-2",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-2.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-2.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011754124999999949
+      },
+      {
+        "id": "expanded/dictionary-mx-4",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-4.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-4.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011673916000000117
+      },
+      {
+        "id": "expanded/dictionary-mx-8",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-8.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-8.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011855666999999848
+      },
+      {
+        "id": "expanded/dictionary-mx-16",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-16.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-16.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011685542000000382
+      },
+      {
+        "id": "expanded/dictionary-mx-32",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-32.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-32.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.012902332999999988
+      },
+      {
+        "id": "expanded/dictionary-mx-64",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-64.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-64.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.015811875000000253
+      },
+      {
+        "id": "expanded/dictionary-mx-128",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-128.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-128.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.019374167000000053
+      },
+      {
+        "id": "expanded/dictionary-mx-256",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-256.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-256.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.027678625000000068
+      },
+      {
+        "id": "expanded/dictionary-mx-512",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-512.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-512.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.0471585000000001
+      },
+      {
+        "id": "expanded/dictionary-mx-1024",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-1024.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-1024.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.09388112499999979
+      },
+      {
+        "id": "expanded/dictionary-mx-2048",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-2048.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-2048.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.18663695899999988
+      },
+      {
+        "id": "expanded/dictionary-mx-4096",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-4096.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-4096.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.299767208
+      },
+      {
+        "id": "expanded/dictionary-mx-8192",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-8192.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-8192.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.5436067500000004
+      },
+      {
+        "id": "expanded/dictionary-mx-16384",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-16384.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-16384.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 1.0423695419999994
+      },
+      {
+        "id": "expanded/dictionary-mx-32768",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-32768.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-32768.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 1.8997601670000002
+      },
+      {
+        "id": "expanded/auto-mx-1023",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1023.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1023.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01197229100000019
+      },
+      {
+        "id": "expanded/auto-mx-1024",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1024.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1024.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01069595799999945
+      },
+      {
+        "id": "expanded/auto-mx-1025",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1025.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-1025.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010820499999999456
+      },
+      {
+        "id": "expanded/auto-mx-65535",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65535.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65535.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.014224624999999769
+      },
+      {
+        "id": "expanded/auto-mx-65536",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65536.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65536.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.014449457999999638
+      },
+      {
+        "id": "expanded/auto-mx-65537",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65537.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-65537.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01382920799999976
+      },
+      {
+        "id": "expanded/auto-mx-262143",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262143.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262143.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.024453541999999828
+      },
+      {
+        "id": "expanded/auto-mx-262144",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262144.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262144.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.0244712499999995
+      },
+      {
+        "id": "expanded/auto-mx-262145",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262145.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/auto-mx-262145.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.024464250000000298
+      },
+      {
+        "id": "expanded/dictionary-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.017527916999999782
+      },
+      {
+        "id": "expanded/dictionary-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/dictionary-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.013898084000000033
+      },
+      {
+        "id": "expanded/default-large-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/default-large-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/default-large-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.5338151249999994
+      },
+      {
+        "id": "expanded/media-wav8-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav8-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav8-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.012037541999999846
+      },
+      {
+        "id": "expanded/media-wav8-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav8-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav8-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01143295899999952
+      },
+      {
+        "id": "expanded/media-wav16-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav16-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav16-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.0190247500000007
+      },
+      {
+        "id": "expanded/media-wav16-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav16-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav16-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.019245917000000112
+      },
+      {
+        "id": "expanded/media-bmp24-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp24-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp24-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.0136762500000005
+      },
+      {
+        "id": "expanded/media-bmp24-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp24-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp24-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.013620792000000215
+      },
+      {
+        "id": "expanded/media-x86-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-x86-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-x86-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010966292000000877
+      },
+      {
+        "id": "expanded/media-x86-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-x86-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-x86-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010910082999999737
+      },
+      {
+        "id": "expanded/media-wav-near-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav-near-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav-near-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01905025000000027
+      },
+      {
+        "id": "expanded/media-wav-near-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav-near-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-wav-near-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.019381416999999956
+      },
+      {
+        "id": "expanded/media-bmp-near-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp-near-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp-near-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.013699207999999352
+      },
+      {
+        "id": "expanded/media-bmp-near-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp-near-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/media-bmp-near-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.014189333000000026
+      },
+      {
+        "id": "expanded/ties-mx-forward",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/ties-mx-forward.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/ties-mx-forward.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.017859041000000353
+      },
+      {
+        "id": "expanded/ties-mx-reverse",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/ties-mx-reverse.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/ties-mx-reverse.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.017683500000000407
+      },
+      {
+        "id": "expanded/password-mx-plain",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/password-mx-plain.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/password-mx-plain.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01743445800000032
+      },
+      {
+        "id": "expanded/password-mx-encrypted",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/password-mx-encrypted.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/password-mx-encrypted.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01781995799999958
+      },
+      {
+        "id": "expanded/compressed-input-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/compressed-input-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/compressed-input-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.10390116700000007
+      },
+      {
+        "id": "expanded/source-input-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/source-input-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/expanded/source-input-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.1752900000000004
+      },
+      {
+        "id": "gate/cli-encrypted-list-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/cli-encrypted-list-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-pwParity42",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/cli-encrypted-list-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.018454750000000075
+      },
+      {
+        "id": "gate/empty-dirs-pr-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pr-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pr-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010522583000000196
+      },
+      {
+        "id": "gate/empty-dirs-pe-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pe-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pe-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010190291999999879
+      },
+      {
+        "id": "gate/empty-dirs-pr-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pr-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pr-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.010623292000000006
+      },
+      {
+        "id": "gate/empty-dirs-pe-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pe-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/empty-dirs-pe-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01031174999999962
+      },
+      {
+        "id": "gate/dictionary-auto-enabled-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/dictionary-auto-enabled-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/dictionary-auto-enabled-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.5368833340000005
+      },
+      {
+        "id": "gate/buffer-16383-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16383-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16383-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.012068458999999976
+      },
+      {
+        "id": "gate/buffer-16384-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16384-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16384-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011312207999999657
+      },
+      {
+        "id": "gate/buffer-16385-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16385-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-16385-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011261708999999342
+      },
+      {
+        "id": "gate/buffer-51199-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51199-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51199-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.012175791000000658
+      },
+      {
+        "id": "gate/buffer-51200-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51200-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51200-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.01205908300000047
+      },
+      {
+        "id": "gate/buffer-51201-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51201-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-51201-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.011794832999999727
+      },
+      {
+        "id": "gate/buffer-1048575-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048575-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048575-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.0885342499999986
+      },
+      {
+        "id": "gate/buffer-1048576-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048576-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048576-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.08751291599999966
+      },
+      {
+        "id": "gate/buffer-1048577-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048577-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-1048577-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.08200233300000015
+      },
+      {
+        "id": "gate/buffer-option-64-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-64-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-64-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.08135012500000016
+      },
+      {
+        "id": "gate/buffer-option-1024-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-1024-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-1024-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.08157212499999922
+      },
+      {
+        "id": "gate/buffer-option-32768-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-32768-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/buffer-option-32768-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.08107758400000087
+      },
+      {
+        "id": "gate/x86-near-mx-off",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/x86-near-mx-off.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/x86-near-mx-off.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.014698749999999094
+      },
+      {
+        "id": "gate/x86-near-mx-on",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/x86-near-mx-on.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/x86-near-mx-on.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.015114416999999492
+      },
+      {
+        "id": "gate/wave-boundary-16372-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16372-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16372-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.02809716700000031
+      },
+      {
+        "id": "gate/wave-boundary-16373-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16373-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16373-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.027888374999999854
+      },
+      {
+        "id": "gate/wave-boundary-16374-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16374-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-16374-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.02805400000000091
+      },
+      {
+        "id": "gate/wave-boundary-65536-mx",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-65536-mx.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/gate/wave-boundary-65536-mx.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.05002883299999894
+      },
+      {
+        "id": "corpus/mozilla-prefix-630000",
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "t",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/corpus/mozilla-prefix-630000.uha"
+            ],
+            "status": 0
+          },
+          {
+            "argv": [
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+              "x",
+              "-y",
+              "-d0",
+              "-t/var/folders/pl/rm6fcy2169g5d_d2d53dmms40000gn/T/ppm-decode-8hsuee5c/out",
+              "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/build/parity/c-reference-2026-11-19/references/corpus/mozilla-prefix-630000.uha"
+            ],
+            "status": 0
+          }
+        ],
+        "seconds": 0.3767845829999992
+      }
+    ],
+    "completion": "complete",
+    "passed": 79
+  },
+  "benchmark": {
+    "binaries": {
+      "starting": {
+        "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/parity/rust-native-11-15/start/starting-uharc",
+        "sha256": "17c6c99917fe30c3a632960be53cbfe83f860acebc4dba4c00e63d838892efa2"
+      },
+      "owned": {
+        "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+        "sha256": "9a36e8bf071c2c39fb738b249215f62bbd39e7fc86cf60c962fcdb18a882774d"
+      }
+    },
+    "method": "Same frozen C archives, one excluded warm-up, four alternating sequential extraction samples; verify all file hashes outside timing.",
+    "cases": [
+      {
+        "name": "mx",
+        "archive_sha256": "d91f50cba2295665bc43f214595f2073e1263e55101b2a4aa4b1dd5e58314cc4",
+        "samples": {
+          "starting": [
+            {
+              "wall_seconds": 2.0779907499999997,
+              "cpu_seconds": 2.0715399999999997,
+              "peak_rss_bytes": 57245696
+            },
+            {
+              "wall_seconds": 2.0185119169999997,
+              "cpu_seconds": 2.016206,
+              "peak_rss_bytes": 57245696
+            },
+            {
+              "wall_seconds": 2.097220708,
+              "cpu_seconds": 2.091905,
+              "peak_rss_bytes": 57245696
+            },
+            {
+              "wall_seconds": 2.0285512089999997,
+              "cpu_seconds": 2.021767,
+              "peak_rss_bytes": 57245696
+            }
+          ],
+          "owned": [
+            {
+              "wall_seconds": 2.1634212910000006,
+              "cpu_seconds": 2.158841,
+              "peak_rss_bytes": 57245696
+            },
+            {
+              "wall_seconds": 2.151949292000001,
+              "cpu_seconds": 2.149588,
+              "peak_rss_bytes": 57294848
+            },
+            {
+              "wall_seconds": 2.163061624999999,
+              "cpu_seconds": 2.16059,
+              "peak_rss_bytes": 57294848
+            },
+            {
+              "wall_seconds": 2.178282375000002,
+              "cpu_seconds": 2.168784,
+              "peak_rss_bytes": 57245696
+            }
+          ]
+        },
+        "warmups": {
+          "starting": {
+            "wall_seconds": 2.067038083,
+            "cpu_seconds": 2.0628159999999998,
+            "peak_rss_bytes": 57245696
+          },
+          "owned": {
+            "wall_seconds": 2.788090167,
+            "cpu_seconds": 2.543684,
+            "peak_rss_bytes": 57278464
+          }
+        },
+        "summary": {
+          "starting": {
+            "wall_seconds": {
+              "median": 2.0532709794999997,
+              "min": 2.0185119169999997,
+              "max": 2.097220708
+            },
+            "cpu_seconds": {
+              "median": 2.0466534999999997,
+              "min": 2.016206,
+              "max": 2.091905
+            },
+            "peak_rss_bytes": {
+              "median": 57245696.0,
+              "min": 57245696,
+              "max": 57245696
+            }
+          },
+          "owned": {
+            "wall_seconds": {
+              "median": 2.163241458,
+              "min": 2.151949292000001,
+              "max": 2.178282375000002
+            },
+            "cpu_seconds": {
+              "median": 2.1597155,
+              "min": 2.149588,
+              "max": 2.168784
+            },
+            "peak_rss_bytes": {
+              "median": 57270272.0,
+              "min": 57245696,
+              "max": 57294848
+            }
+          }
+        }
+      },
+      {
+        "name": "mozilla-medium",
+        "archive_sha256": "343eefe14f58d42069aeb8938bb4ada431d6fa57a5d731775fcf1456b2b79408",
+        "samples": {
+          "starting": [
+            {
+              "wall_seconds": 0.18081795899999875,
+              "cpu_seconds": 0.178879,
+              "peak_rss_bytes": 25559040
+            },
+            {
+              "wall_seconds": 0.18149045899999905,
+              "cpu_seconds": 0.179659,
+              "peak_rss_bytes": 25575424
+            },
+            {
+              "wall_seconds": 0.18300033299999896,
+              "cpu_seconds": 0.181004,
+              "peak_rss_bytes": 25575424
+            },
+            {
+              "wall_seconds": 0.18049162500000193,
+              "cpu_seconds": 0.178696,
+              "peak_rss_bytes": 25575424
+            }
+          ],
+          "owned": [
+            {
+              "wall_seconds": 0.18775491599999938,
+              "cpu_seconds": 0.18572299999999997,
+              "peak_rss_bytes": 26853376
+            },
+            {
+              "wall_seconds": 0.187724750000001,
+              "cpu_seconds": 0.185776,
+              "peak_rss_bytes": 26886144
+            },
+            {
+              "wall_seconds": 0.18815574999999995,
+              "cpu_seconds": 0.186176,
+              "peak_rss_bytes": 26886144
+            },
+            {
+              "wall_seconds": 0.1881687499999991,
+              "cpu_seconds": 0.186115,
+              "peak_rss_bytes": 26886144
+            }
+          ]
+        },
+        "warmups": {
+          "starting": {
+            "wall_seconds": 0.18188274999999976,
+            "cpu_seconds": 0.179746,
+            "peak_rss_bytes": 25591808
+          },
+          "owned": {
+            "wall_seconds": 0.19110575000000196,
+            "cpu_seconds": 0.189056,
+            "peak_rss_bytes": 26853376
+          }
+        },
+        "summary": {
+          "starting": {
+            "wall_seconds": {
+              "median": 0.1811542089999989,
+              "min": 0.18049162500000193,
+              "max": 0.18300033299999896
+            },
+            "cpu_seconds": {
+              "median": 0.179269,
+              "min": 0.178696,
+              "max": 0.181004
+            },
+            "peak_rss_bytes": {
+              "median": 25575424.0,
+              "min": 25559040,
+              "max": 25575424
+            }
+          },
+          "owned": {
+            "wall_seconds": {
+              "median": 0.18795533299999967,
+              "min": 0.187724750000001,
+              "max": 0.1881687499999991
+            },
+            "cpu_seconds": {
+              "median": 0.18594549999999999,
+              "min": 0.18572299999999997,
+              "max": 0.186176
+            },
+            "peak_rss_bytes": {
+              "median": 26886144.0,
+              "min": 26853376,
+              "max": 26886144
+            }
+          }
+        }
+      }
+    ],
+    "completion": "complete"
+  },
+  "validation_logs": [
+    "build/parity/rust-native-11-15/ppm-decode-debug-final.log",
+    "build/parity/rust-native-11-15/ppm-decode-release-final.log",
+    "build/parity/rust-native-11-15/ppm-progress-14.log"
+  ],
+  "limitations": [
+    "macOS ARM64 runtime only; other platform runtime acceptance remains Task27",
+    "Final isolated extraction timings remain about 4\u20135% slower than the starting decoder; no speedup claimed. Revisit after the remaining integration.",
+    "Private archive allocation bridge remains until Tasks18\u201319. Legacy PPM encoder/shared modules remain until Task15."
+  ]
+}

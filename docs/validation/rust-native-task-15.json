@@ -1,0 +1,231 @@
+{
+  "task": 15,
+  "status": "complete",
+  "base_commit": "7248be551b1bd9eff31788d1095fde9778de513b",
+  "scope": "Safe owned PPM encoder and predictors, integrated in archive production path; old engine PPM removed.",
+  "reference": "Independent frozen C/original outputs; 16 payloads and eight model witness sets",
+  "replay": {
+    "path": "build/parity/rust-native-11-15/ppm-replay-15.json",
+    "sha256": "aaceb83bfa3f2e21ac616dd7d93ad4325be619b678de3b516f73caa47ed267e9",
+    "passed": 79,
+    "total": 79
+  },
+  "benchmarks": [
+    {
+      "name": "mx",
+      "archive_sha256": "d91f50cba2295665bc43f214595f2073e1263e55101b2a4aa4b1dd5e58314cc4",
+      "samples": {
+        "starting": [
+          {
+            "wall_seconds": 5.031103,
+            "cpu_seconds": 5.026182,
+            "peak_rss_bytes": 106135552
+          },
+          {
+            "wall_seconds": 4.894762875000001,
+            "cpu_seconds": 4.891859,
+            "peak_rss_bytes": 106119168
+          },
+          {
+            "wall_seconds": 5.127979416999999,
+            "cpu_seconds": 5.122146000000001,
+            "peak_rss_bytes": 106151936
+          },
+          {
+            "wall_seconds": 5.108217417000006,
+            "cpu_seconds": 5.10241,
+            "peak_rss_bytes": 106135552
+          }
+        ],
+        "owned": [
+          {
+            "wall_seconds": 3.2618840409999983,
+            "cpu_seconds": 3.252606,
+            "peak_rss_bytes": 82460672
+          },
+          {
+            "wall_seconds": 2.8935705420000026,
+            "cpu_seconds": 2.8880339999999998,
+            "peak_rss_bytes": 85688320
+          },
+          {
+            "wall_seconds": 2.995428375000003,
+            "cpu_seconds": 2.992357,
+            "peak_rss_bytes": 85688320
+          },
+          {
+            "wall_seconds": 3.0072836249999995,
+            "cpu_seconds": 3.000149,
+            "peak_rss_bytes": 87048192
+          }
+        ]
+      },
+      "warmups": {
+        "starting": {
+          "wall_seconds": 4.915950542,
+          "cpu_seconds": 4.91128,
+          "peak_rss_bytes": 102662144
+        },
+        "owned": {
+          "wall_seconds": 2.847590167,
+          "cpu_seconds": 2.844981,
+          "peak_rss_bytes": 87031808
+        }
+      },
+      "summary": {
+        "starting": {
+          "wall_seconds": {
+            "median": 5.069660208500003,
+            "min": 4.894762875000001,
+            "max": 5.127979416999999
+          },
+          "cpu_seconds": {
+            "median": 5.064296000000001,
+            "min": 4.891859,
+            "max": 5.122146000000001
+          },
+          "peak_rss_bytes": {
+            "median": 106135552.0,
+            "min": 106119168,
+            "max": 106151936
+          }
+        },
+        "owned": {
+          "wall_seconds": {
+            "median": 3.0013560000000012,
+            "min": 2.8935705420000026,
+            "max": 3.2618840409999983
+          },
+          "cpu_seconds": {
+            "median": 2.9962530000000003,
+            "min": 2.8880339999999998,
+            "max": 3.252606
+          },
+          "peak_rss_bytes": {
+            "median": 85688320.0,
+            "min": 82460672,
+            "max": 87048192
+          }
+        }
+      }
+    },
+    {
+      "name": "mozilla-medium",
+      "archive_sha256": "343eefe14f58d42069aeb8938bb4ada431d6fa57a5d731775fcf1456b2b79408",
+      "samples": {
+        "starting": [
+          {
+            "wall_seconds": 0.4413479589999999,
+            "cpu_seconds": 0.438173,
+            "peak_rss_bytes": 30900224
+          },
+          {
+            "wall_seconds": 0.40354104199999985,
+            "cpu_seconds": 0.40124499999999996,
+            "peak_rss_bytes": 30883840
+          },
+          {
+            "wall_seconds": 0.398670125,
+            "cpu_seconds": 0.39664299999999997,
+            "peak_rss_bytes": 30900224
+          },
+          {
+            "wall_seconds": 0.4041119169999998,
+            "cpu_seconds": 0.401877,
+            "peak_rss_bytes": 30900224
+          }
+        ],
+        "owned": [
+          {
+            "wall_seconds": 0.23275020899999999,
+            "cpu_seconds": 0.230799,
+            "peak_rss_bytes": 30752768
+          },
+          {
+            "wall_seconds": 0.23128491699999998,
+            "cpu_seconds": 0.229241,
+            "peak_rss_bytes": 30752768
+          },
+          {
+            "wall_seconds": 0.23425712500000007,
+            "cpu_seconds": 0.23198199999999997,
+            "peak_rss_bytes": 30769152
+          },
+          {
+            "wall_seconds": 0.23462641699999986,
+            "cpu_seconds": 0.23257899999999998,
+            "peak_rss_bytes": 30752768
+          }
+        ]
+      },
+      "warmups": {
+        "starting": {
+          "wall_seconds": 0.39990929199999997,
+          "cpu_seconds": 0.39680099999999996,
+          "peak_rss_bytes": 30900224
+        },
+        "owned": {
+          "wall_seconds": 0.23314629199999998,
+          "cpu_seconds": 0.23110499999999998,
+          "peak_rss_bytes": 30752768
+        }
+      },
+      "summary": {
+        "starting": {
+          "wall_seconds": {
+            "median": 0.40382647949999984,
+            "min": 0.398670125,
+            "max": 0.4413479589999999
+          },
+          "cpu_seconds": {
+            "median": 0.40156099999999995,
+            "min": 0.39664299999999997,
+            "max": 0.438173
+          },
+          "peak_rss_bytes": {
+            "median": 30900224.0,
+            "min": 30883840,
+            "max": 30900224
+          }
+        },
+        "owned": {
+          "wall_seconds": {
+            "median": 0.23350366700000003,
+            "min": 0.23128491699999998,
+            "max": 0.23462641699999986
+          },
+          "cpu_seconds": {
+            "median": 0.2313905,
+            "min": 0.229241,
+            "max": 0.23257899999999998
+          },
+          "peak_rss_bytes": {
+            "median": 30752768.0,
+            "min": 30752768,
+            "max": 30769152
+          }
+        }
+      }
+    }
+  ],
+  "validation_logs": {
+    "build/parity/rust-native-11-15/ppm-debug-15-verified.log": "5c6adf3f0bd4ca860d94d681ed38bbc461b579cc9e429be18469a7bfa0e464e7",
+    "build/parity/rust-native-11-15/ppm-release-15-final.log": "7550ca04989f90437c4eec2960901b3d569f8eea539e4b91cb43a5842e157743",
+    "build/parity/rust-native-11-15/ppm-lib-release-15.log": "60e1a04c70e3f6927781a5464b1f10c6106a43e56077705390e1268ace3a2389",
+    "build/parity/rust-native-11-15/ppm-progress-15-final.log": "bc7d6a211c66b145cc03e61b33d6148ea1a72ca574d2361171b123bc01ab40d4",
+    "build/parity/rust-native-11-15/ppm-clippy-15-final.jsonl": "f394395ea410c59724433ed76139a989d6489fd7972df00c5b2811d41e89378f",
+    "build/parity/rust-native-11-15/ppm-build-15-final.log": "6ac34bdddea0e23d685509a702f5e6528247a55cf17a13ed8e2a8dccdcd34c07"
+  },
+  "remaining_boundaries": [
+    "Private archive allocation adapters until Tasks18\u201319",
+    "Global CLI options/progress until Tasks21\u201322"
+  ],
+  "limitations": [
+    "Local warm-cache timings; large run overlapped light source inspection/filesystem inventory but no builds or tests. Final acceptance repeats full isolated matrix.",
+    "Encoder no longer redundantly decodes its own output in production. Byte parity and extraction validated outside timed measurements.",
+    "Initial medium warmup rejected because benchmark input mtime differed. Corrected fixture mtime 1720000000 and reran entire medium case in fresh directory.",
+    "Six pre-existing LZP Clippy warnings remain; no PPM diagnostics.",
+    "Task14 decoder performance regression remains tracked for Task27."
+  ],
+  "committed": false
+}

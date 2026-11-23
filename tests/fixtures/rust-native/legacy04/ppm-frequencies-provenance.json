@@ -1,0 +1,7 @@
+{
+  "generator_source": "#include <stdio.h>\n#include <stdint.h>\n#include \"uha04/uha04_dec4_int.h\"\nstatic uint64_t hash(uint64_t h,const void*p,size_t n){const unsigned char*b=p;for(size_t i=0;i<n;i++){h^=b[i];h*=1099511628211ULL;}return h;}\nstatic uint64_t fingerprint(dec4v_ctx*c){uint64_t h=14695981039346656037ULL;h=hash(h,c->blk14,0x61a00);h=hash(h,c->blk15,0x61a00);h=hash(h,c->blk17,0x5fe);return h;}\nint main(void){unsigned contexts[]={0,1,255,256,512,513,650,738,739,758,759,762,763,766};for(unsigned k=0;k<sizeof(contexts)/sizeof(contexts[0]);k++){void*ctx=0;if(uharc_dec4vc_init(&ctx,24))return 2;dec4v_ctx*c=ctx;D4V_RC_RANGE_32(&c->st,0)=0xffffffff;D4V_RC_CODE_32(&c->st,0)=0;D4V_IO_OUT_LEN_32(&c->st,0)=1;uha04_core4_reset_ppm_and_select_group(c);unsigned order=contexts[k],fallback=0x2ff+k%14,state=0x539df2;printf(\"%u\\t%u\\t%016llx\",order,fallback,(unsigned long long)fingerprint(c));for(unsigned n=0;n<8192;n++){state=state*1664525u+1013904223u;unsigned symbol=n%4==0?state>>24:n%13;D4V_TBL_45AFA4_32(&c->st,0)=fallback;uha04_core4_update_ppm_order(c,symbol,order);if(n==255||n==2047||n==8191)printf(\"\\t%016llx\",(unsigned long long)fingerprint(c));}puts(\"\");uharc_dec4vc_free(c);}return 0;}\n",
+  "generator_sha256": "aee2cf7470c1cb9f4ae4cbf8ede4ed26980ea3964392dacbd74e15147615ddef",
+  "reference_binary_sha256": "5d39536e0a224d55d9fcb7bfdebf58c796cacc0cd946f1acd277afd713da91b7",
+  "source_manifest": "docs/validation/c-reference-2026-11-19.json",
+  "fixture_sha256": "59ff0fbe4f7316c033b199fe0906ff5856b1307113ebb38d66fb0f22fc139300"
+}

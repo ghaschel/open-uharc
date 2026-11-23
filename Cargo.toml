@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/uharc-core", "crates/uharc-compat", "crates/uharc-cli"]
+members = ["crates/uharc-core", "crates/uharc-engine", "crates/uharc-cli", "tools/uharc-dev"]
 resolver = "3"
 
 [workspace.package]

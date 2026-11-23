@@ -1,0 +1,28 @@
+{
+  "generator": "#include \"archive_writer.h\"\n#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n static const uint8_t one[]={1,2,3},two[]={4,0,5,6},payload[]={1,2,3,4,0,5,6};\n const char *dirs[]={\"z/\",\"a/\",\"z/\",\"empty/\"}; uint32_t indexes[]={2,0,1};\n uha_directory_layout layout={dirs,4,indexes,3};\n for(int mode=-1;mode<=3;mode++) for(int provenance=0;provenance<2;provenance++) for(int empty=0;empty<2;empty++) {\n  uha_member members[]={{\"a/c\",one,empty?0:3,0,2,0},{\"z/a\",NULL,0,0,0,0x21},{\"z/b\",two,empty?0:4,0,1,0x22}};\n  uint8_t *raw=NULL;size_t length=0;\n  uha_set_path_mode(mode);uha_set_directory_layout(provenance?&layout:NULL);uha_set_password(NULL,0);\n  if(uha_archive_wrap_payload(members,3,0,0,payload,empty?0:sizeof(payload),&raw,&length))return 2;\n  char name[256];snprintf(name,sizeof(name),\"tests/fixtures/rust-native/archive/writer-%d-%d-%d.uha\",mode+1,provenance,empty);\n  FILE *f=fopen(name,\"wb\");if(!f||fwrite(raw,1,length,f)!=length||fclose(f))return 2;free(raw);\n }\n return 0;\n}\n",
+  "generator_sha256": "af1d77a5f27fe594d5a37c4f71532692af2f0f0a7ce8fef0a8008c9861706182",
+  "binary_sha256": "6dd56fa08ed3cc4032c179f01c960069cdac78e0c0a0c4d6beed6f2791ba29ac",
+  "source_manifest": "docs/validation/c-reference-2026-11-19.json",
+  "fixtures": {
+    "writer-1-1-1.uha": "e96f16fc664efb48a30749d93a23c5574e17ec762b5a4d745562fddbc8d8a2fd",
+    "writer-2-0-1.uha": "ba98105e4300ad742ef717b93a19a446dba6b5d9715ebc0e5717c940628637e4",
+    "writer-2-0-0.uha": "0689af3e7859d521c63f3cea2a642cabb15f074e297c58aa5509596516070130",
+    "writer-1-1-0.uha": "f12f5c5627daa25c5f9639cd0d9cc7f0880df0b74f4e1267a69b3d10fe3d90e2",
+    "writer-0-1-1.uha": "620c381146c03633c6da5b08ba018cda92121cd84c5f0a652ad0b967682cc359",
+    "writer-3-0-1.uha": "ba98105e4300ad742ef717b93a19a446dba6b5d9715ebc0e5717c940628637e4",
+    "writer-3-0-0.uha": "0689af3e7859d521c63f3cea2a642cabb15f074e297c58aa5509596516070130",
+    "writer-0-1-0.uha": "d00ca04ac8598d490a4c4607302ff797e833febf13d68ec9543f28412a97d2bf",
+    "writer-1-0-1.uha": "e96f16fc664efb48a30749d93a23c5574e17ec762b5a4d745562fddbc8d8a2fd",
+    "writer-2-1-1.uha": "034455ef7a1251cb908348bc1309f1422152fe82c4c2f84852e96984cb20d5e4",
+    "writer-2-1-0.uha": "0abc3eeee54d4e166d1e518f107e617727d01062d504ad1884dd3e770d668623",
+    "writer-1-0-0.uha": "f12f5c5627daa25c5f9639cd0d9cc7f0880df0b74f4e1267a69b3d10fe3d90e2",
+    "writer-0-0-1.uha": "ff39a75d499df3458c2863a8d81d814a4981b9d06ff6adec7e282a79f811b1cc",
+    "writer-3-1-1.uha": "034455ef7a1251cb908348bc1309f1422152fe82c4c2f84852e96984cb20d5e4",
+    "writer-3-1-0.uha": "0abc3eeee54d4e166d1e518f107e617727d01062d504ad1884dd3e770d668623",
+    "writer-0-0-0.uha": "20afb48fc1ac339642e9319a5d07740d97727c62c06a06d48be0ca46ba602a8b",
+    "writer-4-0-0.uha": "0689af3e7859d521c63f3cea2a642cabb15f074e297c58aa5509596516070130",
+    "writer-4-0-1.uha": "ba98105e4300ad742ef717b93a19a446dba6b5d9715ebc0e5717c940628637e4",
+    "writer-4-1-0.uha": "0abc3eeee54d4e166d1e518f107e617727d01062d504ad1884dd3e770d668623",
+    "writer-4-1-1.uha": "034455ef7a1251cb908348bc1309f1422152fe82c4c2f84852e96984cb20d5e4"
+  }
+}

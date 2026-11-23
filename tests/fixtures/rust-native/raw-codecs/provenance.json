@@ -1,0 +1,16 @@
+{
+  "source": "Frozen C reference; generated independently of candidate Rust",
+  "schema": "UHRAW001 little endian; 582 cases, 3 CRC states, encoded bytes, status and complete output for six malformed-decode sizes below 512",
+  "replaces": "shared/codecs.rs::oracle::raw_codecs_match_c_on_boundaries_and_generated_streams",
+  "files": {
+    "build/parity/rust-native-22/raw_witness.c": "9cf846d5ac1e6496a1ff5977c46e8f0df388e12512b4513c5ef4eee898b5b5bd",
+    "build/parity/rust-native-22/raw_witness": "cec2493274649640a76f1ed25ae8520cca2eebc4b32d547b39b8c184f821cd2b",
+    "tests/fixtures/rust-native/raw-codecs/oracle.bin": "f652af87551e627b64d2ac630cb6b0ee21e7828eb3e3279622f3f75d0a5f3360",
+    "../../src/crc32.c": "e1e0708fdf44b261a0a18f5502f49a8dd416aac0eff634011db0cf5161288127",
+    "../../src/crc32.h": "1fe1fae30ce678b1bb2cc7cf7237263253e13965f8270de553d1e2ecb5e782de",
+    "../../src/rle.c": "be1001576e27b8db77d6944d7bdff8a612a59e632b1bba752516cc0542d424e2",
+    "../../src/rle.h": "f36e81888f72c823d6b0443448531971287ed27b5397d90a0b3d56d47a2ab001",
+    "../../src/progress.c": "b5fa0467256851ba118d823a62bed20728e2603fb879dd8e31286d270101e9ff",
+    "../../src/progress.h": "a4eabf429d1786649b30bdb89a8da37670ce9ca87054586012e114001e1d854f"
+  }
+}

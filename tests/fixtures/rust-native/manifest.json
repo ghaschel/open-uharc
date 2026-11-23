@@ -1,0 +1,103 @@
+{
+  "source": "Accepted Rust implementation before the ownership redesign; see docs/validation/rust-native-baseline.json",
+  "source_files": {
+    "shared/types.rs": "c21d6b8c5eea9225ec3752213a6f4369fd5daf170293e2d1cd8d91410330e42e",
+    "shared/rangecoder.rs": "b887a90ec0500d86442c93c0c1db780cdf93d65201464fbb05c5d7e4b5049d5b",
+    "shared/filter.rs": "1cbbd65e7d0aa52308b420654d63a8aa54f66bc96bf62db957359c645d2f6b9a",
+    "shared/crypto.rs": "810de19b741d3fc9f006c0a0f7fdf59bb24b0eb786cf35ecb344bf651d9246bc"
+  },
+  "fixtures": {
+    "metadata-crypto.expected": {
+      "bytes": 1024,
+      "sha256": "bad2c01b1c4043963f1d03bf6ef26926ec0541f172b39b08d0551fbf027c3e41"
+    },
+    "filter-2.expected": {
+      "bytes": 8197,
+      "sha256": "e2422aceb114a45ef0e82e768bdd9f85c2c4b06c008012f3971c17d6ecb12c2d"
+    },
+    "filter-3.expected": {
+      "bytes": 8197,
+      "sha256": "39768a5cbf6642513b4f44197d04c8caeae7a56f0a06447a84dccd841d68086b"
+    },
+    "filter-5.expected": {
+      "bytes": 8197,
+      "sha256": "16e844b572d38787a0f45bf11314f9e69c9edb7e3cc206b1fae90d7d7a6cc7eb"
+    },
+    "filter-4.expected": {
+      "bytes": 8197,
+      "sha256": "1c6979f13d9c85bbbeccc1030ee9ebc878d722b88404adef34681e60e24f957d"
+    },
+    "filter-0-ppm.expected": {
+      "bytes": 8197,
+      "sha256": "2271ec44b6136807f97427547c78f6c947a7da20182bd38517072e98eb178e55"
+    },
+    "filter-1.expected": {
+      "bytes": 8197,
+      "sha256": "f598a52fc21a15c491fe3de658c5a8e0d9830c089c43efc3feb420066416f3cb"
+    },
+    "filter-0.expected": {
+      "bytes": 8197,
+      "sha256": "4dec1413905a76145e18f0ef779c79b7e8866b720d1ab9490cab0149d4833874"
+    },
+    "crypto.input": {
+      "bytes": 1024,
+      "sha256": "e219ea8e440569c6815638fde3d38d2c9028a6de36c21bb96b313cd0dc4e9474"
+    },
+    "filter-1.input": {
+      "bytes": 8197,
+      "sha256": "185afdc6e4f9ff0cf51ec0d273b5b123103e6ad65f64810cb1bba1a7d402dd20"
+    },
+    "range-2.bin": {
+      "bytes": 12293,
+      "sha256": "7f4145e414593f03b9d912e5128350c20a5ea8cc570733ae67a50674f52b458a"
+    },
+    "range-0.bin": {
+      "bytes": 8202,
+      "sha256": "970ca3b860f85eb6bd96db3025e908f86f6bcadc4c631dbb780176c5d3d7cf34"
+    },
+    "filter-3.input": {
+      "bytes": 8197,
+      "sha256": "f9253d035fe461eaa903ce15dae1bcaba00b9b6838a2b741866aa7d9558f3125"
+    },
+    "range-1.bin": {
+      "bytes": 8197,
+      "sha256": "4d74e54ed8f146ec8c0346727153fd94ecfdf25069abb38046e2596cd696705d"
+    },
+    "filter-1-ppm.expected": {
+      "bytes": 8197,
+      "sha256": "2e2326316a0fb6694cbb3db35c3ed72d276b907da79dd5d8f3e62e15d6ef1061"
+    },
+    "crypto.expected": {
+      "bytes": 1024,
+      "sha256": "25df30dd8526cd66b2945ed09aa2874edf46cf311d683a3b3f01f6cb461b5898"
+    },
+    "filter-5.input": {
+      "bytes": 8197,
+      "sha256": "1f2010825c0578640d83414976724da31a5d6a872c5a33c049c19d382d1b8de8"
+    },
+    "filter-2.input": {
+      "bytes": 8197,
+      "sha256": "4be568ec55fac2da908caeca80aa59110010dffc2589fc39a075bf413b72cc3f"
+    },
+    "filter-0.input": {
+      "bytes": 8197,
+      "sha256": "5ef472fb7820236f793a97d281df9679e39c7ab56e631fa10ebb281c74c77976"
+    },
+    "filter-6.expected": {
+      "bytes": 513216,
+      "sha256": "ceba8c68a1e0106a629d9a71d6fa854220b973562ea88adc244851e4220b7ef3"
+    },
+    "filter-4.input": {
+      "bytes": 8197,
+      "sha256": "c2a51c51b967e939da1f4945e52bf5ecab8c6810bd6c5857f34b4f405ca5473c"
+    },
+    "filter-6.input": {
+      "bytes": 513216,
+      "sha256": "c8e8061e8295f3177871e85e014ea4c19e3915b37bfa3ef4e0589645df7000a1"
+    },
+    "range-binary.bin": {
+      "bytes": 1036,
+      "sha256": "3768dc6d8b0f03701cb4562741891ef3f33a5cb5e72819ebd7a0bc773dfe8573"
+    }
+  }
+}

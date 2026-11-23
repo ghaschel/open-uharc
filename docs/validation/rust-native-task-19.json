@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task": 19,
+  "title": "Owned archive writer and assembly",
+  "status": "complete; CLI compatibility boundaries removed in Tasks 21\u201322",
+  "host": "aarch64-apple-darwin",
+  "tests": [
+    "archive_write"
+  ],
+  "evidence": [
+    {
+      "path": "build/parity/rust-native-18-19/writer-initial.log",
+      "sha256": "24ea4291a45130f537bc1dd7e0b27f928864cef5d887ae9c2dda9ff9e3039dd7"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/owned-debug.log",
+      "sha256": "6fdfa83765328d90a95c1c55b8ee48513dbeb82738d5267c437893bd7b61ba8d"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/owned-release.log",
+      "sha256": "1339466f4c57b4d7439f2b4ad70c29fd304cfa64a1527d3db002ccba9bac8f4e"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/replay-owned.json",
+      "sha256": "7fb90281b29c87ca5700f4a6d80ac2801f8e75ef9b2e422ac43fc967cfa5a17f"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/owned-cli-progress.log",
+      "sha256": "19be5c4daf24407e976f6ad98836602c630ccfb00941a25cdbdce64a9404235b"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/owned-progress-final.log",
+      "sha256": "2f3a19e657aee4a7c9d8649ea3ca90cc31827f75e9b836af4809698023913aa0"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/owned-timestamps.log",
+      "sha256": "ac68ced8012b35c5d79d212eac39f915687c14b17bc9f697f6b3e9c76e402ec4"
+    }
+  ],
+  "frozen_c_source_verified": true,
+  "remaining": [
+    "Temporary compat_* pointer storage adapters serve the old CLI until Task 21.",
+    "Final workspace lint and independent-operation acceptance remain Tasks 22\u201327."
+  ],
+  "archive_replay": {
+    "completion": "complete",
+    "passed": 731,
+    "candidate_sha256": "63a640ab06369986dd6627f1766f034dc00923637c8ac702932afe9762c14222"
+  },
+  "fixture_provenance": [
+    {
+      "path": "tests/fixtures/rust-native/archive/provenance.json",
+      "sha256": "e0234f23f7aeceb776f2dfea9bd3025d777479fc344202245f05d9afcfcc5ca0"
+    },
+    {
+      "path": "tests/fixtures/rust-native/archive/writer-provenance.json",
+      "sha256": "25db5964a8676f2cb0632330985122db463ac1c15c625b7dc2e6e8a8ccc2c239"
+    }
+  ],
+  "boundary_cleanup": "build/parity/rust-native-22/source-audit.json"
+}

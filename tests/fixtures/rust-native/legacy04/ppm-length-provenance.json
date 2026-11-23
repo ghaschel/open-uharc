@@ -1,0 +1,7 @@
+{
+  "generator_source": "#include <stdio.h>\n#include <stdint.h>\n#include \"uha04/uha04_dec4_int.h\"\nint main(void){void*ctx=0;if(uharc_dec4vc_init(&ctx,24))return 2;dec4v_ctx*c=ctx;D4V_RC_RANGE_32(&c->st,0)=0xffffffff;D4V_RC_CODE_32(&c->st,0)=0;D4V_IO_OUT_LEN_32(&c->st,0)=1;uha04_core4_reset_ppm_and_select_group(c);uint32_t seed=0x74391b;for(unsigned i=0;i<65536;i++){seed=seed*1664525u+1013904223u;c->io_mem[c->in_buf+i]=seed>>24;}c->io_mem[c->in_buf]=0;D4V_IO_IN_PTR_32(&c->st,0)=c->in_buf;D4V_IO_IN_VALID_32(&c->st,0)=65536;uha04_core4_range_init(c);for(unsigned n=0;n<8192;n++){unsigned class=n%82;unsigned symbol=uha04_core4_decode_ppm_length(c,class);if(c->err)return 3;printf(\"%u\\t%u\\t%u\\t%u\\t%u\\t%u\\n\",n,class,symbol,D4V_CTX_B_45C691_8(&c->st,0),D4V_CTX_B_45C67D_8(&c->st,0),D4V_IO_IN_TOTAL_32(&c->st,0));}uharc_dec4vc_free(c);return 0;}\n",
+  "generator_sha256": "e95db04eacd99eb4e1c1b9c168ddd6db89006bf87dbd36fc390e75b8143cbe9f",
+  "reference_binary_sha256": "382585bd6506960a2fcc878b717b476302301c2d4c57e8ec12cb1f6755fa5b2e",
+  "source_manifest": "docs/validation/c-reference-2026-11-19.json",
+  "fixture_sha256": "e4240a276b6357b21673f3860666a3197cd5640abeeb95e89b99df270ed03ad5"
+}

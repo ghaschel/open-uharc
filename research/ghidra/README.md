@@ -52,11 +52,6 @@ To reproduce the named export, close the project in the GUI and run from the
 repository root, with `GHIDRA_HOME` set to the Ghidra installation directory:
 
 ```sh
-python3 tools/ghidra/organize_exports.py merge \
-  --parts docs/refactoring/ghidra-application-runtime.json \
-          docs/refactoring/ghidra-codecs.json \
-  --index research/ghidra/exports/uharc-unpacked-functions.tsv \
-  --out research/ghidra/function-map.json
 mkdir -p build/ghidra-named-export
 "$GHIDRA_HOME/support/analyzeHeadless" \
   research/ghidra/projects/unpacked uharc-unpacked \
@@ -64,18 +59,15 @@ mkdir -p build/ghidra-named-export
   -scriptPath tools/ghidra \
   -postScript ApplyFunctionNames.java research/ghidra/function-map.tsv \
   -postScript ExportUharc.java build/ghidra-named-export
-python3 tools/ghidra/organize_exports.py split \
-  --source build/ghidra-named-export/uharc-unpacked-decomp.c \
-  --header build/ghidra-named-export/uharc-unpacked-decomp.h \
-  --mapping research/ghidra/function-map.json \
-  --out research/ghidra/exports/readable
 ```
 
 Applying the same map again is supported. An unexpected existing function name
 causes validation to fail before edits, protecting subsequent manual renames.
 Keep the original exports untouched; use `build/ghidra-named-export/` for the
-intermediate monolithic export. The splitter preserves function text verbatim,
-including inference warnings and imperfect types.
+monolithic export. The committed readable modules and maps preserve the earlier
+verbatim split, including inference warnings and imperfect types. The one-time
+Python map merger/splitter is retired in the verified migration checkpoint;
+regenerating raw exports uses only the Ghidra Java hooks above.
 
 The import name inside the existing project remains `uharc-unpacked.exe`.
 Moving the original binary does not rename that database entry. If creating a

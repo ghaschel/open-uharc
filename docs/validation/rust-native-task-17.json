@@ -1,0 +1,47 @@
+{
+  "task": 17,
+  "status": "complete",
+  "scope": "Owned legacy ALZ and PPM; all old engine legacy decoder modules removed.",
+  "raw_payloads": {
+    "alz": 45,
+    "ppm": 18
+  },
+  "archive_replay": {
+    "passed": 103,
+    "total": 103,
+    "report": "build/parity/rust-native-16-17/archives-owned-complete.json",
+    "completion": "complete"
+  },
+  "checks": [
+    "12 focused debug library tests and six integration tests pass; final release nine PPM library tests and six integration tests pass",
+    "Independent C model witnesses cover frequencies, coding, prices, records, text, lengths, orders, predictors and history",
+    "Malformed/truncated streams, reset/reuse and concurrent independent decoders pass",
+    "Zero Clippy diagnostics in legacy04"
+  ],
+  "evidence": {
+    "build/parity/rust-native-16-17/archives-owned-complete.json": "3d6b2d11579549e5e32653bda7eaf1ab9bc969e70f92c6af787c0eb5982b69ec",
+    "build/parity/rust-native-16-17/archives-owned-complete.log": "97b4217c2c714f2707e2ba4a50e996608eae51955ca779c3b00469efb16dd487",
+    "build/parity/rust-native-16-17/ppm-debug-final.log": "039aba675d46343f3bf092b14de96b8be6d661c4f347eda46d40c65f74aa5b5f",
+    "build/parity/rust-native-16-17/ppm-integrated-release.log": "7f87b461832c8e3bab122fc901f8bd6fea1fbfeb78c44035ece658990f4fe665",
+    "build/parity/rust-native-16-17/ppm-clippy-final.jsonl": "a29b71e67266f640a9e742e1f9ffb36ae20d7c2efa0e370992ad5debb8d98cc8",
+    "build/parity/rust-native-16-17/owned-cli-build.log": "1ce837ad518982181c12f6340fb6b539b47c1bf4d6e9f1b47ba926066a7ad0d6",
+    "tests/fixtures/rust-native/legacy04/ppm-coding-provenance.json": "db52f5f0e930979d8d936550fbec56eeecfad0e0984e0a12a92e318c9c30446c",
+    "tests/fixtures/rust-native/legacy04/ppm-records-provenance.json": "ea404e5af4271168ed8b50ceaadc34c05ee6c4787bd2ea49c81fa38b4479492b",
+    "tests/fixtures/rust-native/legacy04/ppm-length-provenance.json": "bba500bb9f39d0da5fe290556be8df67ebc3fd216084dbe198db6fda5571abf9",
+    "tests/fixtures/rust-native/legacy04/ppm-text-provenance.json": "d7c86c90340e822c0c04a83666c0323a8404ced182a8327ac6233277de4310bf",
+    "tests/fixtures/rust-native/legacy04/ppm-frequencies-provenance.json": "9b4865355185364135657c08e7e06f8e5bdcbd5eddbf9b48b73dcb5da301db99",
+    "tests/fixtures/rust-native/legacy04/basic-provenance.json": "c3306e0ddc9a5077b3c63f879796721b2d94e42f66dbf204b40b282c7b79c515",
+    "tests/fixtures/rust-native/legacy04/models-provenance.json": "a8c32edb60e2e8f7cb4db7394889b10a484ef72762a3513d377b723ddd7afc2c",
+    "tests/fixtures/rust-native/legacy04/ppm-predictor-provenance.json": "72b1ef9525d99f8743aa1745d7cd362582d476716ca95c697ae290c38924a0fa",
+    "tests/fixtures/rust-native/legacy04/ppm-history-provenance.json": "d3a632f3ba7dc2a25947fddfbce412f8f7a093592ce2e383d63c16af781fd442",
+    "tests/fixtures/rust-native/legacy04/ppm-tables-provenance.json": "ed97ce13167474d2a15fcbe20179aae5a5212e7309c67610b2451a9ade5c7c0e",
+    "tests/fixtures/rust-native/legacy04/alz-tables-provenance.json": "9d14d5b19581f86cb8cabdab19641f42d64ad8ace3da19fb7a40ded8444a1dd0",
+    "tests/fixtures/rust-native/legacy04/ppm-orders-provenance.json": "fb9c7ce681150b0533a09ab898191a2d77bb62202be79d44e4e3d3e5ae1d61a2"
+  },
+  "limitations": [
+    "Private archive allocation bridge remains until archive/CLI migration",
+    "Task14 modern PPM decoding performance regression remains for Task27",
+    "No whole-engine reentrancy or overall completion claim"
+  ],
+  "committed": false
+}

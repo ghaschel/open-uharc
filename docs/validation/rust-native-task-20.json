@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task": 20,
+  "title": "Owned POSIX and Windows filesystem integration",
+  "status": "complete; CLI compatibility boundaries removed in Tasks 21\u201322",
+  "host": "aarch64-apple-darwin",
+  "tests": [
+    "filesystem",
+    "metadata_posix",
+    "metadata_windows",
+    "platform::windows_rules"
+  ],
+  "evidence": [
+    {
+      "path": "build/parity/rust-native-18-19/posix-routing-tests.log",
+      "sha256": "10c6ed023416665f232e4e30c38e157d653ae7e67e0f40550bc201f46bb1f336"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/posix-metadata-cli.log",
+      "sha256": "915ee7640c6f48fef354e1bacd54ed15fe7a633636e31b91b5b4acca56178ff2"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/posix-directory.log",
+      "sha256": "7fe241ecbe267b7d6811c14c620ba1e67f7fb6721566e9b0e53b3db782f87200"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/posix-paths.log",
+      "sha256": "814b8cc3bca7098592a1415b10d7b6fe61981841278e42cbde02a3bfea31fcbc"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/native-platform-tests-debug.log",
+      "sha256": "32e72bd964cb8e5931d07ad2eecac9a25521bfd5be1af5b752dd9226a4f2a80f"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/native-platform-tests-release.log",
+      "sha256": "d17e2c45847aa37d6826f9759cb4dc4224f1af03a5e6d136acff982596864fae"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/windows-rules-tests.log",
+      "sha256": "0a8cfda35099d3adbc099b9409904870839d2ef713511224facf097717c426fe"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/windows-native-tests-check.log",
+      "sha256": "299f16a2c523be18fef769975d2df00e0505521db047540feea3a74b94666887"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/linux-x86-check.log",
+      "sha256": "8edc144b5aebb9c97a3b47b1415e59bb42a3ab757b38d57ec71288360cbd6ead"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/linux-arm-tests-check.log",
+      "sha256": "b73cd629d456bd3155b44c6125356854c589794bbc2fd52478fd0b01d0b5553e"
+    },
+    {
+      "path": "build/parity/rust-native-18-19/macos-intel-tests-check.log",
+      "sha256": "8fb2c556dc8c9ab6438c93089533f36c344e84ebbb3d0168997ca4ffd681caa4"
+    }
+  ],
+  "frozen_c_source_verified": true,
+  "remaining": [
+    "Temporary compat_* pointer storage adapters serve the old CLI until Task 21.",
+    "Final workspace lint and independent-operation acceptance remain Tasks 22\u201327.",
+    "Native Windows/Linux execution is deferred; cross-target checks compile but do not execute those APIs.",
+    "Direct old CLI console/runtime calls retire in Task 21."
+  ],
+  "cross_compile": "CARGO_HOME=$PWD/build/cargo-home RUSTC_BOOTSTRAP=1 cargo check --locked -Z build-std=std,panic_abort --target TARGET -p uharc-cli -p uharc-engine --tests; local installed std sources; normal production build remains stable Cargo.",
+  "boundary_cleanup": "build/parity/rust-native-22/source-audit.json"
+}

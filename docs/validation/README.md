@@ -1,3 +1,21 @@
+# Current Rust-native validation
+
+All 27 tasks are complete within the macOS ARM64 scope.
+[Final acceptance](rust-native-redesign.md) and [raw evidence](rust-native-redesign.json)
+include tests, parity, dependency/source audits, mixed performance and deferred
+native-platform checks.
+
+Tasks 23–26 acceptance: [Rust test coverage](rust-native-task-23.json),
+[fixture/parity tooling](rust-native-task-24.json),
+[benchmark tooling](rust-native-task-25.json),
+[packaging and retirement](rust-native-task-26.json).
+The [retirement manifest](rust-native-retirement.json) preserves hashes of every
+retired source/tool file.
+
+Reports below are historical snapshots. Source paths and commands in them refer
+to their recorded revision, not the maintained Rust workflow. Use the current
+[development guide](../development.md) and [tool guide](../../tools/uharc-dev/README.md).
+
 # Saved validation records
 
 These small reports preserve the evidence from earlier validation runs. Paths
@@ -30,3 +48,32 @@ source revision. See [development](../development.md) and
   frozen reference, acceptance replay and deliberate scope differences for Rust.
   The completed corpus report records its checkpoint/resumed execution segments;
   historical incomplete and failing runs remain preserved separately.
+
+- [Complete Rust implementation](rust-complete.md): current Rust acceptance status,
+  source/binary identity, platform scope and compatibility evidence.
+- [C versus Rust performance](c-vs-rust-performance-2026-11-20.md): repeated native
+  macOS measurements of compression, extraction, archive size and process memory,
+  with raw samples and exact binary/input hashes.
+- [Rust-native redesign baseline](rust-native-baseline.json) and its
+  [readable inventory](../refactoring/rust-native-inventory.md): Task 1 source,
+  binary, reference/corpus identities and migration assignments, verified by
+  inspection and hashes without rerunning executable tests or benchmarks.
+- [Rust-native Task 2](rust-native-task-02.json): typed core options, errors,
+  contexts and progress contracts; focused debug/release tests, workspace
+  compilation and unchanged production codec sources/binary identities.
+- [Rust-native Tasks 3–8](rust-native-tasks-03-08.md): owned core algorithms, integrated production paths, focused
+  acceptance, resumed parity and measured timing/memory.
+
+- [Owned ALZ decoding](rust-native-task-11.md)
+- [Owned ALZ encoding](rust-native-task-12.md)
+
+- [Task 13: owned PPM model](rust-native-task-13.md)
+- [Task 14: safe PPM decoder](rust-native-task-14.md)
+
+- [Rust-native Task 15: PPM encoder](rust-native-task-15.md) — owned encoding, frozen option replay, isolation and measured compression results.
+
+- [Rust-native Task 16: legacy basic codecs](rust-native-task-16.md) — owned 0.4 dispatch, 40 original archives, and explicit remaining PPM failures.
+
+- [Rust-native Task 17: owned legacy ALZ/PPM](rust-native-task-17.md)
+
+- [Tasks 18](rust-native-task-18.md), [19](rust-native-task-19.md), [20](rust-native-task-20.md): safe archive/platform implementation and evidence; final CLI adapter cleanup pending.

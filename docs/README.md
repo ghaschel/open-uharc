@@ -2,6 +2,10 @@
 
 | Read this | When you want to… |
 | --- | --- |
+| [Rust implementation](rust-migration.md) | Build the production Rust CLI and locate encoders, decoders, shared models and OS backends |
+| [Rust-native final acceptance](validation/rust-native-redesign.md) | Review tests, parity, performance, dependencies and remaining platform limits |
+| [Rust-native redesign tasks](superpowers/plans/2026-11-20-rust-native-redesign.md) | Follow the numbered ownership, codec, CLI, test and tooling redesign tasks |
+| [Rust-native baseline and inventory](refactoring/rust-native-inventory.md) | Find accepted hashes, effective options, ownership/reset contracts and per-file migration assignments |
 | [Development and validation](development.md) | Build, test, reproduce original-binary comparisons, or review the LZ78 fix |
 | [Directory metadata fix](directory-metadata-fix.md) | Understand the entry-count bug, corrected path tables and regression coverage |
 | [macOS application bundles](macos-bundles.md) | Understand missing files/metadata and preserve a bundle directly and review macOS-managed attributes |

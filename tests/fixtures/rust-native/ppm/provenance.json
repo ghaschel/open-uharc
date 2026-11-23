@@ -1,0 +1,28 @@
+{
+  "table_source": "../../src/ppm_tables.c",
+  "table_source_sha256": "f3bb4bdfec23396cd2bd2dbcc9637947505346f419b2d5d128c3ab7917a2b92a",
+  "tables_dump_sha256": "380af6c7f6d23ce73d05a3141abd4a1ca76cf9bcc08a931dd0970e9991cb0c27",
+  "state_sha256": "068a1a4dc1b19a3a8a77da7e9fce3e7254676aeeb7c2a6e59a08827ab6e9bf36",
+  "harness": "#include <stdio.h>\n#include <stdlib.h>\n#include \"ppm_priv.h\"\nstatic unsigned long long h=14695981039346656037ull;\nstatic void feed(unsigned value){for(int i=0;i<4;i++){h^=(value>>(8*i))&255;h*=1099511628211ull;}}\nstatic void snapshot(ppm_model*m,int ctx,unsigned step){h=14695981039346656037ull;for(int i=0;i<256;i++){feed(m->freq[ctx][i]);feed(m->cum[ctx][i]);}feed(m->ent_wt[ctx]);feed(m->order0_wt[ctx]);feed(m->budget[ctx]);feed(m->pred_byte[ctx]);feed(m->cls_idx[ctx]);printf(\"%u %u %u %016llx\\n\",m->byte_class,ctx,step,h);}\nint main(void){ppm_model*m=calloc(1,sizeof(*m));if(!m||!ppm_model_alloc(m,24))return 1;for(int bc=0;bc<2;bc++){m->byte_class=bc;ppm_block_reset_tables(m);for(int row=0;row<4;row++){int ctx=(int[]){0,0x201,0x209,0x2f9}[row];m->work_ctx=ctx;snapshot(m,ctx,0);for(unsigned i=1;i<=20000;i++){unsigned sym=(i%7==0)?((i*137)>>5)&255:(i&3);ppm_update_entry_context(m,sym,ctx);if(i<10||i%1000==0)snapshot(m,ctx,i);}}}ppm_model_free(m);free(m);return 0;}\n\nint ppm_bc1_ring_ran = 0;\n",
+  "harness_only_global": "ppm_bc1_ring_ran=0; only entry-table updates are exercised, no record/cascade transitions",
+  "verified_frozen_sources": {
+    "src/ppm_model.c": "d3a4d61498f4168bcd968b9b0fabdab137d9b31bf485d542c37db744291a5c4d",
+    "src/ppm_core.c": "d7f9e9152053d1aed231cd7ecc8b842c89f18382ee65807cd2dfaaf060218e9f",
+    "src/ppm_fenwick.c": "11b4e102480413404edee118a02f5981d112afa49c73cbf269efb02442f64c1a",
+    "src/ppm_maint.c": "6b6449d7c97ec98a4177145691d0630b3e4329278c1f107e2fe2dae763e66a66",
+    "src/ppm_mm.c": "b8e039a5070866f70d8a79c43c67c369ec46ed5b80496e348beb3759a87f689c",
+    "src/ppm_records.c": "1b1a4558b588d1504d4d7b47d67d608f9ffa9e80ad1ae35a79e36980c47107cc",
+    "src/ppm_tables.c": "f3bb4bdfec23396cd2bd2dbcc9637947505346f419b2d5d128c3ab7917a2b92a",
+    "src/ppm_kernel.c": "1d042c81d3a5a39886e775b5231908063f49c3ca3861136be6eb59908b6f9ada",
+    "src/ppm_priv.h": "e672c5d5246725551856d0f5202e3bd72c3acad06d88996ca1a15676a886bd41",
+    "src/ppm_tables.h": "4026862083b8515408d865f702ac39475bd905088d898085fc182f96ed7cedcf",
+    "src/rangecoder.c": "7d67122540f117c26122738faf3e24b271e3acb0d095efe98e39597876eb4190",
+    "src/rangecoder.h": "28cc43e18458ac49e303fadb2a0f903d98fdb0a2086f74b9b2cc0ae96d1ca25b",
+    "src/simd_kernels.h": "5abb50c57fb408d532b7b3d9fdfe843340aa0bf69ef9d568a692b997129dac03"
+  },
+  "kernel_harness": "#include <stdio.h>\n#include <stdlib.h>\n#include \"ppm_priv.h\"\nint ppm_bc1_ring_ran=0;\nint main(int argc,char**argv){if(argc!=2)return 2;ppm_model*m=calloc(1,sizeof(*m));uha_rcw writer;ppm_kstate k;if(!m||!ppm_model_alloc(m,24)||uha_rcw_init(&writer))return 3;m->w=&writer;m->byte_class=1;ppm_block_reset_tables(m);unsigned seed=0x12345678;for(unsigned i=0;i<8192;i++){seed=seed*1664525u+1013904223u;unsigned sym=i%7?((i>>4)&15):(seed>>24);int ctx=i%3?((i>>5)&31):0x201;m->work_ctx=0x301;m->nexcl=2;m->excl[0]=(sym+1)&255;m->excl[1]=(sym+17)&255;if(ppm_kernel_encode(m,ctx,sym,&k)!=(int)sym)return 4;printf(\"%u %u %d %d %d\\n\",k.weight,k.last_total,k.sse2_idx,k.sse2_up_idx,k.kernel_excl);ppm_apply_literal_updates(m,ctx,0x301,sym);}if(uha_rcw_flush(&writer))return 5;FILE*f=fopen(argv[1],\"wb\");if(!f)return 6;fwrite(writer.buf,1,writer.pos,f);fclose(f);uha_rcw_free(&writer);ppm_model_free(m);free(m);return 0;}\n",
+  "kernel_files": {
+    "kernel.tsv": "784e201b90808e527a90e99df4a4759b2a2c04b27389e6bece99bf6ec3984872",
+    "kernel.packed": "7268890d478a824e3254cb7542d1b1c07fa24ec32e7bc4c7a35a7a738c18d0c7"
+  }
+}
