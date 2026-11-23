@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Immutable C comparison executable; not part of the Rust product or package",
+  "frozen_date": "2026-11-19",
+  "binary": {
+    "path": "macos-arm64/uharc",
+    "target": "aarch64-apple-darwin",
+    "size_bytes": 763480,
+    "sha256": "12e9b2421ab5a7e0ee4371ac73e9978dc574e5c12c377fda9263b083c6579000"
+  },
+  "source": {
+    "git_commit": "4170fe74aac125a89a0fbc55846a04c774248175",
+    "snapshot_matching_files": 403,
+    "snapshot_sha256": "24924724f4a8f2eee760cb1eeef168c1bd82d91914718cbb0f43ee7430fdb2cb",
+    "dependency_tree_sha256": "51bd49b71d0c6099403ff321023af013e454e8a832820b0368fa08255e4f0f8b",
+    "inventory": "../../docs/validation/c-reference-2026-11-19.json"
+  },
+  "build": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "optimization_flags": [
+      "-O3",
+      "-fno-strict-aliasing"
+    ],
+    "macos_deployment_target": "11.0",
+    "validation_host": "macOS 27.2.1 ARM64",
+    "evidence": "../../docs/validation/c-reference-checks-verified.json"
+  },
+  "policy": "Never replace this executable with a rebuilt or optimized one; record any new platform/compiler baseline separately."
+}

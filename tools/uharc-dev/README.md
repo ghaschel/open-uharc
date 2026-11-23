@@ -5,9 +5,18 @@ Build with `cargo build --release --locked -p uharc-dev`. Running the resulting
 reference bundle. All paths accept normal OS arguments; `--root` selects a
 checkout when operating away from the build-time workspace.
 
+The exact macOS ARM64 C benchmark binary is committed under
+[references/c/](../../references/c/README.md). Full parity replay also requires
+the separately retained frozen bundle. Set its location once; it need not be
+inside this checkout:
+
+```sh
+export C_REFERENCE_DIR=/absolute/path/to/c-reference-2026-11-19
+```
+
 ```sh
 target/release/uharc-dev audit \
-  --baseline ../../build/parity/c-reference-2026-11-19 \
+  --baseline "$C_REFERENCE_DIR" \
   --index docs/validation/c-reference-2026-11-19.json
 
 target/release/uharc-dev fixtures --manifest tests/fixtures/parity/expanded.json
@@ -15,7 +24,7 @@ target/release/uharc-dev fixtures --manifest tests/fixtures/parity/gate.json
 target/release/uharc-dev fixtures --manifest tests/fixtures/parity/corpus.json
 
 target/release/uharc-dev parity \
-  --baseline ../../build/parity/c-reference-2026-11-19 \
+  --baseline "$C_REFERENCE_DIR" \
   --index docs/validation/c-reference-2026-11-19.json \
   --binary target/release/uharc --report build/parity/new-run.json \
   --case 'expanded/single-*'
@@ -84,7 +93,7 @@ in the ongoing Rust workflow.
 
 ```sh
 target/release/uharc-dev benchmark \
-  --baseline-binary /path/to/pinned/baseline --binary target/release/uharc \
+  --baseline-binary references/c/macos-arm64/uharc --binary target/release/uharc \
   --corpus build/parity/corpus-v1/inputs --output build/parity/new-benchmark \
   --repetitions 6
 ```
@@ -97,11 +106,19 @@ RSS (Darwin bytes; Linux KiB converted to bytes); wall time covers spawn to reap
 The benchmark is available on POSIX hosts. Run it without simultaneous builds or
 other CPU-heavy jobs. It does not pin affinity, flush caches or measure fsync.
 
+The example selects the committed macOS ARM64 C binary. On other hosts, supply
+a separately built native baseline and retain its source/compiler/flag identity;
+do not replace the frozen macOS executable. See the [reference policy](../../references/c/README.md).
+
 Every compression sample must match the same normalized archive hash; every
 extraction sample must match the independently hashed input tree. Verification
 is outside timing. Reports retain all samples, excluded warm-ups, command lines,
 binary/corpus hashes, platform, medians/ranges and correctness results. A failed
 child or changed input/output fails the run. `--case` selects workload IDs.
+
+For payload-only timing and function call counts, see
+[codec diagnostics](../../bench/profiling.md). That example separates codec work
+from input preparation and archive I/O while retaining independent output checks.
 
 ```sh
 target/release/uharc-dev package --binary target/release/uharc \

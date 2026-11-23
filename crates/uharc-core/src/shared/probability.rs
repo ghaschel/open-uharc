@@ -16,9 +16,60 @@ pub fn novel_weights(
     (weights, eligible, total)
 }
 
+/// Fallback mass removed by the current context or exclusion list. Cost-only
+/// queries need this sum, so avoid constructing and summing a masked row.
+pub(crate) fn novel_excluded_mass(
+    context: &[u16; 256],
+    fallback: &[u16; 256],
+    excluded: &[u8],
+) -> u32 {
+    let mut mass = context
+        .iter()
+        .zip(fallback)
+        .map(|(&present, &weight)| if present != 0 { u32::from(weight) } else { 0 })
+        .sum::<u32>();
+    for (index, &symbol) in excluded.iter().enumerate() {
+        if context[symbol as usize] == 0 && !excluded[..index].contains(&symbol) {
+            mass += u32::from(fallback[symbol as usize]);
+        }
+    }
+    mass
+}
+
 #[cfg(test)]
 mod tests {
-    use super::novel_weights;
+    use super::{novel_excluded_mass, novel_weights};
+
+    #[test]
+    fn excluded_mass_matches_materialized_weights_with_duplicates_and_large_totals() {
+        let mut seed = 1u32;
+        for case in 0..256 {
+            let mut context = [0u16; 256];
+            let mut fallback = [0u16; 256];
+            for symbol in 0..256 {
+                seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                context[symbol] = if case == 0 || seed & 3 == 0 { 0 } else { 1 };
+                fallback[symbol] = if case <= 1 {
+                    u16::MAX
+                } else {
+                    (seed >> 16) as u16
+                };
+            }
+            for excluded in [
+                &[][..],
+                &[0][..],
+                &[255][..],
+                &[0, 0, 255, 255, 3, 17, 3][..],
+                &(0..24).collect::<Vec<u8>>(),
+            ] {
+                let (_, eligible, total) = novel_weights(&context, &fallback, excluded);
+                assert_eq!(
+                    novel_excluded_mass(&context, &fallback, excluded),
+                    total - eligible
+                );
+            }
+        }
+    }
 
     #[test]
     fn excludes_duplicates_once_and_sums_without_sixteen_bit_wrapping() {

@@ -1,5 +1,10 @@
 # Original-compression parity: declared C baseline coverage
 
+This is the historical C baseline specification. References to Make/Python
+harnesses describe that checkpoint. Ongoing Rust fixture generation and replay
+use the [developer commands](../tools/uharc-dev/README.md); the
+[C reference guide](../references/c/README.md) records the retained baseline.
+
 Broader parity means comparing the native encoder's actual compressed bytes
 against a pinned original UHARC 0.6b executable across an explicit, reproducible
 matrix. Equal sizes and successful extraction are insufficient: different

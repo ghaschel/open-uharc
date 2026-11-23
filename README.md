@@ -19,6 +19,16 @@ Internal C adapters, mutable codec globals and linked C test helpers are removed
 See the [source map and development guide](docs/rust-migration.md).
 All 27 redesign tasks are complete within the macOS ARM64 acceptance scope.
 See [final validation and measured performance](docs/validation/rust-native-redesign.md).
+Subsequent [profiling and LZP performance results](docs/validation/rust-performance-01-02.md)
+compare the optimized encoder with that committed Rust baseline and frozen C.
+[PPM performance results](docs/validation/rust-performance-03.md) cover the next
+optimization to shared encoding/decoding cost evaluation.
+[RLE performance results](docs/validation/rust-performance-04.md) cover bounded
+literal copying and extraction measurements.
+[Range-output experiments](docs/validation/rust-performance-05.md) document
+the measured decision to retain the current buffer strategy.
+[Archive buffer results](docs/validation/rust-performance-06.md) cover owned
+archive assembly, reduced copying and measured memory use.
 
 ## Build and use
 
@@ -36,9 +46,11 @@ cargo build --release --locked -p uharc-cli
 
 Tests run with `cargo test --workspace --all-features --locked`.
 [Developer commands](tools/uharc-dev/README.md) provide Rust fixture generation,
-parity replay, benchmarks and packaging. The C reference is frozen externally;
-its retired source is recoverable from a verified checkpoint. Generated Cargo
-artifacts and reports in `target/` and `build/` are ignored.
+parity replay, benchmarks and packaging. The large C parity bundle is stored
+separately; its retired source is recoverable from a verified checkpoint. The
+exact measured C executable and its provenance are retained under [references/c/](references/c/README.md)
+for ongoing comparisons; the full C source remains pinned in Git history.
+Generated Cargo artifacts and reports in `target/` and `build/` are ignored.
 
 Compression displays live percentage, throughput, elapsed time and ETA. Use
 `-d2` to include packed bytes or `-d0` for quiet output. The final report includes
@@ -71,6 +83,7 @@ or differs after restoration; it does not silently claim a perfect copy.
 | [research/ghidra/](research/ghidra/README.md) | Ghidra projects, decompiler exports, and imported Windows DLL references |
 | [docs/upstream/](docs/upstream/) | Original manual, license, binary checksums, and upstream README snapshot |
 | [bench/](bench/README.md) | Rust benchmark guide and historical optimization reports |
+| [references/c/](references/c/README.md) | Frozen C benchmark executable, hashes and source/build checkpoint |
 | [tools/](tools/README.md) | Rust developer commands and research-only Ghidra hooks |
 
 Start with [the code map](docs/code-map.md) to understand the implementation.
@@ -124,5 +137,6 @@ Its README is preserved as a [historical snapshot](docs/upstream/README.md).
 The LZ78 decoder reference and MIT notice are recorded in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The original executable's
 license is preserved separately in [docs/upstream/LICENSE.DOC](docs/upstream/LICENSE.DOC).
-The original executables and old test builds have been removed; saved validation
+The original Windows executables and obsolete test builds have been removed;
+the frozen native C comparison binary is retained separately. Saved validation
 reports are in [docs/validation/](docs/validation/README.md).

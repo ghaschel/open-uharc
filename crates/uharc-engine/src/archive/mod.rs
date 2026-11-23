@@ -7,4 +7,4 @@ pub use error::ArchiveError;
 pub use member::Member;
 pub mod writer;
 pub use member::{DosTimestamp, MemberInput};
-pub use writer::{ArchiveWriter, DirectoryLayout, PathMode, WriterOptions};
+pub use writer::{ArchiveWriter, DirectoryLayout, PathMode, WriterOptions, encode_archive};

@@ -11,6 +11,7 @@ pub(crate) struct LiteralModel {
     trees: Vec<[u16; 256]>,
     escapes: Vec<u16>,
 }
+
 impl LiteralModel {
     pub fn prepare(&mut self) -> Result<(), CodecError> {
         reset_vec(&mut self.frequencies, 319, [0; 256])?;
@@ -42,6 +43,13 @@ impl LiteralModel {
             index -= index.isolate_lowest_one();
         }
         total
+    }
+    fn above(&self, ctx: usize, symbol: usize) -> u32 {
+        // The wire order descends. Reuse the maintained prefix tree instead of
+        // scanning every frequency above this symbol (including the 255 edge).
+        u32::from(self.trees[ctx][0])
+            - self.prefix(ctx, symbol)
+            - u32::from(self.frequencies[ctx][symbol])
     }
     fn add(&mut self, ctx: usize, symbol: usize, delta: u16) {
         self.frequencies[ctx][symbol] = self.frequencies[ctx][symbol].saturating_add(delta);
@@ -100,10 +108,7 @@ impl LiteralModel {
         if direct != 0 {
             let combined = direct + u32::from(self.escapes[ctx]);
             if prev != Some(sym) && self.frequencies[ctx][sym] != 0 {
-                let mut low = self.frequencies[ctx][sym + 1..]
-                    .iter()
-                    .map(|&f| u32::from(f))
-                    .sum::<u32>();
+                let mut low = self.above(ctx, sym);
                 if let Some(p) = prev.filter(|&p| p > sym) {
                     low -= u32::from(self.frequencies[ctx][p]);
                 }
@@ -230,5 +235,67 @@ impl LiteralModel {
             break;
         }
         Err(CodecError::InvalidData)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ESCAPE, LiteralModel};
+
+    fn check_suffixes(model: &LiteralModel, ctx: usize) {
+        let mut expected = 0;
+        for symbol in (0..256).rev() {
+            assert_eq!(
+                model.above(ctx, symbol),
+                expected,
+                "context {ctx}, symbol {symbol}"
+            );
+            expected += u32::from(model.frequencies[ctx][symbol]);
+        }
+        assert_eq!(u32::from(model.trees[ctx][0]), expected);
+    }
+
+    #[test]
+    fn cumulative_suffixes_match_frequencies_across_updates_rescales_and_reset() {
+        let mut model = LiteralModel::default();
+        model.prepare().unwrap();
+        check_suffixes(&model, 7);
+        check_suffixes(&model, ESCAPE);
+        let mut seed = 1u32;
+        let mut rescales = [0, 0];
+        for step in 0..60_000 {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            let ctx = if step % 2 == 0 {
+                7
+            } else {
+                (seed as usize >> 8) % ESCAPE
+            };
+            let symbol = match step % 5 {
+                0 => 0,
+                1 => 255,
+                _ => (seed >> 24) as u8,
+            };
+            let before = [model.trees[7][0], model.trees[ESCAPE][0]];
+            model.update(ctx, symbol);
+            for (index, context) in [7, ESCAPE].into_iter().enumerate() {
+                if model.trees[context][0] < before[index] {
+                    rescales[index] += 1;
+                    check_suffixes(&model, context);
+                }
+            }
+            if step % 257 == 0 {
+                for context in [0, 7, ctx, ESCAPE] {
+                    check_suffixes(&model, context);
+                }
+            }
+        }
+        assert!(rescales.into_iter().all(|count| count > 1));
+        for ctx in 0..=ESCAPE {
+            check_suffixes(&model, ctx);
+        }
+        model.reset();
+        for ctx in 0..=ESCAPE {
+            check_suffixes(&model, ctx);
+        }
     }
 }

@@ -1,5 +1,12 @@
 # C reference for the Rust migration
 
+This is the historical freeze/acceptance record. Its Make/Python commands belong
+to the frozen C checkout. For the maintained Rust workflow and retained comparison
+binary, see [C reference preservation](../../references/c/README.md) and the
+[developer commands](../../tools/uharc-dev/README.md). All 403 source snapshot
+files have since been verified against Git commit
+`4170fe74aac125a89a0fbc55846a04c774248175`; the original records below are unchanged.
+
 Status: the declared macOS gate passes and the C reference is frozen. All 731
 normalized archive comparisons and 2,988 cross-decoding checks passed. Bundle
 verification passed for all 741 artifacts. The clean-rebuilt binary passed all

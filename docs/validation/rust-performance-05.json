@@ -1,0 +1,2742 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "date": "2026-11-23",
+  "scope": "Performance step 5: investigate range-output allocation and common-byte emission. Neither experiment retained.",
+  "decision": "Keep the accepted step 4 production sources and binary. Preallocation gave no consistent speed gain and increased peak RSS for LZP/ALZ in these runs; splitting pending-byte handling also failed to improve compression across codecs.",
+  "baseline": {
+    "cli_sha256": "63fb2e480a125edda21be126f58c5a0eeafa61eb4a19423af28d873fd758c969",
+    "raw_timing_sha256": "c28468e375c70c7d449165bbb507c28b8e16bcb5d466cc9526e0374e43ddad13",
+    "core_sha256": {
+      "crates/uharc-core/tests/rle_decode.rs": "410a75ccf39d6d1c6ae469575904616aaa50170d6ade2aaa8a9d53e44490ff63",
+      "crates/uharc-core/tests/alz_state.rs": "ffbefe5d485f1313457a5c0c79210d053e25041e8a4a624d9b21fc830766dba0",
+      "crates/uharc-core/tests/lzp.rs": "dd980ecdc1b3323344fa3771880afea94633f9da5df14df10b44dccb2983a6b6",
+      "crates/uharc-core/tests/crc32.rs": "d79d08b6e26b6605a916417745178c85c635a8b791e9a6afef6c26a0fb32b346",
+      "crates/uharc-core/tests/alz_decode.rs": "ebc5031be98313f050dded3120e62321d9dbb11cf6194e1ce91e9c96fc3a913e",
+      "crates/uharc-core/tests/legacy04_basic.rs": "96412ed5c041992492941f4117ccc4454830a38badff6f5371412af7f2f40194",
+      "crates/uharc-core/tests/raw_oracle.rs": "a4dc535b1def0f3e3bd9cdaa1c63f14019ee41abeb322204c4510c4127c261e9",
+      "crates/uharc-core/tests/options.rs": "8db3cf48bfb0714e4ef60352d98c1630e1ac2ec6e0ac2fd8932b66e8aacabd9c",
+      "crates/uharc-core/tests/ppm_state.rs": "3f5078964c4d2b64943c7376f44859516f91d86b8267479353ec751ba6132e66",
+      "crates/uharc-core/tests/ppm_decode.rs": "292c029b54ca971aa33e91de73df850d9dc72f236572c553427849e2ae62e394",
+      "crates/uharc-core/tests/transforms.rs": "80b084641d73f360c2a383b17ead0b92b3e2aeeb6f3d68f2946f57d27a61fd1c",
+      "crates/uharc-core/tests/ppm_encode.rs": "2a2a56e081bbec015a104dd6ea55963a14ac9f7a1887dc4634833733b91831de",
+      "crates/uharc-core/tests/progress.rs": "35acb33a0c386e9a300ec7c1f5ec7e56b7c22b85e107ee24abe915d2353d56c2",
+      "crates/uharc-core/tests/alz_encode.rs": "52ea95e6ce24020d9c9ab264eb809a4b15bf685dd217fc2c9a0e8c294d26214b",
+      "crates/uharc-core/tests/rangecoder.rs": "ed9aea1a609543c82ed78f95e746345dbd6afcb2f62dd60ab71a573b5845e791",
+      "crates/uharc-core/tests/lz78.rs": "fb2a0479bb68daec8c65233d9352cf670a90ad110eae661e28e82cfbd3ccfd7f",
+      "crates/uharc-core/tests/member_priority.rs": "ae8880d5cb4e390e908f811f1fc4d0f8a7afa9c69e5ceb507cd23940162a5d54",
+      "crates/uharc-core/tests/legacy04_models.rs": "226e33fe3c28af774c8191c0d046e796414a85be704046ff85fe66d83fdc63f5",
+      "crates/uharc-core/tests/rle_encode.rs": "f18c42bcdee0c43701939fbfb7d054172b5808aa7f2b71a30632355df12d07f1",
+      "crates/uharc-core/src/error.rs": "19b0bc94766c74140a18816f8ee2dc54759f016d37374562fa87e5cb11af8264",
+      "crates/uharc-core/src/lib.rs": "0c5f8e2e409d73fad1e98df2ca37ac415414fd564b1e2374a655ad713a3047a3",
+      "crates/uharc-core/src/options.rs": "9beeb3253ca350cef0fdf822a40c06e33313ee0cfbc06509b36a9d0007305b14",
+      "crates/uharc-core/src/progress.rs": "705ff25114f9964669af73a286cd3674ee3e25fd877e5d687cf20e5b35553171",
+      "crates/uharc-core/src/context.rs": "eac242c141c5f6ff16abd4f0207315130a04a0492258ebea3ce800b5226ffca9",
+      "crates/uharc-core/src/shared/crc32.rs": "f5c98b9f4dc8ee0eb57fe0f0b013544586ef81d2ef926ade3c11aeba06e39d2d",
+      "crates/uharc-core/src/shared/mod.rs": "daa3cc498f5c9348edbd00705a2d4fc14b91d94c86637bd6903eb21b30b09814",
+      "crates/uharc-core/src/shared/rangecoder.rs": "58e78b00313d86c2690f932f4149b39b12160b419de0ad1928af8a0eb80d7df3",
+      "crates/uharc-core/src/shared/bytes.rs": "fe21ed5a553acebaa7b3a3410964de8fb30dc3ec898342e2ccb88fd59c1fd22c",
+      "crates/uharc-core/src/shared/lz78.rs": "bd868cd269f80b00ddc10a00a389340d796f96d56804419108df963401a44e91",
+      "crates/uharc-core/src/shared/probability.rs": "92a3983a8c04bc93e513a741200f150c3705f8bd13eb418be8404fd5029c7aa8",
+      "crates/uharc-core/src/shared/crypto.rs": "52a140e5de72095021c5c2e3dd27582591e07405a6b3527582f00ccb78948ec3",
+      "crates/uharc-core/src/shared/ppm/block_length.rs": "dbd18d2b368ebed3de52f4a0408f129485f10da755527eb1148bd9de55112b58",
+      "crates/uharc-core/src/shared/ppm/rw2.rs": "5b77b3b9505cc57c48f8cb0b89a4d89c2ec25017bade25988fbe47d24c821f15",
+      "crates/uharc-core/src/shared/ppm/predict.rs": "d9f5a0bbf0b7577faf19d37b3546ae830d99474b65bcb25d937d50ca6a2347bd",
+      "crates/uharc-core/src/shared/ppm/fenwick.rs": "58b8d73329cb2fedafdba3c4f7fbe87bdec8c68103d262783adfd333d94354e7",
+      "crates/uharc-core/src/shared/ppm/records.rs": "eea3929f1d306da8b6d8fbfeed89f5c12679e6aa90b7ada9ea5e269568f8d8cf",
+      "crates/uharc-core/src/shared/ppm/scoring.rs": "a8e3130da68a5a108db69d61947ede289106f4bb87aa6067e4d1ff37ce3ddec1",
+      "crates/uharc-core/src/shared/ppm/kernel.rs": "e31a88f773dde120fd3e78475bb46eb8a884b4fe43e25d3f4dfbef66504f5a1b",
+      "crates/uharc-core/src/shared/ppm/bc1.rs": "b102163937667622b100e3fc491354110209662350519b3378a99b7106067fcd",
+      "crates/uharc-core/src/shared/ppm/coding.rs": "6d4671f5f6123b4c260d8fad86d1110e8280706748c9892a5cc79b1be5891944",
+      "crates/uharc-core/src/shared/ppm/post.rs": "64f51e33f6b68e9771f4c5296f108aad69b43ba748da508902060fda1ae6cf12",
+      "crates/uharc-core/src/shared/ppm/encoding_tests.rs": "c7ab78655139a1277e7e10b84d17a1de12c38b4c8e312b99e428398bb1b0ba90",
+      "crates/uharc-core/src/shared/ppm/mod.rs": "2e3864f644966b2deb23fc39ee374385d6a71818fc660cdf25a5d4735531df90",
+      "crates/uharc-core/src/shared/ppm/cascade.rs": "ee520f69a690d7362727e097f8b81f5eb013604df1269ae2e7a9678ceb938f08",
+      "crates/uharc-core/src/shared/ppm/state.rs": "c3a65b22edcf6bc7b4ce09060e54f1efb24a0bd6d51b25f45d46aa82c77a0a21",
+      "crates/uharc-core/src/shared/ppm/frontier.rs": "2c0bba32d387be740d0bed421fef49fcd09b2a9d9ea4c118db6159d20bbfb7d9",
+      "crates/uharc-core/src/shared/ppm/cost.rs": "3d985e07ca7d8df1b25a7edc4e94b04976fbdcb11f03b8b1050e98900d663f19",
+      "crates/uharc-core/src/shared/ppm/selection.rs": "9b4167cbffa4a997a36149ba32f645da949ea4f8475d6228af60055f84491989",
+      "crates/uharc-core/src/shared/ppm/mf.rs": "23867b840518d7f7e9eee43a077e9f43f5675ec75604c0464d39537ced02859d",
+      "crates/uharc-core/src/shared/ppm/blocks.rs": "15da6532b809fbcb6572aee495c5655e0525328b6872b21bf1de3f74c5a501c7",
+      "crates/uharc-core/src/shared/ppm/encoding_tables.rs": "fc9aaa8bbfac9cc4b252308fdd8c38dc9837eb4cc289ad085199edc266719b60",
+      "crates/uharc-core/src/shared/ppm/text.rs": "ba3a08a4d5f324bfe01b29f9a52b630cd6fbd264ee2cf421c15be8b13e36f10d",
+      "crates/uharc-core/src/shared/ppm/transform.rs": "d95c72216b47217cd34bd97962d4ee9c8b8838154c56eff63b60a475235c503b",
+      "crates/uharc-core/src/shared/ppm/tables.rs": "741fd03db07e4b5962143fabaea28eca6c6554ec1548d198348e3b7de00b4ce3",
+      "crates/uharc-core/src/shared/ppm/mm.rs": "765cb98316f9f1aa1a488d5a1317fd340ff43885d876d09ce1a22947d68bc7ca",
+      "crates/uharc-core/src/shared/ppm/model.rs": "4bd8a1fd51d3e1550d3bef7eeb5d7e6569f738286664132e7253e2facec7f7c2",
+      "crates/uharc-core/src/shared/ppm/maint.rs": "1e3d22549c6ed6ca2fbf3ba77c5c6ca65207156749a531d86cf2264b5d64aa9e",
+      "crates/uharc-core/src/shared/ppm/rw1.rs": "c40478825c97a70bc161de0b76444846fc75ba5964d6c72a73f0faa8ff6d4477",
+      "crates/uharc-core/src/shared/lzp/mod.rs": "f5629d884a9968d5d319d541efc6da6c71c44cf334b954daaa183786f340a4e2",
+      "crates/uharc-core/src/shared/lzp/tables.rs": "06eaa0637f9166b1cc020084679f48752af269e411cbba41a99783423d1433a0",
+      "crates/uharc-core/src/shared/lzp/model.rs": "447acf0fcf0c0282b3c012f137729dce6644414a30bf8e310fa096da52345cf3",
+      "crates/uharc-core/src/shared/filter/fax.rs": "b8216c02fb457b15b3242bd0af7dd3485a89536901d2a614f977c34a19ffddb8",
+      "crates/uharc-core/src/shared/filter/mod.rs": "e29ef66c046a768f167a4d688771b393511b24f775a5990a25c966142c6e4900",
+      "crates/uharc-core/src/shared/filter/multimedia.rs": "f6ecd1eb120655d44494f0dcd5878f5a25033d0f465fca4c68507c931fb3368d",
+      "crates/uharc-core/src/shared/filter/executable.rs": "9614eb322aac1f818991e45035eaddde3ec38a9014fa0fe7e88ed5deeb624d8d",
+      "crates/uharc-core/src/shared/alz/arena2d.rs": "ac1ee2099e380cd6e13255399efea898467201faa2db5a5f6b354b5993e11a6e",
+      "crates/uharc-core/src/shared/alz/coding.rs": "4dbafec462568e797160a8d1130cce50a6fffccb499f3d9f85248232139ee209",
+      "crates/uharc-core/src/shared/alz/paths.rs": "82d8acee67999a308d066fdd7a9012cd6d668e9c6d9bd1f944efd13e62b18a5b",
+      "crates/uharc-core/src/shared/alz/models.rs": "53833ce6593221fa0b6128630f2222729bf6be5ae2e16b19f5c0ae7b5fa493d2",
+      "crates/uharc-core/src/shared/alz/mod.rs": "262d6cfc12126cec81c4f28efbb9f76d9d851ddea657aef48ce3735f2452e7a3",
+      "crates/uharc-core/src/shared/alz/multimedia.rs": "5c23a6558bc9607c22e63fe1b10294e592e433202ee27db8b9a05fc41a912c8c",
+      "crates/uharc-core/src/shared/alz/state.rs": "dbdd7eda7f1f11d357be9d2859ea42a873d89408bf8cef0c8508159d7bb9593d",
+      "crates/uharc-core/src/shared/alz/scoring_tables.rs": "12ef86c77121e30263713716b77c69c105df7fc26894529d0b399a584acef77c",
+      "crates/uharc-core/src/shared/alz/byte_model.rs": "3a936b4e5a7d1cb2a6b13a41e05e2ee25ce03bc821007fce059bfffd51f7b94f",
+      "crates/uharc-core/src/shared/alz/codec.rs": "b2534076d7c76b4f36b4cc4f44c904d6233588acf0b55ea62c2f2db0b440b963",
+      "crates/uharc-core/src/shared/alz/storage.rs": "72438cabd743c42de9903c47e0ddb8b34c44ba734ac5846481b644655dcec721",
+      "crates/uharc-core/src/shared/alz/arena_c4.rs": "0dad49eb82ce1b84e54147943658d9e18a3fb645a6ce734e8eaaffc3e156f940",
+      "crates/uharc-core/src/shared/alz/tables.rs": "77413fd6fc21c7c971a62511edf5398dab13c49ca47eee1b9c630ad57dd8908e",
+      "crates/uharc-core/src/shared/alz/search.rs": "64ea87460902166e4063ffc1e76b784aaed4f28c3ecf5e481394cc7d441f3c33",
+      "crates/uharc-core/src/shared/alz/live.rs": "c32184cf01c69da1c5771448214b02c80a9b35bbec09c596af78adfa007c8507",
+      "crates/uharc-core/src/shared/alz/parser.rs": "67fc2cdddac14508056fe4f85eac2d3bce7fbedc9258ff0989e03c50acb66c5d",
+      "crates/uharc-core/src/shared/alz/transitions.rs": "5ef2afd2e66a12787f043036dd6932656a457b86e7e9127b8453d91edf071ccf",
+      "crates/uharc-core/src/encoders/lzp.rs": "8c42ee80ac5ee2f9721cfa5702894f6cd8f99ba7c5f5e7d744a4edabf3fa16dd",
+      "crates/uharc-core/src/encoders/alz.rs": "2560f08f7cdb2a7b69cc146e767b5d5cbb5a59d7e495232ece0be9ade0e9dc01",
+      "crates/uharc-core/src/encoders/ppm.rs": "daa0e1e3a0d9ed2b03c059fb13871f573d5b7b9204171117e929ce902dc6665b",
+      "crates/uharc-core/src/encoders/mod.rs": "dcd7871f6f23dd8bc65561dd1874ef5b3c4b0dd8bf3c3b7ff598a41db6c42378",
+      "crates/uharc-core/src/encoders/lz78.rs": "4508c50e4d8c0f3cd5d441135758ed38dcc4f9f1114c0496f83aa06345aa9eb7",
+      "crates/uharc-core/src/encoders/rle.rs": "1cb7987a7c7807dd5a840ed8f146532301db757c03a04af53d427661ea7302cc",
+      "crates/uharc-core/src/decoders/lzp.rs": "297fdd5a90800167f2058fa638019a3a5966b151c1437e91a6657e4bed1c91d4",
+      "crates/uharc-core/src/decoders/alz.rs": "c0b39a0d9f785e2e4291430bd73bf429fd05467a10244fe09a0c9dbb63377ff4",
+      "crates/uharc-core/src/decoders/ppm.rs": "c053ba171b0c295939979c3949d80a7a2d69636196b40efbf81ab87263bbc620",
+      "crates/uharc-core/src/decoders/mod.rs": "95b544b8c1b361944b082564def1ace7b4e27eb9164347b332e4c71bc1df8861",
+      "crates/uharc-core/src/decoders/lz78.rs": "5d221fe75506c46a684377c4bd3aad751637339de85d8cc9a4c420cb66e57200",
+      "crates/uharc-core/src/decoders/rle.rs": "65a80921f70eb75ba02d5fc73a95d6fd2bd9fb7ae7a5de547bbf1f9b9ac1a617",
+      "crates/uharc-core/src/decoders/legacy04/lzp.rs": "f4720d62d98f8478dcad2d484be9e3fefa85b59374c53e6ed1fae1df5209e927",
+      "crates/uharc-core/src/decoders/legacy04/mod.rs": "4aa8be6fb6d2297357599a9a4a1f49d2c78fd8ba02e87f2a7347012ce245a9cd",
+      "crates/uharc-core/src/decoders/legacy04/lz78.rs": "60a115301e57035c749bfaafd90ec84ba525dee17baf80bc3def68385f74a46d",
+      "crates/uharc-core/src/decoders/legacy04/ppm/orders.rs": "7843d67ebd27d3ac026cd8f0013408db44ec87660ba6f013b85236965896cbf1",
+      "crates/uharc-core/src/decoders/legacy04/ppm/promote.rs": "9c4da170a6d687854281c2daa4869b2f595afbc833c12987e44cb99163b585ab",
+      "crates/uharc-core/src/decoders/legacy04/ppm/length.rs": "ff4d13fea32a9d3b7228daabc8dab389150ec3a01ccc11020616b7c8e60a7b05",
+      "crates/uharc-core/src/decoders/legacy04/ppm/records.rs": "532741a1fe4ecd5affeb3323607aefc1dd0edd4251707494c4407e0c48e30ae1",
+      "crates/uharc-core/src/decoders/legacy04/ppm/coding.rs": "b08dd31fddf1cb9e393b65ba5180217f34dc6c8511d6b08222d68ea2986d7de7",
+      "crates/uharc-core/src/decoders/legacy04/ppm/literal.rs": "bbd30e8973359355415fb316cf6f0f18f99a9cfc338cb91479c67d1374bdf812",
+      "crates/uharc-core/src/decoders/legacy04/ppm/predictor.rs": "c0a30d3973946835b8c92746885a057d200ee73b526a087b5f4976e11eb0e82f",
+      "crates/uharc-core/src/decoders/legacy04/ppm/matches.rs": "dc5c4efba115f2f4999a753bf10f9cfb4776e5154aac89a51450990f182218bd",
+      "crates/uharc-core/src/decoders/legacy04/ppm/mod.rs": "b825171e3ecd0fc6342c0be7b5ff974176eb2e773006bf0f755bbae9d15cbfbe",
+      "crates/uharc-core/src/decoders/legacy04/ppm/history.rs": "4e5cf554b0840fe0cc1b971f36ec9f60ec2f867239f3d439efcdcc946144be6c",
+      "crates/uharc-core/src/decoders/legacy04/ppm/frequencies.rs": "e8141e099a4916adbae0d960caba4b753449239fb1428341af2827144d612515",
+      "crates/uharc-core/src/decoders/legacy04/ppm/prices.rs": "caa8bd5991344d2770cd8254a6e212beafb2f4517cd2e43e19329595dcdd0ca5",
+      "crates/uharc-core/src/decoders/legacy04/ppm/text.rs": "677c665258fd2942ce561b32c6e16772d1a6e9934a853e732ef0afffee5179d1",
+      "crates/uharc-core/src/decoders/legacy04/ppm/tables.rs": "6ff7aed03d597323dfddc257001d8166ae97486cc6154f70b7bbe5263e39efed",
+      "crates/uharc-core/src/decoders/legacy04/ppm/model.rs": "ca68a42ba2e27b76efe2afa29ab13b5713791065a7e1092fed8dfa77b79d0338",
+      "crates/uharc-core/src/decoders/legacy04/alz/predictor.rs": "5c792247c0da50d7d928bf1469d8dddcf7802b56daf703db86b2e615a3cde53c",
+      "crates/uharc-core/src/decoders/legacy04/alz/mod.rs": "9febc33aa955a3e7c21c4716cc66cad47df0a3f7283afadd378f2033ce1633bb",
+      "crates/uharc-core/src/decoders/legacy04/alz/tables.rs": "de3b9ba2962dfadf1c62e04e131d2395e63183b52ab9fd11544d01ae5d3d21bf",
+      "crates/uharc-core/src/decoders/legacy04/alz/model.rs": "014e341a3288f81a642de3b89bf43e17f9bba242c20e100fe160a486648d471a"
+    }
+  },
+  "final_cli_sha256": "63fb2e480a125edda21be126f58c5a0eeafa61eb4a19423af28d873fd758c969",
+  "final_core_sha256": {
+    "crates/uharc-core/tests/rle_decode.rs": "410a75ccf39d6d1c6ae469575904616aaa50170d6ade2aaa8a9d53e44490ff63",
+    "crates/uharc-core/tests/alz_state.rs": "ffbefe5d485f1313457a5c0c79210d053e25041e8a4a624d9b21fc830766dba0",
+    "crates/uharc-core/tests/lzp.rs": "dd980ecdc1b3323344fa3771880afea94633f9da5df14df10b44dccb2983a6b6",
+    "crates/uharc-core/tests/crc32.rs": "d79d08b6e26b6605a916417745178c85c635a8b791e9a6afef6c26a0fb32b346",
+    "crates/uharc-core/tests/alz_decode.rs": "ebc5031be98313f050dded3120e62321d9dbb11cf6194e1ce91e9c96fc3a913e",
+    "crates/uharc-core/tests/legacy04_basic.rs": "96412ed5c041992492941f4117ccc4454830a38badff6f5371412af7f2f40194",
+    "crates/uharc-core/tests/raw_oracle.rs": "a4dc535b1def0f3e3bd9cdaa1c63f14019ee41abeb322204c4510c4127c261e9",
+    "crates/uharc-core/tests/options.rs": "8db3cf48bfb0714e4ef60352d98c1630e1ac2ec6e0ac2fd8932b66e8aacabd9c",
+    "crates/uharc-core/tests/ppm_state.rs": "3f5078964c4d2b64943c7376f44859516f91d86b8267479353ec751ba6132e66",
+    "crates/uharc-core/tests/ppm_decode.rs": "292c029b54ca971aa33e91de73df850d9dc72f236572c553427849e2ae62e394",
+    "crates/uharc-core/tests/transforms.rs": "80b084641d73f360c2a383b17ead0b92b3e2aeeb6f3d68f2946f57d27a61fd1c",
+    "crates/uharc-core/tests/ppm_encode.rs": "2a2a56e081bbec015a104dd6ea55963a14ac9f7a1887dc4634833733b91831de",
+    "crates/uharc-core/tests/progress.rs": "35acb33a0c386e9a300ec7c1f5ec7e56b7c22b85e107ee24abe915d2353d56c2",
+    "crates/uharc-core/tests/alz_encode.rs": "52ea95e6ce24020d9c9ab264eb809a4b15bf685dd217fc2c9a0e8c294d26214b",
+    "crates/uharc-core/tests/rangecoder.rs": "ed9aea1a609543c82ed78f95e746345dbd6afcb2f62dd60ab71a573b5845e791",
+    "crates/uharc-core/tests/lz78.rs": "fb2a0479bb68daec8c65233d9352cf670a90ad110eae661e28e82cfbd3ccfd7f",
+    "crates/uharc-core/tests/member_priority.rs": "ae8880d5cb4e390e908f811f1fc4d0f8a7afa9c69e5ceb507cd23940162a5d54",
+    "crates/uharc-core/tests/legacy04_models.rs": "226e33fe3c28af774c8191c0d046e796414a85be704046ff85fe66d83fdc63f5",
+    "crates/uharc-core/tests/rle_encode.rs": "f18c42bcdee0c43701939fbfb7d054172b5808aa7f2b71a30632355df12d07f1",
+    "crates/uharc-core/src/error.rs": "19b0bc94766c74140a18816f8ee2dc54759f016d37374562fa87e5cb11af8264",
+    "crates/uharc-core/src/lib.rs": "0c5f8e2e409d73fad1e98df2ca37ac415414fd564b1e2374a655ad713a3047a3",
+    "crates/uharc-core/src/options.rs": "9beeb3253ca350cef0fdf822a40c06e33313ee0cfbc06509b36a9d0007305b14",
+    "crates/uharc-core/src/progress.rs": "705ff25114f9964669af73a286cd3674ee3e25fd877e5d687cf20e5b35553171",
+    "crates/uharc-core/src/context.rs": "eac242c141c5f6ff16abd4f0207315130a04a0492258ebea3ce800b5226ffca9",
+    "crates/uharc-core/src/shared/crc32.rs": "f5c98b9f4dc8ee0eb57fe0f0b013544586ef81d2ef926ade3c11aeba06e39d2d",
+    "crates/uharc-core/src/shared/mod.rs": "daa3cc498f5c9348edbd00705a2d4fc14b91d94c86637bd6903eb21b30b09814",
+    "crates/uharc-core/src/shared/rangecoder.rs": "58e78b00313d86c2690f932f4149b39b12160b419de0ad1928af8a0eb80d7df3",
+    "crates/uharc-core/src/shared/bytes.rs": "fe21ed5a553acebaa7b3a3410964de8fb30dc3ec898342e2ccb88fd59c1fd22c",
+    "crates/uharc-core/src/shared/lz78.rs": "bd868cd269f80b00ddc10a00a389340d796f96d56804419108df963401a44e91",
+    "crates/uharc-core/src/shared/probability.rs": "92a3983a8c04bc93e513a741200f150c3705f8bd13eb418be8404fd5029c7aa8",
+    "crates/uharc-core/src/shared/crypto.rs": "52a140e5de72095021c5c2e3dd27582591e07405a6b3527582f00ccb78948ec3",
+    "crates/uharc-core/src/shared/ppm/block_length.rs": "dbd18d2b368ebed3de52f4a0408f129485f10da755527eb1148bd9de55112b58",
+    "crates/uharc-core/src/shared/ppm/rw2.rs": "5b77b3b9505cc57c48f8cb0b89a4d89c2ec25017bade25988fbe47d24c821f15",
+    "crates/uharc-core/src/shared/ppm/predict.rs": "d9f5a0bbf0b7577faf19d37b3546ae830d99474b65bcb25d937d50ca6a2347bd",
+    "crates/uharc-core/src/shared/ppm/fenwick.rs": "58b8d73329cb2fedafdba3c4f7fbe87bdec8c68103d262783adfd333d94354e7",
+    "crates/uharc-core/src/shared/ppm/records.rs": "eea3929f1d306da8b6d8fbfeed89f5c12679e6aa90b7ada9ea5e269568f8d8cf",
+    "crates/uharc-core/src/shared/ppm/scoring.rs": "a8e3130da68a5a108db69d61947ede289106f4bb87aa6067e4d1ff37ce3ddec1",
+    "crates/uharc-core/src/shared/ppm/kernel.rs": "e31a88f773dde120fd3e78475bb46eb8a884b4fe43e25d3f4dfbef66504f5a1b",
+    "crates/uharc-core/src/shared/ppm/bc1.rs": "b102163937667622b100e3fc491354110209662350519b3378a99b7106067fcd",
+    "crates/uharc-core/src/shared/ppm/coding.rs": "6d4671f5f6123b4c260d8fad86d1110e8280706748c9892a5cc79b1be5891944",
+    "crates/uharc-core/src/shared/ppm/post.rs": "64f51e33f6b68e9771f4c5296f108aad69b43ba748da508902060fda1ae6cf12",
+    "crates/uharc-core/src/shared/ppm/encoding_tests.rs": "c7ab78655139a1277e7e10b84d17a1de12c38b4c8e312b99e428398bb1b0ba90",
+    "crates/uharc-core/src/shared/ppm/mod.rs": "2e3864f644966b2deb23fc39ee374385d6a71818fc660cdf25a5d4735531df90",
+    "crates/uharc-core/src/shared/ppm/cascade.rs": "ee520f69a690d7362727e097f8b81f5eb013604df1269ae2e7a9678ceb938f08",
+    "crates/uharc-core/src/shared/ppm/state.rs": "c3a65b22edcf6bc7b4ce09060e54f1efb24a0bd6d51b25f45d46aa82c77a0a21",
+    "crates/uharc-core/src/shared/ppm/frontier.rs": "2c0bba32d387be740d0bed421fef49fcd09b2a9d9ea4c118db6159d20bbfb7d9",
+    "crates/uharc-core/src/shared/ppm/cost.rs": "3d985e07ca7d8df1b25a7edc4e94b04976fbdcb11f03b8b1050e98900d663f19",
+    "crates/uharc-core/src/shared/ppm/selection.rs": "9b4167cbffa4a997a36149ba32f645da949ea4f8475d6228af60055f84491989",
+    "crates/uharc-core/src/shared/ppm/mf.rs": "23867b840518d7f7e9eee43a077e9f43f5675ec75604c0464d39537ced02859d",
+    "crates/uharc-core/src/shared/ppm/blocks.rs": "15da6532b809fbcb6572aee495c5655e0525328b6872b21bf1de3f74c5a501c7",
+    "crates/uharc-core/src/shared/ppm/encoding_tables.rs": "fc9aaa8bbfac9cc4b252308fdd8c38dc9837eb4cc289ad085199edc266719b60",
+    "crates/uharc-core/src/shared/ppm/text.rs": "ba3a08a4d5f324bfe01b29f9a52b630cd6fbd264ee2cf421c15be8b13e36f10d",
+    "crates/uharc-core/src/shared/ppm/transform.rs": "d95c72216b47217cd34bd97962d4ee9c8b8838154c56eff63b60a475235c503b",
+    "crates/uharc-core/src/shared/ppm/tables.rs": "741fd03db07e4b5962143fabaea28eca6c6554ec1548d198348e3b7de00b4ce3",
+    "crates/uharc-core/src/shared/ppm/mm.rs": "765cb98316f9f1aa1a488d5a1317fd340ff43885d876d09ce1a22947d68bc7ca",
+    "crates/uharc-core/src/shared/ppm/model.rs": "4bd8a1fd51d3e1550d3bef7eeb5d7e6569f738286664132e7253e2facec7f7c2",
+    "crates/uharc-core/src/shared/ppm/maint.rs": "1e3d22549c6ed6ca2fbf3ba77c5c6ca65207156749a531d86cf2264b5d64aa9e",
+    "crates/uharc-core/src/shared/ppm/rw1.rs": "c40478825c97a70bc161de0b76444846fc75ba5964d6c72a73f0faa8ff6d4477",
+    "crates/uharc-core/src/shared/lzp/mod.rs": "f5629d884a9968d5d319d541efc6da6c71c44cf334b954daaa183786f340a4e2",
+    "crates/uharc-core/src/shared/lzp/tables.rs": "06eaa0637f9166b1cc020084679f48752af269e411cbba41a99783423d1433a0",
+    "crates/uharc-core/src/shared/lzp/model.rs": "447acf0fcf0c0282b3c012f137729dce6644414a30bf8e310fa096da52345cf3",
+    "crates/uharc-core/src/shared/filter/fax.rs": "b8216c02fb457b15b3242bd0af7dd3485a89536901d2a614f977c34a19ffddb8",
+    "crates/uharc-core/src/shared/filter/mod.rs": "e29ef66c046a768f167a4d688771b393511b24f775a5990a25c966142c6e4900",
+    "crates/uharc-core/src/shared/filter/multimedia.rs": "f6ecd1eb120655d44494f0dcd5878f5a25033d0f465fca4c68507c931fb3368d",
+    "crates/uharc-core/src/shared/filter/executable.rs": "9614eb322aac1f818991e45035eaddde3ec38a9014fa0fe7e88ed5deeb624d8d",
+    "crates/uharc-core/src/shared/alz/arena2d.rs": "ac1ee2099e380cd6e13255399efea898467201faa2db5a5f6b354b5993e11a6e",
+    "crates/uharc-core/src/shared/alz/coding.rs": "4dbafec462568e797160a8d1130cce50a6fffccb499f3d9f85248232139ee209",
+    "crates/uharc-core/src/shared/alz/paths.rs": "82d8acee67999a308d066fdd7a9012cd6d668e9c6d9bd1f944efd13e62b18a5b",
+    "crates/uharc-core/src/shared/alz/models.rs": "53833ce6593221fa0b6128630f2222729bf6be5ae2e16b19f5c0ae7b5fa493d2",
+    "crates/uharc-core/src/shared/alz/mod.rs": "262d6cfc12126cec81c4f28efbb9f76d9d851ddea657aef48ce3735f2452e7a3",
+    "crates/uharc-core/src/shared/alz/multimedia.rs": "5c23a6558bc9607c22e63fe1b10294e592e433202ee27db8b9a05fc41a912c8c",
+    "crates/uharc-core/src/shared/alz/state.rs": "dbdd7eda7f1f11d357be9d2859ea42a873d89408bf8cef0c8508159d7bb9593d",
+    "crates/uharc-core/src/shared/alz/scoring_tables.rs": "12ef86c77121e30263713716b77c69c105df7fc26894529d0b399a584acef77c",
+    "crates/uharc-core/src/shared/alz/byte_model.rs": "3a936b4e5a7d1cb2a6b13a41e05e2ee25ce03bc821007fce059bfffd51f7b94f",
+    "crates/uharc-core/src/shared/alz/codec.rs": "b2534076d7c76b4f36b4cc4f44c904d6233588acf0b55ea62c2f2db0b440b963",
+    "crates/uharc-core/src/shared/alz/storage.rs": "72438cabd743c42de9903c47e0ddb8b34c44ba734ac5846481b644655dcec721",
+    "crates/uharc-core/src/shared/alz/arena_c4.rs": "0dad49eb82ce1b84e54147943658d9e18a3fb645a6ce734e8eaaffc3e156f940",
+    "crates/uharc-core/src/shared/alz/tables.rs": "77413fd6fc21c7c971a62511edf5398dab13c49ca47eee1b9c630ad57dd8908e",
+    "crates/uharc-core/src/shared/alz/search.rs": "64ea87460902166e4063ffc1e76b784aaed4f28c3ecf5e481394cc7d441f3c33",
+    "crates/uharc-core/src/shared/alz/live.rs": "c32184cf01c69da1c5771448214b02c80a9b35bbec09c596af78adfa007c8507",
+    "crates/uharc-core/src/shared/alz/parser.rs": "67fc2cdddac14508056fe4f85eac2d3bce7fbedc9258ff0989e03c50acb66c5d",
+    "crates/uharc-core/src/shared/alz/transitions.rs": "5ef2afd2e66a12787f043036dd6932656a457b86e7e9127b8453d91edf071ccf",
+    "crates/uharc-core/src/encoders/lzp.rs": "8c42ee80ac5ee2f9721cfa5702894f6cd8f99ba7c5f5e7d744a4edabf3fa16dd",
+    "crates/uharc-core/src/encoders/alz.rs": "2560f08f7cdb2a7b69cc146e767b5d5cbb5a59d7e495232ece0be9ade0e9dc01",
+    "crates/uharc-core/src/encoders/ppm.rs": "daa0e1e3a0d9ed2b03c059fb13871f573d5b7b9204171117e929ce902dc6665b",
+    "crates/uharc-core/src/encoders/mod.rs": "dcd7871f6f23dd8bc65561dd1874ef5b3c4b0dd8bf3c3b7ff598a41db6c42378",
+    "crates/uharc-core/src/encoders/lz78.rs": "4508c50e4d8c0f3cd5d441135758ed38dcc4f9f1114c0496f83aa06345aa9eb7",
+    "crates/uharc-core/src/encoders/rle.rs": "1cb7987a7c7807dd5a840ed8f146532301db757c03a04af53d427661ea7302cc",
+    "crates/uharc-core/src/decoders/lzp.rs": "297fdd5a90800167f2058fa638019a3a5966b151c1437e91a6657e4bed1c91d4",
+    "crates/uharc-core/src/decoders/alz.rs": "c0b39a0d9f785e2e4291430bd73bf429fd05467a10244fe09a0c9dbb63377ff4",
+    "crates/uharc-core/src/decoders/ppm.rs": "c053ba171b0c295939979c3949d80a7a2d69636196b40efbf81ab87263bbc620",
+    "crates/uharc-core/src/decoders/mod.rs": "95b544b8c1b361944b082564def1ace7b4e27eb9164347b332e4c71bc1df8861",
+    "crates/uharc-core/src/decoders/lz78.rs": "5d221fe75506c46a684377c4bd3aad751637339de85d8cc9a4c420cb66e57200",
+    "crates/uharc-core/src/decoders/rle.rs": "65a80921f70eb75ba02d5fc73a95d6fd2bd9fb7ae7a5de547bbf1f9b9ac1a617",
+    "crates/uharc-core/src/decoders/legacy04/lzp.rs": "f4720d62d98f8478dcad2d484be9e3fefa85b59374c53e6ed1fae1df5209e927",
+    "crates/uharc-core/src/decoders/legacy04/mod.rs": "4aa8be6fb6d2297357599a9a4a1f49d2c78fd8ba02e87f2a7347012ce245a9cd",
+    "crates/uharc-core/src/decoders/legacy04/lz78.rs": "60a115301e57035c749bfaafd90ec84ba525dee17baf80bc3def68385f74a46d",
+    "crates/uharc-core/src/decoders/legacy04/ppm/orders.rs": "7843d67ebd27d3ac026cd8f0013408db44ec87660ba6f013b85236965896cbf1",
+    "crates/uharc-core/src/decoders/legacy04/ppm/promote.rs": "9c4da170a6d687854281c2daa4869b2f595afbc833c12987e44cb99163b585ab",
+    "crates/uharc-core/src/decoders/legacy04/ppm/length.rs": "ff4d13fea32a9d3b7228daabc8dab389150ec3a01ccc11020616b7c8e60a7b05",
+    "crates/uharc-core/src/decoders/legacy04/ppm/records.rs": "532741a1fe4ecd5affeb3323607aefc1dd0edd4251707494c4407e0c48e30ae1",
+    "crates/uharc-core/src/decoders/legacy04/ppm/coding.rs": "b08dd31fddf1cb9e393b65ba5180217f34dc6c8511d6b08222d68ea2986d7de7",
+    "crates/uharc-core/src/decoders/legacy04/ppm/literal.rs": "bbd30e8973359355415fb316cf6f0f18f99a9cfc338cb91479c67d1374bdf812",
+    "crates/uharc-core/src/decoders/legacy04/ppm/predictor.rs": "c0a30d3973946835b8c92746885a057d200ee73b526a087b5f4976e11eb0e82f",
+    "crates/uharc-core/src/decoders/legacy04/ppm/matches.rs": "dc5c4efba115f2f4999a753bf10f9cfb4776e5154aac89a51450990f182218bd",
+    "crates/uharc-core/src/decoders/legacy04/ppm/mod.rs": "b825171e3ecd0fc6342c0be7b5ff974176eb2e773006bf0f755bbae9d15cbfbe",
+    "crates/uharc-core/src/decoders/legacy04/ppm/history.rs": "4e5cf554b0840fe0cc1b971f36ec9f60ec2f867239f3d439efcdcc946144be6c",
+    "crates/uharc-core/src/decoders/legacy04/ppm/frequencies.rs": "e8141e099a4916adbae0d960caba4b753449239fb1428341af2827144d612515",
+    "crates/uharc-core/src/decoders/legacy04/ppm/prices.rs": "caa8bd5991344d2770cd8254a6e212beafb2f4517cd2e43e19329595dcdd0ca5",
+    "crates/uharc-core/src/decoders/legacy04/ppm/text.rs": "677c665258fd2942ce561b32c6e16772d1a6e9934a853e732ef0afffee5179d1",
+    "crates/uharc-core/src/decoders/legacy04/ppm/tables.rs": "6ff7aed03d597323dfddc257001d8166ae97486cc6154f70b7bbe5263e39efed",
+    "crates/uharc-core/src/decoders/legacy04/ppm/model.rs": "ca68a42ba2e27b76efe2afa29ab13b5713791065a7e1092fed8dfa77b79d0338",
+    "crates/uharc-core/src/decoders/legacy04/alz/predictor.rs": "5c792247c0da50d7d928bf1469d8dddcf7802b56daf703db86b2e615a3cde53c",
+    "crates/uharc-core/src/decoders/legacy04/alz/mod.rs": "9febc33aa955a3e7c21c4716cc66cad47df0a3f7283afadd378f2033ce1633bb",
+    "crates/uharc-core/src/decoders/legacy04/alz/tables.rs": "de3b9ba2962dfadf1c62e04e131d2395e63183b52ab9fd11544d01ae5d3d21bf",
+    "crates/uharc-core/src/decoders/legacy04/alz/model.rs": "014e341a3288f81a642de3b89bf43e17f9bba242c20e100fe160a486648d471a"
+  },
+  "retained_core_changes": [],
+  "prior_step_report_sha256": "c578972c8e28ab2009f705da6138fc198520197f76c92deff694f2f978e07825",
+  "earlier_profiling_report_sha256": "83d82fe4d99c4ec6d13846efc992fd53344d82c7d18d19483a2dd90ac6735bd2",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01) (Homebrew)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+  "platform": "macOS ARM64",
+  "release_profile": {
+    "lto": "thin",
+    "codegen_units": 1
+  },
+  "experiments": [
+    {
+      "name": "preallocated",
+      "disposition": "rejected; no retained code",
+      "source_snapshot": {
+        "source": {
+          "crates/uharc-core/src/encoders/lzp.rs": "//! LZP encoding with owned history, adaptive models and explicit solid boundaries.\nuse crate::{\n    context::EncodeContext,\n    error::CodecError,\n    options::CompressionMode,\n    progress::{ProgressEvent, Stage},\n    shared::{\n        lzp::{Boundaries, LzpState},\n        rangecoder::RangeEncoder,\n    },\n};\n#[derive(Default)]\npub struct LzpEncoder {\n    state: LzpState,\n}\nimpl LzpEncoder {\n    pub fn new() -> Self {\n        Self::default()\n    }\n    pub fn reset(&mut self) {\n        self.state.reset();\n    }\n    pub fn encode(\n        &mut self,\n        input: &[u8],\n        member_ends: &[u32],\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        if context.options.mode != CompressionMode::Lzp {\n            return Err(CodecError::InvalidData);\n        }\n        if input.is_empty() {\n            Boundaries::new(0, member_ends)?;\n            report(context, 0, 0, 0);\n            return Ok(Vec::new());\n        }\n        let order = context.options.codec_order(input.len() as u64)?;\n        self.encode_with_order(input, member_ends, order, context)\n    }\n    /// Metadata sections use a fixed wire order independent of their byte length.\n    pub fn encode_with_order(\n        &mut self,\n        input: &[u8],\n        member_ends: &[u32],\n        order: crate::options::CodecOrder,\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        if context.options.mode != CompressionMode::Lzp {\n            return Err(CodecError::InvalidData);\n        }\n        let mut boundaries = Boundaries::new(input.len(), member_ends)?;\n        let mut writer = RangeEncoder::new();\n        writer.reserve_capacity(input.len())?;\n        report(context, 0, input.len(), 0);\n        self.state.prepare(order.value())?;\n        let state = &mut self.state;\n        let mut checkpoint = 65536;\n        while state.position < input.len() {\n            if state.position >= checkpoint {\n                report(context, state.position, input.len(), writer.len());\n                checkpoint = state.position + 65536;\n            }\n            if state.position >= boundaries.next {\n                state.reset_models();\n                boundaries.advance();\n            }\n            if let Some(candidate) = state.candidate()\n                && let Some((start, count)) = state.encode_match(&mut writer, input, candidate)?\n            {\n                for i in 0..count {\n                    state.put(state.history_byte(start + i));\n                }\n                if count != 0 {\n                    continue;\n                }\n            }\n            let ctx = state.literal_context();\n            let symbol = !input[state.position];\n            state\n                .model\n                .encode(&mut writer, ctx, state.excluded_literal(), symbol)?;\n            state.model.update(ctx, symbol);\n            state.after_literal(symbol);\n            state.put(symbol);\n        }\n        let packed = writer.finish()?;\n        report(context, input.len(), input.len(), packed.len());\n        Ok(packed)\n    }\n}\nfn report(context: &mut EncodeContext<'_>, completed: usize, total: usize, packed: usize) {\n    context.progress.update(ProgressEvent {\n        stage: Stage::Compressing(CompressionMode::Lzp),\n        completed: completed as u64,\n        total: Some(total as u64),\n        packed: packed as u64,\n    });\n}\n",
+          "crates/uharc-core/src/encoders/ppm.rs": "//! PPM encoding with owned predictors, class selection and range output.\nuse crate::{\n    context::EncodeContext,\n    error::CodecError,\n    options::{CodecOrder, CompressionMode, DictionarySetting},\n    progress::{ProgressEvent, Stage},\n    shared::{\n        ppm::{PpmModel, coding::Coding, selection::Selection, text},\n        rangecoder::RangeEncoder,\n    },\n};\n/// Classification of original members, retained while reversible filters run.\n#[derive(Clone, Copy)]\npub struct PpmTextProfile {\n    size: usize,\n    raw: bool,\n    text_end: usize,\n}\nfn validate(size: usize, ends: &[u32]) -> Result<(), CodecError> {\n    if size > u32::MAX as usize {\n        return Err(CodecError::SizeLimitExceeded {\n            size: size as u64,\n            limit: u32::MAX as u64,\n        });\n    }\n    if ends.windows(2).any(|w| w[0] > w[1]) || ends.last().is_some_and(|&end| end as usize != size)\n    {\n        return Err(CodecError::InvalidData);\n    }\n    Ok(())\n}\nimpl PpmTextProfile {\n    pub fn from_members(original: &[u8], ends: &[u32]) -> Result<Self, CodecError> {\n        validate(original.len(), ends)?;\n        let mut start = 0;\n        let mut prefix = 0;\n        let mut first = None;\n        for end in ends\n            .iter()\n            .copied()\n            .map(|e| e as usize)\n            .chain(std::iter::once(original.len()))\n        {\n            if end > start {\n                let raw = text::raw_bytes(&original[start..end]);\n                if first.is_none() {\n                    first = Some(raw);\n                }\n                if raw {\n                    break;\n                }\n                prefix = end;\n            }\n            start = end;\n        }\n        Ok(Self {\n            size: original.len(),\n            raw: first.unwrap_or(false),\n            text_end: if prefix == 0 { original.len() } else { prefix },\n        })\n    }\n}\n#[derive(Default)]\npub struct PpmEncoder {\n    model: PpmModel,\n    selection: Selection,\n    symbols: Vec<u8>,\n    output: Vec<u8>,\n}\nimpl PpmEncoder {\n    pub fn new() -> Self {\n        Self::default()\n    }\n    pub fn reset(&mut self) {\n        self.model = PpmModel::default();\n        self.selection = Selection::default();\n        self.symbols.clear();\n        self.output.clear();\n    }\n    pub fn encode(\n        &mut self,\n        input: &[u8],\n        ends: &[u32],\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        let order = context.options.codec_order(input.len() as u64)?;\n        self.encode_with_order(input, ends, order, context)\n    }\n    pub fn encode_with_order(\n        &mut self,\n        input: &[u8],\n        ends: &[u32],\n        order: CodecOrder,\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        let profile = PpmTextProfile::from_members(input, ends)?;\n        self.encode_preclassified(input, ends, order, profile, context)\n    }\n    pub fn encode_preclassified(\n        &mut self,\n        input: &[u8],\n        ends: &[u32],\n        order: CodecOrder,\n        profile: PpmTextProfile,\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        validate(input.len(), ends)?;\n        if context.options.mode != CompressionMode::Ppm\n            || order.mode() != CompressionMode::Ppm\n            || profile.size != input.len()\n        {\n            return Err(CodecError::InvalidData);\n        }\n        if input.is_empty() {\n            self.reset();\n            return Ok(Vec::new());\n        }\n        self.model.prepare(order.value())?;\n        self.output.clear();\n        self.output\n            .try_reserve(\n                input\n                    .len()\n                    .checked_add(32)\n                    .ok_or(CodecError::AllocationFailed)?,\n            )\n            .map_err(|_| CodecError::AllocationFailed)?;\n        text::symbols(\n            input,\n            if profile.raw { 0 } else { profile.text_end },\n            &mut self.symbols,\n        )?;\n        let m = &mut self.model;\n        m.blk_len4 = input.len() as u32;\n        m.byte_class = u8::from(profile.raw);\n        m.e0_blk_len = if profile.raw {\n            input.len() as u32\n        } else {\n            profile.text_end as u32\n        };\n        let mut writer = RangeEncoder::new();\n        writer.reserve_capacity(input.len())?;\n        writer.encode(u32::from(m.byte_class), 1, 2)?;\n        if !profile.raw {\n            let mut rest = profile.text_end as u32;\n            loop {\n                writer.encode(rest & 2047, 1, 2048)?;\n                rest >>= 11;\n                writer.encode(u32::from(rest != 0), 1, 2)?;\n                if rest == 0 {\n                    break;\n                }\n            }\n            m.detr_thr2 = profile.text_end as u32;\n        }\n        let mut member = 0;\n        let mut next = m.boundary(ends, &mut member, 0, input.len());\n        self.selection\n            .prepare(context.options.multimedia, next, 0)?;\n        let first_size = ends\n            .iter()\n            .copied()\n            .find(|&end| end != 0)\n            .map_or(input.len(), |end| end as usize);\n        self.selection.initial(input, first_size, profile.raw)?;\n        m.block_reset();\n        self.selection.frontier(m, input, 0, ends)?;\n        write_block(m, &mut writer, self.selection.class)?;\n        if profile.raw {\n            m.byte_reset()?;\n        }\n        self.selection.node(m, &mut writer, input, 0, None)?;\n        let mut cursor = 0;\n        let mut checkpoint = 0;\n        while cursor < self.symbols.len() {\n            let position = self.output.len();\n            if position >= checkpoint {\n                report(context, position, input.len(), writer.len());\n                checkpoint = position + 65536;\n            }\n            if position < input.len() && position >= m.e0_blk_len as usize {\n                m.promote_bytes()?;\n                m.byte_reset()?;\n                next = position;\n            }\n            while position >= next && next < input.len() {\n                let boundary = m.boundary(ends, &mut member, next, input.len());\n                if boundary <= next {\n                    return Err(CodecError::InvalidData);\n                }\n                next = boundary;\n                self.selection.bound = next;\n                self.selection.frontier(m, input, position, ends)?;\n                write_block(m, &mut writer, self.selection.class)?;\n                if m.byte_class != 0 {\n                    m.byte_block_reset()?;\n                }\n                m.out_count = position as u32;\n            }\n            m.out_count = position as u32;\n            let selection = &mut self.selection;\n            let matched = m.match_encode(\n                &mut writer,\n                &self.symbols[cursor..],\n                context.options.dictionary != DictionarySetting::Disabled,\n                |model, writer, ctx| {\n                    selection.node(model, writer, input, model.out_count as usize, Some(ctx))\n                },\n            )?;\n            if matched.lzp_ctx >= 0 {\n                m.lzp_update(matched.lzp_ctx as usize, matched.lzp_cls as usize)?;\n                if matched.lzp_cls != 1 {\n                    m.lzp_nomatch();\n                }\n            }\n            if matched.is_match != 0 {\n                for i in 0..matched.raw_len as usize {\n                    if self.output.len() >= input.len() {\n                        break;\n                    }\n                    m.match_maintain(\n                        matched.raw_syms[i],\n                        matched.raw_len as usize - i <= 8,\n                        &mut self.output,\n                    )?;\n                }\n                cursor += matched.raw_len as usize;\n            } else {\n                m.b8 = 0;\n                let target = self.symbols[cursor];\n                let symbol = m.literal(\n                    &mut Coding::Encode(&mut writer),\n                    &mut self.output,\n                    Some(target),\n                )?;\n                if symbol != target {\n                    return Err(CodecError::InvalidData);\n                }\n                cursor += 1;\n            }\n            if self.output.len() > input.len() {\n                return Err(CodecError::InvalidData);\n            }\n        }\n        if self.output != input {\n            return Err(CodecError::InvalidData);\n        }\n        writer.flush()?;\n        report(context, input.len(), input.len(), writer.len());\n        writer.finish()\n    }\n}\nfn write_block(\n    model: &mut PpmModel,\n    writer: &mut RangeEncoder,\n    class: usize,\n) -> Result<(), CodecError> {\n    model.block_reset();\n    writer.encode(class as u32, 1, 10)?;\n    model.c20 = 10;\n    model.c24 = class as u32;\n    model.c28 = class as u32 + 1;\n    model.select_class(class as u8)\n}\nfn report(context: &mut EncodeContext<'_>, completed: usize, total: usize, packed: usize) {\n    context.progress.update(ProgressEvent {\n        stage: Stage::Compressing(CompressionMode::Ppm),\n        completed: completed as u64,\n        total: Some(total as u64),\n        packed: packed as u64,\n    });\n}\n",
+          "crates/uharc-core/src/shared/alz/parser.rs": "//! ALZ lookahead decisions and literal-run cost governor.\nuse super::{\n    codec::CodecModel,\n    live::Live,\n    scoring_tables::{DENSITY_FACTOR, DISTANCE_BITS, MAP_CLASS},\n    search::{Match, Search, prefer_current},\n    tables::PROBABILITY_COST,\n};\nuse crate::{\n    context::EncodeContext,\n    error::CodecError,\n    options::DictionarySetting,\n    progress::{ProgressEvent, Stage},\n    shared::{lzp::reset_vec, rangecoder::RangeEncoder},\n};\n#[derive(Default)]\npub(crate) struct Parser {\n    model: CodecModel,\n    search: Search,\n    live: Live,\n    predicted: Vec<u8>,\n}\nfn probability(freq: u16, total: u16) -> u32 {\n    u32::from(\n        PROBABILITY_COST[if total == 0 {\n            16384\n        } else {\n            ((u32::from(freq) << 14) / u32::from(total)).min(16384) as usize\n        }],\n    )\n}\nfn pair(input: &[u8], pos: usize, token: usize) -> usize {\n    usize::from(input[pos])\n        | (usize::from(input.get(pos + 1).copied().unwrap_or(0)) << 8)\n        | if token == 1 { 0 } else { 65536 }\n}\nfn boundary(ends: &[u32], member: &mut usize, previous: usize, size: usize) -> usize {\n    let target = previous + (size - previous).min(0x20000);\n    while *member < ends.len() && (ends[*member] as usize) < target {\n        *member += 1;\n    }\n    ends.get(*member).map_or(size, |&e| e as usize)\n}\nimpl Parser {\n    pub fn reset(&mut self) {\n        self.model.reset();\n    }\n    fn accept(\n        &self,\n        input: &[u8],\n        current: Match,\n        level: usize,\n        base: usize,\n        block_len: usize,\n    ) -> bool {\n        let m = &self.model;\n        let n = current.len as u32;\n        let distance = current.distance;\n        let token = current.token;\n        if n >= 255 {\n            return true;\n        }\n        let slot = match token {\n            2 => 0,\n            3 => (1..12)\n                .find(|&i| m.state.recent_distance[i] == distance)\n                .unwrap_or(255),\n            _ => 255,\n        } as u32;\n        let mut match_cost = 4u32;\n        let mut accum = 0u32;\n        if (m.state.repeat_run == 0 || token == 1)\n            && distance > 1\n            && self.predicted[pair(input, m.state.output_pos as usize, token)] as u32 == n\n        {\n            match_cost -= 1;\n        }\n        if token == 1 {\n            accum = n.wrapping_mul(distance);\n            match_cost += level as u32;\n            if distance >= 256 {\n                match_cost += 1;\n                if distance >= 65536 {\n                    match_cost += DISTANCE_BITS[((distance >> 19) as usize).min(63)] + 1;\n                }\n            }\n        } else if slot != 0 {\n            if n < 4 {\n                match_cost -= 1;\n                accum = (n - 1).wrapping_mul(slot);\n            } else {\n                accum = n.wrapping_mul(slot);\n            }\n        } else {\n            match_cost -= if n < 5 { 2 } else { 1 };\n        }\n        if accum != 0 {\n            let mut q = accum.wrapping_shl(2) / (7 - level as u32);\n            loop {\n                q >>= 1;\n                if q == 0 {\n                    break;\n                }\n                match_cost += 1;\n            }\n        }\n        match_cost = match_cost.wrapping_mul(4680);\n        let budget = m.bytes.budget();\n        let offset = (m.state.output_pos as usize - base) & m.mask as usize;\n        let key = (offset + current.len).min(block_len);\n        let mut literal_cost = if budget >= 0x91adc0 {\n            37440u32.wrapping_mul(n)\n        } else if m.bytes.use_budget_estimate() || key <= offset {\n            (budget >> 8).wrapping_mul(n)\n        } else {\n            let sum = self.live.density[base + offset..base + key]\n                .iter()\n                .fold(0u32, |a, &b| a.wrapping_add(b));\n            let mean = sum / (key - offset) as u32;\n            if mean < 0x1248 {\n                mean.wrapping_mul(n)\n            } else {\n                let v = mean.wrapping_add(budget >> 8) / 0x1248;\n                let k = (budget >> 5) / (mean + 1);\n                let factor = DENSITY_FACTOR[(v & 63) as usize]\n                    .wrapping_add(k)\n                    .wrapping_add(0x3b);\n                (mean.wrapping_mul(factor) >> 6).wrapping_mul(n)\n            }\n        };\n        let row = m.token_class[m.token_context().0];\n        match_cost = match_cost.wrapping_add(probability(row[token + 1] - row[token], row[5]));\n        literal_cost = literal_cost.wrapping_add(probability(row[5] - row[4], row[5]));\n        if match_cost < literal_cost {\n            return true;\n        }\n        let mut class = m.state.literal_mode as usize;\n        let mut remaining = n.saturating_sub(1);\n        for _ in 0..remaining.min(64) {\n            class = MAP_CLASS[class & 255] as usize;\n            let row = m.token_class[class];\n            let cost = probability(row[5] - row[4], row[5]);\n            if class == 0 {\n                return match_cost < literal_cost.wrapping_add(cost.wrapping_mul(remaining));\n            }\n            literal_cost = literal_cost.wrapping_add(cost);\n            if match_cost < literal_cost {\n                return true;\n            }\n            remaining -= 1;\n            if remaining == 0 {\n                break;\n            }\n        }\n        match_cost < literal_cost\n    }\n    pub fn encode(\n        &mut self,\n        input: &[u8],\n        ends: &[u32],\n        order: u8,\n        context: &mut EncodeContext<'_>,\n    ) -> Result<Vec<u8>, CodecError> {\n        if input.len() > u32::MAX as usize {\n            return Err(CodecError::SizeLimitExceeded {\n                size: input.len() as u64,\n                limit: u32::MAX as u64,\n            });\n        }\n        if ends.windows(2).any(|p| p[0] > p[1])\n            || ends.last().is_some_and(|&n| n as usize != input.len())\n        {\n            return Err(CodecError::InvalidData);\n        }\n        self.model.prepare(order)?;\n        if input.is_empty() {\n            return Ok(Vec::new());\n        }\n        let level = ((order - 40) / 16 + 1) as usize;\n        self.search\n            .prepare(self.model.history.len(), input.len(), level)?;\n        self.live.prepare(input.len())?;\n        reset_vec(&mut self.predicted, 131072, 0)?;\n        let mut writer = RangeEncoder::new();\n        writer.reserve_capacity(input.len())?;\n        let mut member = 0;\n        let mut next = boundary(ends, &mut member, 0, input.len());\n        let (selector, mut block_len) = self.live.select(\n            &self.model,\n            input,\n            next,\n            0,\n            level,\n            !context.options.multimedia,\n        );\n        self.model.encode_escape(&mut writer, selector)?;\n        let mut block_base = 0;\n        let mut live_end = block_len;\n        let mut pending = 0;\n        let mut carried = Match::default();\n        let mut checkpoint = 0;\n        while (self.model.state.output_pos as usize) < input.len() {\n            let pos = self.model.state.output_pos as usize;\n            if pos >= checkpoint {\n                context.progress.update(ProgressEvent {\n                    stage: Stage::Compressing(context.options.mode),\n                    completed: pos as u64,\n                    total: Some(input.len() as u64),\n                    packed: writer.len() as u64,\n                });\n                checkpoint = pos + 65536;\n            }\n            self.search.include(pos);\n            if pos >= next {\n                self.model.rebuild_for_encode();\n                next = boundary(ends, &mut member, next, input.len());\n                let (selector, len) = self.live.select(\n                    &self.model,\n                    input,\n                    next,\n                    pos,\n                    level,\n                    !context.options.multimedia,\n                );\n                self.model.encode_escape(&mut writer, selector)?;\n                block_base = pos;\n                block_len = len;\n                live_end = pos + len.max(1);\n            }\n            let in_drain = level < 3 && pending != 0;\n            let mut current = carried;\n            let mut have = if in_drain {\n                pending -= 1;\n                false\n            } else {\n                current.len >= 1\n                    && current.distance != u32::MAX\n                    && current.distance > 0\n                    && current.len <= input.len() - pos\n                    && self\n                        .model\n                        .can_encode_match(current.token, current.distance, current.len)\n                    && current.distance != pos as u32\n            };\n            let mut defer = false;\n            if !in_drain {\n                let scan = if pos + 1 < input.len() {\n                    self.search\n                        .scan(input, pos + 1, &self.model.state.recent_distance)\n                } else {\n                    Match::default()\n                };\n                if !have {\n                    current = Match::default();\n                }\n                defer = !prefer_current(current, scan);\n                carried = scan;\n            }\n            let mut emit_literal = true;\n            if have {\n                let accept = self.accept(input, current, level, block_base, block_len);\n                emit_literal = !accept;\n                if level < 3 && !defer && !accept && current.len >= 2 {\n                    pending = (current.len - 2) >> level;\n                    carried.len = 0;\n                }\n                if defer {\n                    emit_literal = true;\n                }\n            }\n            if context.options.dictionary == DictionarySetting::Disabled {\n                have = false;\n                emit_literal = true;\n            }\n            if have && !emit_literal {\n                self.search.include_match(pos, current.len, level);\n                self.model.encode_token(&mut writer, current.token)?;\n                self.model.encode_match(\n                    &mut writer,\n                    current.token,\n                    current.distance,\n                    current.len,\n                )?;\n                if (current.token == 1 || self.model.state.repeat_run == 0) && current.distance > 1\n                {\n                    self.predicted[pair(input, pos, current.token)] = current.len as u8;\n                }\n                self.model.commit_match(current.distance, current.len);\n                carried.len = 0;\n                let after = self.model.state.output_pos as usize;\n                if current.len >= 2 && after < input.len() {\n                    carried = self\n                        .search\n                        .scan(input, after, &self.model.state.recent_distance);\n                }\n                continue;\n            }\n            if pos >= live_end {\n                let (selector, len) = self.live.select(\n                    &self.model,\n                    input,\n                    next,\n                    pos,\n                    level,\n                    !context.options.multimedia,\n                );\n                if selector != self.model.state.escape_selector\n                    || self.model.state.escape_changed != 0\n                {\n                    self.model.encode_token(&mut writer, 0)?;\n                    self.model.encode_escape(&mut writer, selector)?;\n                }\n                block_base = pos;\n                block_len = len;\n                live_end = pos + len.max(1);\n            }\n            self.model.encode_token(&mut writer, 4)?;\n            self.model.encode_literal(&mut writer, input[pos])?;\n        }\n        let output = writer.finish()?;\n        context.progress.update(ProgressEvent {\n            stage: Stage::Compressing(context.options.mode),\n            completed: input.len() as u64,\n            total: Some(input.len() as u64),\n            packed: output.len() as u64,\n        });\n        Ok(output)\n    }\n}\n"
+        },
+        "source_sha256": {
+          "crates/uharc-core/src/encoders/lzp.rs": "750678fc0313d829f332ba0239beb65abe3c858e5649a3824590956f9f27f6f4",
+          "crates/uharc-core/src/encoders/ppm.rs": "626d5eb3035f8d4deb629ffd8aac4a1e564d420d9f67f4a8ee78292c3f410ceb",
+          "crates/uharc-core/src/shared/alz/parser.rs": "047d33a43c6ef59ea2cd85834f95c44fe3e30d81b78c0483a0a494c6ef4f326e"
+        },
+        "cli_sha256": "d1fc03e6d72e35b8acd6dbf45a09e2deb4e23849c600c651352df88318498d9e",
+        "description": "Reserve input.len() output bytes before range encoding; fallible growth remains available if compressed output is larger."
+      },
+      "benchmarks": {
+        "schema_version": 2,
+        "status": "complete",
+        "platform": "macos",
+        "architecture": "aarch64",
+        "repetitions": 4,
+        "method": "one excluded warmup per binary/operation; sequential alternating pairs; per-child wait4 CPU/RSS; verification outside timed interval; warm OS cache; no fsync or affinity",
+        "binaries": {
+          "baseline": {
+            "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+            "bytes": 1312464,
+            "sha256": "63fb2e480a125edda21be126f58c5a0eeafa61eb4a19423af28d873fd758c969"
+          },
+          "candidate": {
+            "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+            "bytes": 1312608,
+            "sha256": "d1fc03e6d72e35b8acd6dbf45a09e2deb4e23849c600c651352df88318498d9e"
+          }
+        },
+        "source_corpus": {
+          "dickens": {
+            "bytes": 10192446,
+            "sha256": "b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a"
+          },
+          "mozilla": {
+            "bytes": 51220480,
+            "sha256": "657fc3764b0c75ac9de9623125705831ebbfbe08fed248df73bc2dc66e2a963b"
+          },
+          "mr": {
+            "bytes": 9970564,
+            "sha256": "68637ed52e3e4860174ed2dc0840ac77d5f1a60abbcb13770d5754e3774d53e6"
+          },
+          "nci": {
+            "bytes": 33553445,
+            "sha256": "fc63a31770947b8c2062d3b19ca94c00485a232bb91b502021948fee983e1635"
+          },
+          "ooffice": {
+            "bytes": 6152192,
+            "sha256": "e7ee013880d34dd5208283d0d3d91b07f442e067454276095ded14f322a656eb"
+          },
+          "osdb": {
+            "bytes": 10085684,
+            "sha256": "60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3"
+          },
+          "reymont": {
+            "bytes": 6627202,
+            "sha256": "0eac0114a3dfe6e2ee1f345a0f79d653cb26c3bc9f0ed79238af4933422b7578"
+          },
+          "samba": {
+            "bytes": 21606400,
+            "sha256": "93ba07bc44d8267789c1d911992f40b089ffa2140b4a160fac11ccae9a40e7b2"
+          },
+          "sao": {
+            "bytes": 7251944,
+            "sha256": "c2d0ea2cc59d4c21b7fe43a71499342a00cbe530a1d5548770e91ecd6214adcc"
+          },
+          "webster": {
+            "bytes": 41458703,
+            "sha256": "6a68f69b26daf09f9dd84f7470368553194a0b294fcfa80f1604efb11143a383"
+          },
+          "x-ray": {
+            "bytes": 8474240,
+            "sha256": "7de9fce1405dc44ae5e6813ed21cd5751e761bd4265655a005d39b9685d1c9ad"
+          },
+          "xml": {
+            "bytes": 5345280,
+            "sha256": "0e82e54e695c1938e4193448022543845b33020c8be6bf3bf3ead2224903e08c"
+          }
+        },
+        "cases": [
+          {
+            "name": "mz",
+            "flags": [
+              "-mz"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.436802209,
+                    "cpu_seconds": 0.432733,
+                    "peak_rss_bytes": 50315264
+                  },
+                  {
+                    "wall_seconds": 0.43220225,
+                    "cpu_seconds": 0.429702,
+                    "peak_rss_bytes": 47235072
+                  },
+                  {
+                    "wall_seconds": 0.443416375,
+                    "cpu_seconds": 0.440704,
+                    "peak_rss_bytes": 47775744
+                  },
+                  {
+                    "wall_seconds": 0.427149084,
+                    "cpu_seconds": 0.423996,
+                    "peak_rss_bytes": 49119232
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.439106792,
+                    "cpu_seconds": 0.436349,
+                    "peak_rss_bytes": 52641792
+                  },
+                  {
+                    "wall_seconds": 0.434026333,
+                    "cpu_seconds": 0.431534,
+                    "peak_rss_bytes": 49709056
+                  },
+                  {
+                    "wall_seconds": 0.44187575,
+                    "cpu_seconds": 0.439559,
+                    "peak_rss_bytes": 52625408
+                  },
+                  {
+                    "wall_seconds": 0.455889708,
+                    "cpu_seconds": 0.437983,
+                    "peak_rss_bytes": 51707904
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.553127042,
+                    "cpu_seconds": 0.548845,
+                    "peak_rss_bytes": 27738112
+                  },
+                  {
+                    "wall_seconds": 0.558152167,
+                    "cpu_seconds": 0.555521,
+                    "peak_rss_bytes": 31277056
+                  },
+                  {
+                    "wall_seconds": 0.558075958,
+                    "cpu_seconds": 0.554918,
+                    "peak_rss_bytes": 27721728
+                  },
+                  {
+                    "wall_seconds": 0.550627916,
+                    "cpu_seconds": 0.54528,
+                    "peak_rss_bytes": 27688960
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.538973833,
+                    "cpu_seconds": 0.535732,
+                    "peak_rss_bytes": 27738112
+                  },
+                  {
+                    "wall_seconds": 0.5467305,
+                    "cpu_seconds": 0.543372,
+                    "peak_rss_bytes": 30769152
+                  },
+                  {
+                    "wall_seconds": 0.561545458,
+                    "cpu_seconds": 0.557043,
+                    "peak_rss_bytes": 27672576
+                  },
+                  {
+                    "wall_seconds": 0.558287291,
+                    "cpu_seconds": 0.551941,
+                    "peak_rss_bytes": 27672576
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "candidate": {
+                  "wall_seconds": 0.797144583,
+                  "cpu_seconds": 0.439396,
+                  "peak_rss_bytes": 49594368
+                },
+                "baseline": {
+                  "wall_seconds": 0.836392125,
+                  "cpu_seconds": 0.435643,
+                  "peak_rss_bytes": 50364416
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "wall_seconds": 0.552125959,
+                  "cpu_seconds": 0.548146,
+                  "peak_rss_bytes": 27688960
+                },
+                "baseline": {
+                  "wall_seconds": 0.556592791,
+                  "cpu_seconds": 0.552233,
+                  "peak_rss_bytes": 27738112
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mz",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mz",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mz"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.4345022295,
+                    "min": 0.427149084,
+                    "max": 0.443416375
+                  },
+                  "cpu_seconds": {
+                    "median": 0.4312175,
+                    "min": 0.423996,
+                    "max": 0.440704
+                  },
+                  "peak_rss_bytes": {
+                    "median": 48447488.0,
+                    "min": 47235072.0,
+                    "max": 50315264.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.440491271,
+                    "min": 0.434026333,
+                    "max": 0.455889708
+                  },
+                  "cpu_seconds": {
+                    "median": 0.437166,
+                    "min": 0.431534,
+                    "max": 0.439559
+                  },
+                  "peak_rss_bytes": {
+                    "median": 52166656.0,
+                    "min": 49709056.0,
+                    "max": 52641792.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.5556015,
+                    "min": 0.550627916,
+                    "max": 0.558152167
+                  },
+                  "cpu_seconds": {
+                    "median": 0.5518815,
+                    "min": 0.54528,
+                    "max": 0.555521
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27729920.0,
+                    "min": 27688960.0,
+                    "max": 31277056.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.5525088954999999,
+                    "min": 0.538973833,
+                    "max": 0.561545458
+                  },
+                  "cpu_seconds": {
+                    "median": 0.5476565,
+                    "min": 0.535732,
+                    "max": 0.557043
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27705344.0,
+                    "min": 27672576.0,
+                    "max": 30769152.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "candidate": 4559392,
+              "baseline": 4559392
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "811d64fb4d07091d7f48b4dc20d4b3ce5ab2240ea8b396241aa76adcff10fe09",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 65193,
+              "creation_date": 23927,
+              "creation_time": 33851,
+              "directories": 1,
+              "family": 3,
+              "flags": 0,
+              "header_checksum": 38100,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 20,
+              "packed_bytes": 4559198,
+              "unpacked_bytes": 12582912
+            }
+          },
+          {
+            "name": "mx",
+            "flags": [
+              "-mx"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 3.453658542,
+                    "cpu_seconds": 3.435152,
+                    "peak_rss_bytes": 85934080
+                  },
+                  {
+                    "wall_seconds": 3.591860625,
+                    "cpu_seconds": 3.5629020000000002,
+                    "peak_rss_bytes": 85950464
+                  },
+                  {
+                    "wall_seconds": 3.511197917,
+                    "cpu_seconds": 3.502063,
+                    "peak_rss_bytes": 87359488
+                  },
+                  {
+                    "wall_seconds": 3.13483725,
+                    "cpu_seconds": 3.125351,
+                    "peak_rss_bytes": 86261760
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 3.535086625,
+                    "cpu_seconds": 3.521177,
+                    "peak_rss_bytes": 82739200
+                  },
+                  {
+                    "wall_seconds": 3.6178670840000002,
+                    "cpu_seconds": 3.599334,
+                    "peak_rss_bytes": 86327296
+                  },
+                  {
+                    "wall_seconds": 3.223506667,
+                    "cpu_seconds": 3.209796,
+                    "peak_rss_bytes": 83820544
+                  },
+                  {
+                    "wall_seconds": 3.3794834590000002,
+                    "cpu_seconds": 3.36705,
+                    "peak_rss_bytes": 83820544
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 2.557936792,
+                    "cpu_seconds": 2.553839,
+                    "peak_rss_bytes": 57622528
+                  },
+                  {
+                    "wall_seconds": 3.124744625,
+                    "cpu_seconds": 3.113497,
+                    "peak_rss_bytes": 57655296
+                  },
+                  {
+                    "wall_seconds": 2.8225355,
+                    "cpu_seconds": 2.816452,
+                    "peak_rss_bytes": 57606144
+                  },
+                  {
+                    "wall_seconds": 2.847066792,
+                    "cpu_seconds": 2.837914,
+                    "peak_rss_bytes": 57638912
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 2.85864975,
+                    "cpu_seconds": 2.845223,
+                    "peak_rss_bytes": 57606144
+                  },
+                  {
+                    "wall_seconds": 2.808496125,
+                    "cpu_seconds": 2.801228,
+                    "peak_rss_bytes": 57589760
+                  },
+                  {
+                    "wall_seconds": 2.84979525,
+                    "cpu_seconds": 2.8448539999999998,
+                    "peak_rss_bytes": 57556992
+                  },
+                  {
+                    "wall_seconds": 2.749764916,
+                    "cpu_seconds": 2.7412900000000002,
+                    "peak_rss_bytes": 57622528
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": 3.548224459,
+                  "cpu_seconds": 3.529322,
+                  "peak_rss_bytes": 88145920
+                },
+                "candidate": {
+                  "wall_seconds": 3.479810167,
+                  "cpu_seconds": 3.465419,
+                  "peak_rss_bytes": 82722816
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": 2.448216917,
+                  "cpu_seconds": 2.445503,
+                  "peak_rss_bytes": 57556992
+                },
+                "candidate": {
+                  "wall_seconds": 2.459026083,
+                  "cpu_seconds": 2.456031,
+                  "peak_rss_bytes": 57589760
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mx",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                },
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mx",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx"
+                },
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/mx"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 3.4824282295,
+                    "min": 3.13483725,
+                    "max": 3.591860625
+                  },
+                  "cpu_seconds": {
+                    "median": 3.4686075,
+                    "min": 3.125351,
+                    "max": 3.5629020000000002
+                  },
+                  "peak_rss_bytes": {
+                    "median": 86106112.0,
+                    "min": 85934080.0,
+                    "max": 87359488.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 3.457285042,
+                    "min": 3.223506667,
+                    "max": 3.6178670840000002
+                  },
+                  "cpu_seconds": {
+                    "median": 3.4441135,
+                    "min": 3.209796,
+                    "max": 3.599334
+                  },
+                  "peak_rss_bytes": {
+                    "median": 83820544.0,
+                    "min": 82739200.0,
+                    "max": 86327296.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 2.834801146,
+                    "min": 2.557936792,
+                    "max": 3.124744625
+                  },
+                  "cpu_seconds": {
+                    "median": 2.827183,
+                    "min": 2.553839,
+                    "max": 3.113497
+                  },
+                  "peak_rss_bytes": {
+                    "median": 57630720.0,
+                    "min": 57606144.0,
+                    "max": 57655296.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 2.8291456875,
+                    "min": 2.749764916,
+                    "max": 2.85864975
+                  },
+                  "cpu_seconds": {
+                    "median": 2.823041,
+                    "min": 2.7412900000000002,
+                    "max": 2.845223
+                  },
+                  "peak_rss_bytes": {
+                    "median": 57597952.0,
+                    "min": 57556992.0,
+                    "max": 57622528.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "baseline": 3722562,
+              "candidate": 3722562
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "aa72eeabf7ac18164b190d49180c8e963a3cab6a4836d5e5fbda03d048716bd5",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 49959,
+              "creation_date": 23927,
+              "creation_time": 33872,
+              "directories": 1,
+              "family": 1,
+              "flags": 0,
+              "header_checksum": 25134,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 36,
+              "packed_bytes": 3722368,
+              "unpacked_bytes": 12582912
+            }
+          },
+          {
+            "name": "m3",
+            "flags": [
+              "-m3"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 3.339243417,
+                    "cpu_seconds": 3.328148,
+                    "peak_rss_bytes": 130187264
+                  },
+                  {
+                    "wall_seconds": 3.451989125,
+                    "cpu_seconds": 3.435019,
+                    "peak_rss_bytes": 126631936
+                  },
+                  {
+                    "wall_seconds": 3.092499,
+                    "cpu_seconds": 3.083666,
+                    "peak_rss_bytes": 130187264
+                  },
+                  {
+                    "wall_seconds": 3.316953416,
+                    "cpu_seconds": 3.298313,
+                    "peak_rss_bytes": 126631936
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 3.298215416,
+                    "cpu_seconds": 3.283286,
+                    "peak_rss_bytes": 131104768
+                  },
+                  {
+                    "wall_seconds": 3.359664584,
+                    "cpu_seconds": 3.334857,
+                    "peak_rss_bytes": 128499712
+                  },
+                  {
+                    "wall_seconds": 3.23897425,
+                    "cpu_seconds": 3.229373,
+                    "peak_rss_bytes": 128106496
+                  },
+                  {
+                    "wall_seconds": 3.290394333,
+                    "cpu_seconds": 3.272803,
+                    "peak_rss_bytes": 131055616
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.362944959,
+                    "cpu_seconds": 0.360961,
+                    "peak_rss_bytes": 27312128
+                  },
+                  {
+                    "wall_seconds": 0.369646,
+                    "cpu_seconds": 0.367496,
+                    "peak_rss_bytes": 27410432
+                  },
+                  {
+                    "wall_seconds": 0.36643775,
+                    "cpu_seconds": 0.364393,
+                    "peak_rss_bytes": 27312128
+                  },
+                  {
+                    "wall_seconds": 0.36578525,
+                    "cpu_seconds": 0.363825,
+                    "peak_rss_bytes": 27377664
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.372860458,
+                    "cpu_seconds": 0.370251,
+                    "peak_rss_bytes": 28852224
+                  },
+                  {
+                    "wall_seconds": 0.37947175,
+                    "cpu_seconds": 0.369812,
+                    "peak_rss_bytes": 27344896
+                  },
+                  {
+                    "wall_seconds": 0.369829792,
+                    "cpu_seconds": 0.367727,
+                    "peak_rss_bytes": 27312128
+                  },
+                  {
+                    "wall_seconds": 0.367418791,
+                    "cpu_seconds": 0.365196,
+                    "peak_rss_bytes": 30375936
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "candidate": {
+                  "wall_seconds": 3.211382417,
+                  "cpu_seconds": 3.204536,
+                  "peak_rss_bytes": 128188416
+                },
+                "baseline": {
+                  "wall_seconds": 3.021617417,
+                  "cpu_seconds": 3.0155130000000003,
+                  "peak_rss_bytes": 126648320
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "wall_seconds": 0.37574125,
+                  "cpu_seconds": 0.371197,
+                  "peak_rss_bytes": 27377664
+                },
+                "baseline": {
+                  "wall_seconds": 0.379390583,
+                  "cpu_seconds": 0.369618,
+                  "peak_rss_bytes": 27410432
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-m3",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-m3",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/preallocated-vs-rust/m3"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 3.3280984165,
+                    "min": 3.092499,
+                    "max": 3.451989125
+                  },
+                  "cpu_seconds": {
+                    "median": 3.3132305,
+                    "min": 3.083666,
+                    "max": 3.435019
+                  },
+                  "peak_rss_bytes": {
+                    "median": 128409600.0,
+                    "min": 126631936.0,
+                    "max": 130187264.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 3.2943048745,
+                    "min": 3.23897425,
+                    "max": 3.359664584
+                  },
+                  "cpu_seconds": {
+                    "median": 3.2780445,
+                    "min": 3.229373,
+                    "max": 3.334857
+                  },
+                  "peak_rss_bytes": {
+                    "median": 129777664.0,
+                    "min": 128106496.0,
+                    "max": 131104768.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.36611150000000003,
+                    "min": 0.362944959,
+                    "max": 0.369646
+                  },
+                  "cpu_seconds": {
+                    "median": 0.364109,
+                    "min": 0.360961,
+                    "max": 0.367496
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27344896.0,
+                    "min": 27312128.0,
+                    "max": 27410432.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.371345125,
+                    "min": 0.367418791,
+                    "max": 0.37947175
+                  },
+                  "cpu_seconds": {
+                    "median": 0.3687695,
+                    "min": 0.365196,
+                    "max": 0.370251
+                  },
+                  "peak_rss_bytes": {
+                    "median": 28098560.0,
+                    "min": 27312128.0,
+                    "max": 30375936.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "candidate": 4089113,
+              "baseline": 4089113
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "eda82b173ced18911041686e28cd281fb3a7f8fb80774fa442fa58ca54af9f2f",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 65193,
+              "creation_date": 23927,
+              "creation_time": 33905,
+              "directories": 1,
+              "family": 1,
+              "flags": 0,
+              "header_checksum": 33524,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 84,
+              "packed_bytes": 4088919,
+              "unpacked_bytes": 12582912
+            }
+          }
+        ]
+      },
+      "test_count": 13,
+      "test_log": "   Compiling uharc-core v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-core)\n    Finished `release` profile [optimized] target(s) in 6.33s\n     Running tests/alz_encode.rs (target/release/deps/alz_encode-62e89b10e05a3b49)\n\nrunning 2 tests\ntest independent_encoders_reuse_buffers_after_errors_and_reset ... ok\ntest encoder_matches_frozen_payloads ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s\n\n     Running tests/lzp.rs (target/release/deps/lzp-968aa65e3f4a0724)\n\nrunning 3 tests\ntest independent_instances_reset_and_reuse ... ok\ntest pinned_payloads_cover_wrap_runs_and_solid_resets ... ok\ntest malformed_and_truncated_streams_are_bounded ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n     Running tests/ppm_encode.rs (target/release/deps/ppm_encode-8c08db81fed45ef7)\n\nrunning 3 tests\ntest option_and_order_changes_are_local_to_each_operation ... ok\ntest concurrent_encoders_preserve_frozen_bytes_after_errors_and_reset ... ok\ntest encoder_matches_frozen_payloads ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s\n\n     Running tests/rangecoder.rs (target/release/deps/rangecoder-0958285629f05dcd)\n\nrunning 5 tests\ntest byte_reader_rejects_short_fields_without_advancing ... ok\ntest cached_threshold_still_rejects_wrong_intervals_and_double_thresholds ... ok\ntest binary_fixed_and_adaptive_primitives_match_reference ... ok\ntest range_coder_rejects_invalid_intervals_and_reuses_storage ... ok\ntest range_coder_matches_reference_including_carry_and_fixed12 ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "build_log": "   Compiling uharc-engine v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-engine)\n   Compiling uharc-dev v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/tools/uharc-dev)\n   Compiling uharc-cli v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-cli)\n    Finished `release` profile [optimized] target(s) in 7.26s\n"
+    },
+    {
+      "name": "direct-byte",
+      "disposition": "rejected; no retained code",
+      "source_snapshot": {
+        "source": "//! UHARC range coding with owned output and checked borrowed input.\n//! Arithmetic and five-byte termination follow the pinned reference coder.\nuse crate::{error::CodecError, shared::bytes::ByteReader};\nconst TOP: u32 = 0x0100_0000;\n\npub struct RangeEncoder {\n    low: u64,\n    range: u32,\n    bytes: Vec<u8>,\n    pending: u32,\n    cache: u8,\n    error: Option<CodecError>,\n    finished: bool,\n}\nimpl Default for RangeEncoder {\n    fn default() -> Self {\n        Self::new()\n    }\n}\nimpl RangeEncoder {\n    pub const fn new() -> Self {\n        Self {\n            low: 0,\n            range: u32::MAX,\n            bytes: Vec::new(),\n            pending: 0,\n            cache: 0,\n            error: None,\n            finished: false,\n        }\n    }\n    /// Retain capacity but reset every semantic field for an independent stream.\n    pub fn reset(&mut self) {\n        self.low = 0;\n        self.range = u32::MAX;\n        self.bytes.clear();\n        self.pending = 0;\n        self.cache = 0;\n        self.error = None;\n        self.finished = false;\n    }\n    pub fn as_slice(&self) -> &[u8] {\n        &self.bytes\n    }\n    pub fn len(&self) -> usize {\n        self.bytes.len()\n    }\n    pub fn is_empty(&self) -> bool {\n        self.bytes.is_empty()\n    }\n    pub fn pending_bytes(&self) -> u32 {\n        self.pending\n    }\n    pub fn reserve_capacity(&mut self, capacity: usize) -> Result<(), CodecError> {\n        if capacity > self.bytes.capacity() {\n            self.bytes\n                .try_reserve_exact(capacity - self.bytes.len())\n                .map_err(|_| CodecError::AllocationFailed)?;\n        }\n        Ok(())\n    }\n    fn shift_low(&mut self) -> Result<(), CodecError> {\n        let carry = (self.low >> 32) as u32;\n        if (self.low as u32) < 0xff00_0000 || carry != 0 {\n            if self.pending == 0 {\n                self.bytes\n                    .try_reserve(1)\n                    .map_err(|_| CodecError::AllocationFailed)?;\n                self.bytes.push(self.cache.wrapping_add(carry as u8));\n            } else {\n                self.write_pending(carry as u8)?;\n            }\n            self.cache = ((self.low as u32) >> 24) as u8;\n        } else {\n            self.pending = self.pending.checked_add(1).ok_or(CodecError::InvalidData)?;\n        }\n        self.low = (self.low as u32).wrapping_shl(8) as u64;\n        Ok(())\n    }\n    #[cold]\n    fn write_pending(&mut self, carry: u8) -> Result<(), CodecError> {\n        self.bytes\n            .try_reserve(self.pending as usize + 1)\n            .map_err(|_| CodecError::AllocationFailed)?;\n        self.bytes.push(self.cache.wrapping_add(carry));\n        self.bytes.resize(\n            self.bytes.len() + self.pending as usize,\n            0xff_u8.wrapping_add(carry),\n        );\n        self.pending = 0;\n        Ok(())\n    }\n    fn encode_inner(\n        &mut self,\n        cumulative: u32,\n        frequency: u32,\n        total: u32,\n    ) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if self.finished\n            || frequency == 0\n            || total == 0\n            || cumulative >= total\n            || frequency > total - cumulative\n        {\n            return Err(CodecError::InvalidData);\n        }\n        self.range /= total;\n        if self.range == 0 {\n            return Err(CodecError::InvalidData);\n        }\n        self.low = self\n            .low\n            .wrapping_add(u64::from(self.range) * u64::from(cumulative));\n        self.range *= frequency;\n        while self.range < TOP {\n            self.shift_low()?;\n            self.range <<= 8;\n        }\n        Ok(())\n    }\n    pub fn encode(\n        &mut self,\n        cumulative: u32,\n        frequency: u32,\n        total: u32,\n    ) -> Result<(), CodecError> {\n        let result = self.encode_inner(cumulative, frequency, total);\n        if let Err(error) = result {\n            self.error = Some(error);\n        }\n        result\n    }\n    pub fn encode_fixed12(&mut self, cumulative: u32, frequency: u32) -> Result<(), CodecError> {\n        self.encode(cumulative, frequency, 4096)\n    }\n    pub fn flush(&mut self) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if self.finished {\n            return Ok(());\n        }\n        for _ in 0..5 {\n            if let Err(error) = self.shift_low() {\n                self.error = Some(error);\n                return Err(error);\n            }\n        }\n        self.finished = true;\n        Ok(())\n    }\n    pub fn finish(mut self) -> Result<Vec<u8>, CodecError> {\n        self.flush()?;\n        Ok(self.bytes)\n    }\n}\n\npub struct RangeDecoder<'a> {\n    reader: ByteReader<'a>,\n    code: u32,\n    range: u32,\n    // The code/range pair cannot change between threshold and remove. Retain\n    // the checked threshold to validate removal without a second division.\n    pending_total: Option<(u32, u32)>,\n    error: Option<CodecError>,\n}\nimpl<'a> RangeDecoder<'a> {\n    pub fn new(input: &'a [u8]) -> Result<Self, CodecError> {\n        let mut reader = ByteReader::new(input);\n        let mut code = 0u32;\n        for _ in 0..5 {\n            code = code.wrapping_shl(8) | u32::from(reader.byte()?);\n        }\n        Ok(Self {\n            reader,\n            code,\n            range: u32::MAX,\n            pending_total: None,\n            error: None,\n        })\n    }\n    pub fn position(&self) -> usize {\n        self.reader.position()\n    }\n    fn fail<T>(&mut self, error: CodecError) -> Result<T, CodecError> {\n        self.error = Some(error);\n        Err(error)\n    }\n    pub fn threshold(&mut self, total: u32) -> Result<u32, CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if total == 0 || self.pending_total.is_some() {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.range /= total;\n        if self.range == 0 {\n            return self.fail(CodecError::InvalidData);\n        }\n        let t = self.code / self.range;\n        if t >= total {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.pending_total = Some((total, t));\n        Ok(t)\n    }\n    pub fn fixed12(&mut self) -> Result<u32, CodecError> {\n        self.threshold(4096)\n    }\n    pub fn remove(&mut self, cumulative: u32, frequency: u32) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        let Some((total, t)) = self.pending_total.take() else {\n            return self.fail(CodecError::InvalidData);\n        };\n        if frequency == 0 || cumulative >= total || frequency > total - cumulative {\n            return self.fail(CodecError::InvalidData);\n        }\n        if t < cumulative || t >= cumulative + frequency {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.code -= self.range * cumulative;\n        self.range *= frequency;\n        while self.range < TOP {\n            let byte = match self.reader.byte() {\n                Ok(b) => b,\n                Err(e) => return self.fail(e),\n            };\n            self.code = self.code.wrapping_shl(8) | u32::from(byte);\n            self.range <<= 8;\n        }\n        Ok(())\n    }\n    pub fn uniform(&mut self, total: u32) -> Result<u32, CodecError> {\n        let t = self.threshold(total)?;\n        self.remove(t, 1)?;\n        Ok(t)\n    }\n    pub fn binary(&mut self, split: u32, total: u32) -> Result<bool, CodecError> {\n        if split == 0 || split >= total {\n            return self.fail(CodecError::InvalidData);\n        }\n        let bit = self.threshold(total)? >= split;\n        self.remove(\n            if bit { split } else { 0 },\n            if bit { total - split } else { split },\n        )?;\n        Ok(bit)\n    }\n    pub fn bit12(&mut self, split: u32) -> Result<bool, CodecError> {\n        self.binary(split, 4096)\n    }\n    pub fn adaptive_bit12(\n        &mut self,\n        probability: &mut u16,\n        shift: u32,\n    ) -> Result<bool, CodecError> {\n        let split = u32::from(*probability);\n        let bit = self.bit12(split)?;\n        let shift = shift.clamp(1, 12);\n        *probability = if bit {\n            split - (split >> shift)\n        } else {\n            split + ((4096 - split) >> shift)\n        } as u16;\n        Ok(bit)\n    }\n}\n",
+        "source_sha256": "0846aea95f0997570dd864f2ed1a680475d93f01cd2929a1195f03f439bb82c6",
+        "cli_sha256": "8314205ae1832675b809fc019acf579d061a88377d5e259e4e97986b238b482f"
+      },
+      "benchmarks": {
+        "schema_version": 2,
+        "status": "complete",
+        "platform": "macos",
+        "architecture": "aarch64",
+        "repetitions": 4,
+        "method": "one excluded warmup per binary/operation; sequential alternating pairs; per-child wait4 CPU/RSS; verification outside timed interval; warm OS cache; no fsync or affinity",
+        "binaries": {
+          "baseline": {
+            "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+            "bytes": 1312464,
+            "sha256": "63fb2e480a125edda21be126f58c5a0eeafa61eb4a19423af28d873fd758c969"
+          },
+          "candidate": {
+            "path": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+            "bytes": 1312576,
+            "sha256": "8314205ae1832675b809fc019acf579d061a88377d5e259e4e97986b238b482f"
+          }
+        },
+        "source_corpus": {
+          "dickens": {
+            "bytes": 10192446,
+            "sha256": "b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a"
+          },
+          "mozilla": {
+            "bytes": 51220480,
+            "sha256": "657fc3764b0c75ac9de9623125705831ebbfbe08fed248df73bc2dc66e2a963b"
+          },
+          "mr": {
+            "bytes": 9970564,
+            "sha256": "68637ed52e3e4860174ed2dc0840ac77d5f1a60abbcb13770d5754e3774d53e6"
+          },
+          "nci": {
+            "bytes": 33553445,
+            "sha256": "fc63a31770947b8c2062d3b19ca94c00485a232bb91b502021948fee983e1635"
+          },
+          "ooffice": {
+            "bytes": 6152192,
+            "sha256": "e7ee013880d34dd5208283d0d3d91b07f442e067454276095ded14f322a656eb"
+          },
+          "osdb": {
+            "bytes": 10085684,
+            "sha256": "60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3"
+          },
+          "reymont": {
+            "bytes": 6627202,
+            "sha256": "0eac0114a3dfe6e2ee1f345a0f79d653cb26c3bc9f0ed79238af4933422b7578"
+          },
+          "samba": {
+            "bytes": 21606400,
+            "sha256": "93ba07bc44d8267789c1d911992f40b089ffa2140b4a160fac11ccae9a40e7b2"
+          },
+          "sao": {
+            "bytes": 7251944,
+            "sha256": "c2d0ea2cc59d4c21b7fe43a71499342a00cbe530a1d5548770e91ecd6214adcc"
+          },
+          "webster": {
+            "bytes": 41458703,
+            "sha256": "6a68f69b26daf09f9dd84f7470368553194a0b294fcfa80f1604efb11143a383"
+          },
+          "x-ray": {
+            "bytes": 8474240,
+            "sha256": "7de9fce1405dc44ae5e6813ed21cd5751e761bd4265655a005d39b9685d1c9ad"
+          },
+          "xml": {
+            "bytes": 5345280,
+            "sha256": "0e82e54e695c1938e4193448022543845b33020c8be6bf3bf3ead2224903e08c"
+          }
+        },
+        "cases": [
+          {
+            "name": "mz",
+            "flags": [
+              "-mz"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.425375083,
+                    "cpu_seconds": 0.422301,
+                    "peak_rss_bytes": 47677440
+                  },
+                  {
+                    "wall_seconds": 0.408335916,
+                    "cpu_seconds": 0.406495,
+                    "peak_rss_bytes": 47677440
+                  },
+                  {
+                    "wall_seconds": 0.403185416,
+                    "cpu_seconds": 0.401812,
+                    "peak_rss_bytes": 47677440
+                  },
+                  {
+                    "wall_seconds": 0.416449084,
+                    "cpu_seconds": 0.414381,
+                    "peak_rss_bytes": 47677440
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.41480325,
+                    "cpu_seconds": 0.412195,
+                    "peak_rss_bytes": 51232768
+                  },
+                  {
+                    "wall_seconds": 0.391071542,
+                    "cpu_seconds": 0.389578,
+                    "peak_rss_bytes": 47677440
+                  },
+                  {
+                    "wall_seconds": 0.416655458,
+                    "cpu_seconds": 0.414867,
+                    "peak_rss_bytes": 49102848
+                  },
+                  {
+                    "wall_seconds": 0.414339291,
+                    "cpu_seconds": 0.412106,
+                    "peak_rss_bytes": 51216384
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.529946708,
+                    "cpu_seconds": 0.524531,
+                    "peak_rss_bytes": 27639808
+                  },
+                  {
+                    "wall_seconds": 0.513404917,
+                    "cpu_seconds": 0.505636,
+                    "peak_rss_bytes": 27688960
+                  },
+                  {
+                    "wall_seconds": 0.534427083,
+                    "cpu_seconds": 0.529493,
+                    "peak_rss_bytes": 27672576
+                  },
+                  {
+                    "wall_seconds": 0.549358458,
+                    "cpu_seconds": 0.545218,
+                    "peak_rss_bytes": 27688960
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.552024625,
+                    "cpu_seconds": 0.545418,
+                    "peak_rss_bytes": 27672576
+                  },
+                  {
+                    "wall_seconds": 0.506393458,
+                    "cpu_seconds": 0.504859,
+                    "peak_rss_bytes": 27656192
+                  },
+                  {
+                    "wall_seconds": 0.514390167,
+                    "cpu_seconds": 0.510525,
+                    "peak_rss_bytes": 27656192
+                  },
+                  {
+                    "wall_seconds": 0.534186792,
+                    "cpu_seconds": 0.53206,
+                    "peak_rss_bytes": 27672576
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "candidate": {
+                  "wall_seconds": 0.810969167,
+                  "cpu_seconds": 0.454957,
+                  "peak_rss_bytes": 47710208
+                },
+                "baseline": {
+                  "wall_seconds": 0.431644583,
+                  "cpu_seconds": 0.427703,
+                  "peak_rss_bytes": 47759360
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "wall_seconds": 0.548003625,
+                  "cpu_seconds": 0.545888,
+                  "peak_rss_bytes": 28246016
+                },
+                "baseline": {
+                  "wall_seconds": 0.540606625,
+                  "cpu_seconds": 0.536902,
+                  "peak_rss_bytes": 27738112
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mz",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mz",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mz"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.41239250000000005,
+                    "min": 0.403185416,
+                    "max": 0.425375083
+                  },
+                  "cpu_seconds": {
+                    "median": 0.41043799999999997,
+                    "min": 0.401812,
+                    "max": 0.422301
+                  },
+                  "peak_rss_bytes": {
+                    "median": 47677440.0,
+                    "min": 47677440.0,
+                    "max": 47677440.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.4145712705,
+                    "min": 0.391071542,
+                    "max": 0.416655458
+                  },
+                  "cpu_seconds": {
+                    "median": 0.4121505,
+                    "min": 0.389578,
+                    "max": 0.414867
+                  },
+                  "peak_rss_bytes": {
+                    "median": 50159616.0,
+                    "min": 47677440.0,
+                    "max": 51232768.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.5321868955,
+                    "min": 0.513404917,
+                    "max": 0.549358458
+                  },
+                  "cpu_seconds": {
+                    "median": 0.527012,
+                    "min": 0.505636,
+                    "max": 0.545218
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27680768.0,
+                    "min": 27639808.0,
+                    "max": 27688960.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.5242884795,
+                    "min": 0.506393458,
+                    "max": 0.552024625
+                  },
+                  "cpu_seconds": {
+                    "median": 0.5212924999999999,
+                    "min": 0.504859,
+                    "max": 0.545418
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27664384.0,
+                    "min": 27656192.0,
+                    "max": 27672576.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "candidate": 4559392,
+              "baseline": 4559392
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "811d64fb4d07091d7f48b4dc20d4b3ce5ab2240ea8b396241aa76adcff10fe09",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 65193,
+              "creation_date": 23927,
+              "creation_time": 33960,
+              "directories": 1,
+              "family": 3,
+              "flags": 0,
+              "header_checksum": 20787,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 20,
+              "packed_bytes": 4559198,
+              "unpacked_bytes": 12582912
+            }
+          },
+          {
+            "name": "mx",
+            "flags": [
+              "-mx"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 3.117921583,
+                    "cpu_seconds": 3.112277,
+                    "peak_rss_bytes": 85966848
+                  },
+                  {
+                    "wall_seconds": 3.584847959,
+                    "cpu_seconds": 3.556927,
+                    "peak_rss_bytes": 87228416
+                  },
+                  {
+                    "wall_seconds": 3.135043042,
+                    "cpu_seconds": 3.127124,
+                    "peak_rss_bytes": 86114304
+                  },
+                  {
+                    "wall_seconds": 3.312367334,
+                    "cpu_seconds": 3.2910880000000002,
+                    "peak_rss_bytes": 89407488
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 3.15879475,
+                    "cpu_seconds": 3.154397,
+                    "peak_rss_bytes": 89407488
+                  },
+                  {
+                    "wall_seconds": 3.442193833,
+                    "cpu_seconds": 3.424955,
+                    "peak_rss_bytes": 89423872
+                  },
+                  {
+                    "wall_seconds": 3.327732584,
+                    "cpu_seconds": 3.315347,
+                    "peak_rss_bytes": 89292800
+                  },
+                  {
+                    "wall_seconds": 3.249227875,
+                    "cpu_seconds": 3.243475,
+                    "peak_rss_bytes": 87261184
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 2.96514275,
+                    "cpu_seconds": 2.954581,
+                    "peak_rss_bytes": 59801600
+                  },
+                  {
+                    "wall_seconds": 2.884130875,
+                    "cpu_seconds": 2.8679930000000002,
+                    "peak_rss_bytes": 57622528
+                  },
+                  {
+                    "wall_seconds": 3.084452708,
+                    "cpu_seconds": 3.057714,
+                    "peak_rss_bytes": 57622528
+                  },
+                  {
+                    "wall_seconds": 2.703219916,
+                    "cpu_seconds": 2.698216,
+                    "peak_rss_bytes": 57540608
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 2.9595705,
+                    "cpu_seconds": 2.946838,
+                    "peak_rss_bytes": 57606144
+                  },
+                  {
+                    "wall_seconds": 3.102085708,
+                    "cpu_seconds": 3.068479,
+                    "peak_rss_bytes": 57540608
+                  },
+                  {
+                    "wall_seconds": 3.033243791,
+                    "cpu_seconds": 3.0085800000000003,
+                    "peak_rss_bytes": 57524224
+                  },
+                  {
+                    "wall_seconds": 2.710674,
+                    "cpu_seconds": 2.706411,
+                    "peak_rss_bytes": 57540608
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": 3.024912416,
+                  "cpu_seconds": 3.0209,
+                  "peak_rss_bytes": 85852160
+                },
+                "candidate": {
+                  "wall_seconds": 3.148441875,
+                  "cpu_seconds": 3.144493,
+                  "peak_rss_bytes": 85835776
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": 2.93026425,
+                  "cpu_seconds": 2.916312,
+                  "peak_rss_bytes": 57622528
+                },
+                "candidate": {
+                  "wall_seconds": 3.002294333,
+                  "cpu_seconds": 2.978348,
+                  "peak_rss_bytes": 57638912
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mx",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                },
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-mx",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx"
+                },
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/mx"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 3.2237051880000003,
+                    "min": 3.117921583,
+                    "max": 3.584847959
+                  },
+                  "cpu_seconds": {
+                    "median": 3.2091060000000002,
+                    "min": 3.112277,
+                    "max": 3.556927
+                  },
+                  "peak_rss_bytes": {
+                    "median": 86671360.0,
+                    "min": 85966848.0,
+                    "max": 89407488.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 3.2884802295,
+                    "min": 3.15879475,
+                    "max": 3.442193833
+                  },
+                  "cpu_seconds": {
+                    "median": 3.279411,
+                    "min": 3.154397,
+                    "max": 3.424955
+                  },
+                  "peak_rss_bytes": {
+                    "median": 89350144.0,
+                    "min": 87261184.0,
+                    "max": 89423872.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 2.9246368125,
+                    "min": 2.703219916,
+                    "max": 3.084452708
+                  },
+                  "cpu_seconds": {
+                    "median": 2.911287,
+                    "min": 2.698216,
+                    "max": 3.057714
+                  },
+                  "peak_rss_bytes": {
+                    "median": 57622528.0,
+                    "min": 57540608.0,
+                    "max": 59801600.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 2.9964071455,
+                    "min": 2.710674,
+                    "max": 3.102085708
+                  },
+                  "cpu_seconds": {
+                    "median": 2.977709,
+                    "min": 2.706411,
+                    "max": 3.068479
+                  },
+                  "peak_rss_bytes": {
+                    "median": 57540608.0,
+                    "min": 57524224.0,
+                    "max": 57606144.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "baseline": 3722562,
+              "candidate": 3722562
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "aa72eeabf7ac18164b190d49180c8e963a3cab6a4836d5e5fbda03d048716bd5",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 49959,
+              "creation_date": 23927,
+              "creation_time": 33977,
+              "directories": 1,
+              "family": 1,
+              "flags": 0,
+              "header_checksum": 39248,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 36,
+              "packed_bytes": 3722368,
+              "unpacked_bytes": 12582912
+            }
+          },
+          {
+            "name": "m3",
+            "flags": [
+              "-m3"
+            ],
+            "input_bytes": 12582912,
+            "inputs": {
+              "dickens.1m": {
+                "bytes": 1048576,
+                "sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab"
+              },
+              "mozilla.1m": {
+                "bytes": 1048576,
+                "sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d"
+              },
+              "mr.1m": {
+                "bytes": 1048576,
+                "sha256": "470f6baf5a1e97e0003e84ab6bebfa9ca680145630504b09c22d8653de91a4ac"
+              },
+              "nci.1m": {
+                "bytes": 1048576,
+                "sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d"
+              },
+              "ooffice.1m": {
+                "bytes": 1048576,
+                "sha256": "1ed1cfc6b104bb390188e22082608ac8a79b59e367cdbb82796d99b980a9e2bd"
+              },
+              "osdb.1m": {
+                "bytes": 1048576,
+                "sha256": "79c5f0f50af5dbb61368cfb91f735545ccc4de12062f6b62cf7f2bcd4290ef14"
+              },
+              "reymont.1m": {
+                "bytes": 1048576,
+                "sha256": "fc42c772bf7961598b23936784396392710995c5273074d0f0aba226ef924e2a"
+              },
+              "samba.1m": {
+                "bytes": 1048576,
+                "sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0"
+              },
+              "sao.1m": {
+                "bytes": 1048576,
+                "sha256": "ac3e75948e2d88287758dd1e22bbe3ba45d92595b393202e300374a45559bc26"
+              },
+              "webster.1m": {
+                "bytes": 1048576,
+                "sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2"
+              },
+              "x-ray.1m": {
+                "bytes": 1048576,
+                "sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f"
+              },
+              "xml.1m": {
+                "bytes": 1048576,
+                "sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af"
+              }
+            },
+            "samples": {
+              "compress": {
+                "baseline": [
+                  {
+                    "wall_seconds": 3.252118709,
+                    "cpu_seconds": 3.242597,
+                    "peak_rss_bytes": 128073728
+                  },
+                  {
+                    "wall_seconds": 3.326664667,
+                    "cpu_seconds": 3.307795,
+                    "peak_rss_bytes": 130187264
+                  },
+                  {
+                    "wall_seconds": 3.156384416,
+                    "cpu_seconds": 3.136084,
+                    "peak_rss_bytes": 128073728
+                  },
+                  {
+                    "wall_seconds": 2.928205333,
+                    "cpu_seconds": 2.9234299999999998,
+                    "peak_rss_bytes": 130187264
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 3.152247333,
+                    "cpu_seconds": 3.146451,
+                    "peak_rss_bytes": 126550016
+                  },
+                  {
+                    "wall_seconds": 3.4031861660000002,
+                    "cpu_seconds": 3.380303,
+                    "peak_rss_bytes": 126648320
+                  },
+                  {
+                    "wall_seconds": 3.514030625,
+                    "cpu_seconds": 3.484765,
+                    "peak_rss_bytes": 128106496
+                  },
+                  {
+                    "wall_seconds": 2.921984625,
+                    "cpu_seconds": 2.91419,
+                    "peak_rss_bytes": 130187264
+                  }
+                ]
+              },
+              "extract": {
+                "baseline": [
+                  {
+                    "wall_seconds": 0.366092125,
+                    "cpu_seconds": 0.364562,
+                    "peak_rss_bytes": 27312128
+                  },
+                  {
+                    "wall_seconds": 0.358493291,
+                    "cpu_seconds": 0.357034,
+                    "peak_rss_bytes": 27344896
+                  },
+                  {
+                    "wall_seconds": 0.350683625,
+                    "cpu_seconds": 0.349562,
+                    "peak_rss_bytes": 27344896
+                  },
+                  {
+                    "wall_seconds": 0.364407458,
+                    "cpu_seconds": 0.362829,
+                    "peak_rss_bytes": 27312128
+                  }
+                ],
+                "candidate": [
+                  {
+                    "wall_seconds": 0.364446708,
+                    "cpu_seconds": 0.361791,
+                    "peak_rss_bytes": 27312128
+                  },
+                  {
+                    "wall_seconds": 0.358377459,
+                    "cpu_seconds": 0.35674,
+                    "peak_rss_bytes": 27377664
+                  },
+                  {
+                    "wall_seconds": 0.365164291,
+                    "cpu_seconds": 0.363108,
+                    "peak_rss_bytes": 27328512
+                  },
+                  {
+                    "wall_seconds": 0.3596435,
+                    "cpu_seconds": 0.358319,
+                    "peak_rss_bytes": 27328512
+                  }
+                ]
+              }
+            },
+            "warmups": {
+              "compress": {
+                "candidate": {
+                  "wall_seconds": 3.255004792,
+                  "cpu_seconds": 3.2465640000000002,
+                  "peak_rss_bytes": 130203648
+                },
+                "baseline": {
+                  "wall_seconds": 3.186450333,
+                  "cpu_seconds": 3.181582,
+                  "peak_rss_bytes": 130187264
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "wall_seconds": 0.358573208,
+                  "cpu_seconds": 0.356788,
+                  "peak_rss_bytes": 27328512
+                },
+                "baseline": {
+                  "wall_seconds": 0.363203041,
+                  "cpu_seconds": 0.361049,
+                  "peak_rss_bytes": 27377664
+                }
+              }
+            },
+            "commands": {
+              "compress": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-m3",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/candidate.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "a",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "-p-",
+                    "-m3",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/baseline.uha",
+                    "dickens.1m",
+                    "mozilla.1m",
+                    "mr.1m",
+                    "nci.1m",
+                    "ooffice.1m",
+                    "osdb.1m",
+                    "reymont.1m",
+                    "samba.1m",
+                    "sao.1m",
+                    "webster.1m",
+                    "x-ray.1m",
+                    "xml.1m"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/inputs/mixed-12m"
+                }
+              },
+              "extract": {
+                "candidate": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/target/release/uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3"
+                },
+                "baseline": {
+                  "argv": [
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/baseline-uharc",
+                    "x",
+                    "-y",
+                    "-d0",
+                    "--metadata=off",
+                    "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/baseline.uha",
+                    "-t/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3/extracted"
+                  ],
+                  "cwd": "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/performance/2026-11-23-range/direct-byte-vs-rust/m3"
+                }
+              }
+            },
+            "summary": {
+              "compress": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 3.2042515624999997,
+                    "min": 2.928205333,
+                    "max": 3.326664667
+                  },
+                  "cpu_seconds": {
+                    "median": 3.1893405,
+                    "min": 2.9234299999999998,
+                    "max": 3.307795
+                  },
+                  "peak_rss_bytes": {
+                    "median": 129130496.0,
+                    "min": 128073728.0,
+                    "max": 130187264.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 3.2777167495,
+                    "min": 2.921984625,
+                    "max": 3.514030625
+                  },
+                  "cpu_seconds": {
+                    "median": 3.263377,
+                    "min": 2.91419,
+                    "max": 3.484765
+                  },
+                  "peak_rss_bytes": {
+                    "median": 127377408.0,
+                    "min": 126550016.0,
+                    "max": 130187264.0
+                  }
+                }
+              },
+              "extract": {
+                "baseline": {
+                  "wall_seconds": {
+                    "median": 0.3614503745,
+                    "min": 0.350683625,
+                    "max": 0.366092125
+                  },
+                  "cpu_seconds": {
+                    "median": 0.3599315,
+                    "min": 0.349562,
+                    "max": 0.364562
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27328512.0,
+                    "min": 27312128.0,
+                    "max": 27344896.0
+                  }
+                },
+                "candidate": {
+                  "wall_seconds": {
+                    "median": 0.362045104,
+                    "min": 0.358377459,
+                    "max": 0.365164291
+                  },
+                  "cpu_seconds": {
+                    "median": 0.360055,
+                    "min": 0.35674,
+                    "max": 0.363108
+                  },
+                  "peak_rss_bytes": {
+                    "median": 27328512.0,
+                    "min": 27312128.0,
+                    "max": 27377664.0
+                  }
+                }
+              }
+            },
+            "archive_bytes": {
+              "candidate": 4089113,
+              "baseline": 4089113
+            },
+            "verification": {
+              "all_normalized_archives_equal": true,
+              "all_extracted_hashes_equal": true
+            },
+            "status": "complete",
+            "normalized_archive_sha256": "eda82b173ced18911041686e28cd281fb3a7f8fb80774fa442fa58ca54af9f2f",
+            "header": {
+              "attributes_checksum": 57007,
+              "attributes_packed_bytes": 26,
+              "contents_checksum": 65193,
+              "creation_date": 23927,
+              "creation_time": 34011,
+              "directories": 1,
+              "family": 1,
+              "flags": 0,
+              "header_checksum": 30779,
+              "members": 12,
+              "names_packed_bytes": 81,
+              "names_unpacked_bytes": 109,
+              "order": 84,
+              "packed_bytes": 4088919,
+              "unpacked_bytes": 12582912
+            }
+          }
+        ]
+      },
+      "test_count": 13,
+      "test_log": "   Compiling uharc-core v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-core)\n    Finished `release` profile [optimized] target(s) in 6.57s\n     Running tests/alz_encode.rs (target/release/deps/alz_encode-62e89b10e05a3b49)\n\nrunning 2 tests\ntest independent_encoders_reuse_buffers_after_errors_and_reset ... ok\ntest encoder_matches_frozen_payloads ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s\n\n     Running tests/lzp.rs (target/release/deps/lzp-968aa65e3f4a0724)\n\nrunning 3 tests\ntest independent_instances_reset_and_reuse ... ok\ntest pinned_payloads_cover_wrap_runs_and_solid_resets ... ok\ntest malformed_and_truncated_streams_are_bounded ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n     Running tests/ppm_encode.rs (target/release/deps/ppm_encode-8c08db81fed45ef7)\n\nrunning 3 tests\ntest option_and_order_changes_are_local_to_each_operation ... ok\ntest concurrent_encoders_preserve_frozen_bytes_after_errors_and_reset ... ok\ntest encoder_matches_frozen_payloads ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s\n\n     Running tests/rangecoder.rs (target/release/deps/rangecoder-0958285629f05dcd)\n\nrunning 5 tests\ntest byte_reader_rejects_short_fields_without_advancing ... ok\ntest cached_threshold_still_rejects_wrong_intervals_and_double_thresholds ... ok\ntest range_coder_rejects_invalid_intervals_and_reuses_storage ... ok\ntest binary_fixed_and_adaptive_primitives_match_reference ... ok\ntest range_coder_matches_reference_including_carry_and_fixed12 ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "build_log": "   Compiling uharc-engine v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-engine)\n   Compiling uharc-dev v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/tools/uharc-dev)\n   Compiling uharc-cli v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-cli)\n    Finished `release` profile [optimized] target(s) in 7.07s\n"
+    }
+  ],
+  "diagnostic": {
+    "source": "//! Standalone paired range-output diagnostic, compiled with -O and thin LTO.\n#![allow(dead_code)]\n#[path = \"baseline-core/src/error.rs\"] mod error;\nmod shared {\n    pub mod bytes { include!(\"reader-body.rs\"); }\n}\n#[path = \"baseline-core/src/shared/rangecoder.rs\"] mod baseline;\n#[path = \"../../../crates/uharc-core/src/shared/rangecoder.rs\"] mod candidate;\nuse std::{hint::black_box, time::Instant};\ntype Interval = (u32,u32,u32);\nfn run(baseline: bool, intervals: &[Interval]) -> Vec<u8> {\n    if baseline {\n        let mut writer = baseline::RangeEncoder::new();\n        for &(low,width,total) in intervals { writer.encode(low,width,total).unwrap(); }\n        writer.finish().unwrap()\n    } else {\n        let mut writer = candidate::RangeEncoder::new();\n        for &(low,width,total) in intervals { writer.encode(low,width,total).unwrap(); }\n        writer.finish().unwrap()\n    }\n}\nfn main() {\n    let reps: usize = std::env::args().nth(1).unwrap().parse().unwrap();\n    assert!(reps > 0 && reps % 2 == 0);\n    print!(\"{{\\\"repetitions\\\":{reps},\\\"cases\\\":[\");\n    for kind in 0..4 {\n        let count = if kind==3 { 8192 } else { 1024*1024 };\n        let intervals: Vec<_> = (0..count).map(|i| match kind {\n            0 => (i*73%257,1,257),\n            1 => (255,1,256),\n            2 => if i%13==0 { (4000,96,4096) } else { (0,4000,4096) },\n            _ => (i*19%4096,1,4096),\n        }).collect();\n        let expected = run(true,&intervals);\n        let mut counter = baseline::RangeEncoder::new();\n        let mut maximum_pending = 0;\n        let mut pending_intervals = 0;\n        for &(low,width,total) in &intervals {\n            counter.encode(low,width,total).unwrap();\n            maximum_pending = maximum_pending.max(counter.pending_bytes());\n            pending_intervals += usize::from(counter.pending_bytes()!=0);\n        }\n        assert_eq!(counter.finish().unwrap(),expected);\n        let mut samples = [Vec::new(),Vec::new()];\n        for iteration in 0..=reps {\n            for which in if iteration%2==0 { [0,1] } else { [1,0] } {\n                let start=Instant::now();\n                let bytes=run(which==0,black_box(&intervals));\n                let seconds=start.elapsed().as_secs_f64();\n                assert_eq!(bytes,expected);\n                if iteration!=0 { samples[which].push(seconds); }\n            }\n        }\n        if kind!=0 {print!(\",\");}\n        let name=[\"uniform_257\",\"carry_256\",\"skewed_fixed12\",\"metadata_fixed12\"][kind];\n        print!(\"{{\\\"name\\\":\\\"{name}\\\",\\\"intervals\\\":{count},\\\"pending_intervals\\\":{pending_intervals},\\\"maximum_pending\\\":{maximum_pending},\\\"output_bytes\\\":{},\\\"baseline\\\":{:?},\\\"candidate\\\":{:?},\\\"outputs_equal\\\":true}}\",expected.len(),samples[0],samples[1]);\n    }\n    println!(\"]}}\");\n}\n",
+    "reader_include_source": "use crate::error::CodecError;\n\n#[derive(Clone, Debug)]\npub struct ByteReader<'a> {\n    bytes: &'a [u8],\n    position: usize,\n}\nimpl<'a> ByteReader<'a> {\n    pub fn new(bytes: &'a [u8]) -> Self {\n        Self { bytes, position: 0 }\n    }\n    pub fn position(&self) -> usize {\n        self.position\n    }\n    pub fn remaining(&self) -> usize {\n        self.bytes.len() - self.position\n    }\n    pub fn byte(&mut self) -> Result<u8, CodecError> {\n        let value = *self\n            .bytes\n            .get(self.position)\n            .ok_or(CodecError::UnexpectedEndOfInput)?;\n        self.position += 1;\n        Ok(value)\n    }\n    pub fn take(&mut self, length: usize) -> Result<&'a [u8], CodecError> {\n        if length > self.remaining() {\n            return Err(CodecError::UnexpectedEndOfInput);\n        }\n        let start = self.position;\n        self.position += length;\n        Ok(&self.bytes[start..self.position])\n    }\n    pub fn le_u16(&mut self) -> Result<u16, CodecError> {\n        let b = self.take(2)?;\n        Ok(u16::from_le_bytes([b[0], b[1]]))\n    }\n    pub fn le_u32(&mut self) -> Result<u32, CodecError> {\n        let b = self.take(4)?;\n        Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))\n    }\n}\n",
+    "baseline_range_source": "//! UHARC range coding with owned output and checked borrowed input.\n//! Arithmetic and five-byte termination follow the pinned reference coder.\nuse crate::{error::CodecError, shared::bytes::ByteReader};\nconst TOP: u32 = 0x0100_0000;\n\npub struct RangeEncoder {\n    low: u64,\n    range: u32,\n    bytes: Vec<u8>,\n    pending: u32,\n    cache: u8,\n    error: Option<CodecError>,\n    finished: bool,\n}\nimpl Default for RangeEncoder {\n    fn default() -> Self {\n        Self::new()\n    }\n}\nimpl RangeEncoder {\n    pub const fn new() -> Self {\n        Self {\n            low: 0,\n            range: u32::MAX,\n            bytes: Vec::new(),\n            pending: 0,\n            cache: 0,\n            error: None,\n            finished: false,\n        }\n    }\n    /// Retain capacity but reset every semantic field for an independent stream.\n    pub fn reset(&mut self) {\n        self.low = 0;\n        self.range = u32::MAX;\n        self.bytes.clear();\n        self.pending = 0;\n        self.cache = 0;\n        self.error = None;\n        self.finished = false;\n    }\n    pub fn as_slice(&self) -> &[u8] {\n        &self.bytes\n    }\n    pub fn len(&self) -> usize {\n        self.bytes.len()\n    }\n    pub fn is_empty(&self) -> bool {\n        self.bytes.is_empty()\n    }\n    pub fn pending_bytes(&self) -> u32 {\n        self.pending\n    }\n    pub fn reserve_capacity(&mut self, capacity: usize) -> Result<(), CodecError> {\n        if capacity > self.bytes.capacity() {\n            self.bytes\n                .try_reserve_exact(capacity - self.bytes.len())\n                .map_err(|_| CodecError::AllocationFailed)?;\n        }\n        Ok(())\n    }\n    fn shift_low(&mut self) -> Result<(), CodecError> {\n        let carry = (self.low >> 32) as u32;\n        if (self.low as u32) < 0xff00_0000 || carry != 0 {\n            let extra = self.pending as usize + 1;\n            self.bytes\n                .try_reserve(extra)\n                .map_err(|_| CodecError::AllocationFailed)?;\n            self.bytes.push(self.cache.wrapping_add(carry as u8));\n            self.bytes.resize(\n                self.bytes.len() + self.pending as usize,\n                0xff_u8.wrapping_add(carry as u8),\n            );\n            self.pending = 0;\n            self.cache = ((self.low as u32) >> 24) as u8;\n        } else {\n            self.pending = self.pending.checked_add(1).ok_or(CodecError::InvalidData)?;\n        }\n        self.low = (self.low as u32).wrapping_shl(8) as u64;\n        Ok(())\n    }\n    fn encode_inner(\n        &mut self,\n        cumulative: u32,\n        frequency: u32,\n        total: u32,\n    ) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if self.finished\n            || frequency == 0\n            || total == 0\n            || cumulative >= total\n            || frequency > total - cumulative\n        {\n            return Err(CodecError::InvalidData);\n        }\n        self.range /= total;\n        if self.range == 0 {\n            return Err(CodecError::InvalidData);\n        }\n        self.low = self\n            .low\n            .wrapping_add(u64::from(self.range) * u64::from(cumulative));\n        self.range *= frequency;\n        while self.range < TOP {\n            self.shift_low()?;\n            self.range <<= 8;\n        }\n        Ok(())\n    }\n    pub fn encode(\n        &mut self,\n        cumulative: u32,\n        frequency: u32,\n        total: u32,\n    ) -> Result<(), CodecError> {\n        let result = self.encode_inner(cumulative, frequency, total);\n        if let Err(error) = result {\n            self.error = Some(error);\n        }\n        result\n    }\n    pub fn encode_fixed12(&mut self, cumulative: u32, frequency: u32) -> Result<(), CodecError> {\n        self.encode(cumulative, frequency, 4096)\n    }\n    pub fn flush(&mut self) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if self.finished {\n            return Ok(());\n        }\n        for _ in 0..5 {\n            if let Err(error) = self.shift_low() {\n                self.error = Some(error);\n                return Err(error);\n            }\n        }\n        self.finished = true;\n        Ok(())\n    }\n    pub fn finish(mut self) -> Result<Vec<u8>, CodecError> {\n        self.flush()?;\n        Ok(self.bytes)\n    }\n}\n\npub struct RangeDecoder<'a> {\n    reader: ByteReader<'a>,\n    code: u32,\n    range: u32,\n    // The code/range pair cannot change between threshold and remove. Retain\n    // the checked threshold to validate removal without a second division.\n    pending_total: Option<(u32, u32)>,\n    error: Option<CodecError>,\n}\nimpl<'a> RangeDecoder<'a> {\n    pub fn new(input: &'a [u8]) -> Result<Self, CodecError> {\n        let mut reader = ByteReader::new(input);\n        let mut code = 0u32;\n        for _ in 0..5 {\n            code = code.wrapping_shl(8) | u32::from(reader.byte()?);\n        }\n        Ok(Self {\n            reader,\n            code,\n            range: u32::MAX,\n            pending_total: None,\n            error: None,\n        })\n    }\n    pub fn position(&self) -> usize {\n        self.reader.position()\n    }\n    fn fail<T>(&mut self, error: CodecError) -> Result<T, CodecError> {\n        self.error = Some(error);\n        Err(error)\n    }\n    pub fn threshold(&mut self, total: u32) -> Result<u32, CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        if total == 0 || self.pending_total.is_some() {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.range /= total;\n        if self.range == 0 {\n            return self.fail(CodecError::InvalidData);\n        }\n        let t = self.code / self.range;\n        if t >= total {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.pending_total = Some((total, t));\n        Ok(t)\n    }\n    pub fn fixed12(&mut self) -> Result<u32, CodecError> {\n        self.threshold(4096)\n    }\n    pub fn remove(&mut self, cumulative: u32, frequency: u32) -> Result<(), CodecError> {\n        if let Some(error) = self.error {\n            return Err(error);\n        }\n        let Some((total, t)) = self.pending_total.take() else {\n            return self.fail(CodecError::InvalidData);\n        };\n        if frequency == 0 || cumulative >= total || frequency > total - cumulative {\n            return self.fail(CodecError::InvalidData);\n        }\n        if t < cumulative || t >= cumulative + frequency {\n            return self.fail(CodecError::InvalidData);\n        }\n        self.code -= self.range * cumulative;\n        self.range *= frequency;\n        while self.range < TOP {\n            let byte = match self.reader.byte() {\n                Ok(b) => b,\n                Err(e) => return self.fail(e),\n            };\n            self.code = self.code.wrapping_shl(8) | u32::from(byte);\n            self.range <<= 8;\n        }\n        Ok(())\n    }\n    pub fn uniform(&mut self, total: u32) -> Result<u32, CodecError> {\n        let t = self.threshold(total)?;\n        self.remove(t, 1)?;\n        Ok(t)\n    }\n    pub fn binary(&mut self, split: u32, total: u32) -> Result<bool, CodecError> {\n        if split == 0 || split >= total {\n            return self.fail(CodecError::InvalidData);\n        }\n        let bit = self.threshold(total)? >= split;\n        self.remove(\n            if bit { split } else { 0 },\n            if bit { total - split } else { split },\n        )?;\n        Ok(bit)\n    }\n    pub fn bit12(&mut self, split: u32) -> Result<bool, CodecError> {\n        self.binary(split, 4096)\n    }\n    pub fn adaptive_bit12(\n        &mut self,\n        probability: &mut u16,\n        shift: u32,\n    ) -> Result<bool, CodecError> {\n        let split = u32::from(*probability);\n        let bit = self.bit12(split)?;\n        let shift = shift.clamp(1, 12);\n        *probability = if bit {\n            split - (split >> shift)\n        } else {\n            split + ((4096 - split) >> shift)\n        } as u16;\n        Ok(bit)\n    }\n}\n",
+    "baseline_error_source": "//! Errors shared by the portable codecs.\n\nuse std::fmt;\n\n/// Codec/setting failures, independent of the CLI's numeric exit statuses.\n/// Existing codecs retain their current error behavior until their migration;\n/// new variants let checked readers and owned buffers describe failures without\n/// introducing another C status protocol. Format messages outside hot loops.\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum CodecError {\n    /// Malformed data, retaining the existing RLE error contract.\n    InvalidData,\n    UnexpectedEndOfInput,\n    UnsupportedOrder(u8),\n    UnsupportedVersion(u8),\n    InvalidDictionarySize {\n        kib: u32,\n    },\n    SizeLimitExceeded {\n        size: u64,\n        limit: u64,\n    },\n    OutputTooSmall {\n        required: usize,\n        available: usize,\n    },\n    AllocationFailed,\n    PasswordRequired,\n}\n\nimpl fmt::Display for CodecError {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        match self {\n            Self::InvalidData => f.write_str(\"invalid compressed data\"),\n            Self::UnexpectedEndOfInput => f.write_str(\"unexpected end of compressed input\"),\n            Self::UnsupportedOrder(order) => write!(f, \"unsupported codec order {order}\"),\n            Self::UnsupportedVersion(version) => write!(f, \"unsupported UHARC version {version}\"),\n            Self::InvalidDictionarySize { kib } => write!(\n                f,\n                \"invalid dictionary size {kib} KiB (expected a power of two from 1 to 32768)\"\n            ),\n            Self::SizeLimitExceeded { size, limit } => {\n                write!(f, \"size {size} exceeds limit {limit}\")\n            }\n            Self::OutputTooSmall {\n                required,\n                available,\n            } => write!(\n                f,\n                \"output needs {required} bytes but only {available} are available\"\n            ),\n            Self::AllocationFailed => f.write_str(\"memory allocation failed\"),\n            Self::PasswordRequired => f.write_str(\"password required\"),\n        }\n    }\n}\n\nimpl std::error::Error for CodecError {}\n",
+    "binary_sha256": "987a0176ec79314ca1222dc7d4c7ca28423b7a834e09886f019aa1a32b848c40",
+    "report": {
+      "repetitions": 8,
+      "cases": [
+        {
+          "name": "uniform_257",
+          "intervals": 1048576,
+          "pending_intervals": 4039,
+          "maximum_pending": 2,
+          "output_bytes": 1049318,
+          "baseline": [
+            0.005127334,
+            0.00485125,
+            0.004785333,
+            0.004228041,
+            0.003924125,
+            0.003888833,
+            0.003695458,
+            0.003691
+          ],
+          "candidate": [
+            0.005404375,
+            0.004968625,
+            0.004573583,
+            0.004199458,
+            0.004090208,
+            0.00386175,
+            0.003777958,
+            0.003812042
+          ],
+          "outputs_equal": true
+        },
+        {
+          "name": "carry_256",
+          "intervals": 1048576,
+          "pending_intervals": 1048573,
+          "maximum_pending": 1048573,
+          "output_bytes": 1048581,
+          "baseline": [
+            0.003365917,
+            0.003346958,
+            0.003316375,
+            0.003318125,
+            0.003337708,
+            0.003541709,
+            0.003351958,
+            0.003352584
+          ],
+          "candidate": [
+            0.003440584,
+            0.00341025,
+            0.003341833,
+            0.003355,
+            0.003352208,
+            0.003341375,
+            0.003352208,
+            0.003348375
+          ],
+          "outputs_equal": true
+        },
+        {
+          "name": "skewed_fixed12",
+          "intervals": 1048576,
+          "pending_intervals": 4524,
+          "maximum_pending": 1,
+          "output_bytes": 58745,
+          "baseline": [
+            0.003139833,
+            0.002868292,
+            0.003063875,
+            0.003050625,
+            0.003055667,
+            0.003055875,
+            0.003053291,
+            0.003125958
+          ],
+          "candidate": [
+            0.003117875,
+            0.003042625,
+            0.003036333,
+            0.003034416,
+            0.003031166,
+            0.003038167,
+            0.003047708,
+            0.002843458
+          ],
+          "outputs_equal": true
+        },
+        {
+          "name": "metadata_fixed12",
+          "intervals": 8192,
+          "pending_intervals": 30,
+          "maximum_pending": 1,
+          "output_bytes": 12293,
+          "baseline": [
+            3.3667e-05,
+            3.3458e-05,
+            3.4e-05,
+            3.3791e-05,
+            3.4375e-05,
+            3.4292e-05,
+            3.4458e-05,
+            3.425e-05
+          ],
+          "candidate": [
+            2.8292e-05,
+            2.8459e-05,
+            2.8125e-05,
+            2.8167e-05,
+            3.0917e-05,
+            2.8417e-05,
+            2.8292e-05,
+            2.8041e-05
+          ],
+          "outputs_equal": true
+        }
+      ]
+    },
+    "method": "Baseline and candidate in one standalone executable, rustc -O thin LTO codegen-units=1, prepared intervals and output verification outside timing, fresh state/output, eight alternating pairs plus excluded warmup. No CPU/RSS. Outputs checked against baseline Rust; independent C evidence is in the frozen-payload tests and CLI archive pins.",
+    "reproduction": [
+      "Use a separate checkout; choose scratch directory build/performance/range-reproduction, with the same three-level depth as the recorded module paths.",
+      "Materialize source as range-micro.rs, reader_include_source as reader-body.rs, baseline_range_source as baseline-core/src/shared/rangecoder.rs and baseline_error_source as baseline-core/src/error.rs.",
+      "For the direct-byte diagnostic, replace the separate checkout core rangecoder source with experiments[1].source_snapshot.source before compiling; do not modify the accepted working tree.",
+      "Run the recorded rustc command with the new scratch path and run the binary with 8 repetitions.",
+      "For CLI experiment reproduction, use the recorded source snapshots in separate checkouts and build the release profile. Keep an unchanged baseline binary; rerun the recorded benchmark command with new output directories and the pinned corpus."
+    ]
+  },
+  "validation": {
+    "commands": [
+      "CARGO_HOME=\"$PWD/build/cargo-home\" cargo test --release --locked --offline -p uharc-core --test rangecoder --test lzp --test ppm_encode --test alz_encode",
+      "CARGO_HOME=\"$PWD/build/cargo-home\" cargo build --release --locked --offline -p uharc-cli -p uharc-dev --bins",
+      "target/release/uharc-dev benchmark --baseline-binary build/performance/2026-11-23-range/baseline-uharc --binary target/release/uharc --corpus build/parity/corpus-v1/inputs --output NEW_DIRECTORY --repetitions 4 --case mz --case mx --case m3",
+      "rustc --edition 2024 -O -C lto=thin -C codegen-units=1 build/performance/2026-11-23-range/range-micro.rs -o build/performance/2026-11-23-range/range-micro",
+      "build/performance/2026-11-23-range/range-micro 8",
+      "CARGO_HOME=\"$PWD/build/cargo-home\" cargo fmt --all -- --check",
+      "CARGO_HOME=\"$PWD/build/cargo-home\" cargo clippy --locked --offline --workspace --all-targets -- -D warnings",
+      "git diff --check"
+    ],
+    "experiment_test_executions": 26,
+    "independent_archive_checks": "Every timed compression and extraction of both experiments passed normalized archive equality and independently hashed extracted-input checks.",
+    "production_restoration": "Every core Rust source/test hash and the rebuilt production CLI hash match the accepted step 4 baseline.",
+    "fmt": "passed",
+    "clippy_log": "    Checking uharc-core v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-core)\n    Checking uharc-engine v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-engine)\n    Checking uharc-dev v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/tools/uharc-dev)\n    Checking uharc-cli v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.73s\n",
+    "restored_build_log": "   Compiling uharc-core v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-core)\n   Compiling uharc-engine v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-engine)\n   Compiling uharc-dev v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/tools/uharc-dev)\n   Compiling uharc-cli v0.1.0 (/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/crates/uharc-cli)\n    Finished `release` profile [optimized] target(s) in 8.28s\n",
+    "diff_check": "passed",
+    "full_parity": "Not rerun: both experiments were discarded and the production executable is byte-identical to the previously validated build."
+  },
+  "limitations": [
+    "Four-pair screening runs assess whether to keep these experiments; small timing differences are not universal speedups/regressions.",
+    "All experiments measured only macOS ARM64 and the 12 MiB mixed Silesia CLI corpus; no cross-platform claim.",
+    "No new comparison against C, because production code and binary remain unchanged.",
+    "Synthetic metadata timing is very short and cannot establish an end-to-end improvement."
+  ]
+}

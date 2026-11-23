@@ -1,5 +1,9 @@
 # UHARC 0.6b Archive Format & Engine Specification
 
+These are historical C reconstruction notes. Source and legacy test links point
+to the frozen C revision; use the [Rust code map](code-map.md) for the maintained
+implementation and [reference guide](../references/c/README.md) for comparisons.
+
 **Author:** Pure standard C99 reverse-engineering and reimplementation by [seb3773](https://github.com/seb3773/uharc)  
 **Historical Origin:** Uwe Herklotz (1997-2005)  
 **Format Revision:** UHARC 0.6b (Format Version 0x06, October 1, 2005)  
@@ -570,7 +574,7 @@ void rcw_flush(uha_rcw *w)
 
 ### 4.4 Fixed-12, Adaptive Binary & Uniform Coders
 
-In addition to variable-`total` cumulative probability intervals (`uha_rc_threshold` / `uha_rcw_encode`), all compression engines rely on three specialized helpers in [`src/rangecoder.c`](../src/rangecoder.c):
+In addition to variable-`total` cumulative probability intervals (`uha_rc_threshold` / `uha_rcw_encode`), all compression engines rely on three specialized helpers in [`src/rangecoder.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/rangecoder.c):
 - **12-bit Fixed-Scale Coder (`uha_rc_fixed12` / `uha_rcw_encode_fixed12`)**: Replaces division by `total` with a fast right-shift (`range >>= 12`, fixed scale $4096$).
 - **Adaptive 12-bit Binary Model (`uha_rc_bit12_shift`)**: Tracks a single probability `prob` ($0..4095$, initialized to $2048$ in ALZ) and updates `prob += (4096 - prob) >> shift` on bit `0` or `prob -= prob >> shift` on bit `1` (default `shift = 6`; ALZ `m_length` uses `shift = 5`).
 - **Uniform Coder (`uha_rc_uniform`)**: Encodes/decodes an integer $t \in [0, \text{total})$ using interval $[t, t+1)$ over `total` (used for ALZ escape selectors, large distance chunks, and PPM block headers/class escapes).
@@ -619,8 +623,8 @@ Every parsed element emits one of five primary token types:
 #### 12 Most-Recently-Used (MRU) Match Distances
 
 The codec maintains an active array `recent_distance[0..11]`:
-- Initialized to **`0`** (`alz_state_reset()` in [`src/alz_state.c`](../src/alz_state.c)); if slot `0` is ever recalled unpopulated, `alz_recall_distance()` normalizes `0` to `1`.
-- **Conditional MRU Rotation** (`alz_m_decode_match()` in [`src/alz_match.c`](../src/alz_match.c)): promotion occurs **only** when `((*dist > 1) || (repeat_run > 1)) && (slot_mark != 0)`:
+- Initialized to **`0`** (`alz_state_reset()` in [`src/alz_state.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_state.c)); if slot `0` is ever recalled unpopulated, `alz_recall_distance()` normalizes `0` to `1`.
+- **Conditional MRU Rotation** (`alz_m_decode_match()` in [`src/alz_match.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_match.c)): promotion occurs **only** when `((*dist > 1) || (repeat_run > 1)) && (slot_mark != 0)`:
   - **Token 1 (New match)**: `slot_mark = 0xFF` (`idx = 11`) -> rotates slots `0..11` downward and inserts `*dist` at `recent_distance[0]`.
   - **Token 2 (`Repeat 0`)**: `slot_mark = 0` -> never rotates.
   - **Token 3 (`Repeat 1..11`)**: `slot_mark = slot` -> shifts `recent_distance[0..slot-1]` right by one and moves `recent_distance[slot]` to index `0`.
@@ -647,11 +651,11 @@ For **Token 1** matches, distance is decoded in three stages:
    - If $\text{span} > 2048$: a uniform range symbol selects the 2048-byte chunk.
    - The remaining residue ($< 2048$) is coded via `uha_rc_uniform`.
 
-For **Tokens 2 and 3**, distance comes from `recent_distance[0]` or `m_slot_short` (`AlzShortDistanceNext`, start state `1`, fallback `0xB`). Match lengths ($2..255$) across all match tokens are decoded in `m_length_decode()` ([`src/alz_match.c`](../src/alz_match.c)) using `uha_rc_bit12_shift(..., 5)` over `m_length[8192]` (8 buckets: `0..4` from distance tiers for Token 1, `5..7` from `repeat_run` for repeat tokens), conditioned by a 2-deep match-length predictor `m_len_pred[0x40000]` keyed on `(window[p] << 8) | window[p+1]` (+`0x10000` for repeat tokens, history at `+0x20000`) and traversed via `AlzLengthNext`.
+For **Tokens 2 and 3**, distance comes from `recent_distance[0]` or `m_slot_short` (`AlzShortDistanceNext`, start state `1`, fallback `0xB`). Match lengths ($2..255$) across all match tokens are decoded in `m_length_decode()` ([`src/alz_match.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_match.c)) using `uha_rc_bit12_shift(..., 5)` over `m_length[8192]` (8 buckets: `0..4` from distance tiers for Token 1, `5..7` from `repeat_run` for repeat tokens), conditioned by a 2-deep match-length predictor `m_len_pred[0x40000]` keyed on `(window[p] << 8) | window[p+1]` (+`0x10000` for repeat tokens, history at `+0x20000`) and traversed via `AlzLengthNext`.
 
 #### 2D Frequency Arena (`token_class[66][6]`)
 
-Context selection (`token_class_index()` in [`src/alz_core.c`](../src/alz_core.c)) picks row $0..65$:
+Context selection (`token_class_index()` in [`src/alz_core.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_core.c)) picks row $0..65$:
 - `repeat_run > 2` $\to$ row `65`; `repeat_run` $\in \{1, 2\}$ $\to$ row `64`.
 - Otherwise `literal_mode`; when `literal_mode <= 15`, `token_history[rolling_history & 0xFFFF]` is probed and, if `(hist_byte & 0x38) != 0`, redirects to `32 + (hist_byte >> 3)`.
 
@@ -666,10 +670,10 @@ Whenever a non-escape symbol is coded, `token_class_update()` adds $+88$ to subs
 
 #### Periodic Block Rebuilds, Escape Selector & Literal Byte Model
 
-- **128 KB Block Rebuilds (`alz_next_boundary` / `alz_rebuild_block_model_core`)**: Aligned to every `0x20000` bytes respecting `member_ends` in solid streams ([`src/alz.c`](../src/alz.c), [`src/alz_core.c`](../src/alz_core.c)). A rebuild zeroes contexts `0..0x300`, halves `token_class[0..65]`, rescales `0x301..0x3F8` (`alz_bm_rescale_entry`) and `0x3F9..0x40B` (`alz_bm_rescale_ctx2`), resets `bm_table[0..255] = 0x9240` (`bm_acc80 = 0x91ADC0`), and codes an escape `selector = uha_rc_uniform(..., 11)`. Selector `10` rescales `0x200..0x2FF` then resets `escape_selector = 0`; selectors `5..9` engage adaptive multimedia linear/delta predictors in [`src/alz_side.c`](../src/alz_side.c). On entry to `selector >= 5` (`0x4156b0`), all 4 channel slots `0..3` initialize `slot_hash`, `slot_hash74`, and `slot_hash78` to `0xFFFFFFFF`. For selector 8 (stride 2), `side_secondary` evaluates to `0x3F1 + channel` if `slot_hash != 0`, falling back to `0x3F1 + 2 = 0x3F3` (1011) if `slot_hash == 0`; for selector 9 (stride 4), it maps to `0x3F4 + channel` if `slot_hash != 0`, falling back to `0x3F4 + 4 = 0x3F8` (1016) if `slot_hash == 0`.
-- **Literal Byte Model (`ALZ_BM_NCTX = 0x420`, 1,056 Fenwick Contexts)**: Implemented in [`src/alz_bm.c`](../src/alz_bm.c). Supports single-byte exclusion (`bm_flag` / `bm_predb`, predicting the byte immediately following the prior match when `count != 255`), SSE bit-cost tracking via `AlzSseMap[0..16384]`, and dynamic routing (`bm_acc80`, `bm_acc8c`, `bm_acc90`) between primary `(ctx, ctx2)` Fenwick contexts, multimedia side-channel contexts `0x300`/`0x402`, and an 8-bit uniform bypass.
-- **Encoder Planning Pipeline & Changepoint Detection**: Pairs pre-selection [`a3_sel_derive()`](../src/alz.c), sub-block changepoint analysis (`a3_live_k_changepoint` at legacy `0x414C20`, tracking trailing context byte state `prev_b` across chunk evaluations without resetting), warm-arena literal/match cost evaluation (`alz_arena2d` + `alz_lm_decide` in [`src/alz_lm.c`](../src/alz_lm.c)), hash-chain & binary-search-tree matchfinders with cache prefetching hints ([`src/alz.c`](../src/alz.c)), and scoring via `alz_score_cum[]` ([`src/alz_score.c`](../src/alz_score.c)).
-- **Default Dictionary Scaling & Large Match Table**: By default (without explicit `-md`), ALZ caps dictionary size at **4,096 KiB** ($k=12$, order $40 + 16 \cdot \text{method\_class} + k = 52$ for `-m1`). For distance ranges exceeding 512 KiB ($S8c \ge \text{0x80000}$), bit lengths index the legacy 64-entry table `lm_t9910[64]` (`0x439910`, indexed by $S8c \gg 19$ up to 32 MiB) in [`src/alz_lm.c`](../src/alz_lm.c).
+- **128 KB Block Rebuilds (`alz_next_boundary` / `alz_rebuild_block_model_core`)**: Aligned to every `0x20000` bytes respecting `member_ends` in solid streams ([`src/alz.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz.c), [`src/alz_core.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_core.c)). A rebuild zeroes contexts `0..0x300`, halves `token_class[0..65]`, rescales `0x301..0x3F8` (`alz_bm_rescale_entry`) and `0x3F9..0x40B` (`alz_bm_rescale_ctx2`), resets `bm_table[0..255] = 0x9240` (`bm_acc80 = 0x91ADC0`), and codes an escape `selector = uha_rc_uniform(..., 11)`. Selector `10` rescales `0x200..0x2FF` then resets `escape_selector = 0`; selectors `5..9` engage adaptive multimedia linear/delta predictors in [`src/alz_side.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_side.c). On entry to `selector >= 5` (`0x4156b0`), all 4 channel slots `0..3` initialize `slot_hash`, `slot_hash74`, and `slot_hash78` to `0xFFFFFFFF`. For selector 8 (stride 2), `side_secondary` evaluates to `0x3F1 + channel` if `slot_hash != 0`, falling back to `0x3F1 + 2 = 0x3F3` (1011) if `slot_hash == 0`; for selector 9 (stride 4), it maps to `0x3F4 + channel` if `slot_hash != 0`, falling back to `0x3F4 + 4 = 0x3F8` (1016) if `slot_hash == 0`.
+- **Literal Byte Model (`ALZ_BM_NCTX = 0x420`, 1,056 Fenwick Contexts)**: Implemented in [`src/alz_bm.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_bm.c). Supports single-byte exclusion (`bm_flag` / `bm_predb`, predicting the byte immediately following the prior match when `count != 255`), SSE bit-cost tracking via `AlzSseMap[0..16384]`, and dynamic routing (`bm_acc80`, `bm_acc8c`, `bm_acc90`) between primary `(ctx, ctx2)` Fenwick contexts, multimedia side-channel contexts `0x300`/`0x402`, and an 8-bit uniform bypass.
+- **Encoder Planning Pipeline & Changepoint Detection**: Pairs pre-selection [`a3_sel_derive()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz.c), sub-block changepoint analysis (`a3_live_k_changepoint` at legacy `0x414C20`, tracking trailing context byte state `prev_b` across chunk evaluations without resetting), warm-arena literal/match cost evaluation (`alz_arena2d` + `alz_lm_decide` in [`src/alz_lm.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_lm.c)), hash-chain & binary-search-tree matchfinders with cache prefetching hints ([`src/alz.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz.c)), and scoring via `alz_score_cum[]` ([`src/alz_score.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_score.c)).
+- **Default Dictionary Scaling & Large Match Table**: By default (without explicit `-md`), ALZ caps dictionary size at **4,096 KiB** ($k=12$, order $40 + 16 \cdot \text{method\_class} + k = 52$ for `-m1`). For distance ranges exceeding 512 KiB ($S8c \ge \text{0x80000}$), bit lengths index the legacy 64-entry table `lm_t9910[64]` (`0x439910`, indexed by $S8c \gg 19$ up to 32 MiB) in [`src/alz_lm.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_lm.c).
 
 ---
 
@@ -677,27 +681,27 @@ Whenever a non-escape symbol is coded, `token_class_update()` adds $+88$ to subs
 
 UHARC's PPM engine is **Uwe Herklotz's proprietary hybrid architecture**, distinct from standard PPMd:
 
-1. **Secondary Symbol Estimation (SSE) & Record Hashes**: Combines secondary probability estimation tables (`PPMS_43E130`, `PPMS_43E170`, `PPMS_43E1F4` in [`src/ppm_tables.c`](../src/ppm_tables.c)) with fixed open-addressed record pools (`rec1s`: `262,144 x 32 B`, `rec2s`: `131,072 x 20 B`) and hash tables (`ht1_pos`, `ht1_ctx`, `ht2_new`, `ht2_prev`).
+1. **Secondary Symbol Estimation (SSE) & Record Hashes**: Combines secondary probability estimation tables (`PPMS_43E130`, `PPMS_43E170`, `PPMS_43E1F4` in [`src/ppm_tables.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_tables.c)) with fixed open-addressed record pools (`rec1s`: `262,144 x 32 B`, `rec2s`: `131,072 x 20 B`) and hash tables (`ht1_pos`, `ht1_ctx`, `ht2_new`, `ht2_prev`).
 2. **Fixed-Matrix Fenwick Context Trie**: Instead of Shkarin's dynamic linked-list `SubAlloc`, Herklotz implemented a **fixed matrix of 1024 context models (`PPM_NUM_CTX = 0x400`)**, each with a **256-entry Fenwick tree** (`cum` and `freq`) for $O(\log |\Sigma|)$ cumulative updates.
 3. **Auto-Scaled Window & Actual Memory Footprint**:
-   The encoder selects the smallest `order` in $24..39$ (`0x18..0x27`) whose circular history window strictly exceeds `usize` ([`uha_encode_ppm`](../src/encode.c)):
+   The encoder selects the smallest `order` in $24..39$ (`0x18..0x27`) whose circular history window strictly exceeds `usize` ([`uha_encode_ppm`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/encode.c)):
    $$\text{window\_size} = 2^{(((\text{order} - 24) \bmod 16) + 10)} = 1\text{ KiB} \dots 32\text{ MiB} \quad (64\text{ KiB at order } 30)$$
-   [`ppm_model_alloc()`](../src/ppm_model.c) allocates **17,199,680 bytes (~16.4 MiB)** of fixed context/hash/record tables (`rec1s` 8 MiB, `rec2s` 2.5 MiB, `ht1/ht2` hash tables 4 MiB, `cum`+`freq` 1 MiB, `len_tab`+`link_tab` 512 KiB, `ring_buf` 256 KiB, auxiliary tables ~157 KiB) plus `m->window` (`window_size + 256` B), plus an optional **`0x400000` (4 MiB)** multi-level cache (`ppm_bc1_st.lvl` in [`src/ppm_bc1.c`](../src/ppm_bc1.c)) allocated on demand whenever `byte_class == 1` activates (~20.5 MiB total at `order = 30` with `bc = 1`).
+   [`ppm_model_alloc()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_model.c) allocates **17,199,680 bytes (~16.4 MiB)** of fixed context/hash/record tables (`rec1s` 8 MiB, `rec2s` 2.5 MiB, `ht1/ht2` hash tables 4 MiB, `cum`+`freq` 1 MiB, `len_tab`+`link_tab` 512 KiB, `ring_buf` 256 KiB, auxiliary tables ~157 KiB) plus `m->window` (`window_size + 256` B), plus an optional **`0x400000` (4 MiB)** multi-level cache (`ppm_bc1_st.lvl` in [`src/ppm_bc1.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_bc1.c)) allocated on demand whenever `byte_class == 1` activates (~20.5 MiB total at `order = 30` with `bc = 1`).
 4. **Transforms (`byte_class`), DETR Word Preprocessor & 5-Stage Cascade**:
    - **`byte_class == 0` vs `1` & Heuristic Selection**:
-     [`ppm_bc_law()`](../src/ppm_legacy_cost.c) evaluates byte frequencies across the full input data (using 64 KiB I/O chunks) to classify data as text or binary. When text characteristics dominate, `byte_class = 0` (text mode) activates and the initial model class is locked to 0. Otherwise, `byte_class = 1` activates, pairing bit-inverted bytes `~b` with the 8-level `ppm_bc1` ring predictor.
+     [`ppm_bc_law()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c) evaluates byte frequencies across the full input data (using 64 KiB I/O chunks) to classify data as text or binary. When text characteristics dominate, `byte_class = 0` (text mode) activates and the initial model class is locked to 0. Otherwise, `byte_class = 1` activates, pairing bit-inverted bytes `~b` with the 8-level `ppm_bc1` ring predictor.
    - **DETR Deterministic Word Transform (`ppm_detr_forward()`)**:
-     In text mode (`byte_class = 0`), [`ppm_detr_forward()`](../src/ppm_detr_fwd.c) applies Herklotz's deterministic word, space, and capitalization preprocessor up to `e0_blk_len` (inverted on decode via `DetrStrData[]`):
+     In text mode (`byte_class = 0`), [`ppm_detr_forward()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_detr_fwd.c) applies Herklotz's deterministic word, space, and capitalization preprocessor up to `e0_blk_len` (inverted on decode via `DetrStrData[]`):
      - **Space runs**: Runs of 2 to 16 consecutive spaces emit class code `cls = 17 - nsp` ($1..15$). A single run of 32 or more spaces emits class code `0`. For intermediate runs of 17 to 31 spaces, legacy UHARC (`0x420F3B`) clamps `nsp` to 16, emitting class code 1 (16 spaces) and consuming 16 bytes, deferring the remaining spaces to the next cycle.
      - **Word dictionaries & prefixes**: Matches common lowercase dictionary words (`g_detr_cand` / `DetrStrData[]`), with deterministic prefix codes for initial capital letters and punctuation boundaries.
-     - **Stream transitions**: At `e0_blk_len`, the stream switches cleanly to bit-inverted bytes `~b` with optional mid-stream promotion ([`ppm_promote_to_bc1()`](../src/ppm_bc1.c)).
-   - **Block Resets & Cascade**: Periodic resets (`0x40000 >> (byte_class * 2)` capped by `e0_blk_len`/`detr_thr1` and aligned to `member_ends`) emit a 10-way LZP class (`0..9`, selected on encode by [`ppm_legacy_cost()`](../src/ppm_legacy_cost.c)). Each item tries `ppm_matchfinder_decode()` followed by a 5-stage literal cascade (`CR_ORDER1_HIT`, `CR_PREDICTED_HIT`, `CR_REC2_HIT`, `CR_ENTRY_HIT`, `CR_C550`) in [`src/ppm_cascade.c`](../src/ppm_cascade.c). Multi-file classification/frontier decisions are mirrored in [`src/frontier.c`](../src/frontier.c) and [`src/selclk.c`](../src/selclk.c).
+     - **Stream transitions**: At `e0_blk_len`, the stream switches cleanly to bit-inverted bytes `~b` with optional mid-stream promotion ([`ppm_promote_to_bc1()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_bc1.c)).
+   - **Block Resets & Cascade**: Periodic resets (`0x40000 >> (byte_class * 2)` capped by `e0_blk_len`/`detr_thr1` and aligned to `member_ends`) emit a 10-way LZP class (`0..9`, selected on encode by [`ppm_legacy_cost()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c)). Each item tries `ppm_matchfinder_decode()` followed by a 5-stage literal cascade (`CR_ORDER1_HIT`, `CR_PREDICTED_HIT`, `CR_REC2_HIT`, `CR_ENTRY_HIT`, `CR_C550`) in [`src/ppm_cascade.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_cascade.c). Multi-file classification/frontier decisions are mirrored in [`src/frontier.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/frontier.c) and [`src/selclk.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/selclk.c).
 
 ---
 
 ### 5.4 Mode z: LZP (Lempel-Ziv Predictive)
 
-Mode `-mz` is an ultra-fast predictive codec implemented in [`src/lzp.c`](../src/lzp.c):
+Mode `-mz` is an ultra-fast predictive codec implemented in [`src/lzp.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/lzp.c):
 - **Inverted Ring Alphabet**: Both ring history and `last_word` store **bit-complemented bytes `~b`** (the encoder feeds `(uint8_t)~plain[pos]`; the decoder emits `(uint8_t)~b`).
 - **Order-4 Context Hash & Order-2 Pair Table**:
   $$\text{hash} = (\text{last\_word} \oplus (\text{last\_word} \gg 13)) \ \& \ \text{0x3FFFF} \quad (262,144\text{ entries})$$
@@ -718,11 +722,11 @@ Mode `-mz` is an ultra-fast predictive codec implemented in [`src/lzp.c`](../src
 The decision rule and execution pipeline for preprocessing filters differ cleanly by codec family:
 
 1. **ALZ Modes (`-m1`, `-m2`, `-m3`) -- In-Stream Predictive Side Filter**:
-   Multimedia prediction in ALZ is **integrated directly into the bitstream** via Escape tokens (`Token 0`) and block-rebuild `selector = uha_rc_uniform(..., 11)` values (`5..9`), selecting adaptive delta/slope predictors (`d->st.escape_selector`) in [`src/alz_side.c`](../src/alz_side.c). Passing `-mm-` suppresses multimedia escape selection; the decoder obeys tokens directly with no header flags required.
+   Multimedia prediction in ALZ is **integrated directly into the bitstream** via Escape tokens (`Token 0`) and block-rebuild `selector = uha_rc_uniform(..., 11)` values (`5..9`), selecting adaptive delta/slope predictors (`d->st.escape_selector`) in [`src/alz_side.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_side.c). Passing `-mm-` suppresses multimedia escape selection; the decoder obeys tokens directly with no header flags required.
 2. **LZP Mode (`-mz`) -- Per-Member Out-of-Stream Post-Filter**:
-   LZP carries no escape tokens; during decompression, [`uha_decode_payload()`](../src/decode.c#L62-L80) applies [`uha_restore_multimedia(out + ofs, sz)`](../src/filter.c#L246) automatically to every non-Store member when `h->family == 3` (`usize >= 1024` matching one of the 36-byte headers below).
+   LZP carries no escape tokens; during decompression, [`uha_decode_payload()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/decode.c#L62-L80) applies [`uha_restore_multimedia(out + ofs, sz)`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c#L246) automatically to every non-Store member when `h->family == 3` (`usize >= 1024` matching one of the 36-byte headers below).
 3. **Executable BCJ & Store Modes**:
-   During decompression, [`uha_decode_payload()`](../src/decode.c#L62-L80) runs [`uha_restore_filter()`](../src/filter.c#L204) on non-Store members (`ppm_byte_swap` set when `order` is PPM `24..39`) to invert historical x86 `0xE8`/`0xE9` relative-address filtering. Store (`-m0`) performs zero pre/post-filtering.
+   During decompression, [`uha_decode_payload()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/decode.c#L62-L80) runs [`uha_restore_filter()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c#L204) on non-Store members (`ppm_byte_swap` set when `order` is PPM `24..39`) to invert historical x86 `0xE8`/`0xE9` relative-address filtering. Store (`-m0`) performs zero pre/post-filtering.
    > **Encoder scope note**: This C reimplementation preserves 100% decoding compatibility for historical x86 BCJ and LZP multimedia-filtered archives. On encode, multimedia handling is performed via ALZ's native in-stream side channel (`-mm` / `-mm-`) and PPM's multimedia block classes; standalone forward x86 BCJ and LZP multimedia pre-filters are not applied on compression (and were not triggered by any archive in the reference corpus).
 
 ### 6.2 In-Band Multimedia Autodetection
@@ -805,7 +809,7 @@ for (size_t i = 36; i < usize; i++) {
 
 ### 6.4 Executable Code Filter (x86 BCJ Relative Jump Translation)
 
-Executable binaries are classified on decompression by [`uha_restore_filter()`](../src/filter.c#L204) via header signature inspection:
+Executable binaries are classified on decompression by [`uha_restore_filter()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c#L204) via header signature inspection:
 - **DOS MZ / PE**: `buf[0..1] == 0x5A4D` (`"MZ"`), `0x4D5A` (`"ZM"`), or `0x514D` (`"MQ"`, with optional DOS relocation table unshuffling/delta decode when `mode == 1`).
 - **Linux ELF**: `buf[0..3] == 0x464C457F` (`"\x7FELF"` with x86 `e_machine == 3`).
 - **OMF Objects**: `buf[0..3] == 0x564F4246`.
@@ -902,7 +906,7 @@ Therefore, **the UHA 0.6b binary container natively supports archives and total 
 #### 3. Modern Reimplementation Support & Platform Scope
 
 - **On-Disk Unsigned Bounds**: Header counters (`usize`, `psize`) and block offsets use `uint32_t` / `size_t` across container parsing, decompression, and encoding (`container.c`, `decode.c`, `encode.c`).
-- **64-bit Linux (`LP64`) vs 64-bit Windows (`LLP64`)**: File ingestion in [`read_file()`](../src/uharc.c#L52-L84) uses standard C `ftell()`, which returns `long`. On 64-bit Linux (`LP64`), `long` is 64-bit, unlocking the full **4 GB - 1 byte** architectural limit (subject to available RAM for whole-file buffering). On 64-bit Windows (`LLP64`), standard CRT `long` remains signed 32-bit, retaining a `< 2 GB` single-file I/O ceiling in the Win64 build.
+- **64-bit Linux (`LP64`) vs 64-bit Windows (`LLP64`)**: File ingestion in [`read_file()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/uharc.c#L52-L84) uses standard C `ftell()`, which returns `long`. On 64-bit Linux (`LP64`), `long` is 64-bit, unlocking the full **4 GB - 1 byte** architectural limit (subject to available RAM for whole-file buffering). On 64-bit Windows (`LLP64`), standard CRT `long` remains signed 32-bit, retaining a `< 2 GB` single-file I/O ceiling in the Win64 build.
 - **Beyond 4 GB ($> 4\text{ GB}$)**: Exceeding 4 GB would overflow the 32-bit container fields (`usize` and `psize`), requiring a non-standard 64-bit format extension. To preserve strict format compatibility, the engine adheres to the standard 4 GB format ceiling.
 
 ---
@@ -913,25 +917,25 @@ For engineers and researchers comparing `UHARC.EXE` 0.6b disassembly against thi
 
 | Virtual Address | Historical Procedure / Table | Function / Symbol in Reimplementation | Module |
 |---|---|---|---|
-| `0x40FFA0` | ALZ master arena rescaling (`f > 16 ? f >> 1 : 0`) | [`alz_arena2d_rescale_master()`](../src/alz_arena2d.c) | [`src/alz_arena2d.c`](../src/alz_arena2d.c) |
-| `0x413318` | ALZ token class frequency update | [`token_class_update()`](../src/alz_core.c) | [`src/alz_core.c`](../src/alz_core.c) |
-| `0x4100E0` / `0x40FE90` | ALZ escape line learn & rescale | [`a3_esc_line_learn()`](../src/alz_esc_line.c) / `a3_esc_line_rescale()` | [`src/alz_esc_line.c`](../src/alz_esc_line.c) |
-| `0x412C30` | Match / literal flush decision | [`alz_lm_decide()`](../src/alz_lm.c) | [`src/alz_lm.c`](../src/alz_lm.c) |
-| `0x414590` | ALZ 2D working frequency matrix rescaling | [`alz_arena2d_rescale()`](../src/alz_arena2d.c) | [`src/alz_arena2d.c`](../src/alz_arena2d.c) |
-| `0x414630` | ALZ warm literal cost estimator | [`alz_bm_literal_cost_warm()`](../src/alz_bm.c) / `alz_est414630` | [`src/alz_bm.c`](../src/alz_bm.c), [`src/alz_est414630.c`](../src/alz_est414630.c) |
-| `0x43F154` | Cumulative probability-to-cost lookup table | [`alz_score_cum[]`](../src/alz_score.c) / `alz_score_cost()` | [`src/alz_score.c`](../src/alz_score.c) |
-| `0x419E20` | In-band multimedia autodetection & delta restore | [`uha_restore_multimedia()`](../src/filter.c) | [`src/filter.c`](../src/filter.c) |
-| `0x41A380` | x86 BCJ jump/call displacement restore filter | [`apply_exe_filter()`](../src/filter.c) | [`src/filter.c`](../src/filter.c) |
-| `0x40478F` | PPM full-scan character distribution & mode classifier | [`ppm_bc_law()`](../src/ppm_legacy_cost.c) | [`src/ppm_legacy_cost.c`](../src/ppm_legacy_cost.c) |
-| `0x420C20` | PPM `detr` deterministic forward transform | [`ppm_detr_forward()`](../src/ppm_detr_fwd.c) | [`src/ppm_detr_fwd.c`](../src/ppm_detr_fwd.c) |
-| `0x420F3B` | PPM DETR space-run clamp to 16 | [`ppm_detr_forward()`](../src/ppm_detr_fwd.c) | [`src/ppm_detr_fwd.c`](../src/ppm_detr_fwd.c) |
-| `0x4221C0` | PPM LZP class selection cost evaluator | [`ppm_legacy_cost()`](../src/ppm_legacy_cost.c) | [`src/ppm_legacy_cost.c`](../src/ppm_legacy_cost.c) |
-| `0x439910` | ALZ large-distance bit length table (64 entries) | `lm_t9910[]` | [`src/alz_lm_tables.inc`](../src/alz_lm_tables.inc) |
-| `0x43E130` | PPM secondary escape weight table | `PPMS_43E130[]` | [`src/ppm_tables.c`](../src/ppm_tables.c) |
-| `0x43E170` | PPM secondary probability scaling table | `PPMS_43E170[]` | [`src/ppm_tables.c`](../src/ppm_tables.c) |
-| `0x43E1F4` | PPM SSE2 probability estimation table | `PPMS_43E1F4[]` | [`src/ppm_tables.c`](../src/ppm_tables.c) |
-| `0x40F940` | S-Box key derivation from password | [`derive_table()`](../src/crypto.c) | [`src/crypto.c`](../src/crypto.c) |
-| `0x40F9C0` | Additive stream cipher / header descrambler | [`stream_xor()`](../src/crypto.c) / [`descramble()`](../src/container.c) | [`src/crypto.c`](../src/crypto.c), [`src/container.c`](../src/container.c) |
+| `0x40FFA0` | ALZ master arena rescaling (`f > 16 ? f >> 1 : 0`) | [`alz_arena2d_rescale_master()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_arena2d.c) | [`src/alz_arena2d.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_arena2d.c) |
+| `0x413318` | ALZ token class frequency update | [`token_class_update()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_core.c) | [`src/alz_core.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_core.c) |
+| `0x4100E0` / `0x40FE90` | ALZ escape line learn & rescale | [`a3_esc_line_learn()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_esc_line.c) / `a3_esc_line_rescale()` | [`src/alz_esc_line.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_esc_line.c) |
+| `0x412C30` | Match / literal flush decision | [`alz_lm_decide()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_lm.c) | [`src/alz_lm.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_lm.c) |
+| `0x414590` | ALZ 2D working frequency matrix rescaling | [`alz_arena2d_rescale()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_arena2d.c) | [`src/alz_arena2d.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_arena2d.c) |
+| `0x414630` | ALZ warm literal cost estimator | [`alz_bm_literal_cost_warm()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_bm.c) / `alz_est414630` | [`src/alz_bm.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_bm.c), [`src/alz_est414630.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_est414630.c) |
+| `0x43F154` | Cumulative probability-to-cost lookup table | [`alz_score_cum[]`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_score.c) / `alz_score_cost()` | [`src/alz_score.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_score.c) |
+| `0x419E20` | In-band multimedia autodetection & delta restore | [`uha_restore_multimedia()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c) | [`src/filter.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c) |
+| `0x41A380` | x86 BCJ jump/call displacement restore filter | [`apply_exe_filter()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c) | [`src/filter.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/filter.c) |
+| `0x40478F` | PPM full-scan character distribution & mode classifier | [`ppm_bc_law()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c) | [`src/ppm_legacy_cost.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c) |
+| `0x420C20` | PPM `detr` deterministic forward transform | [`ppm_detr_forward()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_detr_fwd.c) | [`src/ppm_detr_fwd.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_detr_fwd.c) |
+| `0x420F3B` | PPM DETR space-run clamp to 16 | [`ppm_detr_forward()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_detr_fwd.c) | [`src/ppm_detr_fwd.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_detr_fwd.c) |
+| `0x4221C0` | PPM LZP class selection cost evaluator | [`ppm_legacy_cost()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c) | [`src/ppm_legacy_cost.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_legacy_cost.c) |
+| `0x439910` | ALZ large-distance bit length table (64 entries) | `lm_t9910[]` | [`src/alz_lm_tables.inc`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/alz_lm_tables.inc) |
+| `0x43E130` | PPM secondary escape weight table | `PPMS_43E130[]` | [`src/ppm_tables.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_tables.c) |
+| `0x43E170` | PPM secondary probability scaling table | `PPMS_43E170[]` | [`src/ppm_tables.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_tables.c) |
+| `0x43E1F4` | PPM SSE2 probability estimation table | `PPMS_43E1F4[]` | [`src/ppm_tables.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/ppm_tables.c) |
+| `0x40F940` | S-Box key derivation from password | [`derive_table()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/crypto.c) | [`src/crypto.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/crypto.c) |
+| `0x40F9C0` | Additive stream cipher / header descrambler | [`stream_xor()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/crypto.c) / [`descramble()`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/container.c) | [`src/crypto.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/crypto.c), [`src/container.c`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/src/container.c) |
 
 ---
 
@@ -960,14 +964,14 @@ $$\text{Primary Corpus} = 12 + 14 + 12 + 17 + 12 + 12 + 6 + 4 = 89 \quad (+ 4 \t
 | **LZP (`-mz`)** | 12 | **12 / 12 PASS** | **11 / 11 mono bit-identical**; `ALL__mz` **0 payload diffs** | Auto-scaled order $8..23$ sliding ring buffer |
 | **Empty File Suite** | 6 | **6 / 6 PASS** | **6 / 6 bit-identical (`arc[39..]`)** | `empty.dat__m0.uha` .. `empty.dat__mz.uha` (`usize = 0`, 71 B) |
 | **Container / Special** | 4 | **4 / 4 PASS** | `all_pathnone`, `all_pathrel`: **0 diffs**; `smoke`: **0 payload diffs**; `all_pathfull`: **roundtrip OK** | `smoke.uha` has 4 trailer timestamp diffs; `all_pathfull.uha` also verifies zip-slip protection |
-| **Total `corpus/archives/`** | **89** | **89 / 89 PASS** | **72 / 72 mono (`test_parity.py`) bit-identical** | Verified via [`tests/test_all.py`](../tests/test_all.py) and [`tests/test_parity.py`](../tests/test_parity.py) |
+| **Total `corpus/archives/`** | **89** | **89 / 89 PASS** | **72 / 72 mono (`test_parity.py`) bit-identical** | Verified via [`tests/test_all.py`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/tests/test_all.py) and [`tests/test_parity.py`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/tests/test_parity.py) |
 | **Extended Solid (`extra/`)** | **4** | **4 / 4 PASS** | **4 / 4 with 0 payload diffs** (`S_hzi__mx.uha` 0 diffs total) | `S_alph__mx`, `S_brp__mx`, `S_hzi__mx`, `T_all12__mx` |
 
 ### 10.2 Cross-Cutting Feature & Self-Test Coverage
 
 | Feature Suite | Reference / Scope | Verified Outcome |
 |---|---|---|
-| **Built-in Self-Tests & Roundtrip** | `--selftest` + [`tests/test_roundtrip.py`](../tests/test_roundtrip.py) (`4` files $\times$ `6` modes) | **3 / 3** self-tests PASS; **24 / 24** roundtrip MD5 PASS (also verified under ASan/UBSan) |
+| **Built-in Self-Tests & Roundtrip** | `--selftest` + [`tests/test_roundtrip.py`](https://github.com/ghaschel/open-uharc/blob/4170fe74aac125a89a0fbc55846a04c774248175/tests/test_roundtrip.py) (`4` files $\times$ `6` modes) | **3 / 3** self-tests PASS; **24 / 24** roundtrip MD5 PASS (also verified under ASan/UBSan) |
 | **Mono-File Standard Parity** | All 12 `corpus/input/*` files across `-m0, -mz, -mx, -m1, -m2, -m3` | **72 / 72** bit-identical (`arc[39..]`, 0 byte diffs) |
 | **Custom Dictionaries** | `records__m3_md16.uha`, `records__m3_md256.uha`, `records__m3_md1024.uha`, `records__m3_md4096.uha` | **4 / 4** bit-identical (`16 KB` .. `4096 KB` with `-m3 -md<n>`) |
 | **Multimedia Bypass** | `image24__m3_nomm.uha` (`-m3 -mm-`) | **1 / 1** bit-identical |

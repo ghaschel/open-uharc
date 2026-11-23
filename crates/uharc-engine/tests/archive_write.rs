@@ -1,6 +1,8 @@
 use std::{
+    cell::Cell,
     io::{self, Cursor, Seek, SeekFrom, Write},
     path::Path,
+    rc::Rc,
 };
 use uharc_core::{
     options::{CompressionMode, EncoderOptions},
@@ -72,6 +74,10 @@ fn twenty_independent_name_layout_order_attribute_and_empty_archives() {
                     },
                     ..Default::default()
                 };
+                assert_eq!(
+                    encode_archive(&members, &options, None, &mut NoProgress).unwrap(),
+                    expected
+                );
                 let out = ArchiveWriter::new(Cursor::new(Vec::new()), options)
                     .unwrap()
                     .write(&members, None, &mut NoProgress)
@@ -137,6 +143,10 @@ fn independent_metadata_serialization_and_encrypted_archive_bytes() {
             },
             ..Default::default()
         };
+        assert_eq!(
+            encode_archive(&input, &options, Some(metadata), &mut NoProgress).unwrap(),
+            fixture(&format!("metadata-{i}.uha"))
+        );
         let out = ArchiveWriter::new(Cursor::new(Vec::new()), options)
             .unwrap()
             .write(&input, Some(metadata), &mut NoProgress)
@@ -157,6 +167,19 @@ fn independent_metadata_serialization_and_encrypted_archive_bytes() {
             password.as_deref(),
         )
         .unwrap();
+        assert_eq!(
+            encode_archive(
+                &[],
+                &WriterOptions {
+                    password: password.clone(),
+                    ..Default::default()
+                },
+                Some(&m),
+                &mut NoProgress,
+            )
+            .unwrap(),
+            expected
+        );
         let out = ArchiveWriter::new(
             Cursor::new(Vec::new()),
             WriterOptions {
@@ -339,4 +362,71 @@ fn write_seek_flush_and_validation_failures_propagate() {
             .write(&[member], None, &mut NoProgress)
             .is_err()
     );
+}
+
+#[test]
+fn invalid_metadata_never_reaches_the_destination() {
+    struct Observe(Rc<Cell<usize>>);
+    impl Write for Observe {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.0.set(self.0.get() + bytes.len());
+            Ok(bytes.len())
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+    impl Seek for Observe {
+        fn seek(&mut self, _: SeekFrom) -> io::Result<u64> {
+            Ok(0)
+        }
+    }
+    let reader = ArchiveReader::new(
+        Cursor::new(fixture("metadata-0.uha")),
+        ReadOptions::default(),
+    )
+    .unwrap();
+    let members: Vec<_> = reader
+        .members()
+        .iter()
+        .enumerate()
+        .map(|(i, m)| MemberInput {
+            name: &m.name,
+            data: &[0, 1, 2, 255],
+            modified: DosTimestamp::default(),
+            command_rank: i as u32,
+            dos_attributes: m.dos_attributes,
+        })
+        .collect();
+    for encryption in 0..3 {
+        let options = WriterOptions {
+            paths: PathMode::Relative,
+            password: (encryption != 0).then(|| b"secret".to_vec()),
+            encrypt_headers: encryption == 2,
+            encoder: EncoderOptions {
+                mode: CompressionMode::Store,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        for case in 0..4 {
+            let mut metadata = reader.metadata().clone();
+            match case {
+                0 => metadata.records[1].path = b"wrong".to_vec(),
+                1 => metadata.records[1].member_index = Some(1),
+                2 => metadata.records.truncate(1),
+                _ => metadata.records[2].link_target = b"app/current".to_vec(),
+            }
+            assert!(encode_archive(&members, &options, Some(&metadata), &mut NoProgress).is_err());
+            let written = Rc::new(Cell::new(0));
+            assert!(
+                ArchiveWriter::new(Observe(written.clone()), options.clone())
+                    .unwrap()
+                    .write(&members, Some(&metadata), &mut NoProgress)
+                    .is_err()
+            );
+            assert_eq!(written.get(), 0, "encryption={encryption} case={case}");
+        }
+    }
+    assert!(encode_archive(&[], &WriterOptions::default(), None, &mut NoProgress).is_err());
 }

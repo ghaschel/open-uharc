@@ -78,39 +78,7 @@ impl<W: Write + Seek> ArchiveWriter<W> {
         metadata: Option<&Metadata>,
         progress: &mut dyn ProgressSink,
     ) -> Result<W, ArchiveError> {
-        let mut raw = if members.is_empty() {
-            if metadata.is_none() {
-                return Err(ArchiveError::Invalid("empty member list"));
-            }
-            empty_core(self.options.password.as_deref())?
-        } else {
-            let payload = dispatch::encode_payload(members, &self.options.encoder, progress)?;
-            let size = total_size(members)?;
-            let descriptor = self.options.encoder.decoder_options(u64::from(size))?;
-            progress.update(ProgressEvent {
-                stage: Stage::WritingMetadata,
-                completed: 0,
-                total: None,
-                packed: payload.len() as u64,
-            });
-            wrap_payload(
-                members,
-                descriptor.filters.bits(),
-                descriptor.order.value(),
-                payload,
-                &self.options,
-            )?
-        };
-        if let Some(metadata) = metadata {
-            // Coverage is checked before the first output write. The directory
-            // table is authoritative for the stored names, including path modes.
-            let h = Header::parse(&raw)?;
-            let mut core = copy(&raw)?;
-            h.decrypt(&mut core, self.options.password.as_deref())?;
-            let (entries, _) = h.entries(&core)?;
-            metadata.validate(&entries)?;
-            raw = metadata.append(raw, self.options.password.as_deref())?;
-        }
+        let raw = encode_archive(members, &self.options, metadata, progress)?;
         progress.update(ProgressEvent {
             stage: Stage::WritingArchive,
             completed: 0,
@@ -127,6 +95,55 @@ impl<W: Write + Seek> ArchiveWriter<W> {
         });
         Ok(self.destination)
     }
+}
+/// Assemble a validated archive into an owned buffer without copying it into a
+/// writer. Compression/metadata progress is reported here; the caller owns the
+/// eventual output write and its progress. No archive is returned on failure.
+pub fn encode_archive(
+    members: &[MemberInput<'_>],
+    options: &WriterOptions,
+    metadata: Option<&Metadata>,
+    progress: &mut dyn ProgressSink,
+) -> Result<Vec<u8>, ArchiveError> {
+    let mut raw = if members.is_empty() {
+        if metadata.is_none() {
+            return Err(ArchiveError::Invalid("empty member list"));
+        }
+        empty_core(options.password.as_deref())?
+    } else {
+        let payload = dispatch::encode_payload(members, &options.encoder, progress)?;
+        let size = total_size(members)?;
+        let descriptor = options.encoder.decoder_options(u64::from(size))?;
+        progress.update(ProgressEvent {
+            stage: Stage::WritingMetadata,
+            completed: 0,
+            total: None,
+            packed: payload.len() as u64,
+        });
+        assemble_core(
+            members,
+            descriptor.filters.bits(),
+            descriptor.order.value(),
+            payload,
+            options,
+        )?
+    };
+    let password = options.password.as_deref().filter(|p| !p.is_empty());
+    if metadata.is_some() || password.is_some() {
+        let header = Header::parse(&raw)?;
+        if let Some(metadata) = metadata {
+            // Validate against the authoritative stored names while the core is
+            // still unencrypted, avoiding a full archive copy and decryption.
+            let (entries, _) = header.entries(&raw)?;
+            metadata.validate(&entries)?;
+        }
+        // This symmetric cipher restarts independently for each section.
+        header.decrypt(&mut raw, password)?;
+    }
+    if let Some(metadata) = metadata {
+        raw = metadata.append(raw, password)?;
+    }
+    Ok(raw)
 }
 fn total_size(members: &[MemberInput<'_>]) -> Result<u32, ArchiveError> {
     let total = members
@@ -260,7 +277,7 @@ fn names(
     }
     Ok((names, indices, dirs.len() as u16))
 }
-pub(crate) fn wrap_payload(
+fn assemble_core(
     members: &[MemberInput<'_>],
     mut family: u8,
     mut order: u8,
@@ -344,17 +361,17 @@ pub(crate) fn wrap_payload(
         .checked_add(payload.len())
         .and_then(|n| n.checked_add(crcs.len() + packed_names.len() + packed_attrs.len()))
         .ok_or(ArchiveError::LimitExceeded("archive size"))?;
-    let mut raw = Vec::new();
-    raw.try_reserve_exact(length)?;
-    raw.extend_from_slice(&mask_header(header));
-    raw.extend_from_slice(&payload);
+    // Reuse the codec's allocation. Only the small header needs space before
+    // the payload; the checked move supports overlapping source/destination.
+    let mut raw = payload;
+    let packed_length = raw.len();
+    raw.try_reserve_exact(length - packed_length)?;
+    raw.resize(packed_length + header.len(), 0);
+    raw.copy_within(..packed_length, header.len());
+    raw[..header.len()].copy_from_slice(&mask_header(header));
     raw.extend_from_slice(&crcs);
     raw.extend_from_slice(&packed_names);
     raw.extend_from_slice(&packed_attrs);
-    // The historical cipher is symmetric and restarts independently per section.
-    if password.is_some() {
-        Header::parse(&raw)?.decrypt(&mut raw, password)?;
-    }
     Ok(raw)
 }
 pub(crate) fn empty_core(password: Option<&[u8]>) -> Result<Vec<u8>, ArchiveError> {

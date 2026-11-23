@@ -8,18 +8,14 @@ use super::{
     selection,
 };
 use crate::{
-    archive::{ArchiveWriter, DirectoryLayout, MemberInput, PathMode, WriterOptions},
+    archive::{DirectoryLayout, MemberInput, PathMode, WriterOptions, encode_archive},
     metadata::format::{Metadata, Record, RecordKind},
     platform::{
         fs::{self, ExtractionRoot, MetadataReport},
         time,
     },
 };
-use std::{
-    cmp::Ordering,
-    io::{self, Cursor},
-    path::Path,
-};
+use std::{cmp::Ordering, io, path::Path};
 use uharc_core::{options::CompressionMode, shared::ppm::frontier::member_priority};
 struct Input {
     data: Vec<u8>,
@@ -301,10 +297,8 @@ pub(super) fn create(
             b"\".\n\n",
         ],
     );
-    let writer = ArchiveWriter::new(Cursor::new(Vec::new()), options)
-        .map_err(|e| io::Error::other(e.to_string()))?;
-    let raw = match writer.write(&members, o.metadata.then_some(&metadata), out) {
-        Ok(v) => v.into_inner(),
+    let raw = match encode_archive(&members, &options, o.metadata.then_some(&metadata), out) {
+        Ok(v) => v,
         Err(e) => {
             out.message(
                 0,
@@ -317,11 +311,16 @@ pub(super) fn create(
         .len()
         .checked_add(raw.len())
         .ok_or_else(|| io::Error::other("archive size overflow"))?;
-    let mut archive_data = stub;
-    archive_data
-        .try_reserve_exact(raw.len())
-        .map_err(|e| io::Error::other(e.to_string()))?;
-    archive_data.extend_from_slice(&raw);
+    let archive_data = if stub.is_empty() {
+        raw
+    } else {
+        let mut archive_data = stub;
+        archive_data
+            .try_reserve_exact(raw.len())
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        archive_data.extend_from_slice(&raw);
+        archive_data
+    };
     out.progress("Writing archive", 0, size as u64, None, 0);
     let parent = archive_absolute.parent().ok_or(AppError::InvalidName)?;
     let leaf = archive_absolute.file_name().ok_or(AppError::InvalidName)?;

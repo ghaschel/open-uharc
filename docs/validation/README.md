@@ -5,6 +5,17 @@ All 27 tasks are complete within the macOS ARM64 scope.
 include tests, parity, dependency/source audits, mixed performance and deferred
 native-platform checks.
 
+[Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
+profiling and LZP encoder optimization against that committed baseline.
+[Performance step 3](rust-performance-03.md) follows with PPM cost evaluation
+and separate paired measurements against Rust and C.
+[Performance step 4](rust-performance-04.md) records the RLE decoder optimization
+and checks for literal-heavy and run-heavy input.
+[Performance step 5](rust-performance-05.md) evaluates range-output preallocation
+and byte emission; both experiments were discarded after measurement.
+[Performance step 6](rust-performance-06.md) reduces archive creation copies
+through owned results, reused payload storage and earlier metadata validation.
+
 Tasks 23–26 acceptance: [Rust test coverage](rust-native-task-23.json),
 [fixture/parity tooling](rust-native-task-24.json),
 [benchmark tooling](rust-native-task-25.json),

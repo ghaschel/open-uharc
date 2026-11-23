@@ -26,3 +26,9 @@ Archived source paths in old reports are historical identities.
 
 Archive widths, dictionary limits and coding semantics remain unchanged. This
 redesign does not claim a compression ratio improvement or inherent Rust speedup.
+
+For an archive in memory, `uharc_engine::archive::encode_archive` returns the
+validated owned buffer directly. `ArchiveWriter` supports `Write + Seek`
+destinations and reports their write/flush progress. Both share the same assembly,
+metadata validation and encryption path. See the
+[archive buffer measurements](validation/rust-performance-06.md).

@@ -1,6 +1,6 @@
 //! Literal cost evaluation without mutating the probability model.
 use super::state::{PpmModel, SymbolCost};
-use crate::{error::CodecError, shared::probability::novel_weights};
+use crate::{error::CodecError, shared::probability::novel_excluded_mass};
 impl PpmModel {
     fn total_excluding(&self, ctx: usize, excluded: &[u8]) -> u32 {
         excluded
@@ -128,10 +128,9 @@ impl PpmModel {
                 .wrapping_add(self.clamped_cost((total.wrapping_sub(remaining) << 14) / total));
         }
         let work = self.work_ctx as usize;
-        let (_, eligible, all) =
-            novel_weights(&self.freq[ctx], &self.freq[work], &excluded[..count]);
-        let remaining =
-            u32::from(self.cum[work][0]).wrapping_sub(all.wrapping_sub(eligible)) & 65535;
+        let excluded_mass =
+            novel_excluded_mass(&self.freq[ctx], &self.freq[work], &excluded[..count]);
+        let remaining = u32::from(self.cum[work][0]).wrapping_sub(excluded_mass) & 65535;
         let total = self.estimated_total(work, remaining);
         if let Some(probability) =
             (u32::from(self.freq[work][symbol as usize]) << 14).checked_div(total)

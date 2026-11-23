@@ -1,10 +1,12 @@
 # Windows metadata backend
 
-The Windows backend is implemented in `src/fs_metadata_windows.c`. Its native
-runtime tests require Windows; the development macOS host has no Windows SDK,
-MinGW compiler, or Windows runtime. The implementation is therefore not yet a
-verified Windows preservation guarantee. `.github/workflows/metadata.yml`
-builds with MSYS2 UCRT64 GCC and runs native Windows integration tests.
+The Windows backend is implemented in
+[`crates/uharc-engine/src/platform/windows/`](../crates/uharc-engine/src/platform/windows/).
+Its native runtime tests require Windows. The recorded development runs are on
+macOS and do not establish a Windows preservation guarantee.
+[Rust CI](../.github/workflows/rust.yml) is configured to build and test with
+stable Rust on native Windows, Linux and macOS runners; configuration alone is
+not evidence of a passing Windows run.
 
 ## Implemented scope
 
@@ -73,13 +75,20 @@ readback differences remain visible.
 
 ## Windows checks
 
-`tests/test_metadata_windows.py` covers Unicode names, timestamp precision,
+[`crates/uharc-cli/tests/windows_metadata.rs`](../crates/uharc-cli/tests/windows_metadata.rs)
+covers Unicode names, timestamp precision,
 supported attribute bits, protected DACLs, file/directory named streams, hardlink
 identity, external-hardlink replacement safety, relative/dangling/cyclic
 symlinks, existing junction parents, rejected source junctions, and failed
 replacements retaining the prior destination. Only tests whose fixture requires
 symlink privilege skip when that privilege is unavailable. Running the suite on
-a non-Windows host skips every test and is not Windows validation.
+a non-Windows host compiles out the tests and is not Windows validation.
+
+On a native Windows host:
+
+```sh
+cargo test --locked -p uharc-cli --test windows_metadata
+```
 
 The workflow also runs the common metadata CLI tests, format bounds tests and
 codec round trips. Its Linux and macOS jobs include the standalone POSIX backend

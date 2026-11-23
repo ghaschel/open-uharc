@@ -17,7 +17,8 @@ for explicit nested arguments. Output archives are outside the input tree.
 | `nested-recursive.uha` | Recursive search retains its unused root directory entry before the two subdirectories |
 | `nested-reversed.uha` | Source directory order is retained when payload/member sorting changes file order |
 
-`tests/test_legacy_container.py` reconstructs these inputs and compares the
+`cargo test --locked -p uharc-cli --test reference_fixtures` reconstructs these
+inputs and compares the
 complete native archive after normalizing only archive creation time and its
 dependent header checksum. It also extracts every archive and checks paths and
 contents. The original-generated empty fixture is compared against all eight
