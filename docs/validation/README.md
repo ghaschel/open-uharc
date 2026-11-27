@@ -10,7 +10,7 @@ speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
 checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
 links and provenance. Tasks 29–30 were brought forward at the user's request;
 the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
-Task 5 is measured separately below; experiments 6–28 remain pending.
+Tasks 5–6 are recorded separately below; experiments 7–28 remain pending.
 GitHub Actions remain disabled.
 
 All 27 tasks are complete within the macOS ARM64 scope.
@@ -70,7 +70,16 @@ Text/password extraction takes about 4–7% less elapsed time across two runs;
 multimedia updates stay byte-by-byte. Tiny controls fluctuate and are not claimed
 as wins. All 219 original trees, 227 debug tests and ten focused release tests
 pass. [Raw evidence](legacy-neon-05.json) preserves 222 comparisons, all repeats
-and resumable checkpoints. This experiment is uncommitted; tasks 6–28 remain pending.
+and resumable checkpoints. Task 5 is committed as `edc6a58`.
+
+[Legacy/NEON task 6](legacy-neon-06.md) establishes safe auto-vectorization as the
+experiment path. Ordinary Rust already emits NEON in several hot kernels; both
+bounded probe paths emit NEON without new dependencies or core changes. All 32
+developer debug tests and 14 release example tests pass, and the production CLI
+rebuild is byte-identical to task 5. Non-ARM compilation/execution remains untested
+because target libraries are unavailable. [Evidence](legacy-neon-06.json) retains
+assembly, 480 diagnostic batches, availability checks and checkpoints.
+Tasks 7–28 remain pending; completed tasks are now committed separately.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

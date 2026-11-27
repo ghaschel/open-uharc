@@ -250,3 +250,139 @@ fn rle_dispatch_matches_nonempty_frozen_c_oracle() {
         }
     }
 }
+
+#[test]
+fn safe_probe_both_paths_preserve_wrapping_tail_and_guard_bytes() {
+    use neon_probe::Kernel::*;
+    let input = [0, 1, 2, 3, 32767, 32768, 65534, 65535, 255, 256, 257];
+    let expected = [0, 1, 1, 2, 16384, 16384, 32767, 0, 128, 128, 129];
+    for kernel in [Portable, Chunks] {
+        let mut output = [0xa5a5; 15];
+        kernel.apply(&input, &mut output[2..13]).unwrap();
+        assert_eq!(&output[2..13], &expected);
+        assert_eq!(&output[..2], &[0xa5a5; 2]);
+        assert_eq!(&output[13..], &[0xa5a5; 2]);
+    }
+}
+
+#[test]
+fn safe_probe_exhausts_u16_values_without_rounding_or_saturation_changes() {
+    let input: Vec<u16> = (0..=u16::MAX).collect();
+    // Widen before modular arithmetic: independent of each kernel's u16 implementation.
+    let expected: Vec<u16> = input
+        .iter()
+        .map(|&v| (((u32::from(v) + 1) % 65536) / 2) as u16)
+        .collect();
+    for kernel in [neon_probe::Kernel::Portable, neon_probe::Kernel::Chunks] {
+        let mut output = vec![123; input.len()];
+        kernel.apply(&input, &mut output).unwrap();
+        assert_eq!(output, expected);
+    }
+}
+
+#[test]
+fn safe_probe_handles_empty_unaligned_and_chunk_boundaries() {
+    for offset in 0..16 {
+        for length in (0..=33).chain([63, 64, 65, 255, 256, 257, 4096]) {
+            let input: Vec<u16> = (0..offset + length + 16)
+                .map(|i| (i * 40503 + 17) as u16)
+                .collect();
+            let selected = &input[offset..offset + length];
+            let expected: Vec<u16> = selected
+                .iter()
+                .map(|&v| (((u32::from(v) + 1) % 65536) / 2) as u16)
+                .collect();
+            for kernel in [neon_probe::Kernel::Portable, neon_probe::Kernel::Chunks] {
+                let mut output = vec![0xa5a5; input.len()];
+                for _ in 0..2 {
+                    kernel
+                        .apply(selected, &mut output[offset..offset + length])
+                        .unwrap();
+                    assert_eq!(&output[offset..offset + length], expected);
+                    assert!(
+                        output[..offset]
+                            .iter()
+                            .chain(&output[offset + length..])
+                            .all(|&v| v == 0xa5a5)
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn safe_probe_rejects_length_mismatch_before_mutating_output() {
+    for kernel in [neon_probe::Kernel::Portable, neon_probe::Kernel::Chunks] {
+        for (input_len, output_len) in [(0, 1), (1, 0), (7, 8), (8, 7), (16, 17)] {
+            let input = vec![u16::MAX; input_len];
+            let mut output = vec![0xa5a5; output_len];
+            assert!(kernel.apply(&input, &mut output).is_err());
+            assert!(output.iter().all(|&v| v == 0xa5a5));
+        }
+    }
+}
+
+#[test]
+fn safe_probe_report_separates_warmups_alternates_pairs_and_refuses_overwrite() {
+    let work = Scratch::new("uha-neon-probe-report").unwrap();
+    let output = work.path().join("probe.json");
+    let args = [output.as_os_str().to_owned(), "2".into(), "1".into()];
+    neon_probe::run(&args).unwrap();
+    let before = fs::read(&output).unwrap();
+    let report: Value = serde_json::from_slice(&before).unwrap();
+    assert_eq!(report["status"], "complete");
+    assert_eq!(report["pairs"], 2);
+    let cases = report["cases"].as_array().unwrap();
+    let one = cases
+        .iter()
+        .find(|row| row["length_u16"] == 1 && row["offset_u16"] == 0)
+        .unwrap();
+    assert_eq!(one["input_u16le_sha256"], sha256(&[17, 0]));
+    assert_eq!(one["output_u16le_sha256"], sha256(&[9, 0]));
+    assert!(cases.iter().any(|row| row["length_u16"] == 0));
+    assert!(
+        cases
+            .iter()
+            .any(|row| row["length_u16"] == 17 && row["offset_u16"] == 1)
+    );
+    for row in report["cases"].as_array().unwrap() {
+        assert_eq!(row["warmups"].as_array().unwrap().len(), 2);
+        assert_eq!(row["samples"].as_array().unwrap().len(), 2);
+        assert_eq!(row["samples"][0][0]["kernel"], "portable");
+        assert_eq!(row["samples"][0][1]["kernel"], "chunks");
+        assert_eq!(row["samples"][1][0]["kernel"], "chunks");
+        assert_eq!(row["samples"][1][1]["kernel"], "portable");
+        for sample in row["warmups"].as_array().unwrap().iter().chain(
+            row["samples"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|p| p.as_array().unwrap()),
+        ) {
+            assert_eq!(sample["verified"], true);
+            assert_eq!(sample["iterations"], 1);
+            assert!(sample["seconds"].as_f64().unwrap() >= 0.0);
+        }
+    }
+    assert!(neon_probe::run(&args).is_err());
+    assert_eq!(fs::read(&output).unwrap(), before);
+}
+
+#[test]
+fn safe_probe_rejects_invalid_arguments_without_creating_a_report() {
+    let work = Scratch::new("uha-neon-probe-args").unwrap();
+    let output = work.path().join("probe.json");
+    for values in [
+        vec!["0", "1"],
+        vec!["1", "0"],
+        vec!["oops", "1"],
+        vec!["1"],
+        vec!["1", "1", "extra"],
+    ] {
+        let mut args = vec![output.as_os_str().to_owned()];
+        args.extend(values.into_iter().map(OsString::from));
+        assert!(neon_probe::run(&args).is_err());
+        assert!(!output.exists());
+    }
+}

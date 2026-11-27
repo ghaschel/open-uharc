@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–5 and pre-merge acceptance/documentation complete; tasks 6–28 pending.
+Date: 2026-11-26. Status: tasks 1–6 and pre-merge acceptance/documentation complete; tasks 7–28 pending.
 
 ## Requested outcome
 
@@ -42,7 +42,8 @@ Historical evidence and binaries must remain intact.
   outrank the known incorrect C directory interpretation for those archives.
 - Independent valid UHA03 method-78/79 fixtures remain deferred at the user's
   request. Method-80/SFX derived tests do not establish original-fixture coverage.
-- Keep GitHub Actions disabled. No automatic commits, pushes or releases.
+- Keep GitHub Actions disabled. Commit each completed task before starting the
+  next (user instruction, 2026-11-27). No automatic pushes or releases.
 
 ## Measurement contract
 

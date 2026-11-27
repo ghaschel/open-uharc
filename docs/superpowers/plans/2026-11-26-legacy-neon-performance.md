@@ -15,25 +15,28 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–5 and pre-merge tasks 29–30 complete; tasks 6–28 pending.
+Date: 2026-11-26. Status: tasks 1–6 and pre-merge tasks 29–30 complete; tasks 7–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
 [Task 4 smaller LZP tables and results](../../validation/legacy-neon-04.md).
 [Task 5 plain ALZ copying and results](../../validation/legacy-neon-05.md).
+[Task 6 safe NEON experiment path](../../validation/legacy-neon-06.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
-measured separately after the merged baseline; tasks 6–28 remain pending.
+measured separately after the merged baseline; task 6 establishes the experiment
+path and tasks 7–28 remain pending.
 
 ## Global constraints
 
 1. One task per user request, one measured mechanism per experiment. If several
    callers use a kernel, integrate and verify callers sequentially with separate
    controls. A task can finish with a retained change or a documented rejection.
-2. Preserve existing uncommitted work. No automatic commits, staging, pushes,
-   releases, workflow changes or broad cleanup. GitHub Actions stay disabled.
+2. Preserve existing uncommitted work. Commit each completed task before starting
+   the next, per the user instruction on 2026-11-27. No automatic pushes, releases,
+   workflow changes or broad cleanup. GitHub Actions stay disabled.
 3. Preserve `#![forbid(unsafe_code)]` in `uharc-core`. Do not move custom unsafe
    codec code into a new crate merely to bypass that policy. Task 6 evaluates
    safe auto-vectorization first and any necessary safe Rust dependency explicitly.
@@ -215,14 +218,14 @@ and [Rust architecture APIs](https://doc.rust-lang.org/stable/core/arch/).
 tests; `core/shared/mod.rs`/new `simd.rs` only if justified. Cargo manifests and
 lockfile only if a reviewed safe Rust dependency is actually selected.
 
-- [ ] Inspect current hot-loop assembly on M3 Max and record which kernels are
+- [x] Inspect current hot-loop assembly on M3 Max and record which kernels are
   already vectorized. Establish identical input/output boundaries for kernel and
   end-to-end comparisons without changing a production algorithm.
-- [ ] Prove a bounded safe implementation can emit NEON with the pinned compiler.
+- [x] Prove a bounded safe implementation can emit NEON with the pinned compiler.
   Prefer auto-vectorization; evaluate a safe abstraction if needed, checking
   ARM backend, fallback, license, maintenance and compiler compatibility. Do not
   silently require nightly, change global CPU flags or weaken the core safety rule.
-- [ ] Make candidate/fallback paths independently testable without adding a user
+- [x] Make candidate/fallback paths independently testable without adding a user
   CLI switch. Use isolated experimental builds if suitable. Verify selection,
   bounds and non-ARM compilation where a target is available; record unavailable
   native-platform execution as untested. Record a no-go if safe NEON is not viable.
