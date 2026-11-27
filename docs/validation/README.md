@@ -111,7 +111,15 @@ tests. Fresh final model tests, formatting, Clippy and an exact executable hash
 verify restoration after the hash guard caught stale Cargo artifacts from restored
 timestamps. [Evidence](legacy-neon-09.json) preserves 450 archive comparisons,
 all confirmations, three kernel programs and resumable checkpoints.
-Tasks 10–28 remain pending.
+Tasks 11–28 remain pending.
+
+[Legacy/NEON task 10](legacy-neon-10.md) retains early legacy frequency rescaling:
+UHA02 executable extraction repeatedly improves, with mixed small-input results
+reported separately. The modern LZP split pass is rejected. Seven new independent
+rounding/wrapping/tree tests, four 219-original validations and all 91 affected
+modern parity cases pass. [Evidence](legacy-neon-10.json) preserves 483 archive
+comparisons, seven kernel controls, source checkpoints and final caller assembly.
+GitHub Actions remain disabled; task 11 is pending.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

@@ -1,6 +1,11 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–9 and pre-merge acceptance/documentation complete; tasks 10–28 pending.
+Date: 2026-11-26. Status: tasks 1–10 and pre-merge acceptance/documentation complete; tasks 11–28 pending.
+
+Task 10 retains early legacy rounded-halving collapse with safe compiler vectorization,
+rejects the modern LZP split pass, and adds seven independent rescale tests.
+[Results and tradeoffs](../../validation/legacy-neon-10.md) preserve all measurements;
+no general throughput improvement is claimed. Task 11 is not started.
 
 ## Requested outcome
 

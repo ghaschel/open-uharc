@@ -16,10 +16,12 @@ impl Default for LiteralModel {
 }
 impl LiteralModel {
     pub(super) fn halve(&mut self, times: u32) {
+        // Repeated rounded halving is a single ceiling division. Widen before
+        // adding the bias; after 16 rounds every positive u16 count is one.
+        let shift = times.min(16);
+        let bias = (1u32 << shift) - 1;
         for value in &mut self.frequencies {
-            for _ in 0..times {
-                *value = value.div_ceil(2);
-            }
+            *value = ((u32::from(*value) + bias) >> shift) as u16;
         }
         let mut sum = 0;
         for group in (0..16).rev() {
@@ -373,6 +375,46 @@ mod tests {
                         expected.interval(point, excluded)
                     );
                 }
+            }
+        }
+    }
+    #[test]
+    #[allow(clippy::manual_div_ceil)] // Keep the widened integer oracle explicit.
+    fn rescale_rounding_repeats_and_suffixes_match_integer_oracle() {
+        for times in [0, 1, 2, 3, 7, 16, 17] {
+            for value in [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535] {
+                for symbol in 0..256 {
+                    let mut model = LiteralModel {
+                        frequencies: [0; 256],
+                        suffixes: [0; 16],
+                    };
+                    model.frequencies[symbol] = value;
+                    model.halve(times);
+                    let divisor = 1u64 << times;
+                    let expected = ((u64::from(value) + divisor - 1) / divisor) as u16;
+                    for i in 0..256 {
+                        assert_eq!(model.frequencies[i], if i == symbol { expected } else { 0 });
+                    }
+                    for group in 0..16 {
+                        assert_eq!(
+                            model.suffixes[group],
+                            if symbol >= group * 16 { expected } else { 0 }
+                        );
+                    }
+                }
+            }
+        }
+        let mut model = LiteralModel {
+            frequencies: std::array::from_fn(|i| i as u16),
+            suffixes: [0; 16],
+        };
+        for pass in 1..=17 {
+            model.halve(1);
+            let expected: [u16; 256] =
+                std::array::from_fn(|i| ((i as u64 + (1u64 << pass) - 1) / (1u64 << pass)) as u16);
+            assert_eq!(model.frequencies, expected);
+            for g in 0..16 {
+                assert_eq!(model.suffixes[g], expected[g * 16..].iter().sum());
             }
         }
     }

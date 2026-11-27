@@ -128,3 +128,41 @@ impl Frequencies {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rescale_rounding_wrapped_trees_and_escape_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for context in [0, 0x2ff] {
+            let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+            let mut plane = Plane {
+                counts: expected,
+                escape: 65535,
+                ..Plane::default()
+            };
+            let mut escape = 65535u16;
+            for _ in 0..17 {
+                expected = expected.map(|x| x / 2 + x % 2);
+                if context < 0x2ff {
+                    escape = escape / 4 + 1;
+                }
+                plane.rescale(context);
+                assert_eq!(plane.counts, expected);
+                assert_eq!(plane.escape, escape);
+                for i in 0usize..256 {
+                    let span = if i == 0 {
+                        &expected[..]
+                    } else {
+                        &expected[i - i.isolate_lowest_one()..i]
+                    };
+                    assert_eq!(
+                        plane.cumulative[i],
+                        (span.iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+                    );
+                }
+            }
+        }
+    }
+}

@@ -460,3 +460,37 @@ fn invalid_search_points_preserve_errors_and_range_state() {
         }
     }
 }
+
+#[test]
+fn rescale_wrap_before_halving_and_suffixes_match_linear_oracle() {
+    let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+    for context in [0, 328] {
+        let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+        let mut model = Lzp {
+            counts: vec![expected; context + 1],
+            frequencies: vec![[0; 16]; context + 1],
+            escapes: vec![65535; context + 1],
+            ..Lzp::default()
+        };
+        let mut escape = 65535u16;
+        for _ in 0..17 {
+            expected = expected.map(|x| (((u32::from(x) + 1) % 65536) / 2) as u16);
+            if context < 328 {
+                escape = escape / 4 + 1;
+            }
+            model.rescale(context);
+            assert_eq!(model.counts[context], expected);
+            assert_eq!(model.escapes[context], escape);
+            for group in 0..16 {
+                assert_eq!(
+                    model.frequencies[context][group],
+                    (expected[group * 16..]
+                        .iter()
+                        .map(|&x| u32::from(x))
+                        .sum::<u32>()
+                        % 65536) as u16
+                );
+            }
+        }
+    }
+}

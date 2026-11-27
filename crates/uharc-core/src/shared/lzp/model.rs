@@ -403,4 +403,36 @@ mod tests {
             check_suffixes(&model, ctx);
         }
     }
+    #[test]
+    fn rescale_rounding_and_saturated_trees_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for ctx in [7, ESCAPE] {
+            let mut model = LiteralModel::default();
+            model.prepare().unwrap();
+            let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+            model.frequencies[ctx] = expected;
+            model.escapes[ctx] = 65535;
+            let mut escape = 65535u16;
+            for _ in 0..17 {
+                expected = expected.map(|x| (x / 2) + (x % 2));
+                if ctx < ESCAPE {
+                    escape = escape / 4 + 1;
+                }
+                model.rescale(ctx);
+                assert_eq!(model.frequencies[ctx], expected);
+                assert_eq!(model.escapes[ctx], escape);
+                for i in 0usize..256 {
+                    let span = if i == 0 {
+                        &expected[..]
+                    } else {
+                        &expected[i - i.isolate_lowest_one()..i]
+                    };
+                    assert_eq!(
+                        model.trees[ctx][i],
+                        span.iter().map(|&x| u32::from(x)).sum::<u32>().min(65535) as u16
+                    );
+                }
+            }
+        }
+    }
 }

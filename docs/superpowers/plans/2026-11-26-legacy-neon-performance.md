@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–9 and pre-merge tasks 29–30 complete; tasks 10–28 pending.
+Date: 2026-11-26. Status: tasks 1–10 and pre-merge tasks 29–30 complete; tasks 11–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -25,12 +25,14 @@ Date: 2026-11-26. Status: tasks 1–9 and pre-merge tasks 29–30 complete; task
 [Task 7 rejected LZP search experiment](../../validation/legacy-neon-07.md).
 [Task 8 rejected early-format literal searches](../../validation/legacy-neon-08.md).
 [Task 9 rejected cumulative update variants](../../validation/legacy-neon-09.md).
+[Task 10 retained legacy rescaling and rejected modern split pass](../../validation/legacy-neon-10.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
-path. Tasks 7–9 record rejected search and update experiments; tasks 10–28 remain pending.
+path. Tasks 7–9 record rejected search and update experiments. Task 10 retains early
+legacy rescaling and rejects the modern split pass; tasks 11–28 remain pending.
 
 ## Global constraints
 
@@ -292,11 +294,11 @@ and the accepted CLI remain unchanged. Task 10 is pending.
 `core/shared/lzp/model.rs`, `core/shared/ppm/fenwick.rs`, `core/shared/alz/byte_model.rs`;
 legacy PPM frequency owners where profiling shows the same opportunity.
 
-- [ ] Vectorize independent count halving/rounding/flooring, preserving zero vs
+- [x] Vectorize independent count halving/rounding/flooring, preserving zero vs
   minimum-one rules per model. Rebuild totals with existing exact ordering first.
-- [ ] Test odd/even/maximal counts, repeated rescaling, floors and total rebuilds;
+- [x] Test odd/even/maximal counts, repeated rescaling, floors and total rebuilds;
   widening before addition must preserve the original mathematical result.
-- [ ] Benchmark rescale-heavy controls and normal workloads in both directions;
+- [x] Benchmark rescale-heavy controls and normal workloads in both directions;
   add each caller separately and reject call overhead that erases gains.
 
 ### Task 11 — Masked probability totals

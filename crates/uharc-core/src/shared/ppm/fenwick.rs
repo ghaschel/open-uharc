@@ -91,3 +91,46 @@ impl PpmModel {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rescale_floor_rounding_and_wrapping_trees_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for byte_class in [0, 1] {
+            for drop_small in [false, true] {
+                let mut model = PpmModel {
+                    byte_class,
+                    ..PpmModel::default()
+                };
+                let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+                model.freq.push(expected);
+                model.cum.push([0; 256]);
+                for _ in 0..17 {
+                    expected = expected.map(|x| {
+                        if drop_small && byte_class != 0 {
+                            if x <= 16 { 0 } else { x / 2 }
+                        } else {
+                            x / 2 + x % 2
+                        }
+                    });
+                    let total = model.halve(0, drop_small);
+                    assert_eq!(total, expected.iter().map(|&x| u32::from(x)).sum());
+                    assert_eq!(model.freq[0], expected);
+                    for i in 0usize..256 {
+                        let span = if i == 0 {
+                            &expected[..]
+                        } else {
+                            &expected[i - i.isolate_lowest_one()..i]
+                        };
+                        assert_eq!(
+                            model.cum[0][i],
+                            (span.iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+                        );
+                    }
+                }
+            }
+        }
+    }
+}

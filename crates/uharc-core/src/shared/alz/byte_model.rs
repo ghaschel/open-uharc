@@ -573,4 +573,56 @@ mod tests {
             assert_eq!(model.rows[0].frequency, frequencies);
         }
     }
+    #[test]
+    fn rescale_zero_floor_rounding_tree_and_budget_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for ctx in [0, 0x300] {
+            for escape_only in [false, true] {
+                let mut model = ByteModel::default();
+                model.rows.resize(ctx + 1, Row::empty());
+                let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+                model.rows[ctx].frequency = expected;
+                model.rows[ctx].escape = 32767;
+                let mut escape = 32767u16;
+                for _ in 0..17 {
+                    expected = expected.map(|x| {
+                        if escape_only {
+                            x / 2 + x % 2
+                        } else if x <= 16 {
+                            0
+                        } else {
+                            x / 2
+                        }
+                    });
+                    if escape_only {
+                        model.rescale_escape(ctx);
+                    } else {
+                        model.rescale(ctx);
+                        escape = escape / 2 + escape % 2;
+                    }
+                    let row = &model.rows[ctx];
+                    assert_eq!(row.frequency, expected);
+                    assert_eq!(row.escape, escape);
+                    for i in 0usize..256 {
+                        let span = if i == 0 {
+                            &expected[..]
+                        } else {
+                            &expected[i - i.isolate_lowest_one()..i]
+                        };
+                        assert_eq!(
+                            row.tree[i],
+                            (span.iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+                        );
+                    }
+                    if !escape_only {
+                        assert_eq!(
+                            row.budget,
+                            (u32::from(row.tree[0]) + u32::from(escape))
+                                * if ctx < 0x300 { 64 } else { 256 }
+                        );
+                    }
+                }
+            }
+        }
+    }
 }
