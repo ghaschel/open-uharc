@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–8 and pre-merge tasks 29–30 complete; tasks 9–28 pending.
+Date: 2026-11-26. Status: tasks 1–9 and pre-merge tasks 29–30 complete; tasks 10–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -24,12 +24,13 @@ Date: 2026-11-26. Status: tasks 1–8 and pre-merge tasks 29–30 complete; task
 [Task 6 safe NEON experiment path](../../validation/legacy-neon-06.md).
 [Task 7 rejected LZP search experiment](../../validation/legacy-neon-07.md).
 [Task 8 rejected early-format literal searches](../../validation/legacy-neon-08.md).
+[Task 9 rejected cumulative update variants](../../validation/legacy-neon-09.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
-path. Tasks 7–8 reject the measured parallel legacy searches; tasks 9–28 remain pending.
+path. Tasks 7–9 record rejected search and update experiments; tasks 10–28 remain pending.
 
 ## Global constraints
 
@@ -264,19 +265,26 @@ group-only variants both regress archive extraction when staged independently in
 each caller. The smaller variant wins eight of twelve isolated kernel cases but
 still takes about 5–22% longer on representative repeated archive workloads.
 Retain two independent interval tests and all 339 comparisons; production code
-and the accepted CLI remain unchanged. Task 9 is pending.
+and the accepted CLI remain unchanged.
 
 ### Task 9 — Cumulative probability updates
 
 **Files:** `core/decoders/legacy_probability.rs`, `core/decoders/legacy04/lzp.rs`;
 other contiguous cumulative-row callers only after individual profiling.
 
-- [ ] Add the same increment to multiple affected cumulative entries per vector.
+- [x] Add the same increment to multiple affected cumulative entries per vector.
   Preserve unaffected lanes and per-symbol rescale timing. Do not try to vectorize
   arbitrary Fenwick pointer walks as though they were contiguous arrays.
-- [ ] Verify all symbol positions, unaligned starts, tails and threshold crossings
+- [x] Verify all symbol positions, unaligned starts, tails and threshold crossings
   against scalar updates; retain each caller's width and overflow semantics.
-- [ ] Benchmark updates and affected families, integrating callers sequentially.
+- [x] Benchmark updates and affected families, integrating callers sequentially.
+
+Outcome: [rejected](../../validation/legacy-neon-09.md). The accepted loops already
+use NEON for longer rows. Four-entry prefix chunks regress early-format workloads
+and give no consistent LZP benefit. Eight-entry variable-row chunks improve some
+kernels but fail to establish robust archive gains. Five independent integrations
+and 450 comparisons are preserved. Retain four regression tests; production code
+and the accepted CLI remain unchanged. Task 10 is pending.
 
 ### Task 10 — Frequency rescaling
 

@@ -34,6 +34,40 @@ fn assert_summaries(model: &Lzp) {
 }
 
 #[test]
+fn every_group_update_preserves_neighbors_and_wrapping_counts() {
+    // Catch masks covering the wrong group, missed tails, and saturating adds.
+    for symbol in 0..256 {
+        for amount in [0u16, 1, 16, 32, 128, 32768, 65535] {
+            let counts = std::array::from_fn(|i| [0u16, 1, 32767, 65535][i % 4]);
+            let groups = std::array::from_fn(|g| {
+                (counts[g * 16..].iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+            });
+            let mut model = Lzp {
+                counts: vec![counts; 3],
+                frequencies: vec![groups; 3],
+                ..Lzp::default()
+            };
+            let mut expected = counts;
+            expected[symbol] = ((u32::from(expected[symbol]) + u32::from(amount)) % 65536) as u16;
+            model.add(1, symbol, amount);
+            assert_eq!(model.counts, [counts, expected, counts]);
+            assert_eq!(model.frequencies[0], groups);
+            assert_eq!(model.frequencies[2], groups);
+            for group in 0..16 {
+                assert_eq!(
+                    u32::from(model.frequencies[1][group]),
+                    expected[group * 16..]
+                        .iter()
+                        .map(|&x| u32::from(x))
+                        .sum::<u32>()
+                        % 65536
+                );
+            }
+        }
+    }
+}
+
+#[test]
 fn updates_zero_counts_rescales_wrapping_and_resets_match_frozen_tree() {
     let mut actual = Lzp::default();
     let mut expected = frozen::Lzp::default();

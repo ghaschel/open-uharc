@@ -10,7 +10,7 @@ speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
 checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
 links and provenance. Tasks 29–30 were brought forward at the user's request;
 the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
-Tasks 5–8 are recorded separately below; experiments 9–28 remain pending.
+Tasks 5–9 are recorded separately below; experiments 10–28 remain pending.
 GitHub Actions remain disabled.
 
 All 27 tasks are complete within the macOS ARM64 scope.
@@ -100,7 +100,18 @@ the full-search UHA03 candidate also passed 231 workspace debug tests before
 verified call-site-only formatting. Fresh four debug/four release model tests,
 formatting, Clippy and build identity verify restoration. [Evidence](legacy-neon-08.json)
 preserves 339 archive comparisons, both kernel variants and resumable checkpoints.
-Tasks 9–28 remain pending.
+
+[Legacy/NEON task 9](legacy-neon-09.md) rejects alternative cumulative-update loops.
+The baseline already emits NEON; four-entry prefix chunks regress early workloads
+and have no consistent LZP gain. Eight-entry variable-row chunks improve some
+kernels, but archive gains fail confirmation. Four regression tests remain, and
+the production CLI is byte-identical to task 8. Five isolated builds each pass
+all 219 original trees; the UHA02 prefix build also passes 235 workspace debug
+tests. Fresh final model tests, formatting, Clippy and an exact executable hash
+verify restoration after the hash guard caught stale Cargo artifacts from restored
+timestamps. [Evidence](legacy-neon-09.json) preserves 450 archive comparisons,
+all confirmations, three kernel programs and resumable checkpoints.
+Tasks 10–28 remain pending.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

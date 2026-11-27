@@ -94,6 +94,110 @@ pub(super) fn update(cumulative: &mut [u16], symbol: usize, increment: u16, floo
 mod tests {
     use super::*;
 
+    #[test]
+    fn cumulative_updates_preserve_unaligned_guards_tails_and_rescale_thresholds() {
+        // Catch missed/extra vector lanes and rescaling before the increment.
+        for offset in 0..8 {
+            for len in [
+                1, 2, 4, 5, 7, 8, 9, 14, 15, 16, 17, 23, 24, 31, 32, 33, 45, 64, 65,
+            ] {
+                for symbol in 0..len {
+                    for total in [0u16, 127, 0x3f7f, 0x3ffe, 0x3fff] {
+                        if len == 1 && total != 0 {
+                            continue;
+                        }
+                        for increment in [0u16, 2, 32, 64, 128] {
+                            for floor in [0u16, 1, 256] {
+                                let mut storage = [0xa55a; 81];
+                                let mut weights = vec![0u32; len - 1];
+                                for (index, weight) in weights.iter_mut().enumerate() {
+                                    *weight = u32::from(total) / (len - 1) as u32
+                                        + u32::from(index < usize::from(total) % (len - 1));
+                                }
+                                storage[offset] = 0;
+                                for (index, &weight) in weights.iter().enumerate() {
+                                    storage[offset + index + 1] =
+                                        storage[offset + index] + weight as u16;
+                                }
+                                let mut expected = storage;
+                                if let Some(weight) = weights.get_mut(symbol) {
+                                    *weight += u32::from(increment);
+                                }
+                                if weights.iter().sum::<u32>() >= 0x4000 {
+                                    for weight in &mut weights {
+                                        *weight = weight.div_ceil(2).max(u32::from(floor));
+                                    }
+                                }
+                                let mut sum = 0;
+                                for (index, weight) in weights.into_iter().enumerate() {
+                                    sum += weight;
+                                    expected[offset + index + 1] = sum as u16;
+                                }
+                                update(
+                                    &mut storage[offset..offset + len],
+                                    symbol,
+                                    increment,
+                                    floor,
+                                );
+                                assert_eq!(
+                                    storage, expected,
+                                    "offset={offset} len={len} symbol={symbol} total={total} increment={increment} floor={floor}"
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn cumulative_update_keeps_profile_specific_overflow_and_partial_state() {
+        let mut row = [0, 0, 65535, 65535];
+        #[cfg(debug_assertions)]
+        {
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                update(&mut row, 0, 1, 0);
+            }));
+            assert!(result.is_err());
+            assert_eq!(row, [0, 1, 65535, 65535]);
+        }
+        #[cfg(not(debug_assertions))]
+        {
+            update(&mut row, 0, 1, 0);
+            assert_eq!(row, [0, 1, 0, 0]);
+        }
+    }
+
+    #[test]
+    fn literal_single_updates_match_independent_counts_at_every_group_boundary() {
+        for symbol in 0u8..=255 {
+            for increment in [0u16, 2, 8, 32, 64, 128] {
+                for total in [256u16, 0x3f7f, 0x3f80, 0x3ffe, 0x3fff] {
+                    let mut counts = [1u16; 256];
+                    counts[usize::from(symbol.wrapping_add(37))] += total - 256;
+                    let mut model = LiteralModel {
+                        frequencies: counts,
+                        suffixes: std::array::from_fn(|g| counts[g * 16..].iter().sum()),
+                    };
+                    let mut expected = counts.map(u32::from);
+                    expected[usize::from(symbol)] += u32::from(increment);
+                    if expected.iter().sum::<u32>() >= 0x4000 {
+                        expected = expected.map(|count| count.div_ceil(2));
+                    }
+                    model.add(symbol, increment);
+                    assert_eq!(model.frequencies, expected.map(|count| count as u16));
+                    for group in 0..16 {
+                        assert_eq!(
+                            u32::from(model.suffixes[group]),
+                            expected[group * 16..].iter().sum::<u32>()
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     fn frozen_interval(
         model: &LiteralModel,
         point: u32,
