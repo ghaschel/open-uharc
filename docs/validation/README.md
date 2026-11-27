@@ -9,8 +9,9 @@ LZ78 interoperability and UHA02 path failures are excluded from the affected
 speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
 checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
 links and provenance. Tasks 29–30 were brought forward at the user's request;
-experiments 5–28 remain pending before further work. Nothing was merged or pushed,
-and GitHub Actions remain disabled.
+the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
+Task 5 is measured separately below; experiments 6–28 remain pending.
+GitHub Actions remain disabled.
 
 All 27 tasks are complete within the macOS ARM64 scope.
 [Final acceptance](rust-native-redesign.md) and [raw evidence](rust-native-redesign.json)
@@ -61,8 +62,15 @@ saving 154.7 KiB of table storage. Most LZP workloads take 3–10% less extracti
 time; isolated reset time falls about 44%. Near-1% changes remain provisional.
 All 219 original trees, 46 debug/46 release checks, both C comparisons and complete
 checkpoints are recorded in the [raw evidence](legacy-neon-04.json).
-Tasks 5–28 remain pending; the pre-merge acceptance and README checkpoints
-(tasks 29–30) are complete for the source after task 4.
+The pre-merge acceptance and README checkpoints (tasks 29–30) cover the source
+after task 4.
+
+[Legacy/NEON task 5](legacy-neon-05.md) retains batched plain ALZ match copying.
+Text/password extraction takes about 4–7% less elapsed time across two runs;
+multimedia updates stay byte-by-byte. Tiny controls fluctuate and are not claimed
+as wins. All 219 original trees, 227 debug tests and ten focused release tests
+pass. [Raw evidence](legacy-neon-05.json) preserves 222 comparisons, all repeats
+and resumable checkpoints. This experiment is uncommitted; tasks 6–28 remain pending.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

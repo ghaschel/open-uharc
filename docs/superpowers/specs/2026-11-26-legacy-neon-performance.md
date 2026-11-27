@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–4 and pre-merge acceptance/documentation complete; tasks 5–28 pending.
+Date: 2026-11-26. Status: tasks 1–5 and pre-merge acceptance/documentation complete; tasks 6–28 pending.
 
 ## Requested outcome
 

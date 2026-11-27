@@ -15,15 +15,17 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–4 and pre-merge tasks 29–30 complete; tasks 5–28 pending.
+Date: 2026-11-26. Status: tasks 1–5 and pre-merge tasks 29–30 complete; tasks 6–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
 [Task 4 smaller LZP tables and results](../../validation/legacy-neon-04.md).
+[Task 5 plain ALZ copying and results](../../validation/legacy-neon-05.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
-before further experiments; this does not complete tasks 5–28 or the campaign.
+before further experiments; this does not complete the campaign. Task 5 is now
+measured separately after the merged baseline; tasks 6–28 remain pending.
 
 ## Global constraints
 
@@ -104,9 +106,10 @@ in the durable report. Link results and mark the task complete here.
   hide regressions with a combined average or multiply earlier task percentages.
 - Finish the task report and stop. Do not begin the next task automatically.
 
-Run commands from the performance worktree. The current cached Cargo environment
-is `CARGO_HOME="$PWD/../rust/build/cargo-home" CARGO_NET_OFFLINE=true`. Use that
-prefix on Cargo commands where needed. Choose focused tests from the affected
+Run commands from the active performance worktree. In the new managed worktree,
+the cached Cargo environment is
+`CARGO_HOME=/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/rust/build/cargo-home CARGO_NET_OFFLINE=true`.
+Use that prefix on Cargo commands where needed. Choose focused tests from the affected
 modules; examples are `cargo test -p uharc-core --test legacy04_models` and
 `cargo test -p uharc-cli --test legacy_early_corpus`. Repeat affected arithmetic
 tests with `--release` to catch profile-dependent overflow behavior.
@@ -188,13 +191,13 @@ source-local probability/cost tests and `crates/uharc-core/tests/legacy04_models
 
 **Files:** `core/decoders/legacy04/alz/mod.rs`; legacy04 model/corpus tests.
 
-- [ ] Batch plain-group match copying and history maintenance without changing
+- [x] Batch plain-group match copying and history maintenance without changing
   multimedia predictor paths. Reconstruct final history correctly for matches
   shorter than four bytes as well as long matches.
-- [ ] Preserve forward LZ expansion for distance < length: ordinary memmove is
+- [x] Preserve forward LZ expansion for distance < length: ordinary memmove is
   not equivalent when new output becomes the source of later bytes. Test distance
   1, 2 and other short periods, wrap, exact output end and partial final output.
-- [ ] Check future dictionary/history state as well as immediate bytes; benchmark
+- [x] Check future dictionary/history state as well as immediate bytes; benchmark
   plain ALZ and multimedia controls. Explicit vector copying remains task 27.
 
 ## Phase B — ARM NEON experiments, one mechanism per task
