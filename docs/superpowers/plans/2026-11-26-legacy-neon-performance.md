@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–10 and pre-merge tasks 29–30 complete; tasks 11–28 pending.
+Date: 2026-11-26. Status: tasks 1–11 and pre-merge tasks 29–30 complete; tasks 12–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -26,13 +26,15 @@ Date: 2026-11-26. Status: tasks 1–10 and pre-merge tasks 29–30 complete; tas
 [Task 8 rejected early-format literal searches](../../validation/legacy-neon-08.md).
 [Task 9 rejected cumulative update variants](../../validation/legacy-neon-09.md).
 [Task 10 retained legacy rescaling and rejected modern split pass](../../validation/legacy-neon-10.md).
+[Task 11 retained ALZ masked totals and rejected PPM vector rewrites](../../validation/legacy-neon-11.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
 path. Tasks 7–9 record rejected search and update experiments. Task 10 retains early
-legacy rescaling and rejects the modern split pass; tasks 11–28 remain pending.
+legacy rescaling and rejects the modern split pass. Task 11 retains direct ALZ
+encoder totals and rejects PPM vector rewrites; tasks 12–28 remain pending.
 
 ## Global constraints
 
@@ -306,12 +308,22 @@ legacy PPM frequency owners where profiling shows the same opportunity.
 **Files:** `core/shared/probability.rs`, `core/shared/ppm/cost.rs`,
 `core/decoders/legacy04/ppm/coding.rs`, relevant ALZ/LZP sum callers.
 
-- [ ] Compare context counts with zero, select eligible weights and reduce in
+- [x] Compare context counts with zero, select eligible weights and reduce in
   vectors without constructing a fallback row. Keep duplicate exclusion handling.
-- [ ] Preserve exact u32 block totals and any caller's intentional later u16
+- [x] Preserve exact u32 block totals and any caller's intentional later u16
   wrapping. Test totals exceeding 65535 and exclusion lists containing duplicates.
-- [ ] Compare against task 1's cheaper algorithm, then benchmark affected encode
+- [x] Compare against task 1's cheaper algorithm, then benchmark affected encode
   and decode paths; do not attribute task 1's temporary-row/work removal to SIMD.
+
+Outcome: retain portable ALZ encoder row removal, with 6.76% / 5.89% / 4.95%
+less compression elapsed time on the 12 MiB mixed `m1` / `m2` / `m3` corpus.
+Small random-input compression costs and RSS variation remain explicit. Baseline
+PPM already vectorizes; reject the two fixed-16 integrations after archive tests.
+Keep five independent tests. Each candidate passes 66 debug/66 release core
+tests and all 219 original trees; affected modern replay covers 112 PPM cases
+on the rejected build and 290 ALZ cases on the retained build. All 232 archive
+comparisons, 156 kernel comparisons and checkpoints are preserved in the
+[task report](../../validation/legacy-neon-11.md). Task 12 remains pending.
 
 ### Task 12 — Masked fallback-row construction
 
@@ -587,4 +599,5 @@ Plan review completed on 2026-11-26: requested priorities preserved; UHA02 chang
 split for attribution; concrete NEON candidates, lower-confidence exits, deferred
 coverage and final documentation gates included. Tasks 1–4 are retained; tasks
 29–30 provide a fresh pre-merge acceptance/documentation checkpoint for that
-source. Tasks 5–28 remain unstarted. No automatic commit, merge or push occurred.
+source. At that checkpoint tasks 5–28 were unstarted; current task status is
+recorded above. No automatic commit, merge or push occurred at that checkpoint.

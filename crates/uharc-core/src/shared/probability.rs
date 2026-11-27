@@ -41,6 +41,71 @@ mod tests {
     use super::{novel_excluded_mass, novel_weights};
 
     #[test]
+    fn masked_mass_matches_independent_set_union_at_lane_boundaries() {
+        for rotation in 0..32 {
+            for density in [0, 1, 7, 8, 15, 16, 31, 32, 127, 128, 255, 256] {
+                let context = std::array::from_fn(|i| {
+                    if (i + rotation) % 256 < density {
+                        [1, 255, 256, 32768, 65535][i % 5]
+                    } else {
+                        0
+                    }
+                });
+                let fallback =
+                    std::array::from_fn(|i| [0, 1, 32767, 32768, 65534, 65535][(i + rotation) % 6]);
+                for length in [0, 1, 4, 7, 8, 15, 16, 17, 24, 31, 32, 33, 255, 256] {
+                    let mut excluded = Vec::new();
+                    for i in 0..length {
+                        let symbol = ((i + rotation) % 256) as u8;
+                        excluded.extend([symbol, symbol]);
+                    }
+                    // Set union is independent of the implementation's prefix
+                    // duplicate checks and the row-building helper.
+                    let mut removed = context.map(|count| count != 0);
+                    for &symbol in &excluded {
+                        removed[usize::from(symbol)] = true;
+                    }
+                    let expected: u64 = (0..256)
+                        .filter(|&i| removed[i])
+                        .map(|i| u64::from(fallback[i]))
+                        .sum();
+                    assert_eq!(
+                        u64::from(novel_excluded_mass(&context, &fallback, &excluded)),
+                        expected
+                    );
+                    excluded.reverse();
+                    assert_eq!(
+                        u64::from(novel_excluded_mass(&context, &fallback, &excluded)),
+                        expected
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn masked_mass_widens_each_lane_before_reduction() {
+        for symbol in 0..256 {
+            for present in [1, 255, 256, 32768, 65535] {
+                let mut context = [0; 256];
+                context[symbol] = present;
+                let fallback = [u16::MAX; 256];
+                let other = ((symbol + 1) % 256) as u8;
+                assert_eq!(novel_excluded_mass(&context, &fallback, &[]), 65535);
+                assert_eq!(
+                    novel_excluded_mass(&context, &fallback, &[other, other, symbol as u8]),
+                    131070
+                );
+            }
+        }
+        let all: Vec<_> = (0..=255).collect();
+        assert_eq!(
+            novel_excluded_mass(&[0; 256], &[65535; 256], &all),
+            16776960
+        );
+    }
+
+    #[test]
     fn excluded_mass_empty_dense_and_full_exclusion_extremes() {
         let empty = [0; 256];
         let dense = [1; 256];

@@ -435,4 +435,68 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn escaped_encoder_totals_and_prefixes_match_wide_linear_oracle() {
+        for fallback in [
+            [1u16; 256],
+            [512; 256],
+            [65535; 256],
+            std::array::from_fn(|i| (i % 17) as u16),
+        ] {
+            for symbol in 0..256 {
+                let counts = std::array::from_fn(|i| if i % 7 == 0 && i != symbol { 4 } else { 0 });
+                let mut model = LiteralModel::default();
+                model.prepare().unwrap();
+                model.frequencies[7] = counts;
+                model.frequencies[ESCAPE] = fallback;
+                model.escapes[7] = 7;
+                for i in 0usize..256 {
+                    let span = if i == 0 {
+                        &counts[..]
+                    } else {
+                        &counts[i - i.isolate_lowest_one()..i]
+                    };
+                    model.trees[7][i] = span.iter().sum();
+                }
+                for previous in [
+                    None,
+                    Some(0),
+                    Some(7),
+                    Some(127),
+                    Some(255),
+                    Some(symbol as u8),
+                ] {
+                    let direct: u32 = (0..256)
+                        .filter(|&i| Some(i as u8) != previous)
+                        .map(|i| u32::from(counts[i]))
+                        .sum();
+                    let eligible = |i: usize| counts[i] == 0 && Some(i as u8) != previous;
+                    let total = (0..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>() as u32;
+                    let low = (symbol + 1..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>() as u32;
+                    let mut reference = RangeEncoder::new();
+                    let expected = (|| {
+                        reference.encode(direct, 7, direct + 7)?;
+                        if previous == Some(symbol as u8) {
+                            return Err(crate::error::CodecError::InvalidData);
+                        }
+                        reference.encode(low, u32::from(fallback[symbol]), total)
+                    })();
+                    let mut actual = RangeEncoder::new();
+                    assert_eq!(
+                        model.encode(&mut actual, 7, previous, symbol as u8),
+                        expected
+                    );
+                    assert_eq!(actual.finish(), reference.finish());
+                    assert_eq!(model.frequencies[7], counts);
+                    assert_eq!(model.frequencies[ESCAPE], fallback);
+                }
+            }
+        }
+    }
 }

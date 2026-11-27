@@ -10,7 +10,7 @@ speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
 checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
 links and provenance. Tasks 29–30 were brought forward at the user's request;
 the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
-Tasks 5–9 are recorded separately below; experiments 10–28 remain pending.
+Tasks 5–11 are recorded separately below; experiments 12–28 remain pending.
 GitHub Actions remain disabled.
 
 All 27 tasks are complete within the macOS ARM64 scope.
@@ -111,7 +111,7 @@ tests. Fresh final model tests, formatting, Clippy and an exact executable hash
 verify restoration after the hash guard caught stale Cargo artifacts from restored
 timestamps. [Evidence](legacy-neon-09.json) preserves 450 archive comparisons,
 all confirmations, three kernel programs and resumable checkpoints.
-Tasks 11–28 remain pending.
+Tasks 12–28 remain pending.
 
 [Legacy/NEON task 10](legacy-neon-10.md) retains early legacy frequency rescaling:
 UHA02 executable extraction repeatedly improves, with mixed small-input results
@@ -119,7 +119,16 @@ reported separately. The modern LZP split pass is rejected. Seven new independen
 rounding/wrapping/tree tests, four 219-original validations and all 91 affected
 modern parity cases pass. [Evidence](legacy-neon-10.json) preserves 483 archive
 comparisons, seven kernel controls, source checkpoints and final caller assembly.
-GitHub Actions remain disabled; task 11 is pending.
+GitHub Actions remain disabled.
+
+[Legacy/NEON task 11](legacy-neon-11.md) retains direct masked ALZ encoder totals:
+12 MiB mixed compression elapsed time falls 6.76% / 5.89% / 4.95% for `m1` / `m2`
+/ `m3`, with small random-input costs and RSS variation recorded. Both PPM vector
+rewrites are rejected; the baseline already vectorizes. Five independent tests,
+66 debug/66 release core tests per candidate, all 219 original trees per candidate,
+112 modern PPM parity cases and 290 final ALZ parity cases pass.
+[Evidence](legacy-neon-11.json) preserves 232 archive comparisons, 156 kernel
+comparisons, source/binary identities and resumable checkpoints. Task 12 is pending.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
