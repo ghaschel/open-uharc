@@ -39,6 +39,8 @@ impl Row {
 pub(crate) struct Live {
     rows: Vec<Row>,
     costs: Vec<u32>,
+    // Only the most recently selected block is read by the parser. Its queries
+    // are clipped to that block's length, even after dictionary offsets wrap.
     pub density: Vec<u32>,
     buffer: Vec<[u8; 2048]>,
     hist: Vec<[u32; 256]>,
@@ -54,7 +56,7 @@ impl Live {
     pub fn prepare(&mut self, size: usize) -> Result<(), CodecError> {
         reset_vec(&mut self.rows, 512, Row::default())?;
         reset_vec(&mut self.costs, 0x4b00, 0)?;
-        reset_vec(&mut self.density, size, 0)?;
+        reset_vec(&mut self.density, size.min(0x4b00), 0)?;
         reset_vec(&mut self.buffer, 5, [0; 2048])?;
         reset_vec(&mut self.hist, 5, [0; 256])?;
         reset_vec(&mut self.mirror, 5, [0; 256])?;
@@ -387,7 +389,7 @@ impl Live {
                 level,
                 &mut delta,
             );
-            self.density[pos..pos + maximum].copy_from_slice(&self.costs[..maximum]);
+            self.density[..maximum].copy_from_slice(&self.costs[..maximum]);
             return (0, maximum);
         }
         self.k = self.km;
@@ -418,7 +420,7 @@ impl Live {
             &mut delta,
         );
         let mut best = primary;
-        self.density[pos..pos + len].copy_from_slice(&self.costs[..len]);
+        self.density[..len].copy_from_slice(&self.costs[..len]);
         for class in 0..5 {
             if class == primary {
                 continue;
@@ -436,7 +438,7 @@ impl Live {
             );
             if costs[class] < costs[best] {
                 best = class;
-                self.density[pos..pos + len].copy_from_slice(&self.costs[..len]);
+                self.density[..len].copy_from_slice(&self.costs[..len]);
             }
         }
         let (source, budget) = self.multimedia_source(best, len, &costs);
@@ -446,7 +448,7 @@ impl Live {
             0
         };
         let mut candidate = if mm != 0 {
-            self.density[pos..pos + len].copy_from_slice(&self.costs[..len]);
+            self.density[..len].copy_from_slice(&self.costs[..len]);
             mm
         } else {
             best
@@ -469,9 +471,52 @@ impl Live {
                 < costs[candidate]
             {
                 candidate = 10;
-                self.density[pos..pos + len].copy_from_slice(&self.costs[..len]);
+                self.density[..len].copy_from_slice(&self.costs[..len]);
             }
         }
         (candidate as u8, len)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{CodecModel, Live};
+
+    #[test]
+    fn density_storage_is_bounded_and_cleared_when_reused() {
+        let mut live = Live::default();
+        for size in [1_048_576, 17, 0, 65_537, 255] {
+            live.prepare(size).unwrap();
+            assert!(live.density.capacity() <= 0x4b00);
+            assert!(live.density.iter().all(|&cost| cost == 0));
+            live.density.fill(u32::MAX);
+        }
+    }
+
+    #[test]
+    fn selected_costs_use_block_offsets_at_different_input_positions() {
+        let mut model = CodecModel::default();
+        model.prepare(40).unwrap();
+        let mut relocated = Live::default();
+        for size in [1, 255, 256, 257, 2048, 0x4aff, 0x4b00, 40_000] {
+            let block: Vec<u8> = (0..size).map(|i| ((i * 17) ^ (i >> 4)) as u8).collect();
+            for level in [1, 3] {
+                for nomm in [false, true] {
+                    let mut reference = Live::default();
+                    reference.prepare(size).unwrap();
+                    let expected = reference.select(&model, &block, size, 0, level, nomm);
+                    let costs = reference.density[..expected.1].to_vec();
+                    for offset in [17, 2053] {
+                        let mut input = vec![0x91; offset];
+                        input.extend_from_slice(&block);
+                        relocated.prepare(input.len()).unwrap();
+                        let actual =
+                            relocated.select(&model, &input, input.len(), offset, level, nomm);
+                        assert_eq!(actual, expected);
+                        assert_eq!(&relocated.density[..actual.1], costs);
+                    }
+                }
+            }
+        }
     }
 }

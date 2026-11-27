@@ -97,6 +97,8 @@ impl CodecOrder {
         self.0
     }
 
+    /// Interpret an order in the 0.4/0.6 numbering used by the encoder.
+    /// For older archives use the version-aware `DecoderOptions` accessors.
     pub const fn mode(self) -> CompressionMode {
         match self.0 {
             0 => CompressionMode::Store,
@@ -111,7 +113,7 @@ impl CodecOrder {
         }
     }
 
-    /// The window described by this order, not an encoder's requested cap.
+    /// The 0.4/0.6 window described by this order, not an encoder's requested cap.
     pub const fn dictionary_size(self) -> Option<DictionarySize> {
         match self.mode() {
             CompressionMode::Store | CompressionMode::Rle => None,
@@ -152,9 +154,12 @@ impl FilterFlags {
 
 /// Header version; the same order byte can select different codec generations.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
 pub enum FormatVersion {
-    Uha04,
-    Uha06,
+    Uha02 = 2,
+    Uha03 = 3,
+    Uha04 = 4,
+    Uha06 = 6,
 }
 
 impl TryFrom<u8> for FormatVersion {
@@ -162,6 +167,8 @@ impl TryFrom<u8> for FormatVersion {
 
     fn try_from(value: u8) -> Result<Self, Self::Error> {
         match value {
+            2 => Ok(Self::Uha02),
+            3 => Ok(Self::Uha03),
             4 => Ok(Self::Uha04),
             6 => Ok(Self::Uha06),
             _ => Err(CodecError::UnsupportedVersion(value)),
@@ -279,7 +286,45 @@ pub struct DecoderOptions {
 }
 
 impl DecoderOptions {
+    /// Name the wire family without implying that its payload decoder is available.
+    pub const fn codec_name(self) -> &'static str {
+        let order = self.order.value();
+        match (self.version, order) {
+            (_, 0) | (FormatVersion::Uha03, 80) => "STORE",
+            (_, 1) => "RLE",
+            (_, 2..=7) => "LZ78",
+            (FormatVersion::Uha02, 8..=43) => "PPM/LZ",
+            (FormatVersion::Uha03, 8..=21) => "LZP",
+            (FormatVersion::Uha03, 22..=35) => "PPM",
+            (FormatVersion::Uha03, 36..=79) => "ALZ",
+            (FormatVersion::Uha04 | FormatVersion::Uha06, 8..=23) => "LZP",
+            (FormatVersion::Uha04 | FormatVersion::Uha06, 24..=39) => "PPM",
+            (FormatVersion::Uha04 | FormatVersion::Uha06, 40..=87) => "ALZ",
+            _ => "UNKNOWN",
+        }
+    }
+
+    /// The version-specific window; a recognized descriptor is not a support claim.
+    pub const fn dictionary_size(self) -> Option<DictionarySize> {
+        let order = self.order.value();
+        let exponent = match (self.version, order) {
+            (_, 0..=1) | (FormatVersion::Uha03, 80) => return None,
+            (_, 2..=7) => order - 2,
+            (FormatVersion::Uha02, 8..=43) => (order - 8) % 12,
+            (FormatVersion::Uha03, 8..=77) => (order - 8) % 14,
+            (FormatVersion::Uha03, 78..=79) => 0,
+            (FormatVersion::Uha04 | FormatVersion::Uha06, _) => {
+                return self.order.dictionary_size();
+            }
+            _ => return None,
+        };
+        Some(DictionarySize(1 << exponent))
+    }
+
     pub fn from_header(version: u8, family: u8, order: u8) -> Result<Self, CodecError> {
+        if (version == 2 && order > 43) || (version == 3 && order > 80) {
+            return Err(CodecError::UnsupportedOrder(order));
+        }
         Ok(Self {
             version: FormatVersion::try_from(version)?,
             order: CodecOrder::try_from(order)?,

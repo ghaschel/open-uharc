@@ -1,0 +1,1334 @@
+{
+  "version": 2,
+  "reference": {
+    "repository": "https://github.com/seb3773/uharc",
+    "commit": "dde87c26501855069580ea44359b00519f9e4eaf",
+    "sha256": "ae4c54e3f04b8c5a610f2d2fb9adf17ef0383d2bf6178f5887a653a67ca063df",
+    "build_command": [
+      "clang",
+      "-O3",
+      "-std=c99",
+      "-fno-strict-aliasing",
+      "-DNDEBUG",
+      "-Isrc",
+      "-Isrc/uha02",
+      "-Isrc/uha03",
+      "-Isrc/uha04",
+      "src/alz.c",
+      "src/alz_arena2d.c",
+      "src/alz_arena_c4.c",
+      "src/alz_block.c",
+      "src/alz_bm.c",
+      "src/alz_cm.c",
+      "src/alz_core.c",
+      "src/alz_d2score.c",
+      "src/alz_esc_line.c",
+      "src/alz_est414630.c",
+      "src/alz_live.c",
+      "src/alz_lm.c",
+      "src/alz_match.c",
+      "src/alz_parse_score.c",
+      "src/alz_score.c",
+      "src/alz_side.c",
+      "src/alz_state.c",
+      "src/alz_tables.c",
+      "src/container.c",
+      "src/crc32.c",
+      "src/crypto.c",
+      "src/decode.c",
+      "src/encode.c",
+      "src/filter.c",
+      "src/frontier.c",
+      "src/lz78.c",
+      "src/lzp.c",
+      "src/ppm.c",
+      "src/ppm_bc1.c",
+      "src/ppm_blk_cost.c",
+      "src/ppm_blocklen.c",
+      "src/ppm_c550.c",
+      "src/ppm_cascade.c",
+      "src/ppm_core.c",
+      "src/ppm_d390.c",
+      "src/ppm_detr_fwd.c",
+      "src/ppm_detr_inv.c",
+      "src/ppm_encode.c",
+      "src/ppm_fenwick.c",
+      "src/ppm_kernel.c",
+      "src/ppm_legacy_cost.c",
+      "src/ppm_maint.c",
+      "src/ppm_mf.c",
+      "src/ppm_mm.c",
+      "src/ppm_model.c",
+      "src/ppm_post.c",
+      "src/ppm_predict.c",
+      "src/ppm_records.c",
+      "src/ppm_rw1.c",
+      "src/ppm_rw2.c",
+      "src/ppm_tables.c",
+      "src/ppm_update.c",
+      "src/rangecoder.c",
+      "src/rle.c",
+      "src/selclk.c",
+      "src/simd.c",
+      "src/uharc.c",
+      "src/wildcard.c",
+      "src/uha02/uha02_codec.c",
+      "src/uha02/uha02_dec3.c",
+      "src/uha03/uha03_codec.c",
+      "src/uha03/uha03_dec3.c",
+      "src/uha03/uha03_dec4_clean.c",
+      "src/uha03/uha03_dec4_dgroup.c",
+      "src/uha03/uha03_dec4_lzp.c",
+      "src/uha03/uha03_dec4_ppm.c",
+      "src/uha03/uha03_dec4_rc.c",
+      "src/uha03/uha03_dec4_seed.c",
+      "src/uha03/uha03_dec5.c",
+      "src/uha04/uha04_codec.c",
+      "src/uha04/uha04_dec2.c",
+      "src/uha04/uha04_dec3.c",
+      "src/uha04/uha04_dec4_clean.c",
+      "src/uha04/uha04_dec4_lzp.c",
+      "src/uha04/uha04_dec4_ppm.c",
+      "src/uha04/uha04_dec4_rc.c",
+      "src/uha04/uha04_dec4_seed.c",
+      "src/uha04/uha04_dec5.c",
+      "-lm",
+      "-o",
+      "../reference-c"
+    ]
+  },
+  "original_files_reference": {
+    "repository": "https://github.com/roytam1/unuharc_recon",
+    "commit": "adc1c2652f16ebcb913124388833a12533c910c2",
+    "path": "uharc-rs-02/src83",
+    "note": "Independent original input paths and hashes. Preserve C extraction separately where its u16-directory plane bug changes paths.",
+    "files": [
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/C32.BMP",
+        "git_blob": "f5912fc59fd9a219e630007bb622b49c465775dc",
+        "sha256": "de565d1dd1e13135cd79b98ac568942fe89e3bb7886c0a423ef28136ebfd5386",
+        "size": 108054
+      },
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/G16.BMP",
+        "git_blob": "cc749c180ef70736b36c9b6158d88a6c3c7d74b7",
+        "sha256": "c514e3b884b56d906485a111a3a07fb3894c2e20c9594cdb64764d36824f8275",
+        "size": 76854
+      },
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/G8.BMP",
+        "git_blob": "efecf5a0bdda199451704c465c0ced3d01babbd8",
+        "sha256": "fa0dc2bc88b0460b9c6815a9742d438a6eff1b23b811913ce530f5395468bf58",
+        "size": 61078
+      },
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/M16B.WAV",
+        "git_blob": "00dc1f8ee193d76aeb27b5c9e9e9da9017e516d0",
+        "sha256": "6425afa4e58cf9993d058857a833d15b75bd01ac51d2101bfd65364bbc7d79e1",
+        "size": 60044
+      },
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/M8.WAV",
+        "git_blob": "0d38668cf711e0b2bc6d41681fb1c9f9f4cbc53d",
+        "sha256": "faf1cf57c959c1e38fda0815274217eb3d4e0554104c4969828278a28c7485c3",
+        "size": 40044
+      },
+      {
+        "path": "uharc-rs-02/src83/ALZMEDIA/ST8.WAV",
+        "git_blob": "a9770c7f547fee47ea76445b02182585d85fb99d",
+        "sha256": "6ddf26c53559f28c20bea6a5af7ca71656941a483bc5ce65e3d2ef8abf4d274a",
+        "size": 60044
+      },
+      {
+        "path": "uharc-rs-02/src83/EMPTY.BIN",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/DOSREL.EXE",
+        "git_blob": "40337648396e47b8f43b99c64c6201c928f7ea09",
+        "sha256": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "size": 151228
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/DOSREL~1.EXE",
+        "git_blob": "9c173750201287ffb98a5f0fa9839f88e38219d1",
+        "sha256": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "size": 90800
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/DOSREL~2.EXE",
+        "git_blob": "dd29fe796f4abbdf3b96cf185a035f1021f098ba",
+        "sha256": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "size": 282832
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/DOSREL~3.EXE",
+        "git_blob": "990fc3aa774f505b41c6952debc78816281b41ab",
+        "sha256": "50cbee1e749782ec38d7c897d802eac3aa2ce63e807c5cc56d582b61da2b0e1f",
+        "size": 37088
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/DOSREL~4.EXE",
+        "git_blob": "a08784b37a6bd66747aaa220f36c55f024274678",
+        "sha256": "f7cc42dfe1df2a5b3a85b17b2ca74e2568c9cf80dde4d4d730137f17d44189e2",
+        "size": 8092
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/E8STRESS.EXE",
+        "git_blob": "f1c068133400a58f2c86b4d82cad02b665bcd067",
+        "sha256": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "size": 299983
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/ELF32.BIN",
+        "git_blob": "83faf804d63699d1081e9f9010b9b94254f24c55",
+        "sha256": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "size": 175052
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/ELF64.BIN",
+        "git_blob": "81eff2936cc879bf730ee4ec7c07c56342d0f47e",
+        "sha256": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "size": 55052
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/FBOV.BIN",
+        "git_blob": "4238e6620cf14c6276656881003eb418f5a677f3",
+        "sha256": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "size": 83004
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/KB.EXE",
+        "git_blob": "6975128012ff83b5fde9de9721b10805d572e441",
+        "sha256": "af80322e3d1418d13971c3dd7d0078804afdc93300dd8c26dbe8ef27afbbb474",
+        "size": 1024
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/MQ.EXE",
+        "git_blob": "cb61385d1d083c6d2c82c34789ada7e3af1c08cc",
+        "sha256": "2a8cd418dd7112eaa9f1097c72f3c98c43d2cea3d240ba4d7b35bee107127b0b",
+        "size": 70000
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/PROG.BIN",
+        "git_blob": "5698700866eb312185989cef70b0776fa5101339",
+        "sha256": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "size": 496128
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/TINY.EXE",
+        "git_blob": "7769e4c3f8d417eaf13cbcc0740c642619fb48da",
+        "sha256": "548fa3affd7fadc6ffdd799c339db713e71562d4f4f43533e75cd56e8f1e6e89",
+        "size": 1000
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/EXE/ZM.EXE",
+        "git_blob": "e18ae3307634be1a3deff87f07e0150020ca9d16",
+        "sha256": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6",
+        "size": 120000
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/FAX/FAX.IMG",
+        "git_blob": "dbd8ae6a9a328eb832a78f35f472cd2e36a868a7",
+        "sha256": "b8550591e2ea4345217d2885a8bf87b95e4b5fde83f87a0618842f8fdf32fd87",
+        "size": 513216
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/FAX/FAX_WRON.IMG",
+        "git_blob": "b53e2c5a14be15000842b7672e034a98e938c7d8",
+        "sha256": "d8ec7aac8f5fd774c6aa0f45b2f77381effcb8060849f2baa90ea67366a039f3",
+        "size": 513215
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/B24.WAV",
+        "git_blob": "5600fff6eccb75caa67d4896d45dd31e768d09a3",
+        "sha256": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "size": 30044
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/C3.WAV",
+        "git_blob": "65200c838427beb3c3a8079456c280c772619f89",
+        "sha256": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "size": 60044
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/M16.WAV",
+        "git_blob": "5e796c3a9d4d4ac7f6b1c4611776608bd7d62f39",
+        "sha256": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "size": 60044
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/PIC24.BMP",
+        "git_blob": "2fe1ccf86113ecd81cb15660d245c2d4b39c1a04",
+        "sha256": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "size": 87742
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/PIC8.BMP",
+        "git_blob": "4c1bf556a50e2287d91cb0ae840b9fbf91d019ab",
+        "sha256": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "size": 21078
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/S8.WAV",
+        "git_blob": "6bbb0b26a5c1886726e4ac77d74275cbfb8db577",
+        "sha256": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "size": 60044
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/SMALL.WAV",
+        "git_blob": "644882f5d64dbf18b3124f587861ff312c5e6fb6",
+        "sha256": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "size": 844
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/SND.VOC",
+        "git_blob": "e95b02308a899098515695d7b7f28655b63b63c1",
+        "sha256": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "size": 40033
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/MEDIA/SOUND.WAV",
+        "git_blob": "d460d0d30c4862aa7e51e0a326ba0e0e34784f68",
+        "sha256": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "size": 160044
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/ALICE29.TXT",
+        "git_blob": "703365523b944b721362a0fdf7a8255b313e9dd6",
+        "sha256": "7467306ee0feed4971260f3c87421154a05be571d944e9cb021a5713700c38f0",
+        "size": 152089
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/ASYOULIK.TXT",
+        "git_blob": "88dc7b60fe2afeeedd1ba1bb5d4229b17b29b041",
+        "sha256": "eaa3526fe53859f34ecdf255712f9ecf0b2c903451d4755b2edaa2e2599cb0fc",
+        "size": 125179
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/CP.HTM",
+        "git_blob": "1d0ca37eb97cfd01aba1df2451c89de7988b45cc",
+        "sha256": "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61",
+        "size": 24603
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/FIELDS.C",
+        "git_blob": "63cdc030a1ff12ce26e2d878976462a91f2ba505",
+        "sha256": "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7",
+        "size": 11150
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/GRAMMAR.LSP",
+        "git_blob": "c60a993889ada422db0a5c76a1a475a301b75ecb",
+        "sha256": "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15",
+        "size": 3721
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/KENNEDY.XLS",
+        "git_blob": "9a851154254d2902e51ed9da28966a7f13c58ff6",
+        "sha256": "9af47239ca29dfe20e633f80bbbb9a4cc9783d0803d7b2b5626f42e4c3790420",
+        "size": 1029744
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/LCET10.TXT",
+        "git_blob": "25dda6b3f1bf96b34f94531fd845d4e1a248cdfb",
+        "sha256": "5314ba1dbb03f471df88bec6cd120a938ef60d0fd3511c5c1dce61bf7463245f",
+        "size": 426754
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/PLRABN12.TXT",
+        "git_blob": "34088b82cd029bcd3b6b0d1adc956f95734699a9",
+        "sha256": "07e2e0b461af78c7c647cb53dab39de560198e16f799b4516eccf0fbd69f764c",
+        "size": 481861
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/PTT5",
+        "git_blob": "bdd7f3658f31d349d57bab0f79ec144e86d54dba",
+        "sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+        "size": 513216
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/SUM",
+        "git_blob": "758fd815aa4b2269804ca8a218397cc46e0aed01",
+        "sha256": "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3",
+        "size": 38240
+      },
+      {
+        "path": "uharc-rs-02/src83/EXTRA/PPM/CANT/XARGS.1",
+        "git_blob": "a9f39a731163d97cd035518530164715ffac258c",
+        "sha256": "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619",
+        "size": 4227
+      },
+      {
+        "path": "uharc-rs-02/src83/IMAGE.BMP",
+        "git_blob": "2c38f812e8c453369b92f4c79b7b1b1dd428723b",
+        "sha256": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4",
+        "size": 90054
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F00.DAT",
+        "git_blob": "3220289d985e91f2461bd9a9238f2f5b77be8597",
+        "sha256": "d99dfb59a5388a44dce5e5539a60a66c4d5049e12aafe473dbaaf37e7277e6a9",
+        "size": 70000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F01.DAT",
+        "git_blob": "1cbe21c4263c16e94eeae0585eac22739d142ed9",
+        "sha256": "b363bde5de46a05688477fd85041b2b829b7d615216d6702f7df2a2375eb89e2",
+        "size": 12000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F02.DAT",
+        "git_blob": "3473ef9f987ac25b920a2701939376bddb1cd3b2",
+        "sha256": "cb2f500c2a5448334a58fba4b611c106f2612466ccb327fd49bbaa53e1a3e465",
+        "size": 9000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F03.DAT",
+        "git_blob": "5fbbc955fd70d2afb549fb8896e89d2b6cd46cb8",
+        "sha256": "f80c36cb0c02984bd6371fbcbb15a204cf54e2c4493eb20d3c442ff5545fbf79",
+        "size": 6000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F04.DAT",
+        "git_blob": "d423a9c554927ec565cd8288252278fa23d1cc80",
+        "sha256": "a4c70d7b601f95e072cd420ffb24b5920c716d5558f63b0b4fb33013d393b484",
+        "size": 4000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F05.DAT",
+        "git_blob": "e7c2d518f523eb910a5d5b2200a5af8805a0dd57",
+        "sha256": "49cf837dfe90594c3e5b2725535921b86520e862a8150122dc8bc15d63fb0868",
+        "size": 2500
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F06.DAT",
+        "git_blob": "080753c1ab1180b4d69d9e01d9dd53bf98e1046a",
+        "sha256": "1ebd1d4f3b1fff2d3cdf41237adc08a8bb3f212caf369fe440f7e49465952e39",
+        "size": 1500
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F07.DAT",
+        "git_blob": "262c264e0937b34dcc52a682893b0aa7a99484f9",
+        "sha256": "d4c6b0390306792146fb11784ec9273ee7ce6d4902251eaea55fa4d3e981af4c",
+        "size": 800
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F08.DAT",
+        "git_blob": "9ce45ccb90441a2036eb157c932adbf2a77fe5a4",
+        "sha256": "9d96dd9cae76a7893eb0cd7b652a2586808bea911594923c29dd021997b8641b",
+        "size": 400
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F09.DAT",
+        "git_blob": "967d144360357fa9c96e6aa14eb4b1e9b83a571a",
+        "sha256": "37f15c59cfeefa34730f7e860fde7f9d9ef401d4c894f5b2d48f9d41daf8758d",
+        "size": 200
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F10.DAT",
+        "git_blob": "95f0def3e68369bf777d82b024ee4146416c1a77",
+        "sha256": "2da30bf22858d552e7ab46869f5a65ed35cf1b1be1d00d4d5fd9fcdfe796dbb1",
+        "size": 100
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F11.DAT",
+        "git_blob": "9202c43c00b8dfc2bd8f60ad6d07f2ce6251097f",
+        "sha256": "234f33dd3e996af7b35083e770bb195c0de400b3af157cceb58e90b603a26a8b",
+        "size": 50
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F12.DAT",
+        "git_blob": "ad4c19d4660177f4205ba476620c497de3187615",
+        "sha256": "42fff3f95bc9dde565aaad0e35d0b950507f936e7de91a749dd61ecb77a596ae",
+        "size": 30000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F13.DAT",
+        "git_blob": "fc8a5f5ce5f1d698c25b990e945aa9a9fd9f3b15",
+        "sha256": "cf738c8fff48c0446220222d6e4898a1be884d7e9f9660f5e0bab9fff1af0b4b",
+        "size": 9000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F14.DAT",
+        "git_blob": "8739902ee82f722a738b4614ecda1ba8f1692ee7",
+        "sha256": "37311274fb500608563889bab6a9380a470cc2e2a563690ca08429c28146eb4f",
+        "size": 15000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F15.DAT",
+        "git_blob": "89813a3640838fe4b7a022adfca3001bf7fafdb7",
+        "sha256": "e78d8b0594fccd1f1ea1b9a52629004d307503b97a3cb5e23ae78751e082cced",
+        "size": 15000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F16.DAT",
+        "git_blob": "1a5e62ff71d7ef2b0433a1a08f35e980a3a9a129",
+        "sha256": "e7c7f1df4e534902a946dea807cd0ee07c226c1ec6df2990b105dff23e1c5b18",
+        "size": 8000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F17.DAT",
+        "git_blob": "4a9e0bbbbfb70c58dfdf5155724a5862312cc637",
+        "sha256": "64dd3a6c5150f8a8f0b932e71cfba3b93babdbc7633347a9446a8565c0c470d1",
+        "size": 3000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F18.DAT",
+        "git_blob": "4293b8d410597f8c5d482b9d403988a1da0b772e",
+        "sha256": "6565f37fbb74b4d36c2d31a4370ec2f3c6d3ce429cd2f879362c18f7373dda96",
+        "size": 70000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F19.DAT",
+        "git_blob": "f3c56b83e160ec5ee22651d1d5d37f3acd28d072",
+        "sha256": "0694b3c5ece80aedf9fbf402ae10d589b4544d7be4d450045239ae15bb733225",
+        "size": 100
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F20.DAT",
+        "git_blob": "cddb4368d00acddab8e1907d58817f055fd36a9b",
+        "sha256": "31831b71e8c158ef607bf35e1b234862662d84573dd00b546b9becf6e95744ab",
+        "size": 16000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F21.DAT",
+        "git_blob": "647d54bfa926138461131c148866a49520f089bc",
+        "sha256": "4974e111c19f9cdf991f5557c932f219d76b15c133546bf17f3dfa4cc7df25d1",
+        "size": 5000
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F22.DAT",
+        "git_blob": "384f448f22e6a76511824c5395336eb84e13959f",
+        "sha256": "fe1dcd3abfcd6b1655a026e60a05d03a7f71e4b6070f36e6c7e9c4b6f3d3bf1b",
+        "size": 1
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F23.DAT",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "uharc-rs-02/src83/LZPSMALL/F24.DAT",
+        "git_blob": "c14b74049f88dd6a24ac627f70319daba9d8c02e",
+        "sha256": "db4314bdcf5003902f99c20e97bc481a7f714f368986fc68fd65c0d6a880c3ad",
+        "size": 2000
+      },
+      {
+        "path": "uharc-rs-02/src83/ONE.BIN",
+        "git_blob": "8c7e5a667f1b771847fe88c01c3de34413a1b220",
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "size": 1
+      },
+      {
+        "path": "uharc-rs-02/src83/RANDOM.BIN",
+        "git_blob": "931b965909855fd64fef047034e9eae94e5eeda3",
+        "sha256": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255",
+        "size": 50000
+      },
+      {
+        "path": "uharc-rs-02/src83/SOUND.WAV",
+        "git_blob": "d460d0d30c4862aa7e51e0a326ba0e0e34784f68",
+        "sha256": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "size": 160044
+      },
+      {
+        "path": "uharc-rs-02/src83/SOUND8.WAV",
+        "git_blob": "98526ccfa9a77b058dac7912952bc7866f3e762b",
+        "sha256": "c8dbf017f6c048f2494bda0331133a105b329e4344488855dc04ad9252884de6",
+        "size": 30044
+      },
+      {
+        "path": "uharc-rs-02/src83/SUB/DEEPER/NOTES.TXT",
+        "git_blob": "8603aed48f9c2e4a0c39ee85ba9093e290ea6b80",
+        "sha256": "53d91e4f9de49f31df8f58ca7cafa16bd5ac14d02796a29073137534cc8ccfec",
+        "size": 10000
+      },
+      {
+        "path": "uharc-rs-02/src83/SUB/PROG.BIN",
+        "git_blob": "5698700866eb312185989cef70b0776fa5101339",
+        "sha256": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "size": 496128
+      },
+      {
+        "path": "uharc-rs-02/src83/SUB/TABLE.DAT",
+        "git_blob": "68c99c9a7046ea8d77199264f718292f5dcaae10",
+        "sha256": "c6acadaa4bb6d0e8de8c738515609c977160dc5ad25e48e750a724ff2d94de9e",
+        "size": 80000
+      },
+      {
+        "path": "uharc-rs-02/src83/TEXT.TXT",
+        "git_blob": "a43b0e2d7bde3a79a359cb142d1b73f999f5b082",
+        "sha256": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac",
+        "size": 246461
+      },
+      {
+        "path": "uharc-rs-02/src83/ZEROS.BIN",
+        "git_blob": "f18c9a678f421d5c52f6c5acc23670267d5f632f",
+        "sha256": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c",
+        "size": 100000
+      }
+    ]
+  },
+  "archives": [
+    {
+      "name": "R02EXE0.UHA",
+      "size": 1754350,
+      "sha256": "23961e815e72f549373b574291586bc75feef0195351809a90c9104099a01c2c",
+      "method": 0,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02EXE1.UHA",
+      "size": 541818,
+      "sha256": "0c654ffc713317181798a8353c4421731fe8e9adfbc921a5fc526913188e1cec",
+      "method": 19,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02EXE2.UHA",
+      "size": 540683,
+      "sha256": "e557e7415e383aca2968b79b7f36c941617547c9ab5c2c30614c0c5f97c2b875",
+      "method": 31,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02EXE3.UHA",
+      "size": 538749,
+      "sha256": "e392f87a452735a86227bac94669a3bb720c6267039ee8dff0a59171e61f2588",
+      "method": 43,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02EXE4.UHA",
+      "size": 1689375,
+      "sha256": "20c4efcf6812a1b4ad7cf298a113cefa2c77f8f279d8929e11570f11dec5828b",
+      "method": 1,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02EXE5.UHA",
+      "size": 1237408,
+      "sha256": "8c4da7d80e6f1f91961597b5fbd582f855b1d6891d1d3baa81590128b86d8e2a",
+      "method": 7,
+      "unpacked_bytes": 1754079,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "EXTRA/EXE/FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "EXTRA/EXE/PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "EXTRA/EXE/ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      },
+      "reference_c_files_sha256": {
+        "EXTRA/EXE/DOSREL.EXE": "c11d7668b9636e181f2585fa397c740f070f5466f270329b70501355788d039e",
+        "EXTRA/EXE/DOSREL~1.EXE": "cbfb9316c423d45b4cd4f476d9a24514a971f6e256a9c05583a77b26f8b188a0",
+        "EXTRA/EXE/DOSREL~2.EXE": "9d8a16f06bd84e0d30816051d2858e60e4451abb70cf13c0f8c136abf6322898",
+        "EXTRA/EXE/E8STRESS.EXE": "d0ca17c3cc26e30fd4235cd36811057fadb1c3e975e7b9f9935e961d02a2fcc9",
+        "EXTRA/EXE/ELF32.BIN": "2ee4eabd39d3018d5c57c74691e8af57d09e9f9a6f06ba1b6fc7a66c6f2dcd14",
+        "EXTRA/EXE/ELF64.BIN": "5cb8e813d89081a117cc5955f057ece463cb25671b1d63f5673bdf81fff8908b",
+        "FBOV.BIN": "503261a6c2ebb191cbb67041bf479f817b3380faeecbd3e34015cd1961c5fb97",
+        "PROG.BIN": "4b20e1549a8c49c01f6d663024a7c5f938f4475e51421646d16a13b2916993a8",
+        "ZM.EXE": "a555480e21c59e304bc048435991b691c75e298b62f03978d4a7df18d26337c6"
+      }
+    },
+    {
+      "name": "R02IMAG0.UHA",
+      "size": 90129,
+      "sha256": "7adede107837ac3a11a55085b651bcaa9f532019a5ff10c3baadfb4d60be8c8a",
+      "method": 0,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02IMAG1.UHA",
+      "size": 3710,
+      "sha256": "d01fd108bc4671da36f8325b02ff25e93200ecb3bdd57ae3d4d50a39692c9035",
+      "method": 15,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02IMAG2.UHA",
+      "size": 3710,
+      "sha256": "b52a3ee8e3f0df43cc1d1bd9be8ec81135c79be0e4e6c56a24e73d795f4a0434",
+      "method": 27,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02IMAG3.UHA",
+      "size": 3710,
+      "sha256": "22338f51f49f4882c6885950cb4fe2572a1caabd407cc7bc9fc4380cc60c8a0a",
+      "method": 39,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02IMAG4.UHA",
+      "size": 90446,
+      "sha256": "e5a869b33375208a8037236646904c80864a9de3b34e6610eeddb4a59206bf59",
+      "method": 1,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02IMAG5.UHA",
+      "size": 96203,
+      "sha256": "6c836a118abef7ed6178873f489306bbd34e1e2f03e33cf573e053c323575e8d",
+      "method": 7,
+      "unpacked_bytes": 90054,
+      "password": "",
+      "expected_files_sha256": {
+        "IMAGE.BMP": "a06577b7a23dd99d06195d985e5472c5a17111618c7fc017a47b105df634c1c4"
+      }
+    },
+    {
+      "name": "R02MED0.UHA",
+      "size": 520179,
+      "sha256": "3cdb1ef26a0d98b4c6de04385d2daab4e297fdbdc347944f1221963019b0fc9e",
+      "method": 0,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02MED1.UHA",
+      "size": 311369,
+      "sha256": "a7b16cf809d63f8071037387bce94dc32b41c59e9347f49cd57caeed5b1ba42e",
+      "method": 17,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02MED2.UHA",
+      "size": 311357,
+      "sha256": "f323d3181f60e5e58528f3dc131b8412e03b37319693309791737fc5f29398fa",
+      "method": 29,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02MED3.UHA",
+      "size": 311365,
+      "sha256": "8d02ed29d68fa14460873bb174a7b4e579840b745dcf4f1347d1f95c45a1d6e2",
+      "method": 41,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02MED4.UHA",
+      "size": 521011,
+      "sha256": "ddedd876ea0993ef9eb7cee5daa7812998cb31ebd425c66ad1fc7a0dade2781e",
+      "method": 1,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02MED5.UHA",
+      "size": 531669,
+      "sha256": "49d8d5017e16da337732f6719842fcf446dca4cf44e8eade4919131cf715e803",
+      "method": 7,
+      "unpacked_bytes": 519917,
+      "password": "",
+      "expected_files_sha256": {
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "EXTRA/MEDIA/SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      },
+      "reference_c_files_sha256": {
+        "C3.WAV": "0f45dd8dc690a606bc87b1d6284e24a11e54bf6ae57e9274a2d287a564696367",
+        "EXTRA/MEDIA/B24.WAV": "375eaaaaacf99d89e28b03b05d0a9da99a58f2a0931f9dad9eaeecd373f9e990",
+        "EXTRA/MEDIA/M16.WAV": "49682eedc034c2fca5549f404169200c080abf2858250101fc822af76159236f",
+        "EXTRA/MEDIA/PIC8.BMP": "7819cec1cfa6ea68a57260880a686c8bbdd2dd0c8fe74861ae6398299901964b",
+        "EXTRA/MEDIA/SND.VOC": "b4b628a5725316e3c698546ccc31b622b26ec3b16a95776e977fd1844b3c4440",
+        "EXTRA/MEDIA/SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140",
+        "PIC24.BMP": "e0f2dee99667447deea4ea329f8ac6143b71a69952c14245639bf63e15b49f4e",
+        "S8.WAV": "dd6549b9a555cd19ccd2a9a2f510aecbe898c4e41029714e1808f61e749042fa",
+        "SMALL.WAV": "22b94a99d1e2a57c05bbe2a7914fe0d5475662ae031efa090119f72af7adfcf0"
+      }
+    },
+    {
+      "name": "R02ONE0.UHA",
+      "size": 73,
+      "sha256": "4b9909088ef8533588dda227c2ee0c21a74a5be5e4acee972ddb6b9d8a6536b0",
+      "method": 0,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02ONE1.UHA",
+      "size": 77,
+      "sha256": "db2a01f2239007eea3fa42412c0f4d09319908cb17ed012ee533524ed83e34dc",
+      "method": 8,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02ONE2.UHA",
+      "size": 77,
+      "sha256": "2705cf484676a95a9546ae8e10c44db73c32090e6d4940e045b5ac9742042c28",
+      "method": 20,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02ONE3.UHA",
+      "size": 77,
+      "sha256": "e536eefcf28a35714b21021dd8cb2bdcf46e1a715a36a0bea123243068d08f41",
+      "method": 32,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02ONE4.UHA",
+      "size": 73,
+      "sha256": "15795343327c3ee8b744ad5ac8a90073cb356c684890fe2dce625725fc0a99f1",
+      "method": 1,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02ONE5.UHA",
+      "size": 73,
+      "sha256": "f76445b5fee7a6f0e446a655a07612547683091670b3f53bf3ed25648530f484",
+      "method": 2,
+      "unpacked_bytes": 1,
+      "password": "",
+      "expected_files_sha256": {
+        "ONE.BIN": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+      }
+    },
+    {
+      "name": "R02RAND0.UHA",
+      "size": 50076,
+      "sha256": "902d832a6c866d03b105f1e5de7f6951730efdfae250b3803e58268269cbcd08",
+      "method": 0,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02RAND1.UHA",
+      "size": 50100,
+      "sha256": "72f5d857feb4fe4697b2b66aa6840803d80e157eb51ea4e7ab641229dfc95d77",
+      "method": 14,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02RAND2.UHA",
+      "size": 50104,
+      "sha256": "b3246266c0bc7276515728357e1cecbee8e9f969afbaa2b18691576bf98e2e9c",
+      "method": 26,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02RAND3.UHA",
+      "size": 50104,
+      "sha256": "7abfcbdd2a991573b526c889cdcd632680c57a70c36a37e1757e1b75892a9c86",
+      "method": 38,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02RAND4.UHA",
+      "size": 50459,
+      "sha256": "403ae34cbc4a43113c29a6569b7071803614dcf0cf4d16118336c5584c126540",
+      "method": 1,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02RAND5.UHA",
+      "size": 53371,
+      "sha256": "4158653ae547ea1523261512e09da426e149dc447f7df7fcd8a2f12726781650",
+      "method": 7,
+      "unpacked_bytes": 50000,
+      "password": "",
+      "expected_files_sha256": {
+        "RANDOM.BIN": "47efb0bf2c4ca2707a891adad84b894b86668613cb9284528955c0b9c1a53255"
+      }
+    },
+    {
+      "name": "R02SOUN0.UHA",
+      "size": 160119,
+      "sha256": "9c767820a624d1416f8b21993b95e610d9279953e1884fcd6040c949f10ea43b",
+      "method": 0,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02SOUN1.UHA",
+      "size": 100743,
+      "sha256": "ed9c79d3ae7d26741fccf27538f55292d76e023a2feb49532ec019c89bf6cb3d",
+      "method": 16,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02SOUN2.UHA",
+      "size": 100743,
+      "sha256": "9b600e2cee8ef1ac8b1e53329ebe2c31a0403daf6a72b9500b2e5aaba827c27c",
+      "method": 28,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02SOUN3.UHA",
+      "size": 100743,
+      "sha256": "1b711b99487400548842717aba9fa744f78dd122b46f22961516c7ab84a13fd2",
+      "method": 40,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02SOUN4.UHA",
+      "size": 160922,
+      "sha256": "22eaf7bc1b56639660cc8b060bd24d64f85005aaad7d2afa3e9b94f2b3c19a39",
+      "method": 1,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02SOUN5.UHA",
+      "size": 170165,
+      "sha256": "be3bfb57bf183268e5007f77572835abf9ab39bf641761edf914df953f933e4b",
+      "method": 7,
+      "unpacked_bytes": 160044,
+      "password": "",
+      "expected_files_sha256": {
+        "SOUND.WAV": "23e0ee2ca84650edcccaeb63308bdb2c0cdc56d048e9c9ad41fb177bcfeae140"
+      }
+    },
+    {
+      "name": "R02TEXT0.UHA",
+      "size": 246535,
+      "sha256": "ffbff6ce79bd4b8f365d3466c5d3c15dfa6808267d5d8d8d23b7f857040d653f",
+      "method": 0,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02TEXT1.UHA",
+      "size": 40760,
+      "sha256": "31acdce8edd6cb36547500f6838941602aa12d60932665f3e0a90b2ff18f4d44",
+      "method": 16,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02TEXT2.UHA",
+      "size": 35688,
+      "sha256": "c26bef506762a71d95f23c6c2d91b24aa601bfbf0c6e77962520a6ae336cf2d6",
+      "method": 28,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02TEXT3.UHA",
+      "size": 31207,
+      "sha256": "1ff9aad2109fe81a881bea8896a5de192b7482c592d91edc0fed6bb1527ecf43",
+      "method": 40,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02TEXT4.UHA",
+      "size": 246535,
+      "sha256": "f3c4c680891f4ff71bea5a2b50292807d40058aac5b24b0b450f3cabc7ae0fd4",
+      "method": 1,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02TEXT5.UHA",
+      "size": 38007,
+      "sha256": "d4804c44eb492fd0431341e8c7800e31dbcb8ac2e1f2d730ba09472b610efb67",
+      "method": 7,
+      "unpacked_bytes": 246461,
+      "password": "",
+      "expected_files_sha256": {
+        "TEXT.TXT": "66d48e8883d7d75c40321e9564e2e8ded800626820bd46c0e294abdbd6e124ac"
+      }
+    },
+    {
+      "name": "R02ZERO0.UHA",
+      "size": 100075,
+      "sha256": "767f1761ed6659b8f1db2bdd3cae8d3f9f86a146ad22ea63c93d5edb3c880d01",
+      "method": 0,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    },
+    {
+      "name": "R02ZERO1.UHA",
+      "size": 85,
+      "sha256": "3a98b05f2a79ce915c8921cb643893c3b63c4d876437858ea0646528cb99aae3",
+      "method": 15,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    },
+    {
+      "name": "R02ZERO2.UHA",
+      "size": 85,
+      "sha256": "f51ec75c61cfed8bdce7f80882e335de85fd1df25091a694b3bd2197eb35ac96",
+      "method": 27,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    },
+    {
+      "name": "R02ZERO3.UHA",
+      "size": 85,
+      "sha256": "2105ea3c80b81297446aa55279fba1660edd36c636d23fd0f9891feadeeb17e9",
+      "method": 39,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    },
+    {
+      "name": "R02ZERO4.UHA",
+      "size": 85,
+      "sha256": "2885b9758fb8ac561919a77148e0efeb4367a0395c4dc366fa1134843dd894fb",
+      "method": 1,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    },
+    {
+      "name": "R02ZERO5.UHA",
+      "size": 87,
+      "sha256": "e7fc7d1f4e8ca1b2862e03e7d309003a6e5784ba63cf093051a7d6ca64055d77",
+      "method": 7,
+      "unpacked_bytes": 100000,
+      "password": "",
+      "expected_files_sha256": {
+        "ZEROS.BIN": "9192c25b734fcbadbe32dadc28089c60db0e39f90cc20ce2e5733f57261acc0c"
+      }
+    }
+  ]
+}

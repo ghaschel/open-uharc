@@ -39,8 +39,17 @@ pub fn decode(input: &[u8], output: &mut [u8]) -> Result<(), CodecError> {
             match selector {
                 0..=3 => {
                     let value = if selector & 1 == 0 { escape } else { tag };
+                    let count = if selector < 2 { 1 } else { 2 };
+                    if count > output_length - position {
+                        return Err(CodecError::InvalidData);
+                    }
+                    output[position] = value;
+                    if count == 2 {
+                        output[position + 1] = value;
+                    }
+                    position += count;
                     escape = escape.wrapping_sub(0x40);
-                    (value, if selector < 2 { 1 } else { 2 })
+                    continue;
                 }
                 255 => {
                     let low = input.next().copied().ok_or(CodecError::InvalidData)?;

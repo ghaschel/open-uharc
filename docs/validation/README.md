@@ -1,9 +1,68 @@
 # Current Rust-native validation
 
+[Current pre-merge acceptance](legacy-neon-29.md) validates the accepted source
+after legacy tasks 1–4: 731 modern parity cases, all 219 original legacy archives,
+223 debug and 223 release tests, and 748 primary timing comparisons plus eleven targeted repeats. All eight
+modern modes, 24 adverse controls, every original legacy archive and six derived
+run controls have separate starting-Rust/frozen-C/newer-C evidence. Newer C's
+LZ78 interoperability and UHA02 path failures are excluded from the affected
+speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
+checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
+links and provenance. Tasks 29–30 were brought forward at the user's request;
+experiments 5–28 remain pending before further work. Nothing was merged or pushed,
+and GitHub Actions remain disabled.
+
 All 27 tasks are complete within the macOS ARM64 scope.
 [Final acceptance](rust-native-redesign.md) and [raw evidence](rust-native-redesign.json)
 include tests, parity, dependency/source audits, mixed performance and deferred
 native-platform checks.
+
+[Codec performance task 13](codec-performance-13.md) reviews UHA02/UHA03/UHA04,
+adds verified early-format decoding, and records family timing/RSS against pinned
+C references. [Task 13a](codec-performance-13a.md) completes the missing UHA03 PPM
+model and validates all 68 original UHA03 archives.
+The legacy review is complete, not complete legacy-format support.
+
+[Codec performance task 14](codec-performance-14.md) evaluates PGO and native
+CPU tuning on held-out inputs. Both are rejected as defaults; the existing
+portable settings remain. Separate Rust/C comparisons, regression repeats,
+731 modern cases and 219 legacy fixtures per build, and 200 release tests per
+experimental build are recorded with [raw evidence](codec-performance-14.json).
+[Task 15 final acceptance](codec-performance-15.md) records the final portable
+build, all 731 modern cases and 219 original legacy archives, 206 debug and
+206 release tests, final Rust/start/C comparisons, review fixes, explicit
+remaining gaps and scoped cleanup. [Raw evidence](codec-performance-15.json)
+retains every sample and reproduction record.
+
+[Legacy/NEON task 1](legacy-neon-01.md) retains direct excluded-mass cost
+queries for UHA04 PPM. Separate eight-pair comparisons against previous Rust,
+frozen C and newer C cover all 18 original PPM archives and seven controls.
+All 219 original legacy trees and 40 debug/40 release tests pass; tiny,
+unchanged and slower-than-C cases remain explicit. [Raw evidence](legacy-neon-01.json)
+and resumable checkpoints are preserved. Its measurements remain separate from later experiments.
+
+[Legacy/NEON task 2](legacy-neon-02.md) retains buffered UHA02 arithmetic input
+and bulk normalization. Executable combined-family extraction improves about
+7%, with a confirmed 3.1% small-image cost. Both implementation trials and
+repeats, all 219 original trees, 41 debug/41 release checks, and newer C's known
+path-mapping limitations are preserved in the [raw evidence](legacy-neon-02.json).
+Task 2 introduced no run batching or reciprocal cache.
+
+[Legacy/NEON task 3](legacy-neon-03.md) retains UHA02 stable-context run batching
+with exact rescale and output-boundary behavior. Six separately labeled derived
+controls confirm 7–9% lower extraction time for stable modes; originals are mostly
+neutral, with a documented 3% random-data cost. Both trials pass 46 debug/46 release
+checks, all 219 originals and six derived trees. The rejected outlining trial,
+all samples, and resumable checkpoints are in the [raw evidence](legacy-neon-03.json).
+Task 3 completed run batching only.
+
+[Legacy/NEON task 4](legacy-neon-04.md) retains smaller UHA04 LZP group summaries,
+saving 154.7 KiB of table storage. Most LZP workloads take 3–10% less extraction
+time; isolated reset time falls about 44%. Near-1% changes remain provisional.
+All 219 original trees, 46 debug/46 release checks, both C comparisons and complete
+checkpoints are recorded in the [raw evidence](legacy-neon-04.json).
+Tasks 5–28 remain pending; the pre-merge acceptance and README checkpoints
+(tasks 29–30) are complete for the source after task 4.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
@@ -15,6 +74,103 @@ and checks for literal-heavy and run-heavy input.
 and byte emission; both experiments were discarded after measurement.
 [Performance step 6](rust-performance-06.md) reduces archive creation copies
 through owned results, reused payload storage and earlier metadata validation.
+
+[Codec performance task 1](codec-performance-01.md) starts the next campaign with
+a fresh all-mode C/Rust baseline, expanded payload timing and isolated stage
+profiles. That task did not change production codec code. [Raw evidence](codec-performance-01.json)
+retains all samples, identities, validation logs and reproduction sources.
+
+[Codec performance task 2](codec-performance-02.md) retains bounded word
+comparisons in ALZ match search and rejects a slower node-pair representation.
+All four measured ALZ workloads improve against both preceding Rust and C;
+290 selected frozen cases pass. [Raw evidence](codec-performance-02.json)
+retains paired timing/memory samples, exact-decision checks and the full replay.
+
+[Codec performance task 3](codec-performance-03.md) profiles ALZ parsing and
+rejects in-place density prefix sums and skipped deferred cost evaluation after
+screening. Task-2 production source and executable are retained exactly.
+[Raw evidence](codec-performance-03.json) includes both trials, profile counts,
+timing/memory samples, equivalence checks and restoration verification.
+
+[Codec performance task 4](codec-performance-04.md) bounds ALZ density storage to
+75 KiB and reduces peak creation memory by 32–39% against previous Rust. Normal
+mode takes about 3% more time in two eight-pair comparisons; the memory benefit
+is retained with that tradeoff explicit. Histogram views were rejected after
+confirmation. All 290 selected frozen ALZ cases pass.
+[Raw evidence](codec-performance-04.json) preserves profiling, both trials,
+paired Rust/C comparisons, the normal-mode repeat and validation logs.
+
+[Codec performance task 5](codec-performance-05.md) profiles ALZ decoding and
+rejects match-tree counter removal and literal-lookup specialization after
+eight-pair confirmations. The restored CLI exactly matches task 4; two decoder
+edge-case tests are retained. Fresh extraction measurements use 7–12% less time
+than C, reflecting existing improvements.
+[Raw evidence](codec-performance-05.json) preserves path counts, both trials,
+all timing samples, input/archive pins, validation and restoration checks.
+
+[Codec performance task 6](codec-performance-06.md) retains contiguous LZP
+encoder escape sums, reducing mixed-workload creation time by 22.3% against
+preceding Rust and 35.5% against C without changing archive bytes or creation
+RSS versus Rust. The decoder trial was rejected; fresh extraction measured
+3.0% slower than C. All 98 selected reference cases and 18 debug/release checks
+pass. [Raw evidence](codec-performance-06.json) preserves profiling, all three
+trials, timing samples, full selected replay and validation logs.
+
+[Codec performance task 7](codec-performance-07.md) groups PPM record candidates
+contiguously while retaining logical indices and 8 MiB storage. The mixed repeat
+uses 4.6% less creation time and 6.0% less extraction time than preceding Rust;
+the earlier conflicting extraction median is preserved. Five workloads receive
+separate Rust/C comparisons; all 112 selected PPM cases and 14 debug/release
+checks pass. [Raw evidence](codec-performance-07.json) preserves both rejected
+query trials, the retained layout, profiling, every sample and full replay.
+
+[Codec performance task 8](codec-performance-08.md) retains an LZ78 literal-root
+child index with lazy row clearing, using 128.5 KiB of encoder state. Mixed
+creation takes 37.2% less time than preceding Rust and 35.0% less than C.
+Whole-table clearing was rejected after a confirmed Mozilla regression; the
+retained strategy improves that workload too. Decoder source is unchanged,
+and Mozilla extraction remains 8.1% slower than C. All 100 selected reference
+cases and eight focused checks in each build mode pass.
+[Raw evidence](codec-performance-08.json) preserves both rejected trials,
+seven-workload comparisons, reset-cost profiles and the full selected replay.
+
+[Codec performance task 9](codec-performance-09.md) retains bulk RLE literal
+output and bounded direct stores for escaped singleton/pair tokens. Mixed
+creation takes 50.9% less time than preceding Rust and 53.2% less than C; mixed
+extraction takes 14.7% less time than C. Four-byte-run creation remains 3.7%
+slower than preceding Rust, and C still wins on the escape-heavy stress input.
+All 71 selected reference cases and 12 focused checks in each build mode pass.
+[Raw evidence](codec-performance-09.json) preserves all rejected variants,
+seven-workload Rust/C comparisons, 16 MiB diagnostics and the selected replay.
+
+[Codec performance task 10](codec-performance-10.md) borrows validated UHA06
+STORE payloads instead of allocating and copying another decoded buffer.
+On 128 MiB input, extraction takes 12.3% less time than preceding Rust and
+peak RSS falls from 262 to 134 MiB. C extraction time is effectively tied;
+small-file extraction still takes 32.2% longer than C. Writer, serialization,
+metadata and atomic publication are unchanged. All 67 STORE reference cases
+and 48 checks in each build mode pass.
+[Raw evidence](codec-performance-10.json) preserves baseline I/O profiles,
+paired Rust/C samples, all-mode controls, separate metadata/SFX measurements
+and the full selected replay.
+
+[Codec performance task 11](codec-performance-11.md) evaluates four range-coder
+arithmetic and inlining variants. The strongest variant confirms modest ALZ
+extraction gains, but LZP extraction takes 2.6% longer and ALZ-best creation
+3.5% longer, without a memory benefit. All variants are rejected; production
+source and rebuilt CLI match task 10 exactly. Four new regression tests remain,
+with nine range checks passing in both debug and release after restoration.
+[Raw evidence](codec-performance-11.json) preserves profiles, generated ARM64
+code, all variants, 258 benchmark archive/tree checks and the confirmation.
+
+[Codec performance task 12](codec-performance-12.md) retains constant-stride
+multimedia loops: filtered LZP creation/extraction takes 6.1%/10.1% less time
+than preceding Rust on the transform-heavy workload. Frame-based variants
+regress mono encoding and are rejected. CRC, readers, executable/fax filters
+and crypto remain unchanged. All 731 modern reference cases and 33 focused
+checks in each build mode pass. Rust still trails C on LZ78 extraction here.
+[Raw evidence](codec-performance-12.json) preserves component timings, isolated
+CLI profiles, paired Rust/C samples, controls, trial sources and full parity.
 
 Tasks 23–26 acceptance: [Rust test coverage](rust-native-task-23.json),
 [fixture/parity tooling](rust-native-task-24.json),

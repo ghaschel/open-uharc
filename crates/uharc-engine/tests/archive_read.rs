@@ -173,3 +173,49 @@ fn source_io_failures_propagate_without_partial_reader() {
         matches!(ArchiveReader::new(Broken, ReadOptions::default()), Err(ArchiveError::Io(e)) if e.kind() == io::ErrorKind::PermissionDenied)
     );
 }
+
+#[test]
+fn store_validates_every_member_before_exposing_any_member() {
+    let mut raw = fixture("core-0.uha");
+    let header = Header::parse(&raw).unwrap();
+    raw[header.data.start + 4] ^= 1;
+    let mut reader = ArchiveReader::new(Cursor::new(raw), ReadOptions::default()).unwrap();
+    for _ in 0..2 {
+        assert!(matches!(
+            reader.member(0, &mut NoProgress),
+            Err(ArchiveError::MemberChecksum { index: 1 })
+        ));
+        assert!(matches!(
+            reader.decoded_parts(&mut NoProgress),
+            Err(ArchiveError::MemberChecksum { index: 1 })
+        ));
+    }
+}
+
+#[test]
+fn store_bounds_decoded_bytes_without_consuming_trailing_packed_bytes() {
+    let raw = fixture("core-0.uha");
+    let header = Header::parse(&raw).unwrap();
+    let mut short = raw.clone();
+    short.remove(header.data.end - 1);
+    remask(&mut short, |h| {
+        h[17..21].copy_from_slice(&(header.packed_size - 1).to_le_bytes());
+    });
+    let mut reader = ArchiveReader::new(Cursor::new(short), ReadOptions::default()).unwrap();
+    for _ in 0..2 {
+        assert!(matches!(
+            reader.decode(&mut NoProgress),
+            Err(ArchiveError::Truncated)
+        ));
+    }
+    let mut extra = raw;
+    extra.splice(header.data.end..header.data.end, [0xba, 0xad, 0xf0, 0x0d]);
+    remask(&mut extra, |h| {
+        h[17..21].copy_from_slice(&(header.packed_size + 4).to_le_bytes());
+    });
+    let mut reader = ArchiveReader::new(Cursor::new(extra), ReadOptions::default()).unwrap();
+    assert_eq!(
+        reader.decode(&mut NoProgress).unwrap(),
+        [0, 1, 2, 255, 0, 1, 2, 255]
+    );
+}

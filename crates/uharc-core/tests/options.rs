@@ -269,7 +269,7 @@ fn decoder_preserves_legacy_version_and_all_family_bits() {
             assert_eq!(opts.order.mode(), Ppm);
         }
     }
-    for version in [0, 2, 5, 7, 255] {
+    for version in [0, 1, 5, 7, 255] {
         assert_eq!(
             DecoderOptions::from_header(version, 0, 0),
             Err(CodecError::UnsupportedVersion(version))
@@ -323,4 +323,41 @@ fn contexts_borrow_independent_options_and_progress_sinks() {
     assert_eq!(encoded.0, [encode_event]);
     assert_eq!(decoded.0, [decode_event]);
     NoProgress.update(encode_event);
+}
+
+#[test]
+fn early_versions_keep_their_own_order_ranges_names_and_windows() {
+    for (version, limit) in [(2, 43), (3, 80), (4, 87), (6, 87)] {
+        for order in 0..=limit {
+            assert!(DecoderOptions::from_header(version, 0, order).is_ok());
+        }
+        assert_eq!(
+            DecoderOptions::from_header(version, 0, limit + 1),
+            Err(CodecError::UnsupportedOrder(limit + 1))
+        );
+    }
+    for (version, order, name, kib) in [
+        (2, 0, "STORE", None),
+        (2, 1, "RLE", None),
+        (2, 7, "LZ78", Some(32)),
+        (2, 8, "PPM/LZ", Some(1)),
+        (2, 19, "PPM/LZ", Some(2048)),
+        (2, 20, "PPM/LZ", Some(1)),
+        (2, 43, "PPM/LZ", Some(2048)),
+        (3, 21, "LZP", Some(8192)),
+        (3, 22, "PPM", Some(1)),
+        (3, 35, "PPM", Some(8192)),
+        (3, 36, "ALZ", Some(1)),
+        (3, 77, "ALZ", Some(8192)),
+        (3, 78, "ALZ", Some(1)),
+        (3, 79, "ALZ", Some(1)),
+        (3, 80, "STORE", None),
+        (4, 22, "LZP", Some(16384)),
+        (6, 36, "PPM", Some(4096)),
+    ] {
+        let options = DecoderOptions::from_header(version, 0xff, order).unwrap();
+        assert_eq!(options.codec_name(), name);
+        assert_eq!(options.dictionary_size().map(DictionarySize::kib), kib);
+        assert_eq!(options.filters.bits(), 0xff);
+    }
 }

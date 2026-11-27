@@ -62,17 +62,6 @@ fn datetime(date: u16, time: u16, verbose: bool) -> (String, String) {
     };
     (date, time)
 }
-fn codec(order: u8) -> &'static str {
-    match order {
-        0 => "STORE",
-        1 => "RLE",
-        2..=7 => "LZ78",
-        8..=23 => "LZP",
-        24..=39 => "PPM",
-        40..=87 => "ALZ",
-        _ => "UNKNOWN",
-    }
-}
 pub(super) struct Filters {
     positive: Vec<Vec<u8>>,
     excluded: Vec<Vec<u8>>,
@@ -343,7 +332,7 @@ fn list(
     );
     let packed = reader.header().packed_size;
     let mode = if verbose {
-        format!(" ({}-mode)", codec(reader.header().order))
+        format!(" ({}-mode)", reader.header().codec_name())
     } else {
         String::new()
     };

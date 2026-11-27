@@ -2,7 +2,10 @@
 use super::{frequencies::Frequencies, tables::PRICE};
 use crate::{
     error::CodecError,
-    shared::{probability::novel_weights, rangecoder::RangeDecoder},
+    shared::{
+        probability::{novel_excluded_mass, novel_weights},
+        rangecoder::RangeDecoder,
+    },
 };
 
 pub(super) fn price(frequency: u32, total: u32) -> Result<u32, CodecError> {
@@ -133,13 +136,12 @@ impl Frequencies {
                 .wrapping_add(u32::from(self.planes[context].escape))
                 & 65535
         } else if let Some(previous) = overlap {
-            let (_, eligible, sum) = novel_weights(
+            let excluded_mass = novel_excluded_mass(
                 &self.planes[previous].counts,
                 &self.planes[context].counts,
                 excluded,
             );
-            u32::from(self.planes[context].cumulative[0]).wrapping_sub(sum.wrapping_sub(eligible))
-                & 65535
+            u32::from(self.planes[context].cumulative[0]).wrapping_sub(excluded_mass) & 65535
         } else {
             self.total_excluding(context, excluded)
         };
@@ -181,6 +183,60 @@ impl BinaryCounts {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cost_fallback_preserves_wide_mass_duplicate_exclusions_and_wrapping() {
+        let mut model = Frequencies::default();
+        model.prepare().unwrap();
+        let context = &mut model.planes[0];
+        context.counts[0] = 1;
+        context.cumulative[0] = 1;
+        context.escape = 1;
+        let fallback = &mut model.planes[0x2ff];
+        // Exact sum 131072 wraps to zero in the stored cumulative total.
+        fallback.counts.fill(512);
+        fallback.cumulative[0] = 0;
+        // Escape price 4680; eligible totals 65024 and 64512 after wrapping.
+        // Frozen PRICE keys 129 and 130 give 32707 and 32655, respectively.
+        assert_eq!(model.symbol_price(0, 0x2ff, 1, &[]), Ok(37_387));
+        assert_eq!(model.symbol_price(0, 0x2ff, 1, &[2, 2]), Ok(37_335));
+
+        // A dense context removes 255 * 65535 without narrowing the sum.
+        // Only the queried byte remains eligible: its fallback cost is zero.
+        model.planes[0].counts.fill(1);
+        model.planes[0].counts[1] = 0;
+        model.planes[0].cumulative[0] = 255;
+        model.planes[0x2ff].counts.fill(u16::MAX);
+        model.planes[0x2ff].cumulative[0] = 65_280;
+        assert_eq!(model.symbol_price(0, 0x2ff, 1, &[]), Ok(37_440));
+        // Already-present exclusions affect the first interval, but may not
+        // remove their fallback weights a second time.
+        assert_eq!(model.symbol_price(0, 0x2ff, 1, &[2, 2]), price(1, 254));
+
+        // Empty contexts skip the escape. Zero stored totals remain invalid;
+        // replacing them with an unwrapped count sum would change this result.
+        model.planes[0].counts.fill(0);
+        model.planes[0].cumulative[0] = 0;
+        model.planes[0x2ff].counts.fill(512);
+        model.planes[0x2ff].cumulative[0] = 0;
+        assert_eq!(
+            model.symbol_price(0, 0x2ff, 1, &[]),
+            Err(CodecError::InvalidData)
+        );
+        model.planes[0x2ff].counts.fill(8);
+        model.planes[0x2ff].cumulative[0] = 2048;
+        assert_eq!(model.symbol_price(0, 0x2ff, 1, &[]), Ok(37_440));
+
+        // A contextual fallback includes its own escape and wraps that sum.
+        model.planes[0x2fe].counts[1] = 1;
+        model.planes[0x2fe].cumulative[0] = u16::MAX;
+        model.planes[0x2fe].escape = 1;
+        assert_eq!(
+            model.symbol_price(0, 0x2fe, 1, &[]),
+            Err(CodecError::InvalidData)
+        );
+    }
+
     #[test]
     fn intervals_exclusions_prices_and_consumption_match_independent_c() {
         let mut seed = 0x74391bu32;

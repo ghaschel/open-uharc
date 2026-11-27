@@ -119,19 +119,31 @@ impl LiteralModel {
         if prev == Some(sym) || self.frequencies[ctx][sym] != 0 {
             return Err(CodecError::InvalidData);
         }
-        let mut total = 0;
-        let mut above = 0;
-        for s in 0..256 {
-            let weight = if self.frequencies[ctx][s] == 0 {
-                u32::from(self.frequencies[ESCAPE][s])
-            } else {
-                0
-            };
-            total += weight;
-            if s > sym {
-                above += weight;
-            }
-        }
+        // Sum the two contiguous ranges separately. This removes the
+        // per-frequency comparison with the encoded symbol without caching
+        // weights across adaptive model updates.
+        let mass = |context: &[u16], fallback: &[u16]| {
+            context
+                .iter()
+                .zip(fallback)
+                .map(|(&present, &frequency)| {
+                    if present == 0 {
+                        u32::from(frequency)
+                    } else {
+                        0
+                    }
+                })
+                .sum::<u32>()
+        };
+        let mut above = mass(
+            &self.frequencies[ctx][sym + 1..],
+            &self.frequencies[ESCAPE][sym + 1..],
+        );
+        let mut total = above
+            + mass(
+                &self.frequencies[ctx][..=sym],
+                &self.frequencies[ESCAPE][..=sym],
+            );
         if let Some(p) = prev.filter(|&p| self.frequencies[ctx][p] == 0) {
             total -= u32::from(self.frequencies[ESCAPE][p]);
             if p > sym {
@@ -241,6 +253,99 @@ impl LiteralModel {
 #[cfg(test)]
 mod tests {
     use super::{ESCAPE, LiteralModel};
+    use crate::shared::rangecoder::{RangeDecoder, RangeEncoder};
+
+    fn check_intervals(model: &LiteralModel) {
+        for ctx in [7, ESCAPE] {
+            for previous in [None, Some(0), Some(127), Some(255)] {
+                let eligible = |s: usize| previous != Some(s as u8);
+                let direct: u32 = (0..256)
+                    .filter(|&s| eligible(s))
+                    .map(|s| u32::from(model.frequencies[ctx][s]))
+                    .sum();
+                for symbol in (0..256).filter(|&s| eligible(s)) {
+                    let escaped = ctx != ESCAPE && model.frequencies[ctx][symbol] == 0;
+                    let weights: [u32; 256] = std::array::from_fn(|s| {
+                        if !eligible(s) {
+                            0
+                        } else if escaped {
+                            if model.frequencies[ctx][s] == 0 {
+                                u32::from(model.frequencies[ESCAPE][s])
+                            } else {
+                                0
+                            }
+                        } else {
+                            u32::from(model.frequencies[ctx][s])
+                        }
+                    });
+                    let width = weights[symbol];
+                    if width == 0 {
+                        continue;
+                    }
+                    // Linear sums form an independent oracle for the Fenwick
+                    // lookup and blocked escape search, including both edges.
+                    let low = if ctx == ESCAPE {
+                        weights[..symbol].iter().sum()
+                    } else {
+                        weights[symbol + 1..].iter().sum()
+                    };
+                    let total = weights.iter().sum::<u32>()
+                        + if ctx != ESCAPE && !escaped {
+                            u32::from(model.escapes[ctx])
+                        } else {
+                            0
+                        };
+                    let prefix = |writer: &mut RangeEncoder| {
+                        if escaped && direct != 0 {
+                            let escape = u32::from(model.escapes[ctx]);
+                            writer.encode(direct, escape, direct + escape).unwrap();
+                        }
+                    };
+                    let mut expected = RangeEncoder::new();
+                    prefix(&mut expected);
+                    expected.encode(low, width, total).unwrap();
+                    let mut actual = RangeEncoder::new();
+                    model
+                        .encode(&mut actual, ctx, previous, symbol as u8)
+                        .unwrap();
+                    assert_eq!(actual.finish().unwrap(), expected.finish().unwrap());
+                    for threshold in [low, low + width - 1] {
+                        let mut writer = RangeEncoder::new();
+                        prefix(&mut writer);
+                        writer.encode(threshold, 1, total).unwrap();
+                        let packed = writer.finish().unwrap();
+                        let mut reader = RangeDecoder::new(&packed).unwrap();
+                        assert_eq!(
+                            model.decode(&mut reader, ctx, previous).unwrap(),
+                            symbol as u8
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn literal_intervals_match_linear_oracle_through_escapes_exclusions_and_rescaling() {
+        let mut model = LiteralModel::default();
+        model.prepare().unwrap();
+        check_intervals(&model);
+        let mut rescales = 0;
+        for step in 0..20_000 {
+            let before = model.trees[7][0];
+            // Keep this context sparse while independently changing fallback
+            // weights, so absent and present exclusions both occur.
+            model.update(7, [0, 3, 127, 128, 255][step % 5]);
+            model.update(step % 300 + 8, (step % 256) as u8);
+            rescales += usize::from(model.trees[7][0] < before);
+            if step == 1000 || step == 19_999 {
+                check_intervals(&model);
+            }
+        }
+        assert!(rescales > 1);
+        model.reset();
+        check_intervals(&model);
+    }
 
     fn check_suffixes(model: &LiteralModel, ctx: usize) {
         let mut expected = 0;

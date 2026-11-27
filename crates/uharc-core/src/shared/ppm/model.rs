@@ -349,7 +349,7 @@ impl PpmModel {
         reset_vec(&mut self.budget, 1024, 0)?;
         reset_vec(&mut self.tstep, 1024, 0)?;
         reset_vec(&mut self.tstep2, 1024, 0)?;
-        reset_vec(&mut self.rec1s, 0x40000, [0; 32])?;
+        self.rec1s.reset()?;
         reset_vec(&mut self.rec2s, 0x20000, [0; 20])?;
         reset_vec(&mut self.ht1_pos, 0x40000, 0)?;
         reset_vec(&mut self.ht1_ctx, 0x40000, 0)?;

@@ -113,7 +113,7 @@ impl Parser {
         } else if m.bytes.use_budget_estimate() || key <= offset {
             (budget >> 8).wrapping_mul(n)
         } else {
-            let sum = self.live.density[base + offset..base + key]
+            let sum = self.live.density[offset..key]
                 .iter()
                 .fold(0u32, |a, &b| a.wrapping_add(b));
             let mean = sum / (key - offset) as u32;

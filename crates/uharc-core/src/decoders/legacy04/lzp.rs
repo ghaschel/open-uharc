@@ -28,7 +28,8 @@ pub(super) struct Lzp {
     lengths: Vec<u8>,
     pairs: Vec<u32>,
     dictionary: Vec<u8>,
-    frequencies: Vec<[u16; 256]>,
+    // Suffix totals at each 16-symbol boundary, including the row total at 0.
+    frequencies: Vec<[u16; 16]>,
     counts: Vec<[u16; 256]>,
     escapes: Vec<u16>,
     decisions: Vec<[u16; 3]>,
@@ -56,11 +57,14 @@ impl Lzp {
         resize(&mut self.pairs, 65536)?;
         self.pairs.fill(u32::MAX);
         resize(&mut self.dictionary, 1usize << (order + 2))?;
-        for rows in [&mut self.frequencies, &mut self.counts] {
-            rows.try_reserve(330usize.saturating_sub(rows.len()))
-                .map_err(|_| CodecError::AllocationFailed)?;
-            rows.resize(330, [0; 256]);
-        }
+        self.frequencies
+            .try_reserve(330usize.saturating_sub(self.frequencies.len()))
+            .map_err(|_| CodecError::AllocationFailed)?;
+        self.frequencies.resize(330, [0; 16]);
+        self.counts
+            .try_reserve(330usize.saturating_sub(self.counts.len()))
+            .map_err(|_| CodecError::AllocationFailed)?;
+        self.counts.resize(330, [0; 256]);
         resize(&mut self.escapes, 328)?;
         resize(&mut self.decisions, 50)?;
         self.state = 0;
@@ -74,16 +78,10 @@ impl Lzp {
         Ok(())
     }
     fn reset_models(&mut self) {
-        self.frequencies[..328].fill([0; 256]);
+        self.frequencies[..328].fill([0; 16]);
         self.counts[..328].fill([0; 256]);
         for context in 328..330 {
-            for i in 0u16..256 {
-                self.frequencies[context][i as usize] = if i == 0 {
-                    2048
-                } else {
-                    i.isolate_lowest_one() * 8
-                };
-            }
+            self.frequencies[context] = std::array::from_fn(|i| ((256 - 16 * i) * 8) as u16);
             self.counts[context].fill(8);
         }
         self.escapes.fill(1);
@@ -97,14 +95,13 @@ impl Lzp {
         for count in row.iter_mut() {
             *count = count.wrapping_add(1) >> 1;
         }
-        let tree = &mut self.frequencies[context];
-        tree[0] = row.iter().copied().fold(0u16, u16::wrapping_add);
-        tree[1..].copy_from_slice(&row[..255]);
-        for i in 1usize..256 {
-            let next = i + i.isolate_lowest_one();
-            if next < 256 {
-                tree[next] = tree[next].wrapping_add(tree[i]);
+        let groups = &mut self.frequencies[context];
+        let mut sum = 0u16;
+        for group in (0..16).rev() {
+            for &count in &row[group * 16..group * 16 + 16] {
+                sum = sum.wrapping_add(count);
             }
+            groups[group] = sum;
         }
         if context < 328 {
             self.escapes[context] = (self.escapes[context] >> 2) + 1;
@@ -112,13 +109,9 @@ impl Lzp {
     }
     fn add(&mut self, context: usize, symbol: usize, amount: u16) {
         self.counts[context][symbol] = self.counts[context][symbol].wrapping_add(amount);
-        let tree = &mut self.frequencies[context];
-        let mut index = (symbol + 1) & 255;
-        while index != 0 {
-            tree[index] = tree[index].wrapping_add(amount);
-            index = (index + index.isolate_lowest_one()) & 255;
+        for total in &mut self.frequencies[context][..=symbol / 16] {
+            *total = total.wrapping_add(amount);
         }
-        tree[0] = tree[0].wrapping_add(amount);
     }
     fn update(&mut self, context: usize, symbol: u8) {
         let fallback = 328 + usize::from(context >= 318);
@@ -176,35 +169,41 @@ impl Lzp {
                 return Err(CodecError::InvalidData);
             }
         }
-        // The bitstream orders symbols from 255 down; the tree is one-based.
-        let tree = &self.frequencies[context_index];
+        // The bitstream orders symbols from 255 down. Find the last suffix
+        // containing the threshold, then search only its 16 symbol counts.
+        let groups = &self.frequencies[context_index];
         let row = &self.counts[context_index];
-        let mut remaining = total - threshold;
-        let mut prefix = 0usize;
-        let mut exclusion_active = excluded.is_some();
-        for shift in (0..8).rev() {
-            let next = prefix + (1 << shift);
-            let excluded_mass = if exclusion_active && excluded.is_some_and(|b| next > b as usize) {
+        let mut group = 0usize;
+        let mut high = total;
+        for step in [8, 4, 2, 1] {
+            let next = group + step;
+            let excluded_mass = if excluded.is_some_and(|b| b as usize >= next * 16) {
                 u32::from(row[excluded.unwrap() as usize])
             } else {
                 0
             };
-            let mass = u32::from(tree[next])
+            let mass = u32::from(groups[next])
                 .checked_sub(excluded_mass)
                 .ok_or(CodecError::InvalidData)?;
-            if remaining > mass {
-                prefix = next;
-                remaining -= mass;
-                if excluded_mass != 0 {
-                    exclusion_active = false;
-                }
+            if threshold < mass {
+                group = next;
+                high = mass;
             }
         }
-        let high = threshold + remaining;
-        let frequency = u32::from(row[prefix]);
-        let low = high.checked_sub(frequency).ok_or(CodecError::InvalidData)?;
-        reader.remove(low, frequency)?;
-        Ok(prefix as u8)
+        for (symbol, &count) in row.iter().enumerate().skip(group * 16).take(16) {
+            let frequency = if excluded == Some(symbol as u8) {
+                0
+            } else {
+                u32::from(count)
+            };
+            let low = high.checked_sub(frequency).ok_or(CodecError::InvalidData)?;
+            if threshold >= low {
+                reader.remove(low, frequency)?;
+                return Ok(symbol as u8);
+            }
+            high = low;
+        }
+        Err(CodecError::InvalidData)
     }
     fn update_decision(&mut self, index: usize, bit: bool) -> Result<(), CodecError> {
         let e = self
@@ -408,3 +407,6 @@ impl Lzp {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -4,11 +4,12 @@ use crate::{
     error::CodecError,
     options::CompressionMode,
     progress::{ProgressEvent, Stage},
-    shared::lz78::{Dictionary, Entry, NONE, RUN},
+    shared::lz78::{Dictionary, Entry, NONE, RUN, RootChildren},
 };
 #[derive(Default)]
 pub struct Lz78Encoder {
     dictionary: Dictionary,
+    roots: RootChildren,
 }
 impl Lz78Encoder {
     pub fn new() -> Self {
@@ -18,6 +19,7 @@ impl Lz78Encoder {
         if !self.dictionary.entries.is_empty() {
             self.dictionary.reset(true);
         }
+        self.roots.clear();
     }
     pub fn encode(
         &mut self,
@@ -35,7 +37,9 @@ impl Lz78Encoder {
             return Ok(Vec::new());
         }
         self.dictionary.prepare(order, true)?;
+        self.roots.prepare()?;
         let d = &mut self.dictionary;
+        let roots = &mut self.roots;
         let mut w = BitWriter::default();
         report(context, 0, input.len(), 0);
         let mut checkpoint = 65536usize;
@@ -69,12 +73,17 @@ impl Lz78Encoder {
             let byte = input[position];
             position += 1;
             w.input_bytes = w.input_bytes.wrapping_add(1);
-            let mut child = d.entries[symbol].link as usize;
-            let mut sibling = NONE;
-            while child != NONE && d.entries[child].byte != byte {
-                sibling = child;
-                child = d.entries[child].parent as usize;
-            }
+            let (child, sibling) = if symbol < NONE {
+                roots.find(symbol, byte)
+            } else {
+                let mut child = d.entries[symbol].link as usize;
+                let mut sibling = NONE;
+                while child != NONE && d.entries[child].byte != byte {
+                    sibling = child;
+                    child = d.entries[child].parent as usize;
+                }
+                (child, sibling)
+            };
             if child != NONE {
                 symbol = child;
                 continue;
@@ -91,6 +100,9 @@ impl Lz78Encoder {
                 } else {
                     d.entries[sibling].parent = d.next as u16;
                 }
+                if symbol < NONE {
+                    roots.insert(symbol, byte, d.next);
+                }
                 if d.next == 1usize << d.width {
                     d.width += 1;
                     if d.width == 10 {
@@ -106,12 +118,14 @@ impl Lz78Encoder {
                     if w.ratio < w.coded_bits.wrapping_mul(4) / w.input_bytes {
                         w.code(d, NONE)?;
                         d.reset(true);
+                        roots.clear();
                         w.coded_bits = 0;
                         w.input_bytes = 0;
                     }
                 }
             } else {
                 d.rebuild_encoder()?;
+                roots.rebuild(d)?;
                 if w.input_bytes.wrapping_mul(80) < w.coded_bits.wrapping_mul(w.ratio) {
                     w.ratio = w.ratio.wrapping_sub(1);
                 }
@@ -206,5 +220,54 @@ impl BitWriter {
             self.bits((length - 4608) >> 16, 16)?;
         }
         self.bits(u32::from(byte), 8)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::BitWriter;
+
+    #[test]
+    fn bit_fields_match_msb_first_oracle_with_terminal_padding() {
+        for initial_bits in 0..8 {
+            let mut writer = BitWriter {
+                coded_bits: u32::MAX - 7,
+                ..BitWriter::default()
+            };
+            let mut expected = Vec::new();
+            let mut bit_count = 0u32;
+            let mut append = |value: u32, width: u32| {
+                for shift in (0..width).rev() {
+                    if bit_count.is_multiple_of(8) {
+                        expected.push(0u8);
+                    }
+                    *expected.last_mut().unwrap() |=
+                        (((value >> shift) & 1) as u8) << (7 - bit_count % 8);
+                    bit_count += 1;
+                }
+            };
+            if initial_bits != 0 {
+                writer.bits(0x55, initial_bits).unwrap();
+                append(0x55, initial_bits);
+            }
+            // Include fields wider than a byte, ignored upper bits, and enough
+            // output to cross multiple Vec capacity boundaries.
+            for pass in 0..32 {
+                for width in 1..=16 {
+                    for value in [0, u32::MAX, 0xa55a_0ff0u32.rotate_left(pass)] {
+                        writer.bits(value, width).unwrap();
+                        append(value, width);
+                    }
+                }
+            }
+            assert_eq!(writer.bits, bit_count % 8);
+            assert_eq!(writer.coded_bits, (u32::MAX - 7).wrapping_add(bit_count));
+            if writer.bits != 0 {
+                writer
+                    .byte((writer.acc << (8 - writer.bits)) as u8)
+                    .unwrap();
+            }
+            assert_eq!(writer.bytes, expected);
+        }
     }
 }

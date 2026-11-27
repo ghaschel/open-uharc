@@ -1,6 +1,6 @@
 //! Owned legacy 0.4 codec dispatch. Container decryption and filters stay outside.
 mod alz;
-mod lz78;
+pub(crate) mod lz78;
 mod lzp;
 mod ppm;
 use crate::{
@@ -44,7 +44,9 @@ impl LegacyDecoder {
         write: impl FnOnce(&[u8]),
     ) -> Result<(), CodecError> {
         if context.options.version != FormatVersion::Uha04 {
-            return Err(CodecError::UnsupportedVersion(6));
+            return Err(CodecError::UnsupportedVersion(
+                context.options.version as u8,
+            ));
         }
         let order = context.options.order.value();
         if size > u32::MAX as usize {

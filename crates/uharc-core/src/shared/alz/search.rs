@@ -94,9 +94,7 @@ impl Search {
             let node = (q & self.mask) * 2;
             let mut len = common;
             if pos + 255 <= input.len() {
-                while len < 255 && input[pos + len] == input[q + len] {
-                    len += 1;
-                }
+                len += common_prefix(&input[pos + len..pos + 255], &input[q + len..q + 255]);
             } else {
                 while len < 255 && self.padded(input, pos + len) == self.padded(input, q + len) {
                     len += 1;
@@ -226,6 +224,29 @@ impl Search {
         found
     }
 }
+
+/// Count equal bytes without reading beyond either slice. Little-endian words
+/// put the first differing byte at the least-significant differing bit on every
+/// host; immutable slices also allow overlapping candidate/input windows.
+#[inline]
+fn common_prefix(left: &[u8], right: &[u8]) -> usize {
+    let limit = left.len().min(right.len());
+    let mut matched = 0;
+    while matched + 8 <= limit {
+        let a = u64::from_le_bytes(left[matched..matched + 8].try_into().unwrap());
+        let b = u64::from_le_bytes(right[matched..matched + 8].try_into().unwrap());
+        let different = a ^ b;
+        if different != 0 {
+            return matched + (different.trailing_zeros() / 8) as usize;
+        }
+        matched += 8;
+    }
+    while matched < limit && left[matched] == right[matched] {
+        matched += 1;
+    }
+    matched
+}
+
 fn bucket(slot: usize) -> usize {
     if slot == 255 {
         2
@@ -309,5 +330,51 @@ pub(crate) fn prefer_current(current: Match, next: Match) -> bool {
         true
     } else {
         current.distance < MAIN[(current.len - next.len).min(4) * 4 + bucket(next.slot)]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::common_prefix;
+
+    #[test]
+    fn first_difference_at_every_search_length_alignment_and_bit() {
+        for alignment in 0..8 {
+            let left: Vec<u8> = (0..272).map(|i| (i * 29 + 17) as u8).collect();
+            for length in 0..=255 {
+                let a = &left[alignment..alignment + length];
+                assert_eq!(common_prefix(a, a), length);
+                for mismatch in 0..length {
+                    let mut right = left.clone();
+                    right[alignment + mismatch] ^= 1 << (mismatch % 8);
+                    let b = &right[alignment..alignment + length];
+                    for known in [0, mismatch / 2, mismatch] {
+                        assert_eq!(
+                            common_prefix(&a[known..], &b[known..]),
+                            mismatch - known,
+                            "alignment={alignment} length={length} mismatch={mismatch} known={known}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn bounded_prefixes_handle_overlap_shorter_slices_and_repetition() {
+        for period in [1, 2, 3, 7, 8, 9, 16, 31, 255] {
+            let input: Vec<u8> = (0..1024).map(|i| (i % period) as u8).collect();
+            for distance in 1..=256 {
+                for length in [0, 1, 2, 7, 8, 9, 15, 16, 17, 254, 255] {
+                    let a = &input[512..512 + length];
+                    let b = &input[512 - distance..512 - distance + length];
+                    let expected = a.iter().zip(b).take_while(|(a, b)| a == b).count();
+                    assert_eq!(common_prefix(a, b), expected);
+                    let short = length / 2;
+                    assert_eq!(common_prefix(a, &b[..short]), expected.min(short));
+                    assert_eq!(common_prefix(&a[..short], b), expected.min(short));
+                }
+            }
+        }
     }
 }

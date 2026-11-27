@@ -60,3 +60,49 @@ fn rle_reports_progress_inside_a_single_long_run() {
     );
     assert!(updates.windows(2).all(|pair| pair[0].0 <= pair[1].0));
 }
+
+#[test]
+fn rle_runs_across_progress_boundaries_keep_exact_tokens_and_final_tails() {
+    for start in 65527..65538 {
+        let prefix: Vec<u8> = (0..start).map(|i| (i % 2) as u8).collect();
+        for (length, token) in [
+            (1, vec![7]),
+            (2, vec![7, 7]),
+            (3, vec![0xed, 7]),
+            (7, vec![0xee, 7, 7]),
+            (8, vec![0xee, 8, 7]),
+            (9, vec![0xee, 9, 7]),
+            (254, vec![0xee, 254, 7]),
+            (255, vec![0xee, 255, 255, 0, 7]),
+            (256, vec![0xee, 255, 0, 1, 7]),
+            (65535, vec![0xee, 255, 255, 255, 7]),
+            (65536, vec![0xee, 255, 255, 255, 7, 7]),
+            (65537, vec![0xee, 255, 255, 255, 7, 7, 7]),
+            (131070, vec![0xee, 255, 255, 255, 7, 0xee, 255, 255, 255, 7]),
+            (
+                131071,
+                vec![0xee, 255, 255, 255, 7, 0xee, 255, 255, 255, 7, 7],
+            ),
+        ] {
+            let mut input = prefix.clone();
+            input.extend(std::iter::repeat_n(7, length));
+            input.extend([8, 9]);
+            let mut expected = prefix.clone();
+            expected.extend(token);
+            expected.extend([8, 9]);
+            let mut updates = Vec::new();
+            let actual = encoder::encode_with_progress(&input, |done, bytes| {
+                updates.push((done, bytes));
+            })
+            .unwrap();
+            assert_eq!(actual, expected, "start {start}, length {length}");
+            assert_eq!(updates.first(), Some(&(0, 0)));
+            assert_eq!(updates.last(), Some(&(input.len(), actual.len())));
+            assert!(
+                updates
+                    .windows(2)
+                    .all(|p| { p[0].0 <= p[1].0 && p[0].1 <= p[1].1 && p[1].0 - p[0].0 <= 65537 })
+            );
+        }
+    }
+}

@@ -1,4 +1,11 @@
-# Historical instrumentation
+# Isolated instrumentation
+
+`codec-stages.patch` supports the current all-codec performance campaign. It
+targets core commit `9a9606f` and the expanded task-1 timing harness, adding sampled
+stage timings and work counters in a disposable copy only. The
+[profiling guide](../profiling.md) documents its recipe, row format and limits.
+
+## Historical patches
 
 These patches reproduce the investigations behind performance steps 1–3. They
 apply to isolated copies of the pinned Rust baseline, not to the current crates.

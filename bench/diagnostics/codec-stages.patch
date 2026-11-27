@@ -1,0 +1,234 @@
+--- a/src/shared/alz/parser.rs
++++ b/src/shared/alz/parser.rs
+@@ -55,0 +56 @@
++        let mut _diag_4 = crate::diagnostics::enter(4);
+@@ -115,0 +117 @@
++            _diag_4.work((key - offset) as u64);
+@@ -163,0 +166 @@
++        let _diag_0 = crate::diagnostics::enter(0);
+--- a/src/shared/alz/search.rs
++++ b/src/shared/alz/search.rs
+@@ -39,0 +40 @@
++        let _diag_1 = crate::diagnostics::enter(1);
+@@ -77,0 +79 @@
++        let mut _diag_3 = crate::diagnostics::enter(3);
+@@ -93,0 +96 @@
++            _diag_3.work(1);
+@@ -134,0 +138 @@
++        let _diag_2 = crate::diagnostics::enter(2);
+--- a/src/shared/alz/live.rs
++++ b/src/shared/alz/live.rs
+@@ -54,0 +55 @@
++        let _diag_5 = crate::diagnostics::enter(5);
+@@ -66,0 +68 @@
++        let _diag_7 = crate::diagnostics::enter(7);
+@@ -133,0 +136 @@
++        let _diag_8 = crate::diagnostics::enter(8);
+@@ -184,0 +188 @@
++        let _diag_9 = crate::diagnostics::enter(9);
+@@ -272,0 +277 @@
++        let _diag_10 = crate::diagnostics::enter(10);
+@@ -374,0 +380 @@
++        let _diag_6 = crate::diagnostics::enter(6);
+--- a/src/shared/alz/codec.rs
++++ b/src/shared/alz/codec.rs
+@@ -20,0 +21 @@
++        let _diag_11 = crate::diagnostics::enter(11);
+@@ -58,0 +60 @@
++        let _diag_18 = crate::diagnostics::enter(18);
+@@ -100,0 +103 @@
++        let _diag_19 = crate::diagnostics::enter(19);
+@@ -228,0 +232 @@
++        let _diag_16 = crate::diagnostics::enter(16);
+@@ -336,0 +341 @@
++        let _diag_17 = crate::diagnostics::enter(17);
+--- a/src/shared/alz/coding.rs
++++ b/src/shared/alz/coding.rs
+@@ -128,0 +129 @@
++        let _diag_12 = crate::diagnostics::enter(12);
+@@ -203,0 +205 @@
++        let _diag_13 = crate::diagnostics::enter(13);
+@@ -293,0 +296 @@
++        let _diag_14 = crate::diagnostics::enter(14);
+--- a/src/decoders/alz.rs
++++ b/src/decoders/alz.rs
+@@ -39,0 +40 @@
++        let _diag_15 = crate::diagnostics::enter(15);
+--- a/src/shared/alz/byte_model.rs
++++ b/src/shared/alz/byte_model.rs
+@@ -380,0 +381 @@
++        let _diag_20 = crate::diagnostics::enter(20);
+@@ -446,0 +448 @@
++        let _diag_21 = crate::diagnostics::enter(21);
+--- a/src/encoders/lzp.rs
++++ b/src/encoders/lzp.rs
+@@ -47,0 +48 @@
++        let _diag_22 = crate::diagnostics::enter(22);
+--- a/src/decoders/lzp.rs
++++ b/src/decoders/lzp.rs
+@@ -41,0 +42 @@
++        let _diag_23 = crate::diagnostics::enter(23);
+--- a/src/shared/lzp/mod.rs
++++ b/src/shared/lzp/mod.rs
+@@ -85,0 +86 @@
++        let _diag_24 = crate::diagnostics::enter(24);
+@@ -194,0 +196 @@
++        let _diag_25 = crate::diagnostics::enter(25);
+@@ -280,0 +283 @@
++        let _diag_26 = crate::diagnostics::enter(26);
+@@ -338,0 +342 @@
++        let _diag_27 = crate::diagnostics::enter(27);
+--- a/src/shared/lzp/model.rs
++++ b/src/shared/lzp/model.rs
+@@ -77,0 +78 @@
++        let _diag_30 = crate::diagnostics::enter(30);
+@@ -97,0 +99 @@
++        let _diag_28 = crate::diagnostics::enter(28);
+@@ -148,0 +151 @@
++        let _diag_29 = crate::diagnostics::enter(29);
+--- a/src/encoders/ppm.rs
++++ b/src/encoders/ppm.rs
+@@ -106,0 +107 @@
++        let _diag_31 = crate::diagnostics::enter(31);
+--- a/src/decoders/ppm.rs
++++ b/src/decoders/ppm.rs
+@@ -43,0 +44 @@
++        let _diag_32 = crate::diagnostics::enter(32);
+--- a/src/shared/ppm/model.rs
++++ b/src/shared/ppm/model.rs
+@@ -30,0 +31 @@
++        let _diag_33 = crate::diagnostics::enter(33);
+@@ -131,0 +133 @@
++        let _diag_34 = crate::diagnostics::enter(34);
+--- a/src/shared/ppm/predict.rs
++++ b/src/shared/ppm/predict.rs
+@@ -21,0 +22 @@
++        let _diag_37 = crate::diagnostics::enter(37);
+@@ -90,0 +92 @@
++        let _diag_36 = crate::diagnostics::enter(36);
+@@ -137,0 +140 @@
++        let _diag_35 = crate::diagnostics::enter(35);
+--- a/src/shared/ppm/cost.rs
++++ b/src/shared/ppm/cost.rs
+@@ -40,0 +41 @@
++        let _diag_38 = crate::diagnostics::enter(38);
+--- a/src/shared/ppm/records.rs
++++ b/src/shared/ppm/records.rs
+@@ -132,0 +133 @@
++        let _diag_39 = crate::diagnostics::enter(39);
+@@ -177,0 +179 @@
++        let _diag_40 = crate::diagnostics::enter(40);
+--- a/src/shared/ppm/selection.rs
++++ b/src/shared/ppm/selection.rs
+@@ -186,0 +187 @@
++        let _diag_41 = crate::diagnostics::enter(41);
+@@ -253,0 +255 @@
++        let _diag_42 = crate::diagnostics::enter(42);
+--- a/src/encoders/lz78.rs
++++ b/src/encoders/lz78.rs
+@@ -26,0 +27 @@
++        let _diag_43 = crate::diagnostics::enter(43);
+@@ -71,0 +73 @@
++            let mut _diag_child = crate::diagnostics::enter(58);
+@@ -74,0 +77 @@
++                _diag_child.work(1);
+@@ -77,0 +81 @@
++            drop(_diag_child);
+@@ -164,0 +169 @@
++        let _diag_48 = crate::diagnostics::enter(48);
+--- a/src/decoders/lz78.rs
++++ b/src/decoders/lz78.rs
+@@ -39,0 +40 @@
++        let _diag_44 = crate::diagnostics::enter(44);
+@@ -96,0 +98 @@
++                let mut _diag_phrase = crate::diagnostics::enter(59);
+@@ -122,0 +125,2 @@
++                _diag_phrase.work(self.stack.len() as u64);
++                drop(_diag_phrase);
+@@ -166,0 +171 @@
++        let _diag_49 = crate::diagnostics::enter(49);
+--- a/src/shared/lz78.rs
++++ b/src/shared/lz78.rs
+@@ -25,0 +26 @@
++        let _diag_45 = crate::diagnostics::enter(45);
+@@ -92,0 +94 @@
++        let _diag_46 = crate::diagnostics::enter(46);
+@@ -116,0 +119 @@
++        let _diag_47 = crate::diagnostics::enter(47);
+--- a/src/encoders/rle.rs
++++ b/src/encoders/rle.rs
+@@ -12,0 +13 @@
++        let _diag_50 = crate::diagnostics::enter(50);
+@@ -66,0 +68 @@
++        let _diag_51 = crate::diagnostics::enter(51);
+--- a/src/decoders/rle.rs
++++ b/src/decoders/rle.rs
+@@ -6,0 +7 @@
++        let _diag_52 = crate::diagnostics::enter(52);
+@@ -67,0 +69 @@
++        let _diag_53 = crate::diagnostics::enter(53);
+--- a/src/shared/rangecoder.rs
++++ b/src/shared/rangecoder.rs
+@@ -62,0 +63 @@
++        let _diag_55 = crate::diagnostics::enter(55);
+@@ -87,0 +89 @@
++        let _diag_54 = crate::diagnostics::enter(54);
+@@ -181,0 +184 @@
++        let _diag_56 = crate::diagnostics::enter(56);
+@@ -202,0 +206 @@
++        let _diag_57 = crate::diagnostics::enter(57);
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -3,0 +4 @@
++pub mod diagnostics;
+--- /dev/null
++++ b/src/diagnostics.rs
+@@ -0,0 +1,40 @@
++//! Isolated, single-thread diagnostic counters; never compiled into production.
++use std::{cell::RefCell, time::Instant};
++const N: usize = 60;
++const LABELS: [&str; N] = ["alz.encode", "alz.search.prepare", "alz.search.scan", "alz.search.insert", "alz.parse.accept", "alz.live.prepare", "alz.live.select", "alz.live.histogram", "alz.live.copy_rows", "alz.live.literal_costs", "alz.live.multimedia_costs", "alz.model.prepare", "alz.encode_literal", "alz.encode_match", "alz.commit_match", "alz.decode", "alz.decode_literal", "alz.decode_match", "alz.copy_plain", "alz.side_update", "alz.byte.encode", "alz.byte.decode", "lzp.encode", "lzp.decode", "lzp.state.prepare", "lzp.history.candidate", "lzp.encode_match", "lzp.decode_match", "lzp.literal.encode", "lzp.literal.decode", "lzp.literal.update", "ppm.encode", "ppm.decode", "ppm.model.prepare", "ppm.block_reset", "ppm.adaptive_literal", "ppm.predicted_entry", "ppm.predicted_record", "ppm.evaluate_cost", "ppm.first_record", "ppm.second_record", "ppm.selection.frontier", "ppm.selection.node", "lz78.encode", "lz78.decode", "lz78.dictionary.prepare", "lz78.dictionary.rebuild_encoder", "lz78.dictionary.rebuild_decoder", "lz78.write_code", "lz78.read_code", "rle.encode", "rle.append", "rle.decode", "rle.literal_prefix", "range.encode", "range.shift_low", "range.threshold", "range.remove", "lz78.child_lookup", "lz78.phrase_expansion"];
++const INTERVALS: [u64; N] = [1, 1, 1024, 1024, 1024, 1, 1, 1, 64, 64, 64, 1, 1024, 1024, 1024, 1, 1024, 1024, 1024, 1024, 1024, 1024, 1, 1, 1, 1024, 1024, 1024, 1024, 1024, 1024, 1, 1, 1, 1, 1024, 1024, 1024, 1024, 1024, 1024, 64, 64, 1, 1, 1, 1, 1, 1024, 1024, 1, 1024, 1, 1024, 1024, 1024, 1024, 1024, 1024, 1024];
++#[derive(Clone, Copy)]
++struct Row { calls: u64, work: u64, timed: u64, nanos: u64 }
++const EMPTY: Row = Row { calls: 0, work: 0, timed: 0, nanos: 0 };
++thread_local! { static ROWS: RefCell<[Row; N]> = const { RefCell::new([EMPTY; N]) }; }
++pub struct Span { id: usize, start: Option<Instant>, work: u64 }
++#[inline]
++pub fn enter(id: usize) -> Span {
++    let timed = ROWS.with_borrow_mut(|rows| {
++        let row = &mut rows[id];
++        row.calls += 1;
++        (row.calls - 1).is_multiple_of(INTERVALS[id])
++    });
++    Span { id, start: timed.then(Instant::now), work: 0 }
++}
++impl Span {
++    pub fn work(&mut self, amount: u64) { self.work += amount; }
++}
++impl Drop for Span {
++    fn drop(&mut self) {
++        let nanos = self.start.map(|start| start.elapsed().as_nanos() as u64);
++        if nanos.is_some() || self.work != 0 {
++            ROWS.with_borrow_mut(|rows| {
++                let row = &mut rows[self.id];
++                row.work += self.work;
++                if let Some(nanos) = nanos { row.timed += 1; row.nanos += nanos; }
++            });
++        }
++    }
++}
++pub fn reset() { ROWS.with_borrow_mut(|rows| rows.fill(EMPTY)); }
++/// Rows: name, calls, work, timed calls, inclusive sampled nanoseconds, interval.
++pub fn snapshot() -> Vec<(&'static str, u64, u64, u64, u64, u64)> {
++    ROWS.with_borrow(|rows| rows.iter().enumerate().filter(|(_,r)|r.calls!=0)
++        .map(|(i,r)|(LABELS[i],r.calls,r.work,r.timed,r.nanos,INTERVALS[i])).collect())
++}
+--- a/codec_timing.rs
++++ b/codec_timing.rs
+@@ -323 +323 @@
+-            // Diagnostic patches may reset isolated counters here.
++            uharc_core::diagnostics::reset();
+@@ -346 +346 @@
+-            let detailed = json!([]); // Optional diagnostic instrumentation patches this in a scratch copy.
++            let detailed = json!(uharc_core::diagnostics::snapshot()); // Optional diagnostic instrumentation patches this in a scratch copy.

@@ -38,7 +38,9 @@ impl Lz78Decoder {
         context: &mut DecodeContext<'_>,
     ) -> Result<(), CodecError> {
         if context.options.version != crate::options::FormatVersion::Uha06 {
-            return Err(CodecError::UnsupportedVersion(4));
+            return Err(CodecError::UnsupportedVersion(
+                context.options.version as u8,
+            ));
         }
         let order = context.options.order.value();
         if !(2..=7).contains(&order) {

@@ -1,0 +1,76 @@
+# Legacy and ARM NEON performance scope
+
+Date: 2026-11-26. Status: tasks 1–4 and pre-merge acceptance/documentation complete; tasks 5–28 pending.
+
+## Requested outcome
+
+Improve the existing Rust implementation on the Apple M3 Max, preserving UHARC
+behavior and compressed output. Execute one numbered task per user request.
+First investigate UHA04 PPM costs, UHA02 arithmetic input and repeated-run model
+updates, UHA04 LZP table size, and UHA04 ALZ plain copying. Then examine ARM NEON
+opportunities individually. Finish with a complete Rust/C comparison and README
+update. UHA02, UHA03 and UHA04 decoding remain in scope throughout validation.
+
+The UHA02 input and run changes are separate tasks so their effects can be
+measured independently. NEON tasks are experiments, not promises of speedups.
+An evidence-backed rejection completes an experiment.
+
+## Starting evidence
+
+- [Previous campaign acceptance](../../validation/codec-performance-15.md): all
+  eight modern modes, 731 modern parity cases, and 219 original legacy archives.
+- [Upstream audit](../../validation/upstream-review-2026-11-26.md): portable
+  optimization opportunities and verified upstream source identities.
+- [Execution plan](../plans/2026-11-26-legacy-neon-performance.md): ordered tasks,
+  source ownership, validation and benchmark requirements.
+
+The starting implementation includes uncommitted previous-campaign work. A Git
+commit alone cannot identify it; record the source manifest and working diff.
+Historical evidence and binaries must remain intact.
+
+## Compatibility and implementation constraints
+
+- Preserve exact coder intervals, integer widths/wrapping, exclusions, symbol
+  ordering, model reset points, solid-member behavior, progress and errors.
+- Retain the core crate's `#![forbid(unsafe_code)]`, Rust production codecs and
+  portable fallback. Start with safe code that the compiler can vectorize.
+  Evaluate a safe Rust SIMD abstraction only where generated code and timings
+  justify it; document dependency, license, compiler and feature requirements.
+- Do not add C runtime/test-helper dependencies, new formats, multithreading,
+  lossy preprocessing, or changed parser decisions in this campaign.
+- Preserve corrected UHA02 directory mapping. Independent expected file trees
+  outrank the known incorrect C directory interpretation for those archives.
+- Independent valid UHA03 method-78/79 fixtures remain deferred at the user's
+  request. Method-80/SFX derived tests do not establish original-fixture coverage.
+- Keep GitHub Actions disabled. No automatic commits, pushes or releases.
+
+## Measurement contract
+
+Use native ARM64 Rust and C on the same M3 Max. Compare every candidate with the
+immediately preceding accepted Rust build. Final comparisons also use the
+campaign-start Rust, frozen historical C, and separately pinned newer upstream
+C where that reference passes correctness checks. Native ARM64 measurements do
+not establish x86 SSE2 performance.
+
+Preserve source/compiler/binary/input identities, effective options, raw samples,
+elapsed and CPU times, peak RSS, archive sizes and correctness results. Exclude
+warmups, use at least eight alternating measured pairs for retained claims, and
+serialize timing runs. Verify outside timing. Keep unfavorable workloads visible.
+Tiny differences around 1–2% are provisional unless repeatable above noise.
+
+Inspect emitted code before attributing a change to NEON. Ordinary Rust may
+already compile to vector instructions; changing table layout and adding SIMD
+must not be reported as a single unexplained SIMD gain.
+
+## Acceptance
+
+Run focused tests and affected parity cases per task. Run the complete modern
+and available-original legacy corpus at the final comparison, alongside debug
+and release tests, formatting, Clippy and dependency review. Shared changes may
+require broad replay earlier. Do not run codec tests for documentation alone.
+
+The README must distinguish lower elapsed time from throughput increases,
+compression from extraction, modern from legacy codecs, historical from current
+C, and retained improvements from rejected or inconclusive experiments. Preserve
+the existing provenance explaining our own unpacking/decompilation work and the
+[seb3773/uharc reconstruction](https://github.com/seb3773/uharc).
