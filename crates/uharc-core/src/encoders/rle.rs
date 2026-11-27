@@ -48,8 +48,16 @@ pub fn encode_with_progress(
                 append(&mut output, &[tag, selector])?;
                 escape = escape.wrapping_sub(0x40);
             }
-            1 => append(&mut output, &[byte])?,
-            2 => append(&mut output, &[byte, byte])?,
+            1 | 2 => {
+                // Any preceding 65535-byte chunks of this run are already
+                // emitted. Begin at the remaining one or two ordinary bytes.
+                let start = end - count;
+                let limit = input.len().min(progress_next) - start;
+                let literals = literal_prefix(&input[start..], limit, escape);
+                append(&mut output, &input[start..start + literals])?;
+                position = start + literals;
+                continue;
+            }
             3 => append(&mut output, &[escape, byte])?,
             4..=254 => append(&mut output, &[tag, count as u8, byte])?,
             _ => {
@@ -69,6 +77,42 @@ fn append(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), CodecError> {
         .map_err(|_| CodecError::AllocationFailed)?;
     output.extend_from_slice(bytes);
     Ok(())
+}
+
+/// Ordinary literals may contain pairs, but must stop before a three-byte run.
+/// Look past the reporting limit to avoid splitting a run at that boundary.
+fn literal_prefix(input: &[u8], limit: usize, escape: u8) -> usize {
+    let repeated_escape = u64::from_ne_bytes([escape; 8]);
+    let repeated_tag = u64::from_ne_bytes([escape.wrapping_add(1); 8]);
+    let mut length = 0;
+    while length + 8 <= limit && length + 10 <= input.len() {
+        let word = u64::from_ne_bytes(input[length..length + 8].try_into().unwrap());
+        let next = u64::from_ne_bytes(input[length + 1..length + 9].try_into().unwrap());
+        let after = u64::from_ne_bytes(input[length + 2..length + 10].try_into().unwrap());
+        if has_zero_byte(word ^ repeated_escape)
+            || has_zero_byte(word ^ repeated_tag)
+            || has_zero_byte((word ^ next) | (word ^ after))
+        {
+            break;
+        }
+        length += 8;
+    }
+    while length < limit {
+        let byte = input[length];
+        if byte == escape
+            || byte == escape.wrapping_add(1)
+            || (input.get(length + 1) == Some(&byte) && input.get(length + 2) == Some(&byte))
+        {
+            break;
+        }
+        length += 1;
+    }
+    length
+}
+
+fn has_zero_byte(word: u64) -> bool {
+    // Test existence only: borrow propagation can mark adjacent lanes too.
+    word.wrapping_sub(0x0101_0101_0101_0101) & !word & 0x8080_8080_8080_8080 != 0
 }
 
 /// Encode a complete payload with this operation's explicit configuration.
@@ -96,4 +140,56 @@ pub fn encode_with_context(
         report(0, 0);
     }
     encode_with_progress(input, report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::literal_prefix;
+
+    fn check(input: &[u8], escape: u8) {
+        let marker = input
+            .iter()
+            .position(|&b| b == escape || b == escape.wrapping_add(1))
+            .unwrap_or(input.len());
+        let run = input
+            .windows(3)
+            .position(|w| w[0] == w[1] && w[1] == w[2])
+            .unwrap_or(input.len());
+        for limit in [0, 1.min(input.len()), input.len() / 2, input.len()] {
+            assert_eq!(
+                literal_prefix(input, limit, escape),
+                marker.min(run).min(limit)
+            );
+        }
+    }
+
+    #[test]
+    fn literal_scan_stops_before_markers_and_runs_at_every_alignment() {
+        for escape in [0xed_u8, 0xad, 0x6d, 0x2d] {
+            for length in 0..40 {
+                check(
+                    &(0..length).map(|i| (i % 2) as u8).collect::<Vec<_>>(),
+                    escape,
+                );
+            }
+            for alignment in 0..16 {
+                for byte in 0..=255 {
+                    for count in 1..=4 {
+                        let mut input: Vec<u8> =
+                            (0..16 + alignment).map(|i| (i % 2) as u8).collect();
+                        input.extend(std::iter::repeat_n(byte, count));
+                        input.extend((0..24).map(|i| (i % 2) as u8));
+                        check(&input, escape);
+                    }
+                }
+            }
+            // A progress boundary cannot hide a run beginning just before it.
+            for start in 65527..65537 {
+                let mut input: Vec<u8> = (0..start).map(|i| (i % 2) as u8).collect();
+                input.extend([7; 3]);
+                input.extend([8, 9]);
+                assert_eq!(literal_prefix(&input, 65536, escape), start.min(65536));
+            }
+        }
+    }
 }

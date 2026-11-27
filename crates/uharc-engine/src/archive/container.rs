@@ -1,4 +1,4 @@
-//! UHARC 0.4/0.6 headers, directory tables and owned archive reading.
+//! UHARC 0.2/0.3/0.4/0.6 headers, directory tables and owned archive reading.
 #![forbid(unsafe_code)]
 #![warn(clippy::all)]
 use super::{ArchiveError, Member, wire::*};
@@ -34,7 +34,9 @@ pub struct Header {
     pub names_checksum: u16,
     pub attributes_checksum: u16,
     pub attributes2_checksum: u16,
-    pub header_checksum: u16,
+    pub header_checksum: u32,
+    /// UHA02 uses one full CRC over all decoded entry tables.
+    pub contents_checksum: Option<u32>,
     pub offset: usize,
     pub data: Range<usize>,
     pub crcs: Range<usize>,
@@ -66,8 +68,11 @@ impl Header {
             return Err(ArchiveError::Invalid("signature"));
         }
         let version = prefix[3];
+        if version == 2 {
+            return super::legacy02::header(raw, offset);
+        }
         let (length, encoded, check) = match version {
-            4 => (44, 36, 42),
+            3 | 4 => (44, 36, 42),
             6 => (39, 31, 37),
             _ => return Err(ArchiveError::Unsupported("version")),
         };
@@ -85,7 +90,11 @@ impl Header {
         let file_count = u24le(&plain, 21)?;
         let names_packed = u24le(&plain, 27)?;
         let attributes_packed = u24le(&plain, 30)?;
-        let attributes2_packed = if version == 4 { u24le(&plain, 33)? } else { 0 };
+        let attributes2_packed = if matches!(version, 3 | 4) {
+            u24le(&plain, 33)?
+        } else {
+            0
+        };
         let mut cursor = offset.checked_add(length).ok_or(ArchiveError::Truncated)?;
         let mut section = |n: usize| -> Result<Range<usize>, ArchiveError> {
             let start = cursor;
@@ -97,7 +106,7 @@ impl Header {
         let names = section(names_packed as usize)?;
         let attributes = section(attributes_packed as usize)?;
         let attributes2 = section(attributes2_packed as usize)?;
-        let checksum_at = if version == 4 { 36 } else { 33 };
+        let checksum_at = if matches!(version, 3 | 4) { 36 } else { 33 };
         Ok(Self {
             version,
             created: u32le(&plain, 4)?,
@@ -114,8 +123,13 @@ impl Header {
             attributes2_packed,
             names_checksum: u16le(&plain, checksum_at)?,
             attributes_checksum: u16le(&plain, checksum_at + 2)?,
-            attributes2_checksum: if version == 4 { u16le(&plain, 40)? } else { 0 },
-            header_checksum,
+            attributes2_checksum: if matches!(version, 3 | 4) {
+                u16le(&plain, 40)?
+            } else {
+                0
+            },
+            header_checksum: u32::from(header_checksum),
+            contents_checksum: None,
             offset,
             data,
             crcs,
@@ -131,18 +145,11 @@ impl Header {
         self.flags & 6 != 0
     }
     pub fn has_metadata(&self) -> bool {
-        self.flags & 8 != 0
+        matches!(self.version, 4 | 6) && self.flags & 8 != 0
     }
     pub fn codec_name(&self) -> &'static str {
-        match self.order {
-            0 => "STORE",
-            1 => "RLE",
-            2..=7 => "LZ78",
-            8..=23 => "LZP",
-            24..=39 => "PPM",
-            40..=87 => "ALZ",
-            _ => "UNKNOWN",
-        }
+        DecoderOptions::from_header(self.version, self.family, self.order)
+            .map_or("UNKNOWN", DecoderOptions::codec_name)
     }
     pub(crate) fn check_core(&self, raw: &[u8]) -> Result<(), ArchiveError> {
         bytes(
@@ -171,7 +178,7 @@ impl Header {
         if self.flags & 2 != 0 {
             key.apply_section(&mut raw[self.data.clone()]);
         }
-        if self.flags & 4 != 0 || self.version == 4 && self.flags & 2 != 0 {
+        if self.flags & 4 != 0 || matches!(self.version, 3 | 4) && self.flags & 2 != 0 {
             let default = CryptoKey::new(DEFAULT_PASSWORD);
             for range in [&self.crcs, &self.names, &self.attributes, &self.attributes2] {
                 key.apply_section(&mut raw[range.clone()]);
@@ -187,20 +194,37 @@ impl Header {
         if count == 0 {
             return Ok((Vec::new(), Vec::new()));
         }
+        count
+            .checked_mul(11)
+            .ok_or(ArchiveError::LimitExceeded("directory tables"))?;
         let dirs = usize::from(self.directory_count);
         if self.names_packed == 0
             || self.attributes_packed == 0
             || self.names_unpacked == 0
-            || self.version == 4 && self.attributes2_packed == 0
-            || self.version != 4 && dirs == 0
+            || self.version != 6 && self.attributes2_packed == 0
+            || self.version == 6 && dirs == 0
             || dirs + count > self.names_unpacked as usize
+            // UHA02 has a full 32-bit length; each table name consists of one
+            // length byte and at most 255 bytes. Reject impossible sizes before
+            // allocating the decoded table, independently of payload limits.
+            || self.version == 2
+                && u64::from(self.names_unpacked)
+                    > 256 * (u64::from(self.directory_count) + u64::from(self.file_count))
         {
             return Err(ArchiveError::Invalid("directory tables"));
         }
         let key = CryptoKey::new(DEFAULT_PASSWORD);
+        let early_key = (self.version == 2).then(super::legacy02::table_key);
+        let decrypt_table = |packed: &mut [u8]| {
+            if let Some(key) = early_key {
+                super::legacy02::apply_section(key, packed);
+            } else {
+                key.apply_section(packed);
+            }
+        };
         let decode = |range: Range<usize>, order, size| -> Result<Vec<u8>, ArchiveError> {
             let mut packed = copy(&raw[range])?;
-            key.apply_section(&mut packed);
+            decrypt_table(&mut packed);
             dispatch::decode_section(
                 &packed,
                 size,
@@ -209,17 +233,49 @@ impl Header {
                 &mut NoProgress,
             )
         };
-        let names = decode(self.names.clone(), 17, self.names_unpacked as usize)?;
-        let attrs = if self.version == 4 {
+        let names = decode(
+            self.names.clone(),
+            if self.version == 2 { 7 } else { 17 },
+            self.names_unpacked as usize,
+        )?;
+        let mut crcs = copy(&raw[self.crcs.clone()])?;
+        decrypt_table(&mut crcs);
+        let attrs = if self.version != 6 {
             let mut a = decode(self.attributes.clone(), 2, 4 * count)?;
             let b = decode(self.attributes2.clone(), 7, 7 * count)?;
-            if crc32::ieee(&a) as u16 != self.attributes_checksum
-                || crc32::ieee(&b) as u16 != self.attributes2_checksum
+            if self.version != 2
+                && (crc32::ieee(&a) as u16 != self.attributes_checksum
+                    || crc32::ieee(&b) as u16 != self.attributes2_checksum)
             {
                 return Err(ArchiveError::Checksum("attributes"));
             }
-            a.try_reserve_exact(b.len())?;
-            a.extend_from_slice(&b);
+            if self.version == 2 {
+                let crc = [crcs.as_slice(), &names, &a, &b]
+                    .into_iter()
+                    .fold(u32::MAX, crc32::update);
+                if Some(!crc) != self.contents_checksum {
+                    return Err(ArchiveError::Checksum("directory tables"));
+                }
+                // Normalize 0.2's interleaved size deltas and time/date order to
+                // the common member reader only after validating original bytes.
+                let mut normalized = zeroed(11 * count)?;
+                normalized[..2 * count].copy_from_slice(&a[2 * count..]);
+                normalized[2 * count..4 * count].copy_from_slice(&a[..2 * count]);
+                for f in 0..count {
+                    normalized[4 * count + f] = b[4 * count + 2 * f];
+                    normalized[5 * count + f] = b[4 * count + 2 * f + 1];
+                }
+                for f in 0..count {
+                    for byte in 0..4 {
+                        normalized[(6 + byte) * count + f] = b[4 * f + byte];
+                    }
+                }
+                normalized[10 * count..].copy_from_slice(&b[6 * count..]);
+                a = normalized;
+            } else {
+                a.try_reserve_exact(b.len())?;
+                a.extend_from_slice(&b);
+            }
             a
         } else {
             let a = decode(self.attributes.clone(), 17, 11 * count)?;
@@ -228,10 +284,8 @@ impl Header {
             }
             a
         };
-        let mut crcs = copy(&raw[self.crcs.clone()])?;
-        key.apply_section(&mut crcs);
         let checksum = !crc32::update(crc32::update(u32::MAX, &crcs), &names);
-        if checksum as u16 != self.names_checksum {
+        if self.version != 2 && checksum as u16 != self.names_checksum {
             return Err(ArchiveError::Checksum("names"));
         }
         let mut cursor = 0usize;
@@ -329,6 +383,19 @@ pub struct ReadOptions {
     pub limits: ReadLimits,
 }
 
+enum DecodedPayload {
+    Stored(Range<usize>),
+    Owned(Vec<u8>),
+}
+impl DecodedPayload {
+    fn bytes<'a>(&'a self, raw: &'a [u8]) -> &'a [u8] {
+        match self {
+            Self::Stored(range) => &raw[range.clone()],
+            Self::Owned(bytes) => bytes,
+        }
+    }
+}
+
 /// A solid stream is decoded once; callers borrow only validated member ranges.
 /// Reading and decoding do not change the process working directory or globals.
 pub struct ArchiveReader<R> {
@@ -338,7 +405,7 @@ pub struct ArchiveReader<R> {
     members: Vec<Member>,
     directories: Vec<Vec<u8>>,
     metadata: Metadata,
-    decoded: Option<Vec<u8>>,
+    decoded: Option<DecodedPayload>,
 }
 impl<R: Read + Seek> ArchiveReader<R> {
     pub fn new(mut source: R, options: ReadOptions) -> Result<Self, ArchiveError> {
@@ -394,13 +461,23 @@ impl<R: Read + Seek> ArchiveReader<R> {
     pub fn decode(&mut self, progress: &mut dyn ProgressSink) -> Result<&[u8], ArchiveError> {
         if self.decoded.is_none() {
             let h = &self.header;
-            let out = dispatch::decode_payload(
-                &self.raw[h.data.clone()],
-                h.unpacked_size,
-                &self.members,
-                &DecoderOptions::from_header(h.version, h.family, h.order)?,
-                progress,
-            )?;
+            let options = DecoderOptions::from_header(h.version, h.family, h.order)?;
+            let decoded = if h.version == 6 && h.order == 0 {
+                // STORE bytes are already decrypted in raw. Entries validated
+                // the member total; bound the payload before retaining its range.
+                // Extra packed bytes are ignored, as in the owned STORE decoder.
+                let payload = bytes(&self.raw[h.data.clone()], 0, h.unpacked_size as usize)?;
+                DecodedPayload::Stored(h.data.start..h.data.start + payload.len())
+            } else {
+                DecodedPayload::Owned(dispatch::decode_payload(
+                    &self.raw[h.data.clone()],
+                    h.unpacked_size,
+                    &self.members,
+                    &options,
+                    progress,
+                )?)
+            };
+            let out = decoded.bytes(&self.raw);
             let mut start = 0;
             for (index, member) in self.members.iter().enumerate() {
                 let end = start + member.size as usize;
@@ -412,9 +489,9 @@ impl<R: Read + Seek> ArchiveReader<R> {
                 }
                 start = end;
             }
-            self.decoded = Some(out);
+            self.decoded = Some(decoded);
         }
-        Ok(self.decoded.as_deref().unwrap())
+        Ok(self.decoded.as_ref().unwrap().bytes(&self.raw))
     }
     pub fn member(
         &mut self,
@@ -449,7 +526,43 @@ impl<R: Read + Seek> ArchiveReader<R> {
             members: &self.members,
             directories: &self.directories,
             metadata: &self.metadata,
-            data: self.decoded.as_deref().unwrap(),
+            data: self.decoded.as_ref().unwrap().bytes(&self.raw),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn store_members_borrow_the_validated_decrypted_archive_payload() {
+        for index in 0..4 {
+            let raw = std::fs::read(
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../tests/fixtures/rust-native/archive")
+                    .join(format!("core-{index}.uha")),
+            )
+            .unwrap();
+            let mut reader = ArchiveReader::new(
+                Cursor::new(raw),
+                ReadOptions {
+                    password: (index != 0).then(|| b"secret".to_vec()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            let payload = reader.raw[reader.header.data.clone()].as_ptr();
+            let second = reader.raw[reader.header.data.start + 4..].as_ptr();
+            for _ in 0..2 {
+                assert_eq!(reader.decode(&mut NoProgress).unwrap().as_ptr(), payload);
+                assert_eq!(reader.member(0, &mut NoProgress).unwrap().as_ptr(), payload);
+                assert_eq!(reader.member(1, &mut NoProgress).unwrap().as_ptr(), second);
+                let parts = reader.decoded_parts(&mut NoProgress).unwrap();
+                assert_eq!(parts.data.as_ptr(), payload);
+                assert_eq!(parts.data, [0, 1, 2, 255, 0, 1, 2, 255]);
+            }
+        }
     }
 }

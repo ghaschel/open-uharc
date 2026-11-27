@@ -182,3 +182,26 @@ fn invalid_new_distance_and_unbounded_escape_runs_are_rejected() {
         Err(CodecError::InvalidData)
     );
 }
+
+#[test]
+fn initial_zero_distance_expands_zeros_and_respects_the_output_limit() {
+    use uharc_core::{error::CodecError, shared::rangecoder::RangeEncoder};
+    let mut stream = RangeEncoder::new();
+    stream.encode(0, 1, 11).unwrap(); // Plain selector.
+    stream.encode(34, 11, 101).unwrap(); // Repeat the initial zero distance.
+    // Length path 10 -> 18 -> 30 -> 62 -> 254 -> terminal: length 255.
+    for _ in 0..5 {
+        stream.encode_fixed12(2048, 2048).unwrap();
+    }
+    let packed = stream.finish().unwrap();
+    let mut decoder = AlzDecoder::new();
+    let mut guarded = [0xa5; 257];
+    assert_eq!(
+        decode(&mut decoder, &packed, &mut guarded[1..255], 40, &[]),
+        Err(CodecError::InvalidData)
+    );
+    assert_eq!(guarded, [0xa5; 257]);
+    decode(&mut decoder, &packed, &mut guarded[1..256], 40, &[]).unwrap();
+    assert_eq!(&guarded[1..256], &[0; 255]);
+    assert_eq!((guarded[0], guarded[256]), (0xa5, 0xa5));
+}

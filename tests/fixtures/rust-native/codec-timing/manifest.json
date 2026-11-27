@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-24",
+  "generator": "immutable native C executable",
+  "binary_sha256": "12e9b2421ab5a7e0ee4371ac73e9978dc574e5c12c377fda9263b083c6579000",
+  "source_commit": "4170fe74aac125a89a0fbc55846a04c774248175",
+  "input_hex": "ff",
+  "input_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+  "input_mtime": 1720000000,
+  "cases": {
+    "lz78": {
+      "options": [
+        "-mw"
+      ],
+      "argv": [
+        "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/performance/references/c/macos-arm64/uharc",
+        "a",
+        "-y",
+        "-d0",
+        "--metadata=off",
+        "-p-",
+        "-mw",
+        "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/performance/tests/fixtures/rust-native/codec-timing/lz78.uha",
+        "data.bin"
+      ],
+      "archive_sha256": "429cf6cbaf83e12ae7175f6edc942fe1acc11890104593d761773aa66e16ac52",
+      "archive_bytes": 73
+    },
+    "alz3-large": {
+      "options": [
+        "-m3",
+        "-md32768",
+        "-b32768"
+      ],
+      "argv": [
+        "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/performance/references/c/macos-arm64/uharc",
+        "a",
+        "-y",
+        "-d0",
+        "--metadata=off",
+        "-p-",
+        "-m3",
+        "-md32768",
+        "-b32768",
+        "/Users/guilhermehaschel/Documents/Workspace/Personal/uharc/.worktrees/performance/tests/fixtures/rust-native/codec-timing/alz3-large.uha",
+        "data.bin"
+      ],
+      "archive_sha256": "fdbda1dc485d8c3c5deebde74c742eaaf1d0873fb061adc74e0ee7a3dc930302",
+      "archive_bytes": 77
+    }
+  }
+}

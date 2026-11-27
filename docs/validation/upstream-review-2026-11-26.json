@@ -1,0 +1,2782 @@
+{
+  "date": "2026-11-26",
+  "upstream": "https://github.com/seb3773/uharc",
+  "base": "9aa314bb53cb986f2ff4ae32d76199cf55920f4a",
+  "head": "dde87c26501855069580ea44359b00519f9e4eaf",
+  "head_commit_date": "2026-11-22T20:48:16Z",
+  "scope": "Read-only source and corpus review; no new timing, build or codec test run. Git blob hashes compare complete endpoint trees, not the GitHub merge-base diff.",
+  "github_compare": {
+    "status": "diverged",
+    "ahead_by": 20,
+    "behind_by": 13,
+    "merge_base": "adb19100a3a413afd38247c61292740267410642"
+  },
+  "counts": {
+    "added": 187,
+    "modified": 20,
+    "removed": 2,
+    "new_source_files": 16,
+    "modified_source_files": 10,
+    "verified_cached_upstream_source_files": 134,
+    "matched_legacy_fixtures": 168
+  },
+  "changes": [
+    {
+      "path": ".gitignore",
+      "status": "modified",
+      "base_blob": "75e8ac9513e55c7b01ff53ab2f00fcdbe79ae68d",
+      "head_blob": "ac1a989c6e68441ae01f51ae9d22fcc2957e4da1"
+    },
+    {
+      "path": "Makefile",
+      "status": "modified",
+      "base_blob": "91614837ee323c2d2ff630596c17bacbebc14ede",
+      "head_blob": "1ab0873e56b6a6838c98440e780a4cfe8aca8da7"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "base_blob": "e24bb9e70b975d873f94049968c0c463038b843b",
+      "head_blob": "5eccf291d88a128e03bfec2f4b493deba0395c71"
+    },
+    {
+      "path": "bench/DECODER_OPTIMIZATIONS.md",
+      "status": "removed",
+      "base_blob": "e8fe9185a956b1d9eeb6210d7707dfd3e25d4ed9",
+      "head_blob": null
+    },
+    {
+      "path": "bench/OPTIMIZATIONS.md",
+      "status": "removed",
+      "base_blob": "35fdd0a6c2fe0a773f7653b6b60d1388defd6ab4",
+      "head_blob": null
+    },
+    {
+      "path": "bench/README.md",
+      "status": "modified",
+      "base_blob": "481b2ef78b25ed3c402a85c6854de255a0f32edc",
+      "head_blob": "ce775e792c2af7df154e1209b1ba9d7b5eb428ff"
+    },
+    {
+      "path": "bench/build_dec.sh",
+      "status": "modified",
+      "base_blob": "aa7bfa10ebe5aa0592962cc87bd3c984659450fc",
+      "head_blob": "f86ec017108d33532a95b46793ff993c84db2414"
+    },
+    {
+      "path": "bench/dec_abpair.py",
+      "status": "modified",
+      "base_blob": "1c32f545dd5956859af32c33233953caf5a083b3",
+      "head_blob": "209ce11a79ee64a4aaec7a52705ab4103613ccb4"
+    },
+    {
+      "path": "bench/dec_common.py",
+      "status": "modified",
+      "base_blob": "103755fc93bcc667c6f44fc755d6fa44a4c5b899",
+      "head_blob": "044bd1c010ed29b1efde8b92a64801e2c00b51c3"
+    },
+    {
+      "path": "bench/fetch_ext_corpus.sh",
+      "status": "modified",
+      "base_blob": "63e5a36b4783a06552c3b69a53ddce198a1b0d21",
+      "head_blob": "d4cb881b59c2a1690acbdcae3fae51b5f0e6b8f2"
+    },
+    {
+      "path": "build_deb.sh",
+      "status": "modified",
+      "base_blob": "6e874f278ca0d687bee7f1846581935848e81175",
+      "head_blob": "f575d44e78b2d52f05cdff49fd96d8d9b3bcb286"
+    },
+    {
+      "path": "build_dist.sh",
+      "status": "modified",
+      "base_blob": "2608dd8ebb3a879265bcf370a91402463fc861ed",
+      "head_blob": "d2846a7585c8c83173669c249849b80e72664292"
+    },
+    {
+      "path": "corpus/archives_02/R02EXE1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "d1393fa70787bc6d33946c5f561f51fe43a3e65a"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG0.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7b7523e474616f867b12d7066dcd64fc17261ec4"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "983e6d46da0debd5944ceefea1dba1cb251a2ff4"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ce2ab95a8603c76fb710bedcdc9264fb94c54872"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "933226c6537af00b2f7e04e1a10752aa7365b9a2"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG4.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "9c326accbe6d7c3a043317f7e44e39b930e16fb5"
+    },
+    {
+      "path": "corpus/archives_02/R02IMAG5.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "277dddd231ed6eeb117c353dda9dfaa5f66efc9a"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE0.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a996eaa39cc854d65079d3f50ef8e5a09cfcb8d6"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "23ba47d0a880cb4f0baf8ec8cf5ac4cb641f2301"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "13300e4b130ea6a8a75fedb2bdb9dec02b148b96"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "088fdceaf33007b58481972de2c1d7c54c36dad2"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE4.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b02ab920184b4e4dc481178bb41bc6227143c1f9"
+    },
+    {
+      "path": "corpus/archives_02/R02ONE5.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e1baf2f4ec855f09aa5c6c931027569bfe7d6660"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND0.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "10d176aa2fe33b81a5b3f55a059cffed2ebd790f"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "22d111622e74a6801fbf942f789efc2a206d23fc"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "84b433a3c0fed37a50de52d07d804e74933934bb"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "0c33eb2e0886ff6915356648aaf9daa187ee954e"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND4.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "4d58061d1c3c19e99964942f34fc018a08259535"
+    },
+    {
+      "path": "corpus/archives_02/R02RAND5.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "39b3b9c412549398d197f718b5cb8575dcf49b10"
+    },
+    {
+      "path": "corpus/archives_02/R02SOUN1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "073b08b381b4cbe83410a64c624874d6f2f37db3"
+    },
+    {
+      "path": "corpus/archives_02/R02SOUN2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "09468024abe37f9d76fde2a232176843dece7bec"
+    },
+    {
+      "path": "corpus/archives_02/R02SOUN3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5015623e3903de162ce2b19482d0177e1af599a7"
+    },
+    {
+      "path": "corpus/archives_02/R02TEXT1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "927b100cba72c04397ee96c78767430ce4124e5b"
+    },
+    {
+      "path": "corpus/archives_02/R02TEXT2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "df3212a70bb3c7ecf903e285340c3d0c2a70ee8e"
+    },
+    {
+      "path": "corpus/archives_02/R02TEXT3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "fa2d27918aa1535c1d68f8ab30f93de3cc36d1e9"
+    },
+    {
+      "path": "corpus/archives_02/R02TEXT5.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c998884ae79805408e45a2aacfdc2f52d4a6e7dd"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO0.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "108206eb797b6352b510cf1dcda0125d4dc03c9b"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO1.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c864d55556d582f92e17f1735bfb8d6920a1e570"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO2.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7580666e7415a52811c5d030df6dc29bcbc5aeb0"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO3.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "d2c8d0d678fe829d1e31a13c4fbc7c55904fefd5"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO4.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a9a1d8e9b01f29fdc6543cab6938eb991e619cab"
+    },
+    {
+      "path": "corpus/archives_02/R02ZERO5.UHA",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ff1a5ccea6129e53c98736ad4785d13a8f3a9e97"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_b24_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3b74f0f809c304535678dabfcbadc822a10ccd21"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_c32_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "000805aed9a47c3f59caf4cb224bcae958b39e17"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_c3_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b0358032bb7e4e4681c795328698c358b3370d0b"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_g16_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "4ff9d6e551d1f664fb988145f18dcdd480ef94a6"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_g8_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5150bf631c8d180820977a4bbfdc493bd0e6537e"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_m16_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "62f51e6ab806490e0508aa141f16a7524505512e"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_m16b_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b2b2ce46102768a9dfe4c00235a4bdb7c9f2ee27"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_m8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "271db5971e2b73f48e73ac1cac28f8e200731a42"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_pic24_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "747adf34fe1683559f38d0a036c3589f8485cef2"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_pic8_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "45bea871555f0963dc472553f0fa858c7e9c7773"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_s8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ef1641fb37dc4dc8ae8acd8481d6bfd4684e922a"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_small_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "791c993f41086707e870ce9cf58545e6936e5691"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_snd_voc.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "bdd1f9c2fafd264466ef48d32ffb61c7abc18ad9"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_sound_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b00d5d4307778f5c9b3883bee426f9b7610e7b18"
+    },
+    {
+      "path": "corpus/archives_03/alz_mm_st8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "240ccba9103b103ccdc9bcf9be627faf10516ccf"
+    },
+    {
+      "path": "corpus/archives_03/filt_fax_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e15f3f6a3415689412fb568771c4791b863a9498"
+    },
+    {
+      "path": "corpus/archives_03/filt_fax_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c1f058c73941f18575ec7a315fdd78dc5fca2516"
+    },
+    {
+      "path": "corpus/archives_03/filt_fax_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "8d2f84cef478b12fdfaa850eee04b99d05be9b7f"
+    },
+    {
+      "path": "corpus/archives_03/lzp_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "dfb13dce360fcb86e36aaed770c17a8d412865cc"
+    },
+    {
+      "path": "corpus/archives_03/lzp_small.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "1d2ec4fcba7cb1bae361da10dcc338aa902a3759"
+    },
+    {
+      "path": "corpus/archives_03/lzp_small_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "26106ba290668e9eae9ad5ba22b8da71d6ad5f78"
+    },
+    {
+      "path": "corpus/archives_03/md1_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "51b8a5b361c083c402e60da5607993b636bc993c"
+    },
+    {
+      "path": "corpus/archives_03/ppm_kennedy.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ed239f54945e8b434e7fdf8fcac9f5f19c3e8a1b"
+    },
+    {
+      "path": "corpus/archives_03/ppm_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "24d933ba68cb2e5524b5694d86b0b0bd1e250f88"
+    },
+    {
+      "path": "corpus/archives_03/pw_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6005895588512101d51692a89ab377fb48220de3"
+    },
+    {
+      "path": "corpus/archives_03/pwph_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6005895588512101d51692a89ab377fb48220de3"
+    },
+    {
+      "path": "corpus/archives_03/pwph_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "73d66145342d829565dbd4384ace641265a27fc7"
+    },
+    {
+      "path": "corpus/archives_03/single_image_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "9077170ad5330f50a57ebfe3b6a83331a2a36f39"
+    },
+    {
+      "path": "corpus/archives_03/single_image_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "efeb5acbc0df633a25a6587a899f1668679a563c"
+    },
+    {
+      "path": "corpus/archives_03/single_image_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3e51f0337721c868b0010ca7258fe1047f28db7d"
+    },
+    {
+      "path": "corpus/archives_03/single_image_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b2076caa0704054978a9c767998d88d818728503"
+    },
+    {
+      "path": "corpus/archives_03/single_image_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "1272f8e04889ae37be30c0d3a17a72006c4af86c"
+    },
+    {
+      "path": "corpus/archives_03/single_image_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3a2a5baa6892b1b9be75e39b7fdb214f22066dd1"
+    },
+    {
+      "path": "corpus/archives_03/single_one_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7ab1decd899a335cea2f968de60c47a17a378d8f"
+    },
+    {
+      "path": "corpus/archives_03/single_one_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "174d2590c588f5f0e289e459301cbcb60115d4ff"
+    },
+    {
+      "path": "corpus/archives_03/single_one_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5676ae019c1f6c6719336123870d0152f31db002"
+    },
+    {
+      "path": "corpus/archives_03/single_one_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "244b179d4d13156f44d6bc8fefe9d0b35deb2bdd"
+    },
+    {
+      "path": "corpus/archives_03/single_one_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "cf48ba7f0ce09d516f05a977724d046651c3c6de"
+    },
+    {
+      "path": "corpus/archives_03/single_one_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "d3b6f2dbc6c3211f3577c9777710b2e51ec1a26b"
+    },
+    {
+      "path": "corpus/archives_03/single_one_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "1a5ab8a17b75ad9b81a3fef7c9f867a02a4c016b"
+    },
+    {
+      "path": "corpus/archives_03/single_one_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5e93b835189ac7bb0a8b910533349f158f0c3344"
+    },
+    {
+      "path": "corpus/archives_03/single_random_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "2aa3bb2b4f2f8d7c0dc9e3ede5f4113dbf528b3e"
+    },
+    {
+      "path": "corpus/archives_03/single_random_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b94f633174c18a27a52cbf89b8e47f558ba12996"
+    },
+    {
+      "path": "corpus/archives_03/single_random_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7d241f8eae18332c35cf07c4544a5041cac094b2"
+    },
+    {
+      "path": "corpus/archives_03/single_random_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "990c5d5b4b8edc2d0012f5970d5498b01ca159bb"
+    },
+    {
+      "path": "corpus/archives_03/single_random_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e6c4fd6f046ce3511c87250ad04c7edf8e48f888"
+    },
+    {
+      "path": "corpus/archives_03/single_random_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "94d2d2af1f7c22b55345a6f4a5eadc352f9ab1ab"
+    },
+    {
+      "path": "corpus/archives_03/single_random_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3c344b8785312c7761ae6f340b11ca5975026a4b"
+    },
+    {
+      "path": "corpus/archives_03/single_random_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "688d571d4eb51d1246bab229292228b0c9414bd8"
+    },
+    {
+      "path": "corpus/archives_03/single_sound_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "24829b5bd9aefd34d328e9a5a938be5e24b80bb2"
+    },
+    {
+      "path": "corpus/archives_03/single_sound_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "dfe9c53e263248f3e0fcd6e4b41613680ba76c17"
+    },
+    {
+      "path": "corpus/archives_03/single_sound_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6c2755dcbdd0506093987a0dfde90a05cb5dcff0"
+    },
+    {
+      "path": "corpus/archives_03/single_sound_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "bc536a5c001961030792c4ea477610a88c1f27dc"
+    },
+    {
+      "path": "corpus/archives_03/single_sound_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a41ee579664a04c36f3be1c2afa862bc9ed4391f"
+    },
+    {
+      "path": "corpus/archives_03/single_text_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "2c74f86635fa7a37001d22e664cf20ef42444052"
+    },
+    {
+      "path": "corpus/archives_03/single_text_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "887388df655e7aafe7d8c51cc0c0697b08ca7cc9"
+    },
+    {
+      "path": "corpus/archives_03/single_text_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "f9740716047a6b37708a5b0211a4121f5ae999d1"
+    },
+    {
+      "path": "corpus/archives_03/single_text_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e5cb04e89baf67f98dc520620afb398ee474be39"
+    },
+    {
+      "path": "corpus/archives_03/single_text_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e9f61cbff82c19f0969ba5aaed5025a6684d2de9"
+    },
+    {
+      "path": "corpus/archives_03/single_text_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e57520f6ea889648411ecebf4624131d07d5ea69"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "49c1781eae4176b49ee8f2bd29068ea0addd9076"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "d9e3fb1e5e0cbc8c670e11243473489e775f0726"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "bad6194bd4da2863f8cee8e222471a067dfba481"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "4a2a8276be9b6e87ad35e98bdc621277320a9bc0"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7ee99f5f3e87813a2ff66023385f1d74bf04caff"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "301fb448071046e0fb80be3db28e11af5710fc39"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b9890d2272ab5d87e913e18a2b79bd8b965f19a9"
+    },
+    {
+      "path": "corpus/archives_03/single_zeros_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "bd1c26cc699a4802c69b59efa523f96f0520f018"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_b24_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "33efdac33e9c5f1a682f7c16c6aa212ae3ae5641"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_c32_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "9ac2b39c223a793ee5b40cd8046d905130b35127"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_c3_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "063190b510c89034eefe8369a5ab66b87ac3c187"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_g16_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5956fe2a181274d2a058cf85de5f8bca69d74b3b"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_g8_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "366d0406537c9866116123cbd7f639f0c1f58b48"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_m16_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "607f38e9e7ab8f8f9411c399af659fdccbeb7a5a"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_m16b_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "9c6a3c392ed09da32dd1dcbb71ac40a0fd27b4a1"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_m8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "84dfb5f5c0fb830da6db8bbed6481a3aacd38d1b"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_pic24_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "895b90ce66ce0f5450b5fa54ee8296dfefabaaa2"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_pic8_bmp.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b42d7a296a7f0b8975c06f2410249d2200d39d28"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_s8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6a2a659382f79c688cd39d3d2597865c05b112b9"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_small_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5251271fb509584f3ed66e99d975e7b8c2fa5904"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_snd_voc.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "f553be4c932c2e1c862a7eabb25dca704a83a1e0"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_sound_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "dba53d1902f203af18e0c9fee890847168db077a"
+    },
+    {
+      "path": "corpus/archives_04/alz_mm_st8_wav.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "72bc8b5f0483b05525aeb3be703370a1fc68ef03"
+    },
+    {
+      "path": "corpus/archives_04/filt_fax_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "2018d44d180835d9a336ac7cccbf7a3dbe23844c"
+    },
+    {
+      "path": "corpus/archives_04/filt_fax_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "857303f2cc92c1d16c82c24865649ee75a4c37a0"
+    },
+    {
+      "path": "corpus/archives_04/filt_fax_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a591d4b8a68db4f1037e9d52e64b004d971e0ea7"
+    },
+    {
+      "path": "corpus/archives_04/lzp_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c53ecafe945bb4fa915901234fd782e6d6b9538d"
+    },
+    {
+      "path": "corpus/archives_04/lzp_small.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e00dbb89240a31225590a5b70dbf78775e184f7c"
+    },
+    {
+      "path": "corpus/archives_04/lzp_small_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "27a3dc6c2ae467f8e5fdc53674c9a208cd5e9eb3"
+    },
+    {
+      "path": "corpus/archives_04/md1_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "1d1eaa90366a77a5e311c19b7492b026b3d81330"
+    },
+    {
+      "path": "corpus/archives_04/ppm_kennedy.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "0271224a589140bc76a70a3e2d0b4b9563edbebc"
+    },
+    {
+      "path": "corpus/archives_04/ppm_md1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "d4474189c042b2b67c1ca272206d86c7632ea30d"
+    },
+    {
+      "path": "corpus/archives_04/pw_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "48d240a18d154f800e838da52d89139309802e05"
+    },
+    {
+      "path": "corpus/archives_04/pwph_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "48d240a18d154f800e838da52d89139309802e05"
+    },
+    {
+      "path": "corpus/archives_04/pwph_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "fd30fc293b2ccb6f8ca26e75711898f9cbb9015f"
+    },
+    {
+      "path": "corpus/archives_04/single_image_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7bbab5aa8ceefe5729b59e7073f21ffa1a604826"
+    },
+    {
+      "path": "corpus/archives_04/single_image_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "80696a7cf8941eb48491d52487be95b926cf4876"
+    },
+    {
+      "path": "corpus/archives_04/single_image_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e5c031772a0647cab10bf88b50ddaba731cfdb3d"
+    },
+    {
+      "path": "corpus/archives_04/single_image_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "feb27457930ca8786737ba1d77a72aa787863cd0"
+    },
+    {
+      "path": "corpus/archives_04/single_image_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e992218bce34536f5e546a5fcc6bf7ce87c9944d"
+    },
+    {
+      "path": "corpus/archives_04/single_image_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ce86b510b2b0213fc8d79e1ae81b7fe9c6bd4982"
+    },
+    {
+      "path": "corpus/archives_04/single_one_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c3e3012864ee871dfc5075b844195dfe1aa6e53b"
+    },
+    {
+      "path": "corpus/archives_04/single_one_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c21724d1a6a1b3e992534971a0e44bc35279d33c"
+    },
+    {
+      "path": "corpus/archives_04/single_one_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3cdf6720059cf1bccdcf5b4283518c4b6d6052e8"
+    },
+    {
+      "path": "corpus/archives_04/single_one_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "2f7f5b60e6e560aaac33fb92af87b678d3b16a09"
+    },
+    {
+      "path": "corpus/archives_04/single_one_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7723f7d982d03114f5186d9deedba41234dec7eb"
+    },
+    {
+      "path": "corpus/archives_04/single_one_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "f7b17360b8faebe26ab4694c0a524c13528627ba"
+    },
+    {
+      "path": "corpus/archives_04/single_one_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "04e6a43e132cc5227cd9257bc69e1b97f6fe8768"
+    },
+    {
+      "path": "corpus/archives_04/single_one_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "128e53bcdbad7c515c04236bd527ce3dde04b8cb"
+    },
+    {
+      "path": "corpus/archives_04/single_random_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6e3bfe855d2457900054e78d62155dd160b8a7ef"
+    },
+    {
+      "path": "corpus/archives_04/single_random_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "5ee9c72fa12a4b5fca3c858cac091432257d47a9"
+    },
+    {
+      "path": "corpus/archives_04/single_random_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "78d31ed829d18a0cca8524cf9c81c43d04164978"
+    },
+    {
+      "path": "corpus/archives_04/single_random_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3a0ba92cf9980bb740510136f66bf6a522a1dcc9"
+    },
+    {
+      "path": "corpus/archives_04/single_random_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ccc1a2aea938129431948b6d6e2196f1bf56c4a6"
+    },
+    {
+      "path": "corpus/archives_04/single_random_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6e476c5df94fb34784c2698af7f7ecaa1971c470"
+    },
+    {
+      "path": "corpus/archives_04/single_random_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "0a58e531d99269ae1b1c7740b1ecc29aa2027c9c"
+    },
+    {
+      "path": "corpus/archives_04/single_random_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "56d3a2c2aea0cdb33b85710f3d20baf1a3fb112b"
+    },
+    {
+      "path": "corpus/archives_04/single_sound_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "bd5dc694fcffcd618e6dd37477178439455ad345"
+    },
+    {
+      "path": "corpus/archives_04/single_sound_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "78a4fc1a7e02045803fde496413834f54862b142"
+    },
+    {
+      "path": "corpus/archives_04/single_sound_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ee45bf2ca4eb0b73220b4e74c9c590880be89dbd"
+    },
+    {
+      "path": "corpus/archives_04/single_sound_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "797ce2f127f12396068ee834662e6ee0c58ee62d"
+    },
+    {
+      "path": "corpus/archives_04/single_sound_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "898695db1f03e65d81fba7881d8335e67969dffe"
+    },
+    {
+      "path": "corpus/archives_04/single_text_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3e60427734c57ad1aecf01d763f139ba6771a31a"
+    },
+    {
+      "path": "corpus/archives_04/single_text_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "c1e9404641e4f8d35cff8a4f448fc89959473483"
+    },
+    {
+      "path": "corpus/archives_04/single_text_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "060d04f67d73d191f890a1bf15cced96a3937d87"
+    },
+    {
+      "path": "corpus/archives_04/single_text_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ca3735ca058d4920e31c2a8bc314bde17727de8e"
+    },
+    {
+      "path": "corpus/archives_04/single_text_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "8cface72be58bccbd0c61bb7a46f7e2d0b9699e6"
+    },
+    {
+      "path": "corpus/archives_04/single_text_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3663654f3941aca4e9d54d045fd78b504fccdd5d"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_m0.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "065b51ffa65e71ef9ef2c976049463d6847a80a5"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_m1.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "716ef4522f008a6fe945d716ccaf183892214312"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_m2.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "ad85b1c0d16efbc9e68677587f9b8be95ff2caca"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_m3.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "60ddda02414ac40943d67fab4d0c213c857979ea"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_mr.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "f340778843964aa970b0649a273dde9f1aa69fcf"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_mw.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b30dd57724aeac6390706939c3507700161c6434"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_mx.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "6dc3062cbf835110a00fbcf70dd7aa03643ad56e"
+    },
+    {
+      "path": "corpus/archives_04/single_zeros_mz.uha",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "7ffda1ee06114d0f45d79a2a07a197c34ca89135"
+    },
+    {
+      "path": "src/container.c",
+      "status": "modified",
+      "base_blob": "d127ecb52772a9490ede0dcfca7988b5357f1b6f",
+      "head_blob": "12f0a13c8578ff3cdd5ce9c44184d53be654fe9f"
+    },
+    {
+      "path": "src/crypto.c",
+      "status": "modified",
+      "base_blob": "7ae1fa2587a69533bd794df31b528c9dfdf42cad",
+      "head_blob": "4446b97e37f574b8cd3377e3da634635b25d6231"
+    },
+    {
+      "path": "src/decode.c",
+      "status": "modified",
+      "base_blob": "4023ee32df8739cedce1a934b4ae623002a27077",
+      "head_blob": "ec0e950a02df9609d464aafa79596f813b42d818"
+    },
+    {
+      "path": "src/uha.h",
+      "status": "modified",
+      "base_blob": "55fcb8712313746363d7964b35d3896844c007fc",
+      "head_blob": "48da2d8982ffaf5ee6b6cca71bd9e5cc190e515a"
+    },
+    {
+      "path": "src/uha02/uha02_codec.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "234851a32f2b7b01115b82b480d72c0ada59d26b"
+    },
+    {
+      "path": "src/uha02/uha02_codec.h",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "48c3648dfcff7c2092f6bbcbde1a003e025eebd9"
+    },
+    {
+      "path": "src/uha02/uha02_dec3.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "fdd94e1260667667fe5d3381e2613d440687684e"
+    },
+    {
+      "path": "src/uha03/uha03_codec.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "450d254f3b898a8752cece46d660f99974cd1307"
+    },
+    {
+      "path": "src/uha03/uha03_codec.h",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "99de8308c7974f1eeb78bc8366d392d556cf4f58"
+    },
+    {
+      "path": "src/uha03/uha03_dec3.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e4e643e9f39e8271233daf23a62ab7072a837548"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_addr.h",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "889733fd0a55bc4ac5b0c90319aed703106229f0"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_clean.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "38172d6c3ebfe1fbd0551650394f300663e81f7b"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_dgroup.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "037b910f1f80a67528e397c2152cd69eb489c681"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_int.h",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "b193956a314d8a9948b61646895370daf857c0c3"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_lzp.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a585295b4c1152d586e809000ad68e2bc70b5908"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_ppm.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "8eb3c653aef44be57a198c58466b7daba0adfa01"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_rc.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "50a4feecaa29a4097ecf861d53e1e2e022bea82a"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_seed.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "720b1c7e3212e5559271c837b8d7593063becec9"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_state.h",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "22e42d594af72a7185eaf21b92a465befa40e212"
+    },
+    {
+      "path": "src/uha03/uha03_dec5.c",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "3fd1fbef16ebed2adc237f11952bdfe69536ab8b"
+    },
+    {
+      "path": "src/uha04/uha04_codec.c",
+      "status": "modified",
+      "base_blob": "4f9257c732c4ecbbf23c77a5a37393e100dffff4",
+      "head_blob": "90b8858a6eec2a5e90cd2c9b2606b01258acb239"
+    },
+    {
+      "path": "src/uha04/uha04_dec3.c",
+      "status": "modified",
+      "base_blob": "0407981e4cc99d8b499e8854dfbb5e5e22611468",
+      "head_blob": "75a30e4182da24a190708e99398aa43351036499"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_ppm.c",
+      "status": "modified",
+      "base_blob": "4b08cf0c0f049d29aa383cc9dee8c1093cfe5ea5",
+      "head_blob": "7e5a6885adc056e5074776224d00ae5d3777fd5f"
+    },
+    {
+      "path": "src/uha04/uha04_dec5.c",
+      "status": "modified",
+      "base_blob": "b7d6743fce2fb4fe009949d288d1b8acf2acc919",
+      "head_blob": "ed442fc27e3f249f26cf7f2dfffe21ad13051efd"
+    },
+    {
+      "path": "src/uha04/uharc_dec.h",
+      "status": "modified",
+      "base_blob": "6a618d9d1f68d832a67a6c4b367b54453add8498",
+      "head_blob": "a91ce77de951ef6a47ae8eed63a7cfb254ee1c65"
+    },
+    {
+      "path": "src/uharc.c",
+      "status": "modified",
+      "base_blob": "09cf8a8c54195572b11211747144c8237f69bd2d",
+      "head_blob": "5de73f9922a102409de005cd0b1a0595bfb59eba"
+    },
+    {
+      "path": "tests/test_02.py",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "e6d2aba0c1cd7b55e9571c75a58091a1cc639e35"
+    },
+    {
+      "path": "tests/test_03.py",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "a46e7cc9f0fd83dce352fcb1a778da31444f1da4"
+    },
+    {
+      "path": "tests/test_04.py",
+      "status": "added",
+      "base_blob": null,
+      "head_blob": "2afebef7a4aa112a79e572f7d5de12da1f0d6d0a"
+    }
+  ],
+  "unchanged_top_level_source_files": [
+    "src/Makefile",
+    "src/alz.c",
+    "src/alz.h",
+    "src/alz_arena2d.c",
+    "src/alz_arena2d.h",
+    "src/alz_arena2d_total_vecs.inc",
+    "src/alz_arena2d_vecs.inc",
+    "src/alz_arena_c4.c",
+    "src/alz_arena_c4.h",
+    "src/alz_block.c",
+    "src/alz_block.h",
+    "src/alz_bm.c",
+    "src/alz_bound.h",
+    "src/alz_cm.c",
+    "src/alz_cm.h",
+    "src/alz_const.inc",
+    "src/alz_core.c",
+    "src/alz_d2score.c",
+    "src/alz_d2score.h",
+    "src/alz_esc_line.c",
+    "src/alz_esc_line.h",
+    "src/alz_est414630.c",
+    "src/alz_est414630.h",
+    "src/alz_live.c",
+    "src/alz_lm.c",
+    "src/alz_lm.h",
+    "src/alz_lm_tables.inc",
+    "src/alz_match.c",
+    "src/alz_parse_score.c",
+    "src/alz_parse_score.h",
+    "src/alz_parse_score_tables.inc",
+    "src/alz_parse_score_vecs.inc",
+    "src/alz_priv.h",
+    "src/alz_score.c",
+    "src/alz_score.h",
+    "src/alz_side.c",
+    "src/alz_state.c",
+    "src/alz_tables.c",
+    "src/alz_tables.h",
+    "src/crc32.c",
+    "src/crc32.h",
+    "src/crypto.h",
+    "src/encode.c",
+    "src/encode.h",
+    "src/filter.c",
+    "src/filter.h",
+    "src/frontier.c",
+    "src/frontier.h",
+    "src/frontier_tables.h",
+    "src/lz78.c",
+    "src/lz78.h",
+    "src/lzp.c",
+    "src/lzp.h",
+    "src/lzp_rank_paths.inc",
+    "src/ppm.c",
+    "src/ppm.h",
+    "src/ppm_bc1.c",
+    "src/ppm_blk_cost.c",
+    "src/ppm_blk_cost.h",
+    "src/ppm_blocklen.c",
+    "src/ppm_blocklen.h",
+    "src/ppm_c550.c",
+    "src/ppm_cascade.c",
+    "src/ppm_core.c",
+    "src/ppm_cost_tables.h",
+    "src/ppm_d390.c",
+    "src/ppm_detr_fwd.c",
+    "src/ppm_detr_fwd_tables.inc",
+    "src/ppm_detr_inv.c",
+    "src/ppm_encode.c",
+    "src/ppm_fenwick.c",
+    "src/ppm_kernel.c",
+    "src/ppm_legacy_cost.c",
+    "src/ppm_legacy_cost.h",
+    "src/ppm_maint.c",
+    "src/ppm_mf.c",
+    "src/ppm_mm.c",
+    "src/ppm_model.c",
+    "src/ppm_post.c",
+    "src/ppm_predict.c",
+    "src/ppm_priv.h",
+    "src/ppm_records.c",
+    "src/ppm_rw1.c",
+    "src/ppm_rw2.c",
+    "src/ppm_tables.c",
+    "src/ppm_tables.h",
+    "src/ppm_update.c",
+    "src/rangecoder.c",
+    "src/rangecoder.h",
+    "src/rle.c",
+    "src/rle.h",
+    "src/selclk.c",
+    "src/selclk.h",
+    "src/selclk_data.h",
+    "src/simd.c",
+    "src/simd.h",
+    "src/simd_kernels.h",
+    "src/wildcard.c",
+    "src/wildcard.h"
+  ],
+  "verified_upstream_sources": [
+    {
+      "path": "src/alz.c",
+      "git_blob": "6c37ffa58d5aa3dbcc7fb41c0890572f48623d46"
+    },
+    {
+      "path": "src/alz.h",
+      "git_blob": "46434ef2e1833248af80468ce2ce70c65b6b5035"
+    },
+    {
+      "path": "src/alz_arena2d.c",
+      "git_blob": "5950a8a24c7d10f6dab5fba83ed5eca3519362c1"
+    },
+    {
+      "path": "src/alz_arena2d.h",
+      "git_blob": "47987590e82bf59d9cdf1bc54007886a0686f4ca"
+    },
+    {
+      "path": "src/alz_arena2d_total_vecs.inc",
+      "git_blob": "1ac3dd333a9183028118675ba02a7900f62c7f20"
+    },
+    {
+      "path": "src/alz_arena2d_vecs.inc",
+      "git_blob": "662877b3c6a8d61ba1d6f768e437baf4fbf08a80"
+    },
+    {
+      "path": "src/alz_arena_c4.c",
+      "git_blob": "974076777a7b32b3711e8d03718b0cf2ffdfa18c"
+    },
+    {
+      "path": "src/alz_arena_c4.h",
+      "git_blob": "d2970a4fdd906028c09bc08e45eab7e431d97191"
+    },
+    {
+      "path": "src/alz_block.c",
+      "git_blob": "a54e2ba3b8b0dc34183772301fb797700279634d"
+    },
+    {
+      "path": "src/alz_block.h",
+      "git_blob": "6ef014066bd617049e876a8a2849b75a0f8838cd"
+    },
+    {
+      "path": "src/alz_bm.c",
+      "git_blob": "166713565de8c9ea474153d4921ce948fcde5abe"
+    },
+    {
+      "path": "src/alz_bound.h",
+      "git_blob": "d2c7a08dea19ef63c35e5bbeb3c8b09c1d6805a0"
+    },
+    {
+      "path": "src/alz_cm.c",
+      "git_blob": "190aeceb80bf6a813c17dd58322b54305eaa4f9b"
+    },
+    {
+      "path": "src/alz_cm.h",
+      "git_blob": "fa508b9cafbca55d24559d915ebeb7a11c724735"
+    },
+    {
+      "path": "src/alz_const.inc",
+      "git_blob": "02ceab1cd473606ecda1909ee4cca49b4e1fdba3"
+    },
+    {
+      "path": "src/alz_core.c",
+      "git_blob": "6f0dd4a69651f47cbca6216f22bebadc0ebffcb9"
+    },
+    {
+      "path": "src/alz_d2score.c",
+      "git_blob": "faf144e701e6bdbccf38dfac3c66814024161d9f"
+    },
+    {
+      "path": "src/alz_d2score.h",
+      "git_blob": "ae33a858a95e2c83f9537574186b477d360e15d7"
+    },
+    {
+      "path": "src/alz_esc_line.c",
+      "git_blob": "6ae0a89a67c2995e6a31e9691bdd663173e002f1"
+    },
+    {
+      "path": "src/alz_esc_line.h",
+      "git_blob": "1be05c48adf4629e3b3d7e477d904b713d9052f6"
+    },
+    {
+      "path": "src/alz_est414630.c",
+      "git_blob": "cfd2a881fb4bd9c4bd4cd249cd956086a81954b3"
+    },
+    {
+      "path": "src/alz_est414630.h",
+      "git_blob": "4339057109d403ae4fe0d609b4da08d563142901"
+    },
+    {
+      "path": "src/alz_live.c",
+      "git_blob": "73431d372d79f17955d9515bad476099d62edfb5"
+    },
+    {
+      "path": "src/alz_lm.c",
+      "git_blob": "17634a98d2e6069d553838ba012aaf56b1bbb1bb"
+    },
+    {
+      "path": "src/alz_lm.h",
+      "git_blob": "d1572660a77441b703ab03d0013061d5891937a4"
+    },
+    {
+      "path": "src/alz_lm_tables.inc",
+      "git_blob": "17e860c4cc0417b0b55ae0ff8b68b469e71cbfe6"
+    },
+    {
+      "path": "src/alz_match.c",
+      "git_blob": "9b727dfeaa52aafcee61757a18694dff07880935"
+    },
+    {
+      "path": "src/alz_parse_score.c",
+      "git_blob": "f86bfbbeeebdc98d336d25fa9cb9798f67cfccb8"
+    },
+    {
+      "path": "src/alz_parse_score.h",
+      "git_blob": "908d84582ac19f7c1cd74ed47f2f393174685713"
+    },
+    {
+      "path": "src/alz_parse_score_tables.inc",
+      "git_blob": "ed3086eca1be2323ee5b31210c4a6b7fba03b63b"
+    },
+    {
+      "path": "src/alz_parse_score_vecs.inc",
+      "git_blob": "de671d973604d13f646450f2e5c9989c9aded07d"
+    },
+    {
+      "path": "src/alz_priv.h",
+      "git_blob": "9eb4daa50c965eb723af6d7d9f6660ceaddf9bd1"
+    },
+    {
+      "path": "src/alz_score.c",
+      "git_blob": "9b50f592ba592e4beab1983e200909a6190fee1a"
+    },
+    {
+      "path": "src/alz_score.h",
+      "git_blob": "299c001e1677c4208d6ef593ccab227f441b7e93"
+    },
+    {
+      "path": "src/alz_side.c",
+      "git_blob": "26d8a5b6dec8e2ca0113fecbcddb1c9cfbdac1d2"
+    },
+    {
+      "path": "src/alz_state.c",
+      "git_blob": "ab8a099779de2be2096132a837877e972e853a54"
+    },
+    {
+      "path": "src/alz_tables.c",
+      "git_blob": "d484b5d09e3fcbb4469e868efa0831fa0f6b6475"
+    },
+    {
+      "path": "src/alz_tables.h",
+      "git_blob": "35d09703dc2441bd838fc001f11fd2ec29463d5d"
+    },
+    {
+      "path": "src/container.c",
+      "git_blob": "12f0a13c8578ff3cdd5ce9c44184d53be654fe9f"
+    },
+    {
+      "path": "src/crc32.c",
+      "git_blob": "eac8424c774c2708f79d10f51f78cf551a6e4f3b"
+    },
+    {
+      "path": "src/crc32.h",
+      "git_blob": "c51121f8b40a74341c47bfb71d6696ebc2f5ca69"
+    },
+    {
+      "path": "src/crypto.c",
+      "git_blob": "4446b97e37f574b8cd3377e3da634635b25d6231"
+    },
+    {
+      "path": "src/crypto.h",
+      "git_blob": "418abfbd9e2e2da2ca9c416ebf220481644af1da"
+    },
+    {
+      "path": "src/decode.c",
+      "git_blob": "ec0e950a02df9609d464aafa79596f813b42d818"
+    },
+    {
+      "path": "src/encode.c",
+      "git_blob": "af60e2f5aae0ace0cad4f5d4d0fd385bf4353918"
+    },
+    {
+      "path": "src/encode.h",
+      "git_blob": "9bd713a6fba2a0f6dfc290de9a1b0f727b2c2f40"
+    },
+    {
+      "path": "src/filter.c",
+      "git_blob": "e93f01bee20caeb5239ad3a5083b46979bd3d189"
+    },
+    {
+      "path": "src/filter.h",
+      "git_blob": "57c1bd65601a848bfb968388f2876a3905fc7aec"
+    },
+    {
+      "path": "src/frontier.c",
+      "git_blob": "46db9e19d629c9f5739361242cce3edf3f785c52"
+    },
+    {
+      "path": "src/frontier.h",
+      "git_blob": "57cc384e58e7a7da1efe303f6256716b6be63ca7"
+    },
+    {
+      "path": "src/frontier_tables.h",
+      "git_blob": "ea0c7e0a508936c026c6d1bf240fca89bcf474f7"
+    },
+    {
+      "path": "src/lz78.c",
+      "git_blob": "d3fa784363d4f2a9fc117bf18c592fb25d779081"
+    },
+    {
+      "path": "src/lz78.h",
+      "git_blob": "0b9d201f224c75ec75b3eaf9e7147283ec4f8583"
+    },
+    {
+      "path": "src/lzp.c",
+      "git_blob": "06d4ec7d90a1070735237b979ca205b6d4013847"
+    },
+    {
+      "path": "src/lzp.h",
+      "git_blob": "2b1ebcc80f2138aed5c2781827382d53a3c05716"
+    },
+    {
+      "path": "src/lzp_rank_paths.inc",
+      "git_blob": "c2f75941674228e3ce7a39f4c25c93b8c9b0cddd"
+    },
+    {
+      "path": "src/ppm.c",
+      "git_blob": "d4c3d0a12af3d33097ec087c89d7037369c90db9"
+    },
+    {
+      "path": "src/ppm.h",
+      "git_blob": "5094eb88d42f7e108f03e07d47de143dd9f7d522"
+    },
+    {
+      "path": "src/ppm_bc1.c",
+      "git_blob": "e8f4a80eaf0e2d7cb0200a7e8e319c0732f8aed1"
+    },
+    {
+      "path": "src/ppm_blk_cost.c",
+      "git_blob": "69e56fc81e7c7db3ca8c1b71a8ca5639a496552b"
+    },
+    {
+      "path": "src/ppm_blk_cost.h",
+      "git_blob": "c4c334cb0b9e9f1334a42a1a29bbfa62e209aaf3"
+    },
+    {
+      "path": "src/ppm_blocklen.c",
+      "git_blob": "58f9de949554feb067b8c85a70e7e0edebc1f8b1"
+    },
+    {
+      "path": "src/ppm_blocklen.h",
+      "git_blob": "39890f42f86e47d5f29fee5055343938499c29a6"
+    },
+    {
+      "path": "src/ppm_c550.c",
+      "git_blob": "96101fc9fc5e4f5bda66e61d3d72e9b776affa1c"
+    },
+    {
+      "path": "src/ppm_cascade.c",
+      "git_blob": "3847492dd9d0af75891f5fd5db4841f3d35a0b98"
+    },
+    {
+      "path": "src/ppm_core.c",
+      "git_blob": "ca7f0eec26ae829b0606865cb342442d4b42c05b"
+    },
+    {
+      "path": "src/ppm_cost_tables.h",
+      "git_blob": "031df98a6540984cf7c805a6bf1940bc29a029a2"
+    },
+    {
+      "path": "src/ppm_d390.c",
+      "git_blob": "67da1331d725d2f15bea76a296dd1f393d0fa4b3"
+    },
+    {
+      "path": "src/ppm_detr_fwd.c",
+      "git_blob": "4c1dc434ef592848ba03ae32e23bdeebd38c1f6f"
+    },
+    {
+      "path": "src/ppm_detr_fwd_tables.inc",
+      "git_blob": "1f3f7b6c89c5bc807f814c9b9d99165f0d8acdde"
+    },
+    {
+      "path": "src/ppm_detr_inv.c",
+      "git_blob": "3b88dd024133ff3bb723819df177a21ee1781ca7"
+    },
+    {
+      "path": "src/ppm_encode.c",
+      "git_blob": "75f8de944f654115234b8b9bffecc1330d7296b2"
+    },
+    {
+      "path": "src/ppm_fenwick.c",
+      "git_blob": "43b5ac921900ce6240345333b8aa6e49117e83a6"
+    },
+    {
+      "path": "src/ppm_kernel.c",
+      "git_blob": "a8b2e7c4fb2cbc4b443673878cd3740c09f80723"
+    },
+    {
+      "path": "src/ppm_legacy_cost.c",
+      "git_blob": "3133a8cce781a71184784ecdeabcddea06820641"
+    },
+    {
+      "path": "src/ppm_legacy_cost.h",
+      "git_blob": "81fc2545985e8a1963bafc1716cbe2fce685b6c4"
+    },
+    {
+      "path": "src/ppm_maint.c",
+      "git_blob": "cdd284200e978f5a4cf676d5a92e8d12382cd88e"
+    },
+    {
+      "path": "src/ppm_mf.c",
+      "git_blob": "dbad3e0d7d3a304b1a383a70788c4c2063856221"
+    },
+    {
+      "path": "src/ppm_mm.c",
+      "git_blob": "b67d8a215af126a154b076999d336a705246e0f7"
+    },
+    {
+      "path": "src/ppm_model.c",
+      "git_blob": "73313fb12a24bbff598cac2ccdcf8869efd69bc4"
+    },
+    {
+      "path": "src/ppm_post.c",
+      "git_blob": "7fb3a02e84fc0433c3fea4c09a23b02eec443687"
+    },
+    {
+      "path": "src/ppm_predict.c",
+      "git_blob": "ac2b88488c31c42b432db134d4d2b43f8ce7c4d8"
+    },
+    {
+      "path": "src/ppm_priv.h",
+      "git_blob": "0250e017a5f18a2e6aaa860318eb5653d07a4f0b"
+    },
+    {
+      "path": "src/ppm_records.c",
+      "git_blob": "72c73c0228b20244fc14ab44fcaa27f2548c951b"
+    },
+    {
+      "path": "src/ppm_rw1.c",
+      "git_blob": "1553504200a3e32a4633b089d1ad1a4001f64477"
+    },
+    {
+      "path": "src/ppm_rw2.c",
+      "git_blob": "e11907dc44c956e192d066c8284005996a4056c6"
+    },
+    {
+      "path": "src/ppm_tables.c",
+      "git_blob": "e8a6ae61605ac5aed39675e2bf9b95168f0ff65b"
+    },
+    {
+      "path": "src/ppm_tables.h",
+      "git_blob": "d2aeddeb1c42f1324da1f8022ad2c9d17210797b"
+    },
+    {
+      "path": "src/ppm_update.c",
+      "git_blob": "4389601da3f24cac57cf37e2ec763dc03d6da999"
+    },
+    {
+      "path": "src/rangecoder.c",
+      "git_blob": "1852d59c2c2eec9e3820d3973c3a3e2978aa113f"
+    },
+    {
+      "path": "src/rangecoder.h",
+      "git_blob": "763bac683bcd42158ce97bf7573d21a03e1166cb"
+    },
+    {
+      "path": "src/rle.c",
+      "git_blob": "9f23fbba65cbc3201329d235fc86508bcf4e7d73"
+    },
+    {
+      "path": "src/rle.h",
+      "git_blob": "e208ae31c67d28c893ca3fe787fd188ea8faebcf"
+    },
+    {
+      "path": "src/selclk.c",
+      "git_blob": "ec72c6c9be1d0ffadb48bc7078bc85b599ee126d"
+    },
+    {
+      "path": "src/selclk.h",
+      "git_blob": "353e813f1984efacc550c69a7d3b23cb736e991e"
+    },
+    {
+      "path": "src/selclk_data.h",
+      "git_blob": "470c6634f88bc82f5d368013dd94b7960574a917"
+    },
+    {
+      "path": "src/simd.c",
+      "git_blob": "39b2400c490cf7b13385bc4ad8e674737a515729"
+    },
+    {
+      "path": "src/simd.h",
+      "git_blob": "bfc12ed7acc21b9dec7dd659b8b0d683de12b539"
+    },
+    {
+      "path": "src/simd_kernels.h",
+      "git_blob": "b7a3ff19352733825b15ed03639a161ff10038e9"
+    },
+    {
+      "path": "src/uha.h",
+      "git_blob": "48da2d8982ffaf5ee6b6cca71bd9e5cc190e515a"
+    },
+    {
+      "path": "src/uha02/uha02_codec.c",
+      "git_blob": "234851a32f2b7b01115b82b480d72c0ada59d26b"
+    },
+    {
+      "path": "src/uha02/uha02_codec.h",
+      "git_blob": "48c3648dfcff7c2092f6bbcbde1a003e025eebd9"
+    },
+    {
+      "path": "src/uha02/uha02_dec3.c",
+      "git_blob": "fdd94e1260667667fe5d3381e2613d440687684e"
+    },
+    {
+      "path": "src/uha03/uha03_codec.c",
+      "git_blob": "450d254f3b898a8752cece46d660f99974cd1307"
+    },
+    {
+      "path": "src/uha03/uha03_codec.h",
+      "git_blob": "99de8308c7974f1eeb78bc8366d392d556cf4f58"
+    },
+    {
+      "path": "src/uha03/uha03_dec3.c",
+      "git_blob": "e4e643e9f39e8271233daf23a62ab7072a837548"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_addr.h",
+      "git_blob": "889733fd0a55bc4ac5b0c90319aed703106229f0"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_clean.c",
+      "git_blob": "38172d6c3ebfe1fbd0551650394f300663e81f7b"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_dgroup.c",
+      "git_blob": "037b910f1f80a67528e397c2152cd69eb489c681"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_int.h",
+      "git_blob": "b193956a314d8a9948b61646895370daf857c0c3"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_lzp.c",
+      "git_blob": "a585295b4c1152d586e809000ad68e2bc70b5908"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_ppm.c",
+      "git_blob": "8eb3c653aef44be57a198c58466b7daba0adfa01"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_rc.c",
+      "git_blob": "50a4feecaa29a4097ecf861d53e1e2e022bea82a"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_seed.c",
+      "git_blob": "720b1c7e3212e5559271c837b8d7593063becec9"
+    },
+    {
+      "path": "src/uha03/uha03_dec4_state.h",
+      "git_blob": "22e42d594af72a7185eaf21b92a465befa40e212"
+    },
+    {
+      "path": "src/uha03/uha03_dec5.c",
+      "git_blob": "3fd1fbef16ebed2adc237f11952bdfe69536ab8b"
+    },
+    {
+      "path": "src/uha04/uha04_codec.c",
+      "git_blob": "90b8858a6eec2a5e90cd2c9b2606b01258acb239"
+    },
+    {
+      "path": "src/uha04/uha04_codec.h",
+      "git_blob": "d136ed8b1c68249e065ab3b5d8ca1cd1c4e0b967"
+    },
+    {
+      "path": "src/uha04/uha04_dec2.c",
+      "git_blob": "f7a0f53befee00e65813baad21ead75a9f286c2d"
+    },
+    {
+      "path": "src/uha04/uha04_dec3.c",
+      "git_blob": "75a30e4182da24a190708e99398aa43351036499"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_addr.h",
+      "git_blob": "b4046dc7b95f3e73c0123dfc24b06a3cc4278266"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_clean.c",
+      "git_blob": "ed06675c37fd69b01c48ac516d2497a51238c2d4"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_int.h",
+      "git_blob": "1e35e438cf5d9ec8c036ae574a81c53e406cd26f"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_lzp.c",
+      "git_blob": "ae46ae068131b67e2892bdeeabf4436453e41b95"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_ppm.c",
+      "git_blob": "7e5a6885adc056e5074776224d00ae5d3777fd5f"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_rc.c",
+      "git_blob": "56ea900b6a1f079c793761031c27c797312009a4"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_seed.c",
+      "git_blob": "8f9c4d018ea3bffe407f226b05f04f16fda32342"
+    },
+    {
+      "path": "src/uha04/uha04_dec4_state.h",
+      "git_blob": "e989a8d6f8f46473e7c2f5640d353645cd7e461f"
+    },
+    {
+      "path": "src/uha04/uha04_dec5.c",
+      "git_blob": "ed442fc27e3f249f26cf7f2dfffe21ad13051efd"
+    },
+    {
+      "path": "src/uha04/uha_types.h",
+      "git_blob": "f6cc377cb070cc717056f7e3954d4dd65b8b6553"
+    },
+    {
+      "path": "src/uha04/uharc_dec.h",
+      "git_blob": "a91ce77de951ef6a47ae8eed63a7cfb254ee1c65"
+    },
+    {
+      "path": "src/uharc.c",
+      "git_blob": "5de73f9922a102409de005cd0b1a0595bfb59eba"
+    },
+    {
+      "path": "src/wildcard.c",
+      "git_blob": "f58b4a3a5c86d718ac1db20c9b326c25a340ae4b"
+    },
+    {
+      "path": "src/wildcard.h",
+      "git_blob": "bd9056432059c122be00720c627c76de0d226fca"
+    }
+  ],
+  "matched_fixtures": [
+    {
+      "upstream": "corpus/archives_02/R02EXE1.UHA",
+      "git_blob": "d1393fa70787bc6d33946c5f561f51fe43a3e65a",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02EXE1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG0.UHA",
+      "git_blob": "7b7523e474616f867b12d7066dcd64fc17261ec4",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG0.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG1.UHA",
+      "git_blob": "983e6d46da0debd5944ceefea1dba1cb251a2ff4",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG2.UHA",
+      "git_blob": "ce2ab95a8603c76fb710bedcdc9264fb94c54872",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG3.UHA",
+      "git_blob": "933226c6537af00b2f7e04e1a10752aa7365b9a2",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG4.UHA",
+      "git_blob": "9c326accbe6d7c3a043317f7e44e39b930e16fb5",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG4.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02IMAG5.UHA",
+      "git_blob": "277dddd231ed6eeb117c353dda9dfaa5f66efc9a",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02IMAG5.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE0.UHA",
+      "git_blob": "a996eaa39cc854d65079d3f50ef8e5a09cfcb8d6",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE0.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE1.UHA",
+      "git_blob": "23ba47d0a880cb4f0baf8ec8cf5ac4cb641f2301",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE2.UHA",
+      "git_blob": "13300e4b130ea6a8a75fedb2bdb9dec02b148b96",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE3.UHA",
+      "git_blob": "088fdceaf33007b58481972de2c1d7c54c36dad2",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE4.UHA",
+      "git_blob": "b02ab920184b4e4dc481178bb41bc6227143c1f9",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE4.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ONE5.UHA",
+      "git_blob": "e1baf2f4ec855f09aa5c6c931027569bfe7d6660",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ONE5.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND0.UHA",
+      "git_blob": "10d176aa2fe33b81a5b3f55a059cffed2ebd790f",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND0.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND1.UHA",
+      "git_blob": "22d111622e74a6801fbf942f789efc2a206d23fc",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND2.UHA",
+      "git_blob": "84b433a3c0fed37a50de52d07d804e74933934bb",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND3.UHA",
+      "git_blob": "0c33eb2e0886ff6915356648aaf9daa187ee954e",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND4.UHA",
+      "git_blob": "4d58061d1c3c19e99964942f34fc018a08259535",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND4.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02RAND5.UHA",
+      "git_blob": "39b3b9c412549398d197f718b5cb8575dcf49b10",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02RAND5.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02SOUN1.UHA",
+      "git_blob": "073b08b381b4cbe83410a64c624874d6f2f37db3",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02SOUN1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02SOUN2.UHA",
+      "git_blob": "09468024abe37f9d76fde2a232176843dece7bec",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02SOUN2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02SOUN3.UHA",
+      "git_blob": "5015623e3903de162ce2b19482d0177e1af599a7",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02SOUN3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02TEXT1.UHA",
+      "git_blob": "927b100cba72c04397ee96c78767430ce4124e5b",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02TEXT1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02TEXT2.UHA",
+      "git_blob": "df3212a70bb3c7ecf903e285340c3d0c2a70ee8e",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02TEXT2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02TEXT3.UHA",
+      "git_blob": "fa2d27918aa1535c1d68f8ab30f93de3cc36d1e9",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02TEXT3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02TEXT5.UHA",
+      "git_blob": "c998884ae79805408e45a2aacfdc2f52d4a6e7dd",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02TEXT5.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO0.UHA",
+      "git_blob": "108206eb797b6352b510cf1dcda0125d4dc03c9b",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO0.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO1.UHA",
+      "git_blob": "c864d55556d582f92e17f1735bfb8d6920a1e570",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO1.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO2.UHA",
+      "git_blob": "7580666e7415a52811c5d030df6dc29bcbc5aeb0",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO2.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO3.UHA",
+      "git_blob": "d2c8d0d678fe829d1e31a13c4fbc7c55904fefd5",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO3.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO4.UHA",
+      "git_blob": "a9a1d8e9b01f29fdc6543cab6938eb991e619cab",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO4.UHA"
+    },
+    {
+      "upstream": "corpus/archives_02/R02ZERO5.UHA",
+      "git_blob": "ff1a5ccea6129e53c98736ad4785d13a8f3a9e97",
+      "local": "tests/fixtures/rust-native/legacy02/archives/R02ZERO5.UHA"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_b24_wav.uha",
+      "git_blob": "3b74f0f809c304535678dabfcbadc822a10ccd21",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_b24_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_c32_bmp.uha",
+      "git_blob": "000805aed9a47c3f59caf4cb224bcae958b39e17",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_c32_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_c3_wav.uha",
+      "git_blob": "b0358032bb7e4e4681c795328698c358b3370d0b",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_c3_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_g16_bmp.uha",
+      "git_blob": "4ff9d6e551d1f664fb988145f18dcdd480ef94a6",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_g16_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_g8_bmp.uha",
+      "git_blob": "5150bf631c8d180820977a4bbfdc493bd0e6537e",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_g8_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_m16_wav.uha",
+      "git_blob": "62f51e6ab806490e0508aa141f16a7524505512e",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_m16_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_m16b_wav.uha",
+      "git_blob": "b2b2ce46102768a9dfe4c00235a4bdb7c9f2ee27",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_m16b_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_m8_wav.uha",
+      "git_blob": "271db5971e2b73f48e73ac1cac28f8e200731a42",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_m8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_pic24_bmp.uha",
+      "git_blob": "747adf34fe1683559f38d0a036c3589f8485cef2",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_pic24_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_pic8_bmp.uha",
+      "git_blob": "45bea871555f0963dc472553f0fa858c7e9c7773",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_pic8_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_s8_wav.uha",
+      "git_blob": "ef1641fb37dc4dc8ae8acd8481d6bfd4684e922a",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_s8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_small_wav.uha",
+      "git_blob": "791c993f41086707e870ce9cf58545e6936e5691",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_small_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_snd_voc.uha",
+      "git_blob": "bdd1f9c2fafd264466ef48d32ffb61c7abc18ad9",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_snd_voc.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_sound_wav.uha",
+      "git_blob": "b00d5d4307778f5c9b3883bee426f9b7610e7b18",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_sound_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/alz_mm_st8_wav.uha",
+      "git_blob": "240ccba9103b103ccdc9bcf9be627faf10516ccf",
+      "local": "tests/fixtures/rust-native/legacy03/archives/alz_mm_st8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/filt_fax_mw.uha",
+      "git_blob": "e15f3f6a3415689412fb568771c4791b863a9498",
+      "local": "tests/fixtures/rust-native/legacy03/archives/filt_fax_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/filt_fax_mx.uha",
+      "git_blob": "c1f058c73941f18575ec7a315fdd78dc5fca2516",
+      "local": "tests/fixtures/rust-native/legacy03/archives/filt_fax_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/filt_fax_mz.uha",
+      "git_blob": "8d2f84cef478b12fdfaa850eee04b99d05be9b7f",
+      "local": "tests/fixtures/rust-native/legacy03/archives/filt_fax_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/lzp_md1.uha",
+      "git_blob": "dfb13dce360fcb86e36aaed770c17a8d412865cc",
+      "local": "tests/fixtures/rust-native/legacy03/archives/lzp_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/lzp_small.uha",
+      "git_blob": "1d2ec4fcba7cb1bae361da10dcc338aa902a3759",
+      "local": "tests/fixtures/rust-native/legacy03/archives/lzp_small.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/lzp_small_md1.uha",
+      "git_blob": "26106ba290668e9eae9ad5ba22b8da71d6ad5f78",
+      "local": "tests/fixtures/rust-native/legacy03/archives/lzp_small_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/md1_m1.uha",
+      "git_blob": "51b8a5b361c083c402e60da5607993b636bc993c",
+      "local": "tests/fixtures/rust-native/legacy03/archives/md1_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/ppm_kennedy.uha",
+      "git_blob": "ed239f54945e8b434e7fdf8fcac9f5f19c3e8a1b",
+      "local": "tests/fixtures/rust-native/legacy03/archives/ppm_kennedy.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/ppm_md1.uha",
+      "git_blob": "24d933ba68cb2e5524b5694d86b0b0bd1e250f88",
+      "local": "tests/fixtures/rust-native/legacy03/archives/ppm_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/pw_m2.uha",
+      "git_blob": "6005895588512101d51692a89ab377fb48220de3",
+      "local": "tests/fixtures/rust-native/legacy03/archives/pwph_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/pwph_m2.uha",
+      "git_blob": "6005895588512101d51692a89ab377fb48220de3",
+      "local": "tests/fixtures/rust-native/legacy03/archives/pwph_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/pwph_mx.uha",
+      "git_blob": "73d66145342d829565dbd4384ace641265a27fc7",
+      "local": "tests/fixtures/rust-native/legacy03/archives/pwph_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_m0.uha",
+      "git_blob": "9077170ad5330f50a57ebfe3b6a83331a2a36f39",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_m1.uha",
+      "git_blob": "efeb5acbc0df633a25a6587a899f1668679a563c",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_m2.uha",
+      "git_blob": "3e51f0337721c868b0010ca7258fe1047f28db7d",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_m3.uha",
+      "git_blob": "b2076caa0704054978a9c767998d88d818728503",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_mx.uha",
+      "git_blob": "1272f8e04889ae37be30c0d3a17a72006c4af86c",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_image_mz.uha",
+      "git_blob": "3a2a5baa6892b1b9be75e39b7fdb214f22066dd1",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_image_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_m0.uha",
+      "git_blob": "7ab1decd899a335cea2f968de60c47a17a378d8f",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_m1.uha",
+      "git_blob": "174d2590c588f5f0e289e459301cbcb60115d4ff",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_m2.uha",
+      "git_blob": "5676ae019c1f6c6719336123870d0152f31db002",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_m3.uha",
+      "git_blob": "244b179d4d13156f44d6bc8fefe9d0b35deb2bdd",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_mr.uha",
+      "git_blob": "cf48ba7f0ce09d516f05a977724d046651c3c6de",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_mw.uha",
+      "git_blob": "d3b6f2dbc6c3211f3577c9777710b2e51ec1a26b",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_mx.uha",
+      "git_blob": "1a5ab8a17b75ad9b81a3fef7c9f867a02a4c016b",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_one_mz.uha",
+      "git_blob": "5e93b835189ac7bb0a8b910533349f158f0c3344",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_one_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_m0.uha",
+      "git_blob": "2aa3bb2b4f2f8d7c0dc9e3ede5f4113dbf528b3e",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_m1.uha",
+      "git_blob": "b94f633174c18a27a52cbf89b8e47f558ba12996",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_m2.uha",
+      "git_blob": "7d241f8eae18332c35cf07c4544a5041cac094b2",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_m3.uha",
+      "git_blob": "990c5d5b4b8edc2d0012f5970d5498b01ca159bb",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_mr.uha",
+      "git_blob": "e6c4fd6f046ce3511c87250ad04c7edf8e48f888",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_mw.uha",
+      "git_blob": "94d2d2af1f7c22b55345a6f4a5eadc352f9ab1ab",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_mx.uha",
+      "git_blob": "3c344b8785312c7761ae6f340b11ca5975026a4b",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_random_mz.uha",
+      "git_blob": "688d571d4eb51d1246bab229292228b0c9414bd8",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_random_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_sound_m1.uha",
+      "git_blob": "24829b5bd9aefd34d328e9a5a938be5e24b80bb2",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_sound_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_sound_m2.uha",
+      "git_blob": "dfe9c53e263248f3e0fcd6e4b41613680ba76c17",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_sound_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_sound_m3.uha",
+      "git_blob": "6c2755dcbdd0506093987a0dfde90a05cb5dcff0",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_sound_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_sound_mx.uha",
+      "git_blob": "bc536a5c001961030792c4ea477610a88c1f27dc",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_sound_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_sound_mz.uha",
+      "git_blob": "a41ee579664a04c36f3be1c2afa862bc9ed4391f",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_sound_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_m1.uha",
+      "git_blob": "2c74f86635fa7a37001d22e664cf20ef42444052",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_m2.uha",
+      "git_blob": "887388df655e7aafe7d8c51cc0c0697b08ca7cc9",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_m3.uha",
+      "git_blob": "f9740716047a6b37708a5b0211a4121f5ae999d1",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_mw.uha",
+      "git_blob": "e5cb04e89baf67f98dc520620afb398ee474be39",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_mx.uha",
+      "git_blob": "e9f61cbff82c19f0969ba5aaed5025a6684d2de9",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_text_mz.uha",
+      "git_blob": "e57520f6ea889648411ecebf4624131d07d5ea69",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_text_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_m0.uha",
+      "git_blob": "49c1781eae4176b49ee8f2bd29068ea0addd9076",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_m1.uha",
+      "git_blob": "d9e3fb1e5e0cbc8c670e11243473489e775f0726",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_m2.uha",
+      "git_blob": "bad6194bd4da2863f8cee8e222471a067dfba481",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_m3.uha",
+      "git_blob": "4a2a8276be9b6e87ad35e98bdc621277320a9bc0",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_mr.uha",
+      "git_blob": "7ee99f5f3e87813a2ff66023385f1d74bf04caff",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_mw.uha",
+      "git_blob": "301fb448071046e0fb80be3db28e11af5710fc39",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_mx.uha",
+      "git_blob": "b9890d2272ab5d87e913e18a2b79bd8b965f19a9",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_03/single_zeros_mz.uha",
+      "git_blob": "bd1c26cc699a4802c69b59efa523f96f0520f018",
+      "local": "tests/fixtures/rust-native/legacy03/archives/single_zeros_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_b24_wav.uha",
+      "git_blob": "33efdac33e9c5f1a682f7c16c6aa212ae3ae5641",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_b24_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_c32_bmp.uha",
+      "git_blob": "9ac2b39c223a793ee5b40cd8046d905130b35127",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_c32_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_c3_wav.uha",
+      "git_blob": "063190b510c89034eefe8369a5ab66b87ac3c187",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_c3_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_g16_bmp.uha",
+      "git_blob": "5956fe2a181274d2a058cf85de5f8bca69d74b3b",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_g16_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_g8_bmp.uha",
+      "git_blob": "366d0406537c9866116123cbd7f639f0c1f58b48",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_g8_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_m16_wav.uha",
+      "git_blob": "607f38e9e7ab8f8f9411c399af659fdccbeb7a5a",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_m16_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_m16b_wav.uha",
+      "git_blob": "9c6a3c392ed09da32dd1dcbb71ac40a0fd27b4a1",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_m16b_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_m8_wav.uha",
+      "git_blob": "84dfb5f5c0fb830da6db8bbed6481a3aacd38d1b",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_m8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_pic24_bmp.uha",
+      "git_blob": "895b90ce66ce0f5450b5fa54ee8296dfefabaaa2",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_pic24_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_pic8_bmp.uha",
+      "git_blob": "b42d7a296a7f0b8975c06f2410249d2200d39d28",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_pic8_bmp.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_s8_wav.uha",
+      "git_blob": "6a2a659382f79c688cd39d3d2597865c05b112b9",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_s8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_small_wav.uha",
+      "git_blob": "5251271fb509584f3ed66e99d975e7b8c2fa5904",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_small_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_snd_voc.uha",
+      "git_blob": "f553be4c932c2e1c862a7eabb25dca704a83a1e0",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_snd_voc.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_sound_wav.uha",
+      "git_blob": "dba53d1902f203af18e0c9fee890847168db077a",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_sound_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/alz_mm_st8_wav.uha",
+      "git_blob": "72bc8b5f0483b05525aeb3be703370a1fc68ef03",
+      "local": "tests/fixtures/rust-native/legacy04/archives/alz_mm_st8_wav.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/filt_fax_mw.uha",
+      "git_blob": "2018d44d180835d9a336ac7cccbf7a3dbe23844c",
+      "local": "tests/fixtures/rust-native/legacy04/archives/filt_fax_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/filt_fax_mx.uha",
+      "git_blob": "857303f2cc92c1d16c82c24865649ee75a4c37a0",
+      "local": "tests/fixtures/rust-native/legacy04/archives/filt_fax_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/filt_fax_mz.uha",
+      "git_blob": "a591d4b8a68db4f1037e9d52e64b004d971e0ea7",
+      "local": "tests/fixtures/rust-native/legacy04/archives/filt_fax_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/lzp_md1.uha",
+      "git_blob": "c53ecafe945bb4fa915901234fd782e6d6b9538d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/lzp_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/lzp_small.uha",
+      "git_blob": "e00dbb89240a31225590a5b70dbf78775e184f7c",
+      "local": "tests/fixtures/rust-native/legacy04/archives/lzp_small.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/lzp_small_md1.uha",
+      "git_blob": "27a3dc6c2ae467f8e5fdc53674c9a208cd5e9eb3",
+      "local": "tests/fixtures/rust-native/legacy04/archives/lzp_small_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/md1_m1.uha",
+      "git_blob": "1d1eaa90366a77a5e311c19b7492b026b3d81330",
+      "local": "tests/fixtures/rust-native/legacy04/archives/md1_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/ppm_kennedy.uha",
+      "git_blob": "0271224a589140bc76a70a3e2d0b4b9563edbebc",
+      "local": "tests/fixtures/rust-native/legacy04/archives/ppm_kennedy.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/ppm_md1.uha",
+      "git_blob": "d4474189c042b2b67c1ca272206d86c7632ea30d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/ppm_md1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/pw_m2.uha",
+      "git_blob": "48d240a18d154f800e838da52d89139309802e05",
+      "local": "tests/fixtures/rust-native/legacy04/archives/pwph_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/pwph_m2.uha",
+      "git_blob": "48d240a18d154f800e838da52d89139309802e05",
+      "local": "tests/fixtures/rust-native/legacy04/archives/pwph_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/pwph_mx.uha",
+      "git_blob": "fd30fc293b2ccb6f8ca26e75711898f9cbb9015f",
+      "local": "tests/fixtures/rust-native/legacy04/archives/pwph_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_m0.uha",
+      "git_blob": "7bbab5aa8ceefe5729b59e7073f21ffa1a604826",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_m1.uha",
+      "git_blob": "80696a7cf8941eb48491d52487be95b926cf4876",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_m2.uha",
+      "git_blob": "e5c031772a0647cab10bf88b50ddaba731cfdb3d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_m3.uha",
+      "git_blob": "feb27457930ca8786737ba1d77a72aa787863cd0",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_mx.uha",
+      "git_blob": "e992218bce34536f5e546a5fcc6bf7ce87c9944d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_image_mz.uha",
+      "git_blob": "ce86b510b2b0213fc8d79e1ae81b7fe9c6bd4982",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_image_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_m0.uha",
+      "git_blob": "c3e3012864ee871dfc5075b844195dfe1aa6e53b",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_m1.uha",
+      "git_blob": "c21724d1a6a1b3e992534971a0e44bc35279d33c",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_m2.uha",
+      "git_blob": "3cdf6720059cf1bccdcf5b4283518c4b6d6052e8",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_m3.uha",
+      "git_blob": "2f7f5b60e6e560aaac33fb92af87b678d3b16a09",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_mr.uha",
+      "git_blob": "7723f7d982d03114f5186d9deedba41234dec7eb",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_mw.uha",
+      "git_blob": "f7b17360b8faebe26ab4694c0a524c13528627ba",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_mx.uha",
+      "git_blob": "04e6a43e132cc5227cd9257bc69e1b97f6fe8768",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_one_mz.uha",
+      "git_blob": "128e53bcdbad7c515c04236bd527ce3dde04b8cb",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_one_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_m0.uha",
+      "git_blob": "6e3bfe855d2457900054e78d62155dd160b8a7ef",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_m1.uha",
+      "git_blob": "5ee9c72fa12a4b5fca3c858cac091432257d47a9",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_m2.uha",
+      "git_blob": "78d31ed829d18a0cca8524cf9c81c43d04164978",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_m3.uha",
+      "git_blob": "3a0ba92cf9980bb740510136f66bf6a522a1dcc9",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_mr.uha",
+      "git_blob": "ccc1a2aea938129431948b6d6e2196f1bf56c4a6",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_mw.uha",
+      "git_blob": "6e476c5df94fb34784c2698af7f7ecaa1971c470",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_mx.uha",
+      "git_blob": "0a58e531d99269ae1b1c7740b1ecc29aa2027c9c",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_random_mz.uha",
+      "git_blob": "56d3a2c2aea0cdb33b85710f3d20baf1a3fb112b",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_random_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_sound_m1.uha",
+      "git_blob": "bd5dc694fcffcd618e6dd37477178439455ad345",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_sound_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_sound_m2.uha",
+      "git_blob": "78a4fc1a7e02045803fde496413834f54862b142",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_sound_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_sound_m3.uha",
+      "git_blob": "ee45bf2ca4eb0b73220b4e74c9c590880be89dbd",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_sound_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_sound_mx.uha",
+      "git_blob": "797ce2f127f12396068ee834662e6ee0c58ee62d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_sound_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_sound_mz.uha",
+      "git_blob": "898695db1f03e65d81fba7881d8335e67969dffe",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_sound_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_m1.uha",
+      "git_blob": "3e60427734c57ad1aecf01d763f139ba6771a31a",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_m2.uha",
+      "git_blob": "c1e9404641e4f8d35cff8a4f448fc89959473483",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_m3.uha",
+      "git_blob": "060d04f67d73d191f890a1bf15cced96a3937d87",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_mw.uha",
+      "git_blob": "ca3735ca058d4920e31c2a8bc314bde17727de8e",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_mx.uha",
+      "git_blob": "8cface72be58bccbd0c61bb7a46f7e2d0b9699e6",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_text_mz.uha",
+      "git_blob": "3663654f3941aca4e9d54d045fd78b504fccdd5d",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_text_mz.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_m0.uha",
+      "git_blob": "065b51ffa65e71ef9ef2c976049463d6847a80a5",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_m0.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_m1.uha",
+      "git_blob": "716ef4522f008a6fe945d716ccaf183892214312",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_m1.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_m2.uha",
+      "git_blob": "ad85b1c0d16efbc9e68677587f9b8be95ff2caca",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_m2.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_m3.uha",
+      "git_blob": "60ddda02414ac40943d67fab4d0c213c857979ea",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_m3.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_mr.uha",
+      "git_blob": "f340778843964aa970b0649a273dde9f1aa69fcf",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_mr.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_mw.uha",
+      "git_blob": "b30dd57724aeac6390706939c3507700161c6434",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_mw.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_mx.uha",
+      "git_blob": "6dc3062cbf835110a00fbcf70dd7aa03643ad56e",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_mx.uha"
+    },
+    {
+      "upstream": "corpus/archives_04/single_zeros_mz.uha",
+      "git_blob": "7ffda1ee06114d0f45d79a2a07a197c34ca89135",
+      "local": "tests/fixtures/rust-native/legacy04/archives/single_zeros_mz.uha"
+    }
+  ],
+  "local_source_sha256": {
+    "crates/uharc-core/src/decoders/legacy02/model.rs": "befd2dc53dab5df848d7435080eb71caeec63de33f3cdcc15a803a46d7eebf9e",
+    "crates/uharc-core/src/decoders/legacy02/mod.rs": "762b374cbbea9c3f2db7aa49519c68fae75602c7c0e742360f1da783c9e0900e",
+    "crates/uharc-core/src/decoders/legacy03/mod.rs": "44f03559e82cb4df68a5fe9c32dc6ba33b57e28df9fddcbacc3f98c1adbb08f3",
+    "crates/uharc-core/src/decoders/legacy04/lzp.rs": "f4720d62d98f8478dcad2d484be9e3fefa85b59374c53e6ed1fae1df5209e927",
+    "crates/uharc-core/src/decoders/legacy04/alz/mod.rs": "9febc33aa955a3e7c21c4716cc66cad47df0a3f7283afadd378f2033ce1633bb",
+    "crates/uharc-core/src/decoders/legacy04/alz/predictor.rs": "5c792247c0da50d7d928bf1469d8dddcf7802b56daf703db86b2e615a3cde53c",
+    "crates/uharc-core/src/decoders/legacy04/ppm/coding.rs": "b08dd31fddf1cb9e393b65ba5180217f34dc6c8511d6b08222d68ea2986d7de7",
+    "crates/uharc-core/src/decoders/legacy_probability.rs": "cdeba3b8a3a1a1cf924a3acb9c0b41ea07a6e1cfa4982b58e949864da3cc5c0c",
+    "crates/uharc-core/src/shared/probability.rs": "92a3983a8c04bc93e513a741200f150c3705f8bd13eb418be8404fd5029c7aa8",
+    "crates/uharc-core/src/shared/ppm/cost.rs": "3d985e07ca7d8df1b25a7edc4e94b04976fbdcb11f03b8b1050e98900d663f19",
+    "crates/uharc-engine/src/archive/container.rs": "5493cf012fd75eb09433e2207d5c0aaf43d3e91d17a8b363a3f6d2ab74f8aff6",
+    "crates/uharc-engine/src/decoders/dispatch.rs": "a81155c1c4f5161bcd2940ec4872305b4768059d240bb672c99227db84c342d6"
+  },
+  "sources": [
+    "https://api.github.com/repos/seb3773/uharc/commits/main",
+    "https://api.github.com/repos/seb3773/uharc/git/trees/9aa314bb53cb986f2ff4ae32d76199cf55920f4a?recursive=1",
+    "https://api.github.com/repos/seb3773/uharc/git/trees/dde87c26501855069580ea44359b00519f9e4eaf?recursive=1",
+    "https://github.com/seb3773/uharc/commit/61bf5f8132cf77d5eda420c46981720a7c7dadac",
+    "https://github.com/seb3773/uharc/commit/5f4c1999affd26e570be45d095e1269c7257667e",
+    "https://github.com/seb3773/uharc/commit/f48e159c0a83aa386a4f1d72ed9e588fe29b3b8b"
+  ]
+}

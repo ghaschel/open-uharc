@@ -20,6 +20,7 @@ mod mf;
 mod mm;
 mod post;
 mod predict;
+mod record_table;
 mod records;
 mod rw1;
 mod rw2;

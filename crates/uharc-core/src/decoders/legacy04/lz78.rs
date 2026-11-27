@@ -1,4 +1,4 @@
-//! Version 0.4 LSB-first dictionary codes and fixed-width run records.
+//! Legacy 0.2/0.3/0.4 LSB-first dictionary codes and fixed-width run records.
 use crate::{error::CodecError, shared::bytes::ByteReader};
 #[derive(Clone, Copy, Default)]
 struct Entry {
@@ -6,7 +6,7 @@ struct Entry {
     byte: u8,
 }
 #[derive(Default)]
-pub(super) struct Lz78 {
+pub(crate) struct Lz78 {
     entries: Vec<Entry>,
     stack: Vec<u8>,
 }

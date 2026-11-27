@@ -49,11 +49,21 @@ fn transform(bytes: &mut [u8], inverse: bool) -> bool {
     let Some(stride) = stride(bytes) else {
         return false;
     };
+    match stride {
+        1 => transform_channels::<1>(bytes, inverse),
+        2 => transform_channels::<2>(bytes, inverse),
+        3 => transform_channels::<3>(bytes, inverse),
+        4 => transform_channels::<4>(bytes, inverse),
+        _ => unreachable!("validated channel stride"),
+    }
+    true
+}
+fn transform_channels<const STRIDE: usize>(bytes: &mut [u8], inverse: bool) {
     let mut direction = [false; 4];
     let mut history = 0u32;
-    let shift = stride * 8 - 8;
+    let shift = STRIDE * 8 - 8;
     for (i, byte) in bytes.iter_mut().enumerate().skip(36) {
-        let phase = i % stride;
+        let phase = i % STRIDE;
         let raw = *byte;
         let previous = (history >> shift) as u8;
         if inverse {
@@ -81,5 +91,4 @@ fn transform(bytes: &mut [u8], inverse: bool) -> bool {
             history = history.wrapping_shl(8) | u32::from(raw);
         }
     }
-    true
 }

@@ -1,5 +1,6 @@
 pub mod container;
 pub mod error;
+mod legacy02;
 pub mod member;
 pub(crate) mod wire;
 pub use container::{ArchiveReader, DecodedArchive, Header, ReadLimits, ReadOptions};

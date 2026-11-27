@@ -41,6 +41,23 @@ mod tests {
     use super::{novel_excluded_mass, novel_weights};
 
     #[test]
+    fn excluded_mass_empty_dense_and_full_exclusion_extremes() {
+        let empty = [0; 256];
+        let dense = [1; 256];
+        let fallback = [u16::MAX; 256];
+        let all: Vec<u8> = (0..=255).collect();
+        assert_eq!(novel_excluded_mass(&empty, &fallback, &[]), 0);
+        assert_eq!(novel_excluded_mass(&dense, &fallback, &[]), 16_776_960);
+        assert_eq!(novel_excluded_mass(&empty, &fallback, &all), 16_776_960);
+        assert_eq!(novel_excluded_mass(&dense, &fallback, &all), 16_776_960);
+        assert_eq!(
+            novel_excluded_mass(&empty, &fallback, &[0, 0, 255, 255]),
+            131_070
+        );
+        assert_eq!(novel_excluded_mass(&dense, &[0; 256], &all), 0);
+    }
+
+    #[test]
     fn excluded_mass_matches_materialized_weights_with_duplicates_and_large_totals() {
         let mut seed = 1u32;
         for case in 0..256 {

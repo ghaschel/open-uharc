@@ -1,0 +1,560 @@
+# Legacy and ARM NEON Performance Implementation Plan
+
+> **For agentic workers:** Use superpowers:executing-plans to implement this plan task-by-task. Execute only the numbered task requested by the user; do not automatically advance or delegate. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Improve native M3 Max throughput while preserving exact UHARC behavior,
+then publish fresh, reproducible comparisons against both C references.
+
+**Architecture:** First remove portable algorithmic overhead in legacy decoding.
+Then optimize one vectorizable mechanism at a time behind bounded, safe Rust
+interfaces, retaining portable behavior and the core no-unsafe policy.
+
+**Tech Stack:** Existing Rust/Cargo workspace, native macOS ARM64, compiler
+auto-vectorization and selectively evaluated safe NEON abstractions, existing
+Rust parity/benchmark tooling, and separately executed pinned C references.
+
+**Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
+
+Date: 2026-11-26. Status: tasks 1–4 and pre-merge tasks 29–30 complete; tasks 5–28 pending.
+[Task 1 results and retained decision](../../validation/legacy-neon-01.md).
+[Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
+[Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
+[Task 4 smaller LZP tables and results](../../validation/legacy-neon-04.md).
+[Pre-merge full comparison](../../validation/legacy-neon-29.md) and
+[README verification](../../validation/legacy-neon-30.md) cover the accepted
+source after task 4. The user brought tasks 29–30 forward before merging and
+before further experiments; this does not complete tasks 5–28 or the campaign.
+
+## Global constraints
+
+1. One task per user request, one measured mechanism per experiment. If several
+   callers use a kernel, integrate and verify callers sequentially with separate
+   controls. A task can finish with a retained change or a documented rejection.
+2. Preserve existing uncommitted work. No automatic commits, staging, pushes,
+   releases, workflow changes or broad cleanup. GitHub Actions stay disabled.
+3. Preserve `#![forbid(unsafe_code)]` in `uharc-core`. Do not move custom unsafe
+   codec code into a new crate merely to bypass that policy. Task 6 evaluates
+   safe auto-vectorization first and any necessary safe Rust dependency explicitly.
+4. Keep compression bytes, interval ordering, rounding/wrapping, allocation/error
+   contracts, per-operation state, progress, filters and reset boundaries exact.
+   No compression-ratio changes or wider format work in this campaign.
+5. Keep the existing 731 modern cases and 219 original legacy archives (48 UHA02,
+   68 UHA03, 103 UHA04). Record additions separately. Do not reopen deferred valid
+   UHA03 method-78/79 fixture acquisition or claim complete format coverage.
+6. Preserve both historical C and newer upstream C. The newer reference is
+   upstream `dde87c26501855069580ea44359b00519f9e4eaf`; do not silently move it to a
+   later upstream revision or assume all its encoders produce valid output.
+
+## Working files and module boundaries
+
+Paths below are relative to this performance worktree, not the older parent
+checkout. `core/` in task file lists means `crates/uharc-core/src/`.
+
+| Responsibility | Existing location |
+| --- | --- |
+| UHA02 arithmetic reader and repeated runs | `core/decoders/legacy02/model.rs` |
+| UHA02 executable restoration | `core/decoders/legacy02/mod.rs` |
+| Shared UHA02/UHA03 counts | `core/decoders/legacy_probability.rs` |
+| UHA04 PPM cost/decoder | `core/decoders/legacy04/ppm/coding.rs`, `frequencies.rs` |
+| UHA04 LZP counts and search | `core/decoders/legacy04/lzp.rs` |
+| UHA04 ALZ plain copy and predictor | `core/decoders/legacy04/alz/mod.rs`, `predictor.rs` |
+| Shared masked probability operations | `core/shared/probability.rs` |
+| Modern ALZ search, models, copies and multimedia | `core/shared/alz/search.rs`, `byte_model.rs`, `codec.rs`, `state.rs`, `multimedia.rs`; `core/decoders/alz.rs` |
+| Modern LZP history and probabilities | `core/shared/lzp/mod.rs`, `model.rs`; `core/decoders/lzp.rs` |
+| Modern PPM costs, rows and record lookup | `core/shared/ppm/cost.rs`, `kernel.rs`, `record_table.rs`, `records.rs`, `predict.rs` |
+| PPM multimedia and legacy predictors | `core/shared/ppm/mm.rs`; `core/decoders/legacy03/ppm/predictor.rs`, `core/decoders/legacy04/ppm/predictor.rs` |
+| RLE scans and LZ78 phrase emission | `core/encoders/rle.rs`; `core/decoders/lz78.rs`, `core/decoders/legacy04/lz78.rs` |
+| Executable, multimedia and fax transforms | `core/shared/filter/executable.rs`, `multimedia.rs`, `fax.rs` |
+| Timing and correctness tooling | `tools/uharc-dev/src/benchmark.rs`, `tools/uharc-dev/examples/codec_timing.rs`, `bench/profiling.md` |
+| Tests | `crates/uharc-core/tests/`, source-local model tests; `crates/uharc-cli/tests/legacy_early_corpus.rs`, `legacy04_corpus.rs` |
+
+Only introduce `core/shared/simd.rs` if a genuinely shared, measured kernel needs
+it; keep codec semantics in their owning modules. Public codec APIs stay unchanged.
+Candidate kernels take bounded slices/fixed arrays and return the same scalar
+totals, positions or transformed bytes as their portable counterparts. Retain
+independent scalar test oracles. Do not create a general SIMD framework in advance.
+
+Each task produces `docs/validation/legacy-neon-NN.md` plus structured evidence
+when measurements are run. Put reproducible raw artifacts under
+`build/legacy-neon-NN/`; preserve source/binary hashes and reproduction commands
+in the durable report. Link results and mark the task complete here.
+
+## Benchmark and validation gate used by every implementation task
+
+- Pin the previous accepted Rust executable before editing. Profile the affected
+  workload, state the hypothesis, and separate layout, algorithm and vector changes.
+- Validate exact results before timing. Use independent fixtures/oracles rather
+  than expectations generated by the candidate. Add boundary tests where the
+  mechanism introduces risk; existing passing tests need not be made artificially red.
+- Compare ordinary release builds on native ARM64, with one excluded warmup per
+  binary/operation and at least eight alternating measured pairs for retained
+  claims. Keep builds, tests and profilers out of timing runs. Preserve all samples.
+- Report end-to-end elapsed/CPU time, RSS, archive size and verification. Kernel
+  timing explains the mechanism but does not replace archive-level measurements.
+  Test the opposite direction when a shared model changes.
+- Inspect assembly for vector experiments. Compare the previous implementation,
+  safe compiler-vectorized candidate, and explicit SIMD candidate only where
+  supported. Do not call an ordinary source loop a scalar machine-code baseline
+  without checking it. Do not globally disable vectorization in the production
+  baseline or compare native ARM with a Rosetta executable.
+- Keep short/tiny, incompressible, repetitive, text, executable, multimedia,
+  dictionary-wrap and solid-boundary controls. Repeat only when uncertainty or a
+  possible regression justifies it. A microbenchmark win alone is insufficient.
+- Retain only a justified result. Record memory/time tradeoffs explicitly; do not
+  hide regressions with a combined average or multiply earlier task percentages.
+- Finish the task report and stop. Do not begin the next task automatically.
+
+Run commands from the performance worktree. The current cached Cargo environment
+is `CARGO_HOME="$PWD/../rust/build/cargo-home" CARGO_NET_OFFLINE=true`. Use that
+prefix on Cargo commands where needed. Choose focused tests from the affected
+modules; examples are `cargo test -p uharc-core --test legacy04_models` and
+`cargo test -p uharc-cli --test legacy_early_corpus`. Repeat affected arithmetic
+tests with `--release` to catch profile-dependent overflow behavior.
+
+For the standard nine-workload comparison, reuse the documented developer CLI:
+
+```sh
+target/release/uharc-dev benchmark \
+  --baseline-binary references/c/macos-arm64/uharc \
+  --binary target/release/uharc \
+  --corpus build/parity/corpus-v1/inputs \
+  --output build/legacy-neon-NN/frozen-c \
+  --repetitions 8
+```
+
+Use a fresh output directory and the actual task number. Run separate comparisons
+with the preceding Rust and newer C binaries. Reuse the legacy family runners
+retained in task-15 structured evidence; keep independent expected-tree checks,
+including the UHA02 directory cases where C's path mapping is incorrect. Do not
+silently exclude a failing reference from a headline table: label its limitation.
+
+## Phase A — Portable legacy improvements
+
+### Task 1 — UHA04 PPM cost calculations
+
+**Files:** `core/decoders/legacy04/ppm/coding.rs`, `core/shared/probability.rs`;
+source-local probability/cost tests and `crates/uharc-core/tests/legacy04_models.rs`.
+
+- [x] Pin campaign-start sources/diff and executable, using previous task-15 final
+  Rust as the expected starting point. Audit frozen C and the existing newer
+  `build/codec-performance-13/reference-c`; establish fresh UHA04 C measurements.
+- [x] Replace the cost-only materialization of a 256-entry fallback row in
+  `Frequencies::symbol_price` with direct totals/excluded mass, following the
+  existing modern PPM helper. Leave actual row decoding and SIMD for later tasks.
+- [x] Verify duplicate exclusions, empty/dense contexts, totals above 65535,
+  caller-specific wrapping and exact frozen cost/decoder traces. Benchmark UHA04
+  PPM extraction against previous Rust and newer C; publish the decision.
+
+### Task 2 — UHA02 buffered arithmetic decoding
+
+**Files:** `core/decoders/legacy02/model.rs` (`Range`); local reader tests.
+
+- [x] Introduce a bounded bit reservoir and bulk renormalization without changing
+  arithmetic intervals or adding reciprocal caching in the same experiment.
+- [x] Compare consumed bits, code/span and errors with the existing reader over
+  refill boundaries, all relevant bit offsets, tiny/truncated input and EOF tails.
+- [x] Run affected UHA02 originals and arithmetic checks in debug/release, then
+  measure combined-family extraction separately from STORE/LZP controls.
+
+### Task 3 — UHA02 batched run updates
+
+**Files:** `core/decoders/legacy02/model.rs`, `core/decoders/legacy_probability.rs`.
+
+- [x] Batch updates only once the repeated-symbol context is stable. Preserve
+  initial transformed bytes and contexts requiring per-byte updates. Use bounded
+  contiguous dictionary fills where valid, including the wrap split.
+- [x] Split batches at each rescale threshold and preserve the exact update count
+  when output ends inside a run. Compare full model/history state with scalar
+  repetition around 0x4000, multiple rescales, member limits and dictionary wrap.
+- [x] Check UHA03 if shared helpers change. Benchmark run-heavy and mixed UHA02
+  inputs against task 2 and C; report this mechanism independently.
+
+### Task 4 — UHA04 LZP smaller probability tables
+
+**Files:** `core/decoders/legacy04/lzp.rs`; local model tests and legacy04 fixtures.
+
+- [x] Replace each 256-entry cumulative tree with 16 group summaries while
+  retaining the 256 symbol counts. Keep this experiment ordinary safe Rust.
+  For 330 rows of u16 values, the table reduction is 158,400 bytes (154.7 KiB),
+  not a promise of the same observable peak-RSS reduction.
+- [x] Verify every interval boundary, zero-frequency plateaus, exclusions,
+  fallback rows 328/329, rescale/reset and member/dictionary boundaries. Do not
+  assume UHA02/03's always-positive model has identical semantics.
+- [x] Measure extraction, reset cost and memory against previous Rust/newer C.
+  Retain the layout only with a documented result; later NEON tasks depend on
+  whichever representation actually survives this experiment.
+
+### Task 5 — UHA04 ALZ plain match copying
+
+**Files:** `core/decoders/legacy04/alz/mod.rs`; legacy04 model/corpus tests.
+
+- [ ] Batch plain-group match copying and history maintenance without changing
+  multimedia predictor paths. Reconstruct final history correctly for matches
+  shorter than four bytes as well as long matches.
+- [ ] Preserve forward LZ expansion for distance < length: ordinary memmove is
+  not equivalent when new output becomes the source of later bytes. Test distance
+  1, 2 and other short periods, wrap, exact output end and partial final output.
+- [ ] Check future dictionary/history state as well as immediate bytes; benchmark
+  plain ALZ and multimedia controls. Explicit vector copying remains task 27.
+
+## Phase B — ARM NEON experiments, one mechanism per task
+
+These are concrete candidates found in the current code. Later candidates are
+deliberately lower confidence: a profile showing negligible opportunity can
+close a task with evidence, without introducing speculative production code.
+NEON processes 128-bit vectors; safe compiler auto-vectorization can already
+produce those instructions. See [Arm's migration guide](https://learn.arm.com/learning-paths/cross-platform/vectorization-comparison/1-vectorization/)
+and [Rust architecture APIs](https://doc.rust-lang.org/stable/core/arch/).
+
+### Task 6 — Establish the safe NEON experiment path
+
+**Files:** `bench/profiling.md`, `tools/uharc-dev/examples/codec_timing.rs` and its
+tests; `core/shared/mod.rs`/new `simd.rs` only if justified. Cargo manifests and
+lockfile only if a reviewed safe Rust dependency is actually selected.
+
+- [ ] Inspect current hot-loop assembly on M3 Max and record which kernels are
+  already vectorized. Establish identical input/output boundaries for kernel and
+  end-to-end comparisons without changing a production algorithm.
+- [ ] Prove a bounded safe implementation can emit NEON with the pinned compiler.
+  Prefer auto-vectorization; evaluate a safe abstraction if needed, checking
+  ARM backend, fallback, license, maintenance and compiler compatibility. Do not
+  silently require nightly, change global CPU flags or weaken the core safety rule.
+- [ ] Make candidate/fallback paths independently testable without adding a user
+  CLI switch. Use isolated experimental builds if suitable. Verify selection,
+  bounds and non-ARM compilation where a target is available; record unavailable
+  native-platform execution as untested. Record a no-go if safe NEON is not viable.
+
+### Task 7 — UHA04 LZP group and symbol search
+
+**Files:** `core/decoders/legacy04/lzp.rs`; task-6 helper only if reused.
+
+- [ ] Compare group totals in parallel, then use vector prefix sums/comparisons
+  within the selected group, preserving descending symbol order and exclusions.
+- [ ] Exhaust interval edges, empty groups, zero plateaus and invalid points
+  against the task-4 scalar oracle. Measure small contexts and dense rows.
+- [ ] Run UHA04 LZP parity and extraction benchmarks; keep arithmetic updates
+  unchanged so selection cost is isolated.
+
+### Task 8 — UHA02/UHA03 group and symbol search
+
+**Files:** `core/decoders/legacy_probability.rs` (`LiteralModel::interval`).
+
+- [ ] Vectorize group selection and within-group cumulative comparisons using
+  this model's own interval contract, including the excluded lower half.
+- [ ] Compare every valid point for representative/rescaled models and reject
+  invalid points exactly as before. Preserve first/last-symbol boundary choices.
+- [ ] Check and benchmark both UHA02 and UHA03 combined families independently.
+  Their arithmetic coders remain unchanged.
+
+### Task 9 — Cumulative probability updates
+
+**Files:** `core/decoders/legacy_probability.rs`, `core/decoders/legacy04/lzp.rs`;
+other contiguous cumulative-row callers only after individual profiling.
+
+- [ ] Add the same increment to multiple affected cumulative entries per vector.
+  Preserve unaffected lanes and per-symbol rescale timing. Do not try to vectorize
+  arbitrary Fenwick pointer walks as though they were contiguous arrays.
+- [ ] Verify all symbol positions, unaligned starts, tails and threshold crossings
+  against scalar updates; retain each caller's width and overflow semantics.
+- [ ] Benchmark updates and affected families, integrating callers sequentially.
+
+### Task 10 — Frequency rescaling
+
+**Files:** `core/decoders/legacy_probability.rs`, `core/decoders/legacy04/lzp.rs`,
+`core/shared/lzp/model.rs`, `core/shared/ppm/fenwick.rs`, `core/shared/alz/byte_model.rs`;
+legacy PPM frequency owners where profiling shows the same opportunity.
+
+- [ ] Vectorize independent count halving/rounding/flooring, preserving zero vs
+  minimum-one rules per model. Rebuild totals with existing exact ordering first.
+- [ ] Test odd/even/maximal counts, repeated rescaling, floors and total rebuilds;
+  widening before addition must preserve the original mathematical result.
+- [ ] Benchmark rescale-heavy controls and normal workloads in both directions;
+  add each caller separately and reject call overhead that erases gains.
+
+### Task 11 — Masked probability totals
+
+**Files:** `core/shared/probability.rs`, `core/shared/ppm/cost.rs`,
+`core/decoders/legacy04/ppm/coding.rs`, relevant ALZ/LZP sum callers.
+
+- [ ] Compare context counts with zero, select eligible weights and reduce in
+  vectors without constructing a fallback row. Keep duplicate exclusion handling.
+- [ ] Preserve exact u32 block totals and any caller's intentional later u16
+  wrapping. Test totals exceeding 65535 and exclusion lists containing duplicates.
+- [ ] Compare against task 1's cheaper algorithm, then benchmark affected encode
+  and decode paths; do not attribute task 1's temporary-row/work removal to SIMD.
+
+### Task 12 — Masked fallback-row construction
+
+**Files:** `core/shared/probability.rs` (`novel_weights`) and its decoding callers.
+
+- [ ] Vectorize mask/select/store and exact totals where a caller genuinely needs
+  the full row. Keep cost-only callers on task 11's no-materialization path.
+- [ ] Check every output lane, exclusions and widened totals against an independent
+  scalar row; cover all-zero, dense and maximal frequency cases.
+- [ ] Measure affected PPM/LZP/ALZ fallback decoding and encode controls separately.
+
+### Task 13 — Descending fallback symbol search
+
+**Files:** `core/shared/lzp/model.rs`, `core/shared/ppm/kernel.rs`,
+`core/decoders/legacy04/ppm/coding.rs`, applicable ALZ byte-model search.
+
+- [ ] Use vector block sums to skip ineligible ranges, then resolve the selected
+  block without changing descending order, strict inequalities or accumulator
+  wrapping. Keep this separate from row construction and direct group search.
+- [ ] Test points exactly at block/symbol boundaries, empty blocks, exclusions
+  and wrap-sensitive accumulators against existing scalar/frozen traces.
+- [ ] Benchmark sparse and dense fallbacks per caller; preserve earlier rejected
+  search experiments as controls rather than assuming a wider loop fixes them.
+
+### Task 14 — ALZ longest-match comparison
+
+**Files:** `core/shared/alz/search.rs`; `crates/uharc-core/tests/alz_encode.rs`.
+
+- [ ] Compare bounded 16-byte chunks after the existing cheap short-prefix check;
+  determine the first differing byte exactly. Keep search order and parser choices.
+- [ ] Test mismatches at every lane, alignment/tail, exact bounds and long matches;
+  validate full match decisions, not only eventual round trips.
+- [ ] Compare ALZ fast/normal/best, long repetitive data and short-match controls
+  against the retained word-at-a-time implementation and C.
+
+### Task 15 — LZP match comparison
+
+**Files:** `core/shared/lzp/mod.rs` (`encode_match`); LZP encode tests.
+
+- [ ] Compare complemented input with history in vectors where contiguous and
+  initialized. Preserve the 255-byte limit, circular history, short-period repeats
+  and subsequent rank-valid length reduction.
+- [ ] Check all mismatch lanes, distance zero/one/short periods, dictionary wrap
+  and input tails. Compare exact accepted/rejected candidates and lengths.
+- [ ] Measure compression and unchanged decoding controls; short matches may favor
+  the existing loop, so select a threshold only with repeatable evidence.
+
+### Task 16 — RLE literal-boundary scanning
+
+**Files:** `core/encoders/rle.rs` (`literal_prefix`); RLE encoder tests.
+
+- [ ] Scan vectors for escape bytes and run-start patterns while preserving the
+  existing literal/run split and token limits. Leave run-length counting unchanged.
+- [ ] Test patterns crossing vector boundaries, each escape value, all tail
+  lengths, short runs and the 65,535-byte split boundary against the scalar oracle.
+- [ ] Benchmark mixed, incompressible, escape-heavy and short-run controls against
+  the existing eight-byte scan; retain exact compressed output.
+
+### Task 17 — RLE run-length counting
+
+**Files:** `core/encoders/rle.rs`; RLE encoder tests.
+
+- [ ] Broadcast the repeated byte and compare chunks to find the first mismatch.
+  Preserve token splitting and task-16 literal scanning unchanged.
+- [ ] Verify all first-mismatch lanes, short/long runs, end-of-input and lengths
+  around 65,535; compare exact output and progress with the previous encoder.
+- [ ] Measure long-run gains alongside short-run and mixed regressions.
+
+### Task 18 — UHA02 executable-marker scanning
+
+**Files:** `core/decoders/legacy02/mod.rs` (`inverse_executable`).
+
+- [ ] Find E8/E9 candidate bytes in vectors; retain scalar relocation processing
+  and its skips. Recompute candidate validity after each modification/skip.
+- [ ] Check adjacent markers, markers inside operands, the final 15-byte tail,
+  tiny inputs and mutation of bytes included in a previously loaded vector.
+- [ ] Validate transformed originals and benchmark executable-heavy UHA02 inputs.
+
+### Task 19 — Modern executable-marker scanning
+
+**Files:** `core/shared/filter/executable.rs`; transform tests.
+
+- [ ] Apply vector candidate discovery to forward and inverse scanning, preserving
+  their format classification, relocation rules, tables, skips and PPM-swap mode.
+- [ ] Test boundaries, dense markers, invalid targets, table transitions and tails
+  against independent transformed fixtures, not only encode/decode round trips.
+- [ ] Benchmark filtered and unfiltered controls; do not reuse UHA02's distinct
+  restoration semantics as an oracle.
+
+### Task 20 — Executable relocation byte-plane shuffling
+
+**Files:** `core/shared/filter/executable.rs` (`relocate`); transform tests.
+
+- [ ] Vectorize the four-plane byte interleave/deinterleave using bounded shuffles.
+  Keep the dependent 16-bit delta calculation unchanged in this experiment.
+- [ ] Verify both directions, every tail/alignment, relocation length limits and
+  rejection paths against the existing transformation bytes.
+- [ ] Benchmark relocation-bearing inputs; close as low-value if this work is
+  negligible. This is separate from E8/E9 candidate scans.
+
+### Task 21 — Multimedia forward filtering
+
+**Files:** `core/shared/filter/multimedia.rs`; transform tests.
+
+- [ ] Evaluate vector channel deltas and direction masks for strides 1/2/3/4.
+  Derive the exact sign-state transition, including 0x80, before batching; the
+  filter has per-channel history and is not independent byte subtraction.
+- [ ] Compare transformed bytes and carry state at every chunk boundary, header
+  offset, direction flip and partial frame against the current implementation.
+- [ ] Benchmark each supported stride plus mixed compression controls against
+  the already retained constant-stride loops; reject per-channel regressions.
+
+### Task 22 — Multimedia inverse filtering
+
+**Files:** `core/shared/filter/multimedia.rs`; transform tests.
+
+- [ ] Evaluate per-channel sign-prefix and byte-prefix reconstruction with exact
+  carry state across vector chunks; leave task-21 forward behavior unchanged.
+- [ ] Validate arbitrary encoded byte patterns, wrapping sums, direction flips,
+  stride 3, short tails and chunk continuity against an independent scalar oracle.
+- [ ] Benchmark extraction separately for each stride. If dependency/shuffle cost
+  beats any vector benefit, retain scalar restoration with recorded evidence.
+
+### Task 23 — Multimedia predictor arithmetic
+
+**Files:** `core/shared/alz/multimedia.rs`, `core/shared/ppm/mm.rs`,
+`core/decoders/legacy04/alz/predictor.rs`; corresponding legacy03/04 PPM predictors.
+
+- [ ] Vectorize independent multiply/add terms within one prediction where they
+  are hot. Use existing integer widths, signedness and wrapping; no floating-point
+  approximation or assumption that optional integer-dot instructions are required.
+- [ ] Compare predicted values and history after every symbol, including extrema,
+  channel changes and wrap-sensitive cases. Do not batch dependent future symbols.
+- [ ] Integrate and benchmark one predictor caller at a time with filtered and
+  plain controls; short five-term sums may not repay packing/reduction overhead.
+
+### Task 24 — Multimedia predictor error accumulation
+
+**Files:** Same predictor owners as task 23, limited to error/score updates.
+
+- [ ] Evaluate simultaneous independent candidate errors and accumulator updates;
+  leave task-23 prediction arithmetic and adaptation ordering unchanged.
+- [ ] Preserve signed folding, counter wrap, reset periods and first-minimum
+  tie-breaking. Compare complete state immediately before/after adaptation.
+- [ ] Benchmark each affected predictor separately; do not assume channels are
+  independent when the model carries global history between them.
+
+### Task 25 — PPM record/tag lookup
+
+**Files:** `core/shared/ppm/record_table.rs`, `records.rs`, `predict.rs`; actual
+record-search owners found by profiling. Legacy record scans only if independently hot.
+
+- [ ] Evaluate vector equality for candidate tags/symbol lists without changing
+  logical indices, first-hit order, replacement or promotion. Existing grouped
+  records are adjacent, but their tags are strided; account for gather/packing cost.
+- [ ] Check duplicate tags, collisions, full buckets, replacement and promotion
+  against complete scalar model traces. Avoid a new layout change in this task.
+- [ ] Benchmark PPM encode/decode on text/binary controls; reject if extracting
+  tags costs more than the small scalar search.
+
+### Task 26 — Fax bit transposition
+
+**Files:** `core/shared/filter/fax.rs`; transform tests and original fax fixtures.
+
+- [ ] Evaluate vector bit masks and transposition for the existing 1728-by-2376
+  monochrome layout, preserving the exact row/bit order and size guard.
+- [ ] Compare one-hot bit patterns, row boundaries and complete transformed
+  fixtures independently. Keep output allocation behavior unchanged initially.
+- [ ] Benchmark fax restoration and the full affected archive extraction; this
+  narrow-format improvement must not be advertised as general codec acceleration.
+
+### Task 27 — Plain match-copy vector kernels
+
+**Files:** `core/shared/alz/codec.rs`, `core/shared/alz/state.rs`, `core/decoders/alz.rs`,
+`core/shared/lzp/mod.rs`, `core/decoders/lzp.rs`, `core/decoders/legacy04/alz/mod.rs`.
+
+- [ ] Compare explicit safe vector copying with existing slice copies/fills and
+  task-5 batching. Start with long contiguous initialized sources; handle repeating
+  short-distance patterns only with proven forward-expansion semantics.
+- [ ] Validate overlap, source/destination wrap, short tails, history, model/member
+  boundaries and output limits. Preserve any required per-byte state transitions.
+- [ ] Integrate callers individually. Retain runtime/library copies if they are
+  already faster; manual copying has no automatic advantage over optimized memcpy.
+
+### Task 28 — LZ78 phrase emission
+
+**Files:** `core/decoders/lz78.rs`, `core/decoders/legacy04/lz78.rs`; LZ78 tests.
+
+- [ ] Profile whether reversing/emitting the reconstructed phrase stack is large
+  enough to matter. Evaluate vector byte reversal in bounded output chunks while
+  keeping dependent dictionary traversal and code reading unchanged.
+- [ ] Check odd lengths, chunk order/tails, special next-code phrases, reset and
+  output limits against independent fixtures and the scalar decoder.
+- [ ] Benchmark modern and legacy extraction independently. Close without code if
+  dictionary walking dominates or short phrases make the vector path unhelpful.
+
+## Phase C — Full comparison and documentation
+
+### Task 29 — Final acceptance and Rust/C performance review
+
+**Files:** `tools/uharc-dev/src/benchmark.rs` only if coverage needs extension;
+`docs/validation/legacy-neon-29.md` and structured evidence; validation index.
+
+- [x] Freeze final source/build/binary identities. Compare final Rust with this
+  campaign's starting Rust, frozen historical C, and the pinned newer upstream C
+  as separate series. Preflight C correctness per workload; unsupported/incorrect
+  cases get explicit labels, not speedup claims or silently patched C binaries.
+- [x] Cover m0 STORE, mr RLE, mw LZ78, mz LZP, mx PPM, m1/m2/m3 ALZ in compression
+  and extraction, plus large Mozilla and existing adverse controls. Legacy UHA02,
+  UHA03 and UHA04 get separate extraction-only family tables and reference labels.
+- [x] Run the full modern 731-case parity and 219-original legacy replay with the
+  exact final executable. Run debug/release workspace tests, fmt and Clippy with
+  warnings denied; audit dependencies, safety boundaries and fallback selection.
+  Validate accelerated/fallback implementations independently where both exist.
+- [x] Record time, throughput, RSS, size and raw samples; separate kernel from
+  end-to-end results and retain negative/inconclusive findings. Preserve known
+  fixture/platform gaps and keep Actions off. Review every retained experiment.
+
+Full validation commands include `cargo test --workspace --locked`, its
+`--release` variant, `cargo fmt --all -- --check`, and
+`cargo clippy --workspace --all-targets --locked -- -D warnings`. Use the existing
+`uharc-dev parity` manifest/replay interface documented in
+`tools/uharc-dev/README.md` and the legacy runners pinned in the previous report.
+No fixed passing-test count is promised before this campaign adds its checks.
+
+### Task 30 — README update
+
+**Files:** `README.md`, `docs/README.md`, `docs/validation/README.md`, and this plan.
+
+- [x] Replace performance tables with task-29 measurements, clearly identifying
+  M3 Max/native ARM64, corpus, build flags, baseline binaries and sample method.
+- [x] Explain retained changes and practical outcomes per mode and direction.
+  Preserve regressions, inconclusive cases, memory tradeoffs, legacy limits and
+  provenance credit to our unpacking/decompilation and seb3773's reconstruction.
+- [x] Link detailed evidence and reproduction instructions. Use time reduction
+  `100*(1 - Rust_time/C_time)` and throughput ratio `C_time/Rust_time` accurately;
+  never equate a 20% time reduction with a 20% throughput increase. Check tables,
+  links and document consistency; no codec rerun for documentation-only edits.
+
+## Other possibilities and deliberate boundaries
+
+This is an inventory of practical candidates in this codebase, not a claim that
+every future SIMD algorithm has been enumerated. Reprofile after retained work;
+add newly evidenced mechanisms as explicit tasks rather than quietly expanding one.
+
+| Area | Treatment |
+| --- | --- |
+| Model initialization, fills and bulk STORE/RLE copies | Inspect generated code in task 6 and copying in task 27. Existing `fill`, slice copies and memory routines may already use SIMD or be bandwidth-bound; no blanket manual rewrite. |
+| Byte classification/table lookup | Review inside the owning scan/predictor task. A vectorized 256-bin histogram needs conflict handling and is not a simple parallel increment; propose a separate task only if a hot caller remains. |
+| CRC32 instructions and PMULL folding | Potential ARM acceleration, but CRC instructions are a separate extension and PMULL belongs to cryptographic extensions. They are not included as generic NEON wins; schedule separate CRC experiments if requested. |
+| UHA02 reciprocal caching | Separate portable division/memory tradeoff mentioned in the upstream audit; do not bundle it into task 2 or claim it is NEON. |
+| Model prefetch | Memory-latency experiment rather than vector arithmetic; keep separate from the NEON result. |
+| Range coding and adaptive stream encryption | Carry/interval or keystream state depends on previous steps. No naive lane-parallel decoding/encryption of one stream. Independent streams/sections would be another scheduling experiment. |
+| LZ78 pointer traversal, PPM context transitions, ALZ parsing | Data-dependent work stays scalar unless a new profile identifies an independent subproblem. Tasks 14/25/28 target bounded comparisons, lookup and emission only. |
+| SVE, SME, GPU and multithreading | Outside this M3 Max NEON campaign and the current format-preserving task list. |
+
+## Review focus and concrete failure modes
+
+Before closing a task, check exact interval ordering, bounded reads/writes,
+operation-owned state, and truthful benchmark attribution. Self-review the plan
+and code; do not spawn agents unless the user or applicable instructions authorize it.
+
+| Failure | Owning tasks and required evidence |
+| --- | --- |
+| Vector reduction overflows before widening; exclusions counted twice | 1, 10–13: independent wide-total tests, duplicates, caller wrapping and frozen traces |
+| Reservoir reads beyond EOF or changes renormalization bit order | 2: consumed-bit/state differential tests and truncated-input boundaries |
+| Batched runs cross a rescale or output end with the wrong number of updates | 3, 9–10: compare full model state at each threshold and final partial run |
+| Vector loads/copies cross allocation, ring or tail bounds; overlapping match fails to expand | 5, 14–20, 27–28: exhaustive lane/tail cases, small distances, wrap, bounded slices |
+| Search/predictor changes equality ordering or direction carry | 7–8, 13, 21–25: interval edges, duplicate tags, first-minimum ties and per-symbol state traces |
+| Performance gain is actually a changed algorithm/reference, compiler flags or invalid output | 6 and 29: assembly, source/build hashes, matched options, correctness preflight and separate reference tables |
+
+Plan review completed on 2026-11-26: requested priorities preserved; UHA02 changes
+split for attribution; concrete NEON candidates, lower-confidence exits, deferred
+coverage and final documentation gates included. Tasks 1–4 are retained; tasks
+29–30 provide a fresh pre-merge acceptance/documentation checkpoint for that
+source. Tasks 5–28 remain unstarted. No automatic commit, merge or push occurred.

@@ -508,3 +508,69 @@ impl ByteModel {
         Ok(symbol)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{ByteModel, RangeDecoder, RangeEncoder, Row};
+
+    #[test]
+    fn literal_tree_matches_descending_intervals_with_and_without_exclusion() {
+        let mut sparse = [0u16; 256];
+        for (symbol, width) in [(0, 5), (3, 1), (127, 7), (128, 3), (255, 2)] {
+            sparse[symbol] = width;
+        }
+        let mut model = ByteModel::default();
+        model.rows.push(Row::empty());
+        for frequencies in [sparse, [1; 256], [255; 256]] {
+            model.rows[0].frequency = frequencies;
+            model.rows[0].rebuild();
+            for predicted in [
+                None,
+                Some(0),
+                Some(3),
+                Some(127),
+                Some(128),
+                Some(156),
+                Some(255),
+            ] {
+                model.predicted = predicted;
+                let total: u32 = frequencies
+                    .iter()
+                    .enumerate()
+                    .filter(|&(i, _)| Some(i as u8) != predicted)
+                    .map(|(_, &width)| u32::from(width))
+                    .sum();
+                let mut low = 0;
+                // Build expected intervals linearly, without the Fenwick tree
+                // or the literal encoder. Check both edges of every interval.
+                for symbol in (0..256).rev() {
+                    if predicted == Some(symbol as u8) {
+                        continue;
+                    }
+                    let width = u32::from(frequencies[symbol]);
+                    if width == 0 {
+                        continue;
+                    }
+                    for threshold in [low, low + width - 1] {
+                        let mut writer = RangeEncoder::new();
+                        writer.encode(threshold, 1, total).unwrap();
+                        let packed = writer.finish().unwrap();
+                        let mut reader = RangeDecoder::new(&packed).unwrap();
+                        let actual_threshold = reader.threshold(total).unwrap();
+                        assert_eq!(actual_threshold, threshold);
+                        assert_eq!(
+                            model
+                                .decode_context(&mut reader, 0, total, actual_threshold, total)
+                                .unwrap(),
+                            symbol as u8
+                        );
+                        assert_eq!(model.predicted, predicted);
+                    }
+                    low += width;
+                }
+                assert_eq!(low, total);
+            }
+            assert_eq!(model.rows[0].frequency, frequencies);
+        }
+    }
+}

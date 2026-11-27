@@ -5,6 +5,69 @@ use crate::error::CodecError;
 pub(crate) const NONE: usize = 256;
 pub(crate) const RUN: usize = 257;
 pub(crate) const FIRST: usize = 258;
+
+/// Encoder-only acceleration for children of the 256 literal roots.
+pub(crate) struct RootChildren {
+    children: Vec<u16>,
+    tails: [u16; 256],
+}
+impl Default for RootChildren {
+    fn default() -> Self {
+        Self {
+            children: Vec::new(),
+            tails: [NONE as u16; 256],
+        }
+    }
+}
+impl RootChildren {
+    pub fn prepare(&mut self) -> Result<(), CodecError> {
+        self.children
+            .try_reserve(65536usize.saturating_sub(self.children.len()))
+            .map_err(|_| CodecError::AllocationFailed)?;
+        self.children.resize(65536, 0);
+        self.clear();
+        Ok(())
+    }
+    pub fn clear(&mut self) {
+        // A missing tail also invalidates the entire row. Clear that row only
+        // when its first child is inserted in the new dictionary generation.
+        self.tails.fill(NONE as u16);
+    }
+    pub fn find(&self, root: usize, byte: u8) -> (usize, usize) {
+        let tail = self.tails[root] as usize;
+        if tail == NONE {
+            return (NONE, NONE);
+        }
+        let child = self.children[root * 256 + usize::from(byte)] as usize;
+        (if child == 0 { NONE } else { child }, tail)
+    }
+    pub fn insert(&mut self, root: usize, byte: u8, index: usize) {
+        if self.tails[root] == NONE as u16 {
+            self.children[root * 256..(root + 1) * 256].fill(0);
+        }
+        self.children[root * 256 + usize::from(byte)] = index as u16;
+        self.tails[root] = index as u16;
+    }
+    pub fn rebuild(&mut self, dictionary: &Dictionary) -> Result<(), CodecError> {
+        self.clear();
+        // Pruning compacts and renumbers surviving entries. Rebuild from the
+        // canonical chains, preserving their insertion order and final sibling.
+        for root in 0..NONE {
+            let mut child = dictionary.entries[root].link as usize;
+            let mut steps = 0;
+            while child != NONE {
+                if child >= dictionary.next || steps >= dictionary.entries.len() {
+                    return Err(CodecError::InvalidData);
+                }
+                let entry = &dictionary.entries[child];
+                self.insert(root, entry.byte, child);
+                child = entry.parent as usize;
+                steps += 1;
+            }
+        }
+        Ok(())
+    }
+}
 #[derive(Clone, Copy, Default)]
 pub(crate) struct Entry {
     /// First child in the encoder; temporary child list during decoder rebuild.
@@ -160,5 +223,78 @@ impl Dictionary {
         self.next -= 1;
         self.previous = NONE;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn check_roots(dictionary: &Dictionary, roots: &RootChildren) {
+        for root in 0..NONE {
+            for byte in 0..=255 {
+                let mut child = dictionary.entries[root].link as usize;
+                let mut tail = NONE;
+                while child != NONE && dictionary.entries[child].byte != byte {
+                    tail = child;
+                    child = dictionary.entries[child].parent as usize;
+                }
+                let cached = roots.find(root, byte);
+                assert_eq!(cached.0, child, "root {root}, byte {byte}");
+                if child == NONE {
+                    assert_eq!(cached.1, tail);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn root_index_tracks_insertion_compaction_and_reset() {
+        let mut dictionary = Dictionary::default();
+        let mut roots = RootChildren::default();
+        for order in [2, 4, 3, 2] {
+            dictionary.prepare(order, true).unwrap();
+            roots.prepare().unwrap();
+            check_roots(&dictionary, &roots);
+            while dictionary.next < dictionary.entries.len() {
+                let index = dictionary.next;
+                let n = index - FIRST;
+                let parent = if n.is_multiple_of(3) {
+                    (n / 3) % 8
+                } else {
+                    index - 1
+                };
+                let byte = (n / 24) as u8;
+                let mut tail = dictionary.entries[parent].link as usize;
+                if tail == NONE {
+                    dictionary.entries[parent].link = index as u16;
+                } else {
+                    while dictionary.entries[tail].parent as usize != NONE {
+                        tail = dictionary.entries[tail].parent as usize;
+                    }
+                    dictionary.entries[tail].parent = index as u16;
+                }
+                dictionary.entries[index] = Entry {
+                    link: NONE as u16,
+                    parent: NONE as u16,
+                    byte,
+                };
+                if parent < NONE {
+                    roots.insert(parent, byte, index);
+                }
+                if index == 1 << dictionary.width {
+                    dictionary.width += 1;
+                }
+                dictionary.next += 1;
+            }
+            check_roots(&dictionary, &roots);
+            dictionary.rebuild_encoder().unwrap();
+            assert!(dictionary.next < dictionary.entries.len());
+            roots.rebuild(&dictionary).unwrap();
+            check_roots(&dictionary, &roots);
+            dictionary.reset(true);
+            roots.clear();
+            check_roots(&dictionary, &roots);
+        }
     }
 }

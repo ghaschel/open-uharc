@@ -119,6 +119,10 @@ child or changed input/output fails the run. `--case` selects workload IDs.
 For payload-only timing and function call counts, see
 [codec diagnostics](../../bench/profiling.md). That example separates codec work
 from input preparation and archive I/O while retaining independent output checks.
+It covers encoding and decoding for ALZ levels 1–3, LZP, PPM, LZ78 and RLE, plus
+the full Mozilla ALZ workload. STORE remains an end-to-end measurement. The stage
+profiling patch is applied only to a separate copy; normal builds contain no
+profiling counters.
 
 ```sh
 target/release/uharc-dev package --binary target/release/uharc \
@@ -143,3 +147,13 @@ Only the selected executable (0755), README, FORMAT and third-party notices
 (0644) ship. Checksums and `package.json` preserve inputs, members, permissions,
 target, build commands and assets. Existing output directories are errors.
 Native package installation on Windows/Linux remains a separate runtime check.
+
+### Optional build tuning
+
+The [isolated build recipe](../../bench/profiling.md#isolated-compiler-experiments)
+keeps portable, PGO-training, PGO-use and native-CPU targets separate. Supply the
+resulting executable with `benchmark --binary`; run separate comparisons with
+portable Rust and frozen C. Training inputs must be disjoint from evaluation
+inputs. Do not train PGO on the benchmark corpus and then report those same
+files as held-out results. [Task 14](../../docs/validation/codec-performance-14.md)
+records the measured configurations, tradeoffs and full parity evidence.

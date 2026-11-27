@@ -324,6 +324,71 @@ impl PpmModel {
 mod tests {
     use super::*;
     use crate::shared::rangecoder::{RangeDecoder, RangeEncoder};
+
+    fn check_row_intervals(model: &PpmModel, ctx: usize) {
+        for excluded in [&[][..], &[0][..], &[255][..], &[0, 127, 255, 127][..]] {
+            let eligible = |symbol: usize| !excluded.contains(&(symbol as u8));
+            let total = (0..256)
+                .filter(|&s| eligible(s))
+                .map(|s| u32::from(model.freq[ctx][s]))
+                .sum::<u32>()
+                & 65535;
+            for symbol in 0..256 {
+                let width = u32::from(model.freq[ctx][symbol]);
+                let expected = if !eligible(symbol) || width == 0 {
+                    Err(CodecError::InvalidData)
+                } else {
+                    // Independent linear oracle, including duplicate exclusions
+                    // and modular totals near the 16-bit boundary.
+                    let prefix = (0..symbol)
+                        .filter(|&s| eligible(s))
+                        .map(|s| u32::from(model.freq[ctx][s]))
+                        .sum::<u32>()
+                        & 65535;
+                    total
+                        .checked_sub(prefix + width)
+                        .ok_or(CodecError::InvalidData)
+                };
+                assert_eq!(model.row_low(ctx, total, symbol as u8, excluded), expected);
+            }
+        }
+    }
+
+    #[test]
+    fn row_intervals_preserve_exclusions_wrapping_and_rescaling() {
+        let mut model = PpmModel::new();
+        model.prepare(24).unwrap();
+        for frequencies in [
+            [0; 256],
+            [1; 256],
+            [u16::MAX; 256],
+            std::array::from_fn(|s| if s % 5 == 0 { s as u16 + 1 } else { 0 }),
+        ] {
+            model.freq[7] = frequencies;
+            model.cum[7][0] = frequencies.iter().map(|&f| u32::from(f)).sum::<u32>() as u16;
+            for node in 1usize..256 {
+                model.cum[7][node] = frequencies[node - node.isolate_lowest_one()..node]
+                    .iter()
+                    .map(|&f| u32::from(f))
+                    .sum::<u32>() as u16;
+            }
+            check_row_intervals(&model, 7);
+        }
+        for raw in [false, true] {
+            model.reset_block(raw).unwrap();
+            for step in 0..4000 {
+                model
+                    .update_entry(7, ((step * 137) >> 4) as u8, 0x301)
+                    .unwrap();
+                if step % 1000 == 0 {
+                    check_row_intervals(&model, 7);
+                }
+            }
+            model.halve(7, true);
+            check_row_intervals(&model, 7);
+        }
+    }
+
     #[test]
     fn frozen_kernel_stream_preserves_exclusion_costs_in_both_directions() {
         let path = concat!(
