@@ -15,19 +15,20 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–6 and pre-merge tasks 29–30 complete; tasks 7–28 pending.
+Date: 2026-11-26. Status: tasks 1–7 and pre-merge tasks 29–30 complete; tasks 8–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
 [Task 4 smaller LZP tables and results](../../validation/legacy-neon-04.md).
 [Task 5 plain ALZ copying and results](../../validation/legacy-neon-05.md).
 [Task 6 safe NEON experiment path](../../validation/legacy-neon-06.md).
+[Task 7 rejected LZP search experiment](../../validation/legacy-neon-07.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
-path and tasks 7–28 remain pending.
+path. Task 7 rejects the measured parallel LZP search; tasks 8–28 remain pending.
 
 ## Global constraints
 
@@ -234,12 +235,17 @@ lockfile only if a reviewed safe Rust dependency is actually selected.
 
 **Files:** `core/decoders/legacy04/lzp.rs`; task-6 helper only if reused.
 
-- [ ] Compare group totals in parallel, then use vector prefix sums/comparisons
+- [x] Compare group totals in parallel, then use vector prefix sums/comparisons
   within the selected group, preserving descending symbol order and exclusions.
-- [ ] Exhaust interval edges, empty groups, zero plateaus and invalid points
+- [x] Exhaust interval edges, empty groups, zero plateaus and invalid points
   against the task-4 scalar oracle. Measure small contexts and dense rows.
-- [ ] Run UHA04 LZP parity and extraction benchmarks; keep arithmetic updates
+- [x] Run UHA04 LZP parity and extraction benchmarks; keep arithmetic updates
   unchanged so selection cost is isolated.
+
+Outcome: [rejected](../../validation/legacy-neon-07.md). The safe candidates
+only partially vectorize; prefix scans remain scalar on the pinned compiler.
+Repeated archive regressions justify keeping the accepted search. Retain the two
+new oracle tests and all negative evidence; no production optimization is kept.
 
 ### Task 8 — UHA02/UHA03 group and symbol search
 

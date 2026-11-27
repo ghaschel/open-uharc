@@ -291,3 +291,138 @@ fn truncated_and_malformed_streams_match_errors_partial_state_and_canaries() {
     );
     same_model(&actual, &expected);
 }
+
+#[test]
+fn search_all_points_in_dense_sparse_singleton_and_rescaled_rows() {
+    let mut actual = Lzp::default();
+    let mut expected = frozen::Lzp::default();
+    actual.prepare(8).unwrap();
+    expected.prepare(8).unwrap();
+    for context in [0, 317, 318, 327] {
+        for pattern in 0..5 {
+            actual.reset_models();
+            expected.reset_models();
+            for symbol in 0..256 {
+                let frequency = match pattern {
+                    0 => 1,
+                    1 if [0, 15, 16, 127, 128, 240, 255].contains(&symbol) => 3,
+                    2 if symbol == 128 => 7,
+                    4 => (symbol % 11 + 1) as u16,
+                    _ => 0,
+                };
+                actual.add(context, symbol, frequency);
+                expected.add(context, symbol, frequency);
+            }
+            if pattern == 4 {
+                actual.rescale(context);
+                expected.rescale(context);
+            }
+            for excluded in [
+                None,
+                Some(0),
+                Some(15),
+                Some(16),
+                Some(127),
+                Some(128),
+                Some(240),
+                Some(255),
+            ] {
+                actual.excluded = excluded.map(|_| 0);
+                expected.excluded = excluded.map(|_| 0);
+                actual.dictionary[0] = excluded.unwrap_or(0);
+                expected.dictionary[0] = excluded.unwrap_or(0);
+                let row = actual.counts[context];
+                let fallback = row
+                    .iter()
+                    .enumerate()
+                    .all(|(s, &f)| f == 0 || excluded == Some(s as u8));
+                let weights = if fallback { [8; 256] } else { row };
+                let total: u32 = weights
+                    .iter()
+                    .enumerate()
+                    .filter(|(s, _)| excluded != Some(*s as u8))
+                    .map(|(_, &f)| u32::from(f))
+                    .sum();
+                let coder_total = total
+                    + if fallback {
+                        0
+                    } else {
+                        u32::from(actual.escapes[context])
+                    };
+                // Enumerating symbols in wire order provides an independent point-to-symbol oracle.
+                let mut point = 0;
+                for symbol in (0..256).rev() {
+                    let frequency = if excluded == Some(symbol as u8) {
+                        0
+                    } else {
+                        weights[symbol]
+                    };
+                    for _ in 0..frequency {
+                        check_symbol(
+                            &mut actual,
+                            &mut expected,
+                            context,
+                            &interval_input(coder_total, point),
+                            symbol as u8,
+                        );
+                        point += 1;
+                    }
+                }
+                assert_eq!(point, total);
+                same_model(&actual, &expected);
+            }
+        }
+    }
+}
+
+#[test]
+fn invalid_search_points_preserve_errors_and_range_state() {
+    let mut actual = Lzp::default();
+    let mut expected = frozen::Lzp::default();
+    actual.prepare(8).unwrap();
+    expected.prepare(8).unwrap();
+    for context in [0, 317, 318, 327] {
+        for populated in [false, true] {
+            actual.reset_models();
+            expected.reset_models();
+            if populated {
+                for (symbol, count) in [(0, 5), (15, 3), (16, 9), (128, 1), (255, 7)] {
+                    actual.add(context, symbol, count);
+                    expected.add(context, symbol, count);
+                }
+            }
+            for excluded in [None, Some(0), Some(16), Some(255)] {
+                actual.excluded = excluded.map(|_| 0);
+                expected.excluded = excluded.map(|_| 0);
+                actual.dictionary[0] = excluded.unwrap_or(0);
+                expected.dictionary[0] = excluded.unwrap_or(0);
+                let index = if populated {
+                    context
+                } else {
+                    328 + usize::from(context >= 318)
+                };
+                let total = u32::from(actual.frequencies[index][0])
+                    - excluded.map_or(0, |s| u32::from(actual.counts[index][s as usize]))
+                    + if populated { 1 } else { 0 };
+                for input in [interval_input(total, total), {
+                    let mut input = [0; 24];
+                    input[1..5].fill(255);
+                    input
+                }] {
+                    let mut a = RangeDecoder::new(&input).unwrap();
+                    let mut b = RangeDecoder::new(&input).unwrap();
+                    assert_eq!(actual.symbol(&mut a, context), Err(CodecError::InvalidData));
+                    assert_eq!(
+                        expected.symbol(&mut b, context),
+                        Err(CodecError::InvalidData)
+                    );
+                    assert_eq!(a.position(), b.position());
+                    for total in [2, 257, 65536] {
+                        assert_eq!(a.uniform(total), b.uniform(total));
+                    }
+                    same_model(&actual, &expected);
+                }
+            }
+        }
+    }
+}

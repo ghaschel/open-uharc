@@ -10,7 +10,7 @@ speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
 checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
 links and provenance. Tasks 29–30 were brought forward at the user's request;
 the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
-Tasks 5–6 are recorded separately below; experiments 7–28 remain pending.
+Tasks 5–7 are recorded separately below; experiments 8–28 remain pending.
 GitHub Actions remain disabled.
 
 All 27 tasks are complete within the macOS ARM64 scope.
@@ -79,7 +79,17 @@ developer debug tests and 14 release example tests pass, and the production CLI
 rebuild is byte-identical to task 5. Non-ARM compilation/execution remains untested
 because target libraries are unavailable. [Evidence](legacy-neon-06.json) retains
 assembly, 480 diagnostic batches, availability checks and checkpoints.
-Tasks 7–28 remain pending; completed tasks are now committed separately.
+Completed tasks are now committed separately.
+
+[Legacy/NEON task 7](legacy-neon-07.md) rejects the parallel UHA04 LZP search.
+Small-dictionary extraction repeatedly takes about 5–11% longer and text 6–9%
+longer. The safe candidates only partially vectorize; prefix work stays scalar.
+Two oracle regression tests remain, and the production CLI is byte-identical to
+task 6. The rejected candidate passed 229 debug tests, ten focused release tests
+and all 219 original trees. [Evidence](legacy-neon-07.json) preserves 90 archive
+comparisons, three isolated kernel variants and resumable checkpoints. Fresh
+seven debug/seven release LZP tests and final build identity verify restoration.
+Tasks 8–28 remain pending.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
