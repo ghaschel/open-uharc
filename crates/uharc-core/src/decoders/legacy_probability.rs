@@ -94,6 +94,113 @@ pub(super) fn update(cumulative: &mut [u16], symbol: usize, increment: u16, floo
 mod tests {
     use super::*;
 
+    fn frozen_interval(
+        model: &LiteralModel,
+        point: u32,
+        excluded: bool,
+    ) -> Result<(u8, u32, u32), CodecError> {
+        // Frozen task-8 baseline, independent of subsequent search changes.
+        let minimum = if excluded { 8 } else { 0 };
+        let group = (minimum..16)
+            .rfind(|&i| point < u32::from(model.suffixes[i]))
+            .ok_or(CodecError::InvalidData)?;
+        let mut high = u32::from(model.suffixes[group]);
+        for symbol in group * 16..group * 16 + 16 {
+            let low = high - u32::from(model.frequencies[symbol]);
+            if point >= low {
+                return Ok((symbol as u8, low, high));
+            }
+            high = low;
+        }
+        Err(CodecError::InvalidData)
+    }
+
+    fn check_all_intervals(model: &LiteralModel) {
+        let original = model.clone();
+        for excluded in [false, true] {
+            let minimum = if excluded { 128 } else { 0 };
+            let mut low = 0;
+            // Linear wire-order enumeration independently defines every interval.
+            for symbol in (minimum..256).rev() {
+                let high = low + u32::from(model.frequencies[symbol]);
+                for point in low..high {
+                    let expected = Ok((symbol as u8, low, high));
+                    assert_eq!(model.interval(point, excluded), expected);
+                    assert_eq!(frozen_interval(model, point, excluded), expected);
+                }
+                low = high;
+            }
+            assert_eq!(model.total(excluded), low);
+            for point in [low, low + 1, 65535, 65536, u32::MAX] {
+                if point >= low {
+                    assert_eq!(
+                        model.interval(point, excluded),
+                        Err(CodecError::InvalidData)
+                    );
+                    assert_eq!(
+                        frozen_interval(model, point, excluded),
+                        Err(CodecError::InvalidData)
+                    );
+                }
+            }
+        }
+        assert_eq!(*model, original);
+    }
+
+    #[test]
+    fn interval_all_points_cover_edges_zero_groups_and_excluded_half() {
+        check_all_intervals(&LiteralModel::default());
+        for pattern in 0..10 {
+            let frequencies: [u16; 256] = std::array::from_fn(|symbol| match pattern {
+                0 => 0,
+                1 if symbol == 0 => 65535,
+                2 if symbol == 255 => 65535,
+                3 if symbol == 127 => 31,
+                4 if symbol == 128 => 31,
+                5 if [0, 15, 16, 127, 128, 239, 240, 255].contains(&symbol) => 7,
+                6 => (symbol % 13 + 1) as u16,
+                7 if symbol < 128 => (symbol % 7 + 1) as u16,
+                8 if symbol >= 128 => (symbol % 7 + 1) as u16,
+                9 if symbol % 16 == 15 => 17,
+                _ => 0,
+            });
+            let model = LiteralModel {
+                frequencies,
+                suffixes: std::array::from_fn(|group| frequencies[group * 16..].iter().sum()),
+            };
+            check_all_intervals(&model);
+        }
+    }
+
+    #[test]
+    fn interval_all_points_match_after_updates_and_repeated_rescaling() {
+        let mut model = LiteralModel::default();
+        let mut expected = model.clone();
+        for (symbol, increment, count) in [
+            (0, 128, 129),
+            (255, 32, 1024),
+            (127, 8, 4096),
+            (128, 2, 16384),
+        ] {
+            model.add_repeated(symbol, increment, count);
+            for _ in 0..count {
+                scalar_add(&mut expected, symbol, increment);
+            }
+            assert_eq!(model, expected);
+            check_all_intervals(&model);
+            for times in [1, 2, 3, 16] {
+                let mut rescaled = model.clone();
+                rescaled.halve(times);
+                let expected_counts = expected.frequencies.map(|count| {
+                    let divisor = 1u32 << times;
+                    u32::from(count).div_ceil(divisor) as u16
+                });
+                assert_eq!(rescaled.frequencies, expected_counts);
+                check_all_intervals(&rescaled);
+            }
+        }
+    }
+
     fn scalar_add(model: &mut LiteralModel, symbol: u8, increment: u16) {
         // Frozen pre-batch update and rescale, including rounding per symbol.
         model.frequencies[symbol as usize] += increment;

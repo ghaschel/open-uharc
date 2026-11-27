@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–7 and pre-merge tasks 29–30 complete; tasks 8–28 pending.
+Date: 2026-11-26. Status: tasks 1–8 and pre-merge tasks 29–30 complete; tasks 9–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -23,12 +23,13 @@ Date: 2026-11-26. Status: tasks 1–7 and pre-merge tasks 29–30 complete; task
 [Task 5 plain ALZ copying and results](../../validation/legacy-neon-05.md).
 [Task 6 safe NEON experiment path](../../validation/legacy-neon-06.md).
 [Task 7 rejected LZP search experiment](../../validation/legacy-neon-07.md).
+[Task 8 rejected early-format literal searches](../../validation/legacy-neon-08.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
 before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
-path. Task 7 rejects the measured parallel LZP search; tasks 8–28 remain pending.
+path. Tasks 7–8 reject the measured parallel legacy searches; tasks 9–28 remain pending.
 
 ## Global constraints
 
@@ -251,12 +252,19 @@ new oracle tests and all negative evidence; no production optimization is kept.
 
 **Files:** `core/decoders/legacy_probability.rs` (`LiteralModel::interval`).
 
-- [ ] Vectorize group selection and within-group cumulative comparisons using
+- [x] Vectorize group selection and within-group cumulative comparisons using
   this model's own interval contract, including the excluded lower half.
-- [ ] Compare every valid point for representative/rescaled models and reject
+- [x] Compare every valid point for representative/rescaled models and reject
   invalid points exactly as before. Preserve first/last-symbol boundary choices.
-- [ ] Check and benchmark both UHA02 and UHA03 combined families independently.
+- [x] Check and benchmark both UHA02 and UHA03 combined families independently.
   Their arithmetic coders remain unchanged.
+
+Outcome: [rejected](../../validation/legacy-neon-08.md). Full-search and compact
+group-only variants both regress archive extraction when staged independently in
+each caller. The smaller variant wins eight of twelve isolated kernel cases but
+still takes about 5–22% longer on representative repeated archive workloads.
+Retain two independent interval tests and all 339 comparisons; production code
+and the accepted CLI remain unchanged. Task 9 is pending.
 
 ### Task 9 — Cumulative probability updates
 
