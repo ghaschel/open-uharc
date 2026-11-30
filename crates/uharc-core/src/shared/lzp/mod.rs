@@ -278,16 +278,12 @@ impl LzpState {
         input: &[u8],
         c: Candidate,
     ) -> Result<Option<(usize, usize)>, CodecError> {
-        let distance = self.write_position.wrapping_sub(c.position) & self.mask;
-        let mut length = 0;
-        if distance != 0 {
-            while length < (input.len() - self.position).min(255)
-                && self.history_byte(c.position + length % distance)
-                    == !input[self.position + length]
-            {
-                length += 1;
-            }
-        }
+        let mut length = match_length(
+            &self.ring,
+            self.write_position,
+            c.position,
+            &input[self.position..],
+        );
         while length > 0 && !RANK_PATH[length].0 {
             length -= 1;
         }
@@ -427,5 +423,201 @@ impl<'a> Boundaries<'a> {
                 }
             }
         }
+    }
+}
+
+// Compare only initialized history spans, stopping at both the ring and
+// repeat-period boundary. Short periods retain the byte loop.
+#[inline]
+fn match_length(ring: &[u8], write: usize, start: usize, input: &[u8]) -> usize {
+    let mask = ring.len() - 1;
+    let distance = write.wrapping_sub(start) & mask;
+    let limit = input.len().min(255);
+    if distance == 0 || limit == 0 || ring[start] != !input[0] {
+        return 0;
+    }
+    let mut length = 1;
+    let short = limit.min(8);
+    while length < short && ring[(start + length % distance) & mask] == !input[length] {
+        length += 1;
+    }
+    if length < short || length == limit {
+        return length;
+    }
+    if distance < 16 {
+        while length < limit && ring[(start + length % distance) & mask] == !input[length] {
+            length += 1;
+        }
+        return length;
+    }
+    while length < limit {
+        let offset = length % distance;
+        let position = (start + offset) & mask;
+        let count = (limit - length)
+            .min(distance - offset)
+            .min(ring.len() - position);
+        let matched = complemented_prefix(
+            &ring[position..position + count],
+            &input[length..length + count],
+        );
+        length += matched;
+        if matched != count {
+            break;
+        }
+    }
+    length
+}
+
+#[inline]
+fn complemented_prefix(history: &[u8], input: &[u8]) -> usize {
+    let limit = history.len().min(input.len());
+    let mut length = 0;
+    while length + 8 <= limit {
+        let different = u64::from_le_bytes(history[length..length + 8].try_into().unwrap())
+            ^ !u64::from_le_bytes(input[length..length + 8].try_into().unwrap());
+        if different != 0 {
+            return length + (different.trailing_zeros() / 8) as usize;
+        }
+        length += 8;
+    }
+    while length < limit && history[length] == !input[length] {
+        length += 1;
+    }
+    length
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DISTANCES: [usize; 18] = [
+        0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 33, 127, 254, 255, 256, 511, 1023,
+    ];
+
+    fn history() -> LzpState {
+        let mut state = LzpState::default();
+        state.prepare(8).unwrap();
+        for (i, byte) in state.ring.iter_mut().enumerate() {
+            *byte = (i * 29 + i / 17) as u8;
+        }
+        state
+    }
+
+    fn setup(
+        state: &mut LzpState,
+        start: usize,
+        distance: usize,
+        tail: usize,
+        mismatch: usize,
+    ) -> (Vec<u8>, Candidate) {
+        state.write_position = (start + distance) & state.mask;
+        state.position = 16 + start % 16;
+        let mut input = vec![0; state.position + tail];
+        let period: Vec<u8> = (0..distance.max(1))
+            .map(|i| state.ring[(start + i) & state.mask])
+            .collect();
+        for (byte, history) in input[state.position..]
+            .iter_mut()
+            .zip(period.iter().cycle())
+        {
+            *byte = !history;
+        }
+        if mismatch < tail {
+            input[state.position + mismatch] ^= 1 << (mismatch % 8);
+        }
+        (
+            input,
+            Candidate {
+                position: start,
+                decision: (tail + start) % 50,
+                hash: start,
+                was_seen: tail as u8,
+                hash_candidate: tail.is_multiple_of(2),
+            },
+        )
+    }
+
+    #[test]
+    fn match_lanes_tails_periods_and_wrap_preserve_rank_lengths() {
+        let mut state = history();
+        let mut coder = RangeEncoder::new();
+        for distance in DISTANCES {
+            for start in [0, 1, 1007, 1008, 1017, 1023] {
+                for tail in (0..=33).chain([63, 64, 65, 127, 128, 129, 254, 255, 256, 257]) {
+                    for mismatch in 0..=tail.min(255) {
+                        let (input, c) = setup(&mut state, start, distance, tail, mismatch);
+                        let raw = if distance == 0 {
+                            0
+                        } else {
+                            mismatch.min(tail).min(255)
+                        };
+                        assert_eq!(
+                            match_length(
+                                &state.ring,
+                                state.write_position,
+                                start,
+                                &input[state.position..]
+                            ),
+                            raw
+                        );
+                        let length = (1..=raw).rev().find(|&n| RANK_PATH[n].0).unwrap_or(0);
+                        coder.reset();
+                        let actual = state.encode_match(&mut coder, &input, c).unwrap();
+                        assert_eq!(
+                            actual,
+                            (length != 0).then_some((start, length)),
+                            "distance={distance} start={start} tail={tail} mismatch={mismatch}"
+                        );
+                        assert_eq!(state.hash_seen[c.hash], length as u8);
+                        assert_eq!(state.pair_seen[state.candidate_pair(start)], length as u8);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn match_state_and_coder_bytes_match_frozen_baseline() {
+        // Frozen before changing the comparison at 45ab7af. The coder stream
+        // also detects changes to decisions, rank probabilities and bit order.
+        let mut state = history();
+        let mut coder = RangeEncoder::new();
+        let mut trace = Vec::new();
+        let mut seed = 0x913c_52d7u32;
+        for i in 0..16384 {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            let distance = DISTANCES[i % DISTANCES.len()];
+            let start = (seed >> 16) as usize & 1023;
+            let tail = i % 258;
+            let mismatch = if i % 3 == 0 {
+                tail
+            } else {
+                (seed as usize) % (tail + 1)
+            };
+            let (input, c) = setup(&mut state, start, distance, tail, mismatch);
+            state.run = (i % 5) as u32;
+            let result = state.encode_match(&mut coder, &input, c).unwrap();
+            for value in [
+                result.map_or(u32::MAX, |v| v.0 as u32),
+                result.map_or(u32::MAX, |v| v.1 as u32),
+                state.run,
+                state.last_distance as u32,
+                state.previous_literal.map_or(u32::MAX, |v| v as u32),
+            ] {
+                trace.extend_from_slice(&value.to_le_bytes());
+            }
+            trace.extend_from_slice(&[
+                state.adjustment,
+                state.hash_seen[c.hash],
+                state.pair_seen[state.candidate_pair(start)],
+            ]);
+            trace.extend_from_slice(&state.decisions[c.decision].split.to_le_bytes());
+            trace.extend_from_slice(&state.decisions[c.decision].total.to_le_bytes());
+        }
+        trace.extend_from_slice(&coder.finish().unwrap());
+        assert_eq!(
+            trace.as_slice(),
+            include_bytes!("../../../../../tests/fixtures/rust-native/lzp/match/decisions.bin")
+        );
     }
 }

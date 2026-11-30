@@ -160,7 +160,13 @@ decisions cover bounds, lanes, inclusion and padding. All 75 debug/75 release co
 tests, 290 affected modern ALZ parity cases, 219 original archives and 256 release
 workspace tests pass. [Evidence](legacy-neon-14.json) preserves 124 archive
 comparisons, 66 kernel comparisons, actual NEON assembly and resumable checkpoints.
-Task 15 is pending; GitHub Actions remain disabled.
+
+[Legacy/NEON task 15](legacy-neon-15.md): retains guarded word comparisons, reducing CPU time by 30.71–31.07% on 14 MiB repetitive compression and 13.06–14.09% on 896 KiB. Mixed-data gains are small and provisional; a decoding-control cost did not repeat. The vector integration is rejected in favor of the faster portable implementation.
+Two new tests cover 237,600 boundary cases and 16,384 frozen state decisions.
+All 77 debug/77 release core tests, 91 affected modern LZP parity cases, 219
+original archives and 258 release workspace tests pass.
+[Evidence](legacy-neon-15.json) preserves the scalar/vector comparison controls,
+raw samples, assembly and checkpoints. Task 16 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

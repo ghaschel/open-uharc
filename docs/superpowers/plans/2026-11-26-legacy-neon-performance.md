@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–14 and pre-merge tasks 29–30 complete; tasks 15–28 pending.
+Date: 2026-11-26. Status: tasks 1–15 and pre-merge tasks 29–30 complete; tasks 16–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -30,6 +30,7 @@ Date: 2026-11-26. Status: tasks 1–14 and pre-merge tasks 29–30 complete; tas
 [Task 12 retained legacy LZP fallback rows and rejected other callers](../../validation/legacy-neon-12.md).
 [Task 13 retained legacy LZP/ALZ fallback searches and rejected other callers](../../validation/legacy-neon-13.md).
 [Task 14 retained bounded ALZ match comparison](../../validation/legacy-neon-14.md).
+[Task 15 LZP match comparison results](../../validation/legacy-neon-15.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -40,7 +41,8 @@ legacy rescaling and rejects the modern split pass. Task 11 retains direct ALZ
 encoder totals and rejects PPM vector rewrites. Task 12 retains fused legacy LZP
 fallback rows and rejects the PPM/ALZ integrations. Task 13 retains detached
 legacy LZP and scalar legacy ALZ fallback searches. Task 14 retains bounded
-16-byte comparisons in modern ALZ match search; tasks 15–28 remain pending.
+16-byte comparisons in modern ALZ match search. Task 15 completes LZP match
+comparison: retains guarded word comparisons, reducing CPU time by 30.71–31.07% on 14 MiB repetitive compression and 13.06–14.09% on 896 KiB. Mixed-data gains are small and provisional; a decoding-control cost did not repeat. The vector integration is rejected in favor of the faster portable implementation. Tasks 16–28 remain pending.
 
 ## Global constraints
 
@@ -402,13 +404,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/shared/lzp/mod.rs` (`encode_match`); LZP encode tests.
 
-- [ ] Compare complemented input with history in vectors where contiguous and
+- [x] Compare complemented input with history in vectors where contiguous and
   initialized. Preserve the 255-byte limit, circular history, short-period repeats
   and subsequent rank-valid length reduction.
-- [ ] Check all mismatch lanes, distance zero/one/short periods, dictionary wrap
+- [x] Check all mismatch lanes, distance zero/one/short periods, dictionary wrap
   and input tails. Compare exact accepted/rejected candidates and lengths.
-- [ ] Measure compression and unchanged decoding controls; short matches may favor
+- [x] Measure compression and unchanged decoding controls; short matches may favor
   the existing loop, so select a threshold only with repeatable evidence.
+
+**Result:** [Task 15 validation and measurements](../../validation/legacy-neon-15.md).
 
 ### Task 16 — RLE literal-boundary scanning
 

@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–14 and pre-merge acceptance/documentation complete; tasks 15–28 pending.
+Date: 2026-11-26. Status: tasks 1–15 and pre-merge acceptance/documentation complete; tasks 16–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -23,7 +23,10 @@ Repetitive compression uses 4.04–9.85% less CPU; best-mode mixed compression
 improves about 2%. Other mixed modes are near baseline; small extraction costs
 remain visible. [Results and controls](../../validation/legacy-neon-14.md)
 preserve 124 archive comparisons, 66 kernel comparisons and 49,128 frozen search
-decisions. Task 15 is pending.
+decisions.
+Task 15: retains guarded word comparisons, reducing CPU time by 30.71–31.07% on 14 MiB repetitive compression and 13.06–14.09% on 896 KiB. Mixed-data gains are small and provisional; a decoding-control cost did not repeat. The vector integration is rejected in favor of the faster portable implementation.
+[Results and controls](../../validation/legacy-neon-15.md) preserve all comparison
+variants, exact decision fixtures and resumable validation. Task 16 is pending.
 
 ## Requested outcome
 
