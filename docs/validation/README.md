@@ -111,7 +111,7 @@ tests. Fresh final model tests, formatting, Clippy and an exact executable hash
 verify restoration after the hash guard caught stale Cargo artifacts from restored
 timestamps. [Evidence](legacy-neon-09.json) preserves 450 archive comparisons,
 all confirmations, three kernel programs and resumable checkpoints.
-Tasks 12–28 remain pending.
+Tasks 13–28 remain pending.
 
 [Legacy/NEON task 10](legacy-neon-10.md) retains early legacy frequency rescaling:
 UHA02 executable extraction repeatedly improves, with mixed small-input results
@@ -128,7 +128,17 @@ rewrites are rejected; the baseline already vectorizes. Five independent tests,
 66 debug/66 release core tests per candidate, all 219 original trees per candidate,
 112 modern PPM parity cases and 290 final ALZ parity cases pass.
 [Evidence](legacy-neon-11.json) preserves 232 archive comparisons, 156 kernel
-comparisons, source/binary identities and resumable checkpoints. Task 12 is pending.
+comparisons, source/binary identities and resumable checkpoints.
+
+[Legacy/NEON task 12](legacy-neon-12.md) retains fused fallback-row construction
+only in UHA03/UHA04 LZP. Four larger UHA04 extraction cases use 35.55–41.98% less
+elapsed time and 36.81–42.85% less CPU time. Small-input results remain mixed;
+unchanged modern `mx` compression costs 2.76–3.52% more CPU time. Separate PPM/ALZ
+integrations are rejected. Two independent tests, 68 debug/68 release core tests,
+all 219 original trees and 249 release workspace tests pass on the final build.
+[Evidence](legacy-neon-12.json) preserves 629 archive comparisons, 36 valid kernel
+comparisons, the separately invalidated probe, actual caller assembly and source
+checkpoints. Task 13 is pending; GitHub Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

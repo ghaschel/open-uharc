@@ -1,13 +1,17 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–11 and pre-merge acceptance/documentation complete; tasks 12–28 pending.
+Date: 2026-11-26. Status: tasks 1–12 and pre-merge acceptance/documentation complete; tasks 13–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
 It rejects both PPM vector rewrites and adds five independent tests. This is
 portable work removal, not a SIMD-only gain. [Results and tradeoffs](../../validation/legacy-neon-11.md)
 preserve all measurements; no general throughput improvement is claimed.
-Task 12 is not started.
+Task 12 retains fused fallback rows only for legacy UHA03/UHA04 LZP. Four larger
+UHA04 extraction cases use 35.55–41.98% less elapsed time; PPM/ALZ integrations
+are rejected. Small cases remain mixed, and unchanged modern `mx` compression
+costs 2.76–3.52% more CPU time. [Results and tradeoffs](../../validation/legacy-neon-12.md)
+record exact final-binary measurements and source isolation. Task 13 is not started.
 
 ## Requested outcome
 

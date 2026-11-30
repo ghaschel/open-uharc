@@ -16,6 +16,36 @@ pub fn novel_weights(
     (weights, eligible, total)
 }
 
+/// Fuse masking, storing, and widened sums for the legacy LZP decoders.
+/// This loop vectorizes inside their callers, where the separate row builder
+/// becomes a scalar loop on the measured ARM64 toolchain. Other callers keep
+/// `novel_weights`, since their archive measurements did not justify this path.
+pub(crate) fn novel_weights_fused(
+    context: &[u16; 256],
+    fallback: &[u16; 256],
+    excluded: &[u8],
+) -> ([u16; 256], u32, u32) {
+    let mut weights = [0u16; 256];
+    let mut eligible = 0u32;
+    let mut total = 0u32;
+    for ((out, &present), &weight) in weights.iter_mut().zip(context).zip(fallback) {
+        let selected = if present == 0 { weight } else { 0 };
+        *out = selected;
+        eligible += u32::from(selected);
+        total += u32::from(weight);
+    }
+    // Sum removals positively, zeroing each lane so duplicates count once.
+    // A subtraction recurrence was miscompiled by the measured toolchain.
+    let mut removed = 0u32;
+    for &symbol in excluded {
+        let i = usize::from(symbol);
+        removed += u32::from(weights[i]);
+        weights[i] = 0;
+    }
+    eligible -= removed;
+    (weights, eligible, total)
+}
+
 /// Fallback mass removed by the current context or exclusion list. Cost-only
 /// queries need this sum, so avoid constructing and summing a masked row.
 pub(crate) fn novel_excluded_mass(
@@ -38,7 +68,72 @@ pub(crate) fn novel_excluded_mass(
 
 #[cfg(test)]
 mod tests {
-    use super::{novel_excluded_mass, novel_weights};
+    use super::{novel_excluded_mass, novel_weights, novel_weights_fused};
+
+    #[test]
+    fn fallback_row_matches_set_union_in_every_lane() {
+        use std::collections::BTreeSet;
+
+        for rotation in 0..16 {
+            for density in [0, 1, 15, 16, 127, 255, 256] {
+                let context = std::array::from_fn(|i| {
+                    if (i + rotation) % 256 < density {
+                        [1, 255, 256, 32768, 65535][i % 5]
+                    } else {
+                        0
+                    }
+                });
+                let fallback =
+                    std::array::from_fn(|i| [0, 1, 32767, 32768, 65534, 65535][(i + rotation) % 6]);
+                for length in [0, 1, 4, 7, 8, 15, 16, 17, 31, 32, 33, 255, 256] {
+                    let excluded: Vec<_> = (0..length)
+                        .flat_map(|i| [((i + rotation) % 256) as u8; 2])
+                        .collect();
+                    let removed: BTreeSet<_> = context
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, &count)| (count != 0).then_some(i))
+                        .chain(excluded.iter().map(|&s| usize::from(s)))
+                        .collect();
+                    let mut expected = fallback;
+                    for &symbol in &removed {
+                        expected[symbol] = 0;
+                    }
+                    let all: u64 = fallback.iter().map(|&f| u64::from(f)).sum();
+                    let removed_mass: u64 = removed.iter().map(|&i| u64::from(fallback[i])).sum();
+                    for exclusions in [excluded.clone(), excluded.iter().rev().copied().collect()] {
+                        for build in [novel_weights, novel_weights_fused] {
+                            let (row, eligible, total) = build(&context, &fallback, &exclusions);
+                            assert_eq!(row, expected);
+                            assert_eq!(u64::from(eligible), all - removed_mass);
+                            assert_eq!(u64::from(total), all);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn fallback_row_extremes_keep_totals_wide_and_exclusions_idempotent() {
+        let all: Vec<_> = (0..=255).flat_map(|s| [s, s]).collect();
+        for build in [novel_weights, novel_weights_fused] {
+            for context in [[0; 256], [1; 256], [32768; 256], [65535; 256]] {
+                assert_eq!(build(&context, &[0; 256], &all), ([0; 256], 0, 0));
+                assert_eq!(
+                    build(&context, &[65535; 256], &all),
+                    ([0; 256], 0, 16_776_960)
+                );
+            }
+            assert_eq!(
+                build(&[0; 256], &[65535; 256], &[]),
+                ([65535; 256], 16_776_960, 16_776_960)
+            );
+            let (row, eligible, total) = build(&[0; 256], &[65535; 256], &[0, 0, 255, 255]);
+            assert_eq!((row[0], row[1], row[254], row[255]), (0, 65535, 65535, 0));
+            assert_eq!((eligible, total), (16_645_890, 16_776_960));
+        }
+    }
 
     #[test]
     fn masked_mass_matches_independent_set_union_at_lane_boundaries() {

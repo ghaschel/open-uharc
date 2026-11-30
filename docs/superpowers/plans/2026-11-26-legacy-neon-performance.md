@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–11 and pre-merge tasks 29–30 complete; tasks 12–28 pending.
+Date: 2026-11-26. Status: tasks 1–12 and pre-merge tasks 29–30 complete; tasks 13–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -27,6 +27,7 @@ Date: 2026-11-26. Status: tasks 1–11 and pre-merge tasks 29–30 complete; tas
 [Task 9 rejected cumulative update variants](../../validation/legacy-neon-09.md).
 [Task 10 retained legacy rescaling and rejected modern split pass](../../validation/legacy-neon-10.md).
 [Task 11 retained ALZ masked totals and rejected PPM vector rewrites](../../validation/legacy-neon-11.md).
+[Task 12 retained legacy LZP fallback rows and rejected other callers](../../validation/legacy-neon-12.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -34,7 +35,8 @@ before further experiments; this does not complete the campaign. Task 5 is now
 measured separately after the merged baseline; task 6 establishes the experiment
 path. Tasks 7–9 record rejected search and update experiments. Task 10 retains early
 legacy rescaling and rejects the modern split pass. Task 11 retains direct ALZ
-encoder totals and rejects PPM vector rewrites; tasks 12–28 remain pending.
+encoder totals and rejects PPM vector rewrites. Task 12 retains fused legacy LZP
+fallback rows and rejects the PPM/ALZ integrations; tasks 13–28 remain pending.
 
 ## Global constraints
 
@@ -323,17 +325,28 @@ Keep five independent tests. Each candidate passes 66 debug/66 release core
 tests and all 219 original trees; affected modern replay covers 112 PPM cases
 on the rejected build and 290 ALZ cases on the retained build. All 232 archive
 comparisons, 156 kernel comparisons and checkpoints are preserved in the
-[task report](../../validation/legacy-neon-11.md). Task 12 remains pending.
+[task report](../../validation/legacy-neon-11.md).
 
 ### Task 12 — Masked fallback-row construction
 
 **Files:** `core/shared/probability.rs` (`novel_weights`) and its decoding callers.
 
-- [ ] Vectorize mask/select/store and exact totals where a caller genuinely needs
+- [x] Vectorize mask/select/store and exact totals where a caller genuinely needs
   the full row. Keep cost-only callers on task 11's no-materialization path.
-- [ ] Check every output lane, exclusions and widened totals against an independent
+- [x] Check every output lane, exclusions and widened totals against an independent
   scalar row; cover all-zero, dense and maximal frequency cases.
-- [ ] Measure affected PPM/LZP/ALZ fallback decoding and encode controls separately.
+- [x] Measure affected PPM/LZP/ALZ fallback decoding and encode controls separately.
+
+Outcome: retain fused row construction only in UHA03/UHA04 LZP. Actual inlined
+mask/store loops vectorize; four larger UHA04 extraction cases use 35.55–41.98%
+less elapsed time and 36.81–42.85% less CPU time on the final build. Small cases
+are mixed; unchanged modern `mx` compression costs 3.52% then 2.76% more CPU.
+Separate PPM/ALZ integrations are rejected. Two independent row tests, 68 debug/
+68 release core tests and all 219 originals pass on each of ten candidate builds;
+the final build also passes 249 release workspace tests. All 629 archive comparisons,
+36 valid kernel comparisons, the invalid first probe and resumable checkpoints
+are preserved in the [task report](../../validation/legacy-neon-12.md).
+Task 13 remains pending.
 
 ### Task 13 — Descending fallback symbol search
 
