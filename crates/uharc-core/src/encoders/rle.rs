@@ -35,6 +35,22 @@ pub fn encode_with_progress(
                 progress(end, output.len());
                 progress_next = end.saturating_add(65536);
             }
+            if end - position == 8 {
+                // Keep short runs scalar. Bound bulk scans by the next report
+                // so progress still precedes token emission at the same byte.
+                while end < input.len() {
+                    let limit = input.len().min(progress_next);
+                    end += run_prefix(&input[end..limit], byte);
+                    if end >= progress_next && end < input.len() {
+                        progress(end, output.len());
+                        progress_next = end.saturating_add(65536);
+                    }
+                    if end < limit || end == input.len() {
+                        break;
+                    }
+                }
+                break;
+            }
         }
         let mut count = end - position;
         let tag = escape.wrapping_add(1);
@@ -69,6 +85,26 @@ pub fn encode_with_progress(
     }
     progress(input.len(), output.len());
     Ok(output)
+}
+
+// The caller has already matched the first eight bytes of this run. All loads
+// stay inside the reporting segment; little-endian words identify the first
+// mismatching byte in input order on every target.
+fn run_prefix(input: &[u8], byte: u8) -> usize {
+    let repeated = u64::from_le_bytes([byte; 8]);
+    let mut length = 0;
+    while input.len() - length >= 8 {
+        let word = u64::from_le_bytes(input[length..length + 8].try_into().unwrap());
+        let different = word ^ repeated;
+        if different != 0 {
+            return length + different.trailing_zeros() as usize / 8;
+        }
+        length += 8;
+    }
+    while length < input.len() && input[length] == byte {
+        length += 1;
+    }
+    length
 }
 
 fn append(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), CodecError> {

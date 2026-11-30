@@ -164,3 +164,69 @@ fn literal_scan_preserves_scalar_tokens_across_escape_and_split_boundaries() {
         }
     }
 }
+
+#[test]
+fn run_count_mismatch_lanes_all_bytes_alignments_and_input_ends() {
+    for byte in 0..=255_u8 {
+        for offset in 0..16 {
+            for length in 0..=65 {
+                for tail in 0..=1 {
+                    let mut input: Vec<u8> = (0..offset)
+                        .map(|i| byte.wrapping_add(1 + (i % 2) as u8))
+                        .collect();
+                    input.extend(std::iter::repeat_n(byte, length));
+                    if tail != 0 {
+                        input.push(byte ^ 0x80);
+                    }
+                    assert_eq!(
+                        encoder::encode(&input).unwrap(),
+                        scalar_tokens(&input),
+                        "byte={byte} offset={offset} length={length} tail={tail}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn run_count_preserves_frozen_progress_and_scalar_tokens_at_split_boundaries() {
+    // Frozen at 33a613a before changing the run counter. In particular, a
+    // one-byte run at a reporting boundary must not report before emission.
+    let mut trace = Vec::new();
+    for start in [0, 1, 7, 8].into_iter().chain(65527..65539) {
+        for length in [
+            1, 2, 3, 7, 8, 9, 15, 16, 17, 254, 255, 256, 65534, 65535, 65536, 65537, 131070,
+            131071, 131072,
+        ] {
+            for byte in [0_u8, 7, 0xed, 0xee] {
+                for tail in 0..=1 {
+                    let mut input: Vec<u8> = (0..start).map(|i| 42 + (i % 2) as u8).collect();
+                    input.extend(std::iter::repeat_n(byte, length));
+                    if tail != 0 {
+                        input.push(byte ^ 0x80);
+                    }
+                    let mut updates = Vec::new();
+                    let actual = encoder::encode_with_progress(&input, |done, packed| {
+                        updates.push((done, packed));
+                    })
+                    .unwrap();
+                    assert_eq!(
+                        actual,
+                        scalar_tokens(&input),
+                        "start={start} length={length} byte={byte} tail={tail}"
+                    );
+                    trace.extend_from_slice(&(updates.len() as u32).to_le_bytes());
+                    for (done, packed) in updates {
+                        trace.extend_from_slice(&(done as u32).to_le_bytes());
+                        trace.extend_from_slice(&(packed as u32).to_le_bytes());
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(
+        trace.as_slice(),
+        include_bytes!("../../../tests/fixtures/rust-native/rle/run-progress.bin")
+    );
+}

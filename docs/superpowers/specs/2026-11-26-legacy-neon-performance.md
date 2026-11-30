@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–16 and pre-merge acceptance/documentation complete; tasks 17–28 pending.
+Date: 2026-11-26. Status: tasks 1–17 and pre-merge acceptance/documentation complete; tasks 18–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -32,7 +32,14 @@ archives 3.61–5.48%, but mixed gains are small and escape-heavy costs are inco
 (up to +5.56% CPU). The original eight-byte scanner is restored exactly; two independent
 tests and all evidence remain.
 [Results and controls](../../validation/legacy-neon-16.md) preserve all 156 archive
-comparisons and 175 kernel comparisons. Task 17 is pending.
+comparisons and 175 kernel comparisons.
+Task 17 retains guarded word-based RLE run counting: 4/16 MiB runs use 26.07–26.26% /
+34.95–35.41% less compression CPU, with exact bytes and frozen progress traces. Short
+runs improve 2.25–2.60%; mixed gains remain small and provisional. The NEON alternative
+is rejected after direct archive comparisons; its small extra long-run gain costs more
+on escape-heavy input.
+[Results and controls](../../validation/legacy-neon-17.md) preserve all 240 archive
+comparisons and 48 kernel comparisons. Task 18 is pending.
 
 ## Requested outcome
 

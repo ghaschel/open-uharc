@@ -177,7 +177,18 @@ Both candidates pass 78 core and five RLE encoder tests in debug/release, 71
 affected parity cases and all 219 originals. The restored source passes 260
 release workspace tests and reproduces the prior CLI hash exactly.
 [Evidence](legacy-neon-16.json) preserves 156 archive comparisons, 175 kernel
-comparisons and resumable checkpoints. Task 17 is pending; Actions remain disabled.
+comparisons and resumable checkpoints.
+
+[Legacy/NEON task 17](legacy-neon-17.md) retains guarded word-based RLE run counting:
+4/16 MiB runs use 26.07–26.26% / 34.95–35.41% less compression CPU, with exact bytes and
+frozen progress traces. Short runs improve 2.25–2.60%; mixed gains remain small and
+provisional. The NEON alternative is rejected after direct archive comparisons; its
+small extra long-run gain costs more on escape-heavy input.
+Two new tests cover 540,672 token cases and 2,432 frozen progress traces. Both
+candidates pass 78 core and seven RLE tests in debug/release, 71 affected parity
+cases and all 219 originals. Final release workspace validation passes 262 tests.
+[Evidence](legacy-neon-17.json) preserves 240 archive comparisons, 48 kernel comparisons
+and resumable checkpoints. Task 18 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
