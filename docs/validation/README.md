@@ -111,7 +111,7 @@ tests. Fresh final model tests, formatting, Clippy and an exact executable hash
 verify restoration after the hash guard caught stale Cargo artifacts from restored
 timestamps. [Evidence](legacy-neon-09.json) preserves 450 archive comparisons,
 all confirmations, three kernel programs and resumable checkpoints.
-Tasks 14–28 remain pending.
+Tasks 15–28 remain pending.
 
 [Legacy/NEON task 10](legacy-neon-10.md) retains early legacy frequency rescaling:
 UHA02 executable extraction repeatedly improves, with mixed small-input results
@@ -149,7 +149,18 @@ gain nor regression is claimed. Other integrations are rejected. Five independen
 tests, 73 debug/73 release core tests, all 219 original trees and 254 release
 workspace tests pass on the final build. [Evidence](legacy-neon-13.json) preserves
 934 archive comparisons, 120 kernel comparisons, all 14 candidate identities,
-source/assembly audits and resumable checkpoints. Task 14 is pending.
+source/assembly audits and resumable checkpoints.
+
+[Legacy/NEON task 14](legacy-neon-14.md) retains bounded 16-byte ALZ match comparison
+after the first eight-byte check. Repetitive-data compression uses 4.04–9.85% less
+CPU across final passes, and best-mode mixed compression improves about 2%.
+Fast/normal mixed inputs remain near baseline; unchanged repetitive best-mode
+extraction costs 2.78% then 1.18% more CPU. Two new tests and 49,128 frozen search
+decisions cover bounds, lanes, inclusion and padding. All 75 debug/75 release core
+tests, 290 affected modern ALZ parity cases, 219 original archives and 256 release
+workspace tests pass. [Evidence](legacy-neon-14.json) preserves 124 archive
+comparisons, 66 kernel comparisons, actual NEON assembly and resumable checkpoints.
+Task 15 is pending; GitHub Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

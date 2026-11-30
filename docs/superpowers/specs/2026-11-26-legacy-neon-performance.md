@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–13 and pre-merge acceptance/documentation complete; tasks 14–28 pending.
+Date: 2026-11-26. Status: tasks 1–14 and pre-merge acceptance/documentation complete; tasks 15–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -17,7 +17,13 @@ skipping. Larger UHA04 LZP cases use 4.15–10.76% less CPU, and two larger-dict
 ALZ cases use 2.46–5.04% less CPU. Small cases remain mixed; an initial modern PPM
 extraction cost did not repeat. Other integrations are rejected.
 [Results and controls](../../validation/legacy-neon-13.md) preserve all 934 archive
-comparisons and 120 kernel comparisons. Task 14 is pending.
+comparisons and 120 kernel comparisons.
+Task 14 retains bounded 16-byte ALZ match comparison after the first word check.
+Repetitive compression uses 4.04–9.85% less CPU; best-mode mixed compression
+improves about 2%. Other mixed modes are near baseline; small extraction costs
+remain visible. [Results and controls](../../validation/legacy-neon-14.md)
+preserve 124 archive comparisons, 66 kernel comparisons and 49,128 frozen search
+decisions. Task 15 is pending.
 
 ## Requested outcome
 

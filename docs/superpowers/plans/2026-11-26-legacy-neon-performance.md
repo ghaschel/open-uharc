@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–13 and pre-merge tasks 29–30 complete; tasks 14–28 pending.
+Date: 2026-11-26. Status: tasks 1–14 and pre-merge tasks 29–30 complete; tasks 15–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -29,6 +29,7 @@ Date: 2026-11-26. Status: tasks 1–13 and pre-merge tasks 29–30 complete; tas
 [Task 11 retained ALZ masked totals and rejected PPM vector rewrites](../../validation/legacy-neon-11.md).
 [Task 12 retained legacy LZP fallback rows and rejected other callers](../../validation/legacy-neon-12.md).
 [Task 13 retained legacy LZP/ALZ fallback searches and rejected other callers](../../validation/legacy-neon-13.md).
+[Task 14 retained bounded ALZ match comparison](../../validation/legacy-neon-14.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -38,7 +39,8 @@ path. Tasks 7–9 record rejected search and update experiments. Task 10 retains
 legacy rescaling and rejects the modern split pass. Task 11 retains direct ALZ
 encoder totals and rejects PPM vector rewrites. Task 12 retains fused legacy LZP
 fallback rows and rejects the PPM/ALZ integrations. Task 13 retains detached
-legacy LZP and scalar legacy ALZ fallback searches; tasks 14–28 remain pending.
+legacy LZP and scalar legacy ALZ fallback searches. Task 14 retains bounded
+16-byte comparisons in modern ALZ match search; tasks 15–28 remain pending.
 
 ## Global constraints
 
@@ -372,18 +374,29 @@ PPM and modern LZP/ALZ integrations are rejected. Five independent tests remain;
 The final build passes 254 release workspace tests. All 934 archive comparisons,
 120 kernel comparisons, source/assembly audits and resumable checkpoints are
 preserved in the [task report](../../validation/legacy-neon-13.md).
-Task 14 remains pending.
 
 ### Task 14 — ALZ longest-match comparison
 
 **Files:** `core/shared/alz/search.rs`; `crates/uharc-core/tests/alz_encode.rs`.
 
-- [ ] Compare bounded 16-byte chunks after the existing cheap short-prefix check;
+- [x] Compare bounded 16-byte chunks after the existing cheap short-prefix check;
   determine the first differing byte exactly. Keep search order and parser choices.
-- [ ] Test mismatches at every lane, alignment/tail, exact bounds and long matches;
+- [x] Test mismatches at every lane, alignment/tail, exact bounds and long matches;
   validate full match decisions, not only eventual round trips.
-- [ ] Compare ALZ fast/normal/best, long repetitive data and short-match controls
+- [x] Compare ALZ fast/normal/best, long repetitive data and short-match controls
   against the retained word-at-a-time implementation and C.
+
+Outcome: retain 16-byte comparison after the first eight-byte check. Actual
+`Search::insert` emits NEON comparison/reduction instructions. Repetitive ALZ
+compression uses 4.04–9.85% less CPU across final passes; best-mode mixed inputs
+improve about 2%, while fast/normal mixed inputs stay near baseline. Unchanged
+repetitive best-mode extraction costs 2.78% then 1.18% more CPU; small controls
+remain explicit. Two new tests and 49,128 frozen full search decisions protect
+bounds, mismatch ordering, inclusion and padding. All 75 debug/75 release core
+tests, 290 affected ALZ parity cases, 219 original archives and 256 release
+workspace tests pass. All 124 archive comparisons, 66 kernel comparisons,
+source/binary identities and checkpoints are in the
+[task report](../../validation/legacy-neon-14.md). Task 15 is pending.
 
 ### Task 15 — LZP match comparison
 

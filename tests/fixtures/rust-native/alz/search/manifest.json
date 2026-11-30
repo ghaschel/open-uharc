@@ -1,0 +1,11 @@
+{
+  "baseline_commit": "c6697668e56144f98edda274dc0c63a7a8b8a45f",
+  "baseline_source_sha256": "196f12d2c16f5d758df98fb988d2ae5bc00c4fa299a9448c38fb03059399a428",
+  "generator_sha256": "b78a950c43c3e0f9d9c9fdf40299f179b328eada87c975c7f52e240255ba3465",
+  "driver_sha256": "5314c51ffe17715de8a4d814a151c3afaff3c3adbdc4137122400b6e30d03cd9",
+  "sha256": "b45963b07cfb0d7961dd4ac21006ad33ea8214522cd92844367cc65ac456346e",
+  "bytes": 835176,
+  "records": 49128,
+  "record_layout": "current(len:u16,token:u8,slot:u8,distance:u32), cached(same fields), prefer_previous:u8; little endian",
+  "cases": "levels1/2/3, dictionaries512/1024, four2048-byte inputs; every position1..2047; prefix, random, periodic, long+tail patterns"
+}
