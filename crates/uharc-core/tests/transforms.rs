@@ -182,3 +182,53 @@ fn crypto_chunk_boundaries_preserve_wraps_and_section_resets() {
         }
     }
 }
+
+#[test]
+fn executable_scans_preserve_frozen_tables_flags_and_tails() {
+    // Frozen modern transforms from 545dd5a, independently of candidate scans.
+    // Sparse edits store complete expected outputs compactly: all unlisted bytes
+    // must remain equal to the input, including the final fifteen-byte tail.
+    let mut records =
+        &include_bytes!("../../../tests/fixtures/rust-native/executable-scan/cases.bin")[..];
+    fn u32_le(records: &mut &[u8]) -> usize {
+        let value = u32::from_le_bytes(records[..4].try_into().unwrap()) as usize;
+        *records = &records[4..];
+        value
+    }
+    let mut case = 0;
+    while !records.is_empty() {
+        let length = u32_le(&mut records);
+        let input = &records[..length];
+        records = &records[length..];
+        for inverse in [false, true] {
+            for ppm_swap in [false, true] {
+                let applied = records[0] != 0;
+                records = &records[1..];
+                let mut expected = input.to_vec();
+                for _ in 0..u32_le(&mut records) {
+                    let at = u32_le(&mut records);
+                    expected[at] = records[0];
+                    records = &records[1..];
+                }
+                // Vary the allocation-relative start while preserving input.
+                let offset = case % 16;
+                let mut storage = vec![0; offset + length];
+                let actual = &mut storage[offset..];
+                actual.copy_from_slice(input);
+                let result = if inverse {
+                    filter::restore_executable(actual, ppm_swap)
+                } else {
+                    filter::forward_executable(actual, ppm_swap)
+                };
+                assert_eq!(
+                    result.unwrap(),
+                    applied,
+                    "case {case}, {inverse}, {ppm_swap}"
+                );
+                assert_eq!(actual, expected, "case {case}, {inverse}, {ppm_swap}");
+            }
+        }
+        case += 1;
+    }
+    assert!(case > 2000);
+}

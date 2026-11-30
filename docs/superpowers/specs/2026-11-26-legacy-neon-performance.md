@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–18 and pre-merge acceptance/documentation complete; tasks 19–28 pending.
+Date: 2026-11-26. Status: tasks 1–19 and pre-merge acceptance/documentation complete; tasks 20–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -45,7 +45,16 @@ kernels by 14.33–44.35%, but archive gains are small or inconsistent and dense
 kernels cost 12.43–20.17% more CPU. The original scalar scan is restored exactly. Two
 new tests preserve 15,527 frozen transform cases and hand-derived relocation boundaries.
 [Results and controls](../../validation/legacy-neon-18.md) preserve 108 valid archive
-comparisons, 50 reference limitations and 56 kernel comparisons. Task 19 is pending.
+comparisons, 50 reference limitations and 56 kernel comparisons.
+Task 19 retains portable word scanning in both modern executable-transform directions:
+sparse/marker-free LZP compression uses 7.62–10.54% less CPU and extraction 9.30–10.56%
+less CPU. Real-executable archive changes remain near noise. Table-heavy extraction
+costs 1.43–2.68% more CPU; that tradeoff is recorded explicitly. The NEON integration is
+rejected after a larger table-heavy cost. One new test preserves 8,872 frozen complete
+outputs across 2,218 inputs.
+[Results and controls](../../validation/legacy-neon-19.md) preserve 294 valid archive
+comparisons and 80 kernel comparisons. Newer-C interoperability limitations are recorded
+separately. Task 20 is pending.
 
 ## Requested outcome
 

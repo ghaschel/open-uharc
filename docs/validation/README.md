@@ -199,7 +199,18 @@ Two new tests include 15,527 frozen full-transform cases. Three integrations pas
 80 focused tests in debug/release and all 219 originals; final release workspace
 validation passes 264 tests.
 [Evidence](legacy-neon-18.json) preserves 108 valid archive comparisons, 50 explicitly
-invalid reference comparisons, 56 kernel comparisons and resumable checkpoints. Task 19
+invalid reference comparisons, 56 kernel comparisons and resumable checkpoints.
+
+[Legacy/NEON task 19](legacy-neon-19.md) retains portable word scanning in both modern
+executable-transform directions: sparse/marker-free LZP compression uses 7.62–10.54%
+less CPU and extraction 9.30–10.56% less CPU. Real-executable archive changes remain
+near noise. Table-heavy extraction costs 1.43–2.68% more CPU; that tradeoff is recorded
+explicitly. The NEON integration is rejected after a larger table-heavy cost. One new
+test preserves 8,872 frozen complete outputs across 2,218 inputs.
+Three integrations pass 83 focused tests in debug/release, 50 affected modern parity
+cases and all 219 originals; final release workspace validation passes 265 tests.
+[Evidence](legacy-neon-19.json) preserves 294 valid archive comparisons, 80 kernel
+comparisons, reference interoperability limitations and resumable checkpoints. Task 20
 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec

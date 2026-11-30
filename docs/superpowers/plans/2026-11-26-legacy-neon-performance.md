@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–18 and pre-merge tasks 29–30 complete; tasks 19–28 pending.
+Date: 2026-11-26. Status: tasks 1–19 and pre-merge tasks 29–30 complete; tasks 20–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -34,6 +34,7 @@ Date: 2026-11-26. Status: tasks 1–18 and pre-merge tasks 29–30 complete; tas
 [Task 16 rejected RLE literal scan](../../validation/legacy-neon-16.md).
 [Task 17 results](../../validation/legacy-neon-17.md).
 [Task 18 results](../../validation/legacy-neon-18.md).
+[Task 19 results](../../validation/legacy-neon-19.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -59,7 +60,12 @@ Task 18 rejects the UHA02 marker-scan integrations: real NEON improves original-
 kernels by 14.33–44.35%, but archive gains are small or inconsistent and dense-marker
 kernels cost 12.43–20.17% more CPU. The original scalar scan is restored exactly. Two
 new tests preserve 15,527 frozen transform cases and hand-derived relocation boundaries.
-Tasks 19–28 remain pending.
+Task 19 retains portable word scanning in both modern executable-transform directions:
+sparse/marker-free LZP compression uses 7.62–10.54% less CPU and extraction 9.30–10.56%
+less CPU. Real-executable archive changes remain near noise. Table-heavy extraction
+costs 1.43–2.68% more CPU; that tradeoff is recorded explicitly. The NEON integration is
+rejected after a larger table-heavy cost. One new test preserves 8,872 frozen complete
+outputs across 2,218 inputs. Tasks 20–28 remain pending.
 
 ## Global constraints
 
@@ -475,12 +481,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/shared/filter/executable.rs`; transform tests.
 
-- [ ] Apply vector candidate discovery to forward and inverse scanning, preserving
+- [x] Apply vector candidate discovery to forward and inverse scanning, preserving
   their format classification, relocation rules, tables, skips and PPM-swap mode.
-- [ ] Test boundaries, dense markers, invalid targets, table transitions and tails
+- [x] Test boundaries, dense markers, invalid targets, table transitions and tails
   against independent transformed fixtures, not only encode/decode round trips.
-- [ ] Benchmark filtered and unfiltered controls; do not reuse UHA02's distinct
+- [x] Benchmark filtered and unfiltered controls; do not reuse UHA02's distinct
   restoration semantics as an oracle.
+
+**Result:** Retained; see the
+[task 19 report and evidence](../../validation/legacy-neon-19.md).
 
 ### Task 20 — Executable relocation byte-plane shuffling
 
