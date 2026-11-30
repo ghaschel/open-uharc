@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–15 and pre-merge tasks 29–30 complete; tasks 16–28 pending.
+Date: 2026-11-26. Status: tasks 1–16 and pre-merge tasks 29–30 complete; tasks 17–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -31,6 +31,7 @@ Date: 2026-11-26. Status: tasks 1–15 and pre-merge tasks 29–30 complete; tas
 [Task 13 retained legacy LZP/ALZ fallback searches and rejected other callers](../../validation/legacy-neon-13.md).
 [Task 14 retained bounded ALZ match comparison](../../validation/legacy-neon-14.md).
 [Task 15 LZP match comparison results](../../validation/legacy-neon-15.md).
+[Task 16 rejected RLE literal scan](../../validation/legacy-neon-16.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -42,7 +43,11 @@ encoder totals and rejects PPM vector rewrites. Task 12 retains fused legacy LZP
 fallback rows and rejects the PPM/ALZ integrations. Task 13 retains detached
 legacy LZP and scalar legacy ALZ fallback searches. Task 14 retains bounded
 16-byte comparisons in modern ALZ match search. Task 15 completes LZP match
-comparison: retains guarded word comparisons, reducing CPU time by 30.71–31.07% on 14 MiB repetitive compression and 13.06–14.09% on 896 KiB. Mixed-data gains are small and provisional; a decoding-control cost did not repeat. The vector integration is rejected in favor of the faster portable implementation. Tasks 16–28 remain pending.
+comparison: retains guarded word comparisons, reducing CPU time by 30.71–31.07% on 14 MiB repetitive compression and 13.06–14.09% on 896 KiB. Mixed-data gains are small and provisional; a decoding-control cost did not repeat. The vector integration is rejected in favor of the faster portable implementation.
+Task 16 rejects the RLE vector scan: long kernels improve about 37% and literal-heavy
+archives 3.61–5.48%, but mixed gains are small and escape-heavy costs are inconsistent
+(up to +5.56% CPU). The original eight-byte scanner is restored exactly; two independent
+tests and all evidence remain. Tasks 17–28 remain pending.
 
 ## Global constraints
 
@@ -418,12 +423,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/encoders/rle.rs` (`literal_prefix`); RLE encoder tests.
 
-- [ ] Scan vectors for escape bytes and run-start patterns while preserving the
+- [x] Scan vectors for escape bytes and run-start patterns while preserving the
   existing literal/run split and token limits. Leave run-length counting unchanged.
-- [ ] Test patterns crossing vector boundaries, each escape value, all tail
+- [x] Test patterns crossing vector boundaries, each escape value, all tail
   lengths, short runs and the 65,535-byte split boundary against the scalar oracle.
-- [ ] Benchmark mixed, incompressible, escape-heavy and short-run controls against
+- [x] Benchmark mixed, incompressible, escape-heavy and short-run controls against
   the existing eight-byte scan; retain exact compressed output.
+
+**Result:** Rejected after archive measurements; the production scanner is unchanged.
+[Task 16 report and evidence](../../validation/legacy-neon-16.md).
 
 ### Task 17 — RLE run-length counting
 

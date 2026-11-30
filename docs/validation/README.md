@@ -166,7 +166,18 @@ Two new tests cover 237,600 boundary cases and 16,384 frozen state decisions.
 All 77 debug/77 release core tests, 91 affected modern LZP parity cases, 219
 original archives and 258 release workspace tests pass.
 [Evidence](legacy-neon-15.json) preserves the scalar/vector comparison controls,
-raw samples, assembly and checkpoints. Task 16 is pending; Actions remain disabled.
+raw samples, assembly and checkpoints.
+
+[Legacy/NEON task 16](legacy-neon-16.md) rejects the RLE vector scan: long kernels
+improve about 37% and literal-heavy archives 3.61–5.48%, but mixed gains are small and
+escape-heavy costs are inconsistent (up to +5.56% CPU). The original eight-byte scanner
+is restored exactly; two independent tests and all evidence remain.
+Two new tests cover all escape values, exact tails and 65,535-byte boundaries.
+Both candidates pass 78 core and five RLE encoder tests in debug/release, 71
+affected parity cases and all 219 originals. The restored source passes 260
+release workspace tests and reproduces the prior CLI hash exactly.
+[Evidence](legacy-neon-16.json) preserves 156 archive comparisons, 175 kernel
+comparisons and resumable checkpoints. Task 17 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

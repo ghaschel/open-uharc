@@ -164,6 +164,50 @@ mod tests {
     }
 
     #[test]
+    fn vector_boundaries_all_escape_values_and_exact_tails_match_scalar_search() {
+        for escape in 0..=255_u8 {
+            let padding = usize::from(escape % 16);
+            for length in (0..=34).chain([63, 64, 65, 66]) {
+                let plain: Vec<u8> = (0..padding + length)
+                    .map(|i| escape.wrapping_add(2 + (i % 2) as u8))
+                    .collect();
+                check(&plain[padding..], escape);
+                for start in 0..length {
+                    for kind in 0..3 {
+                        let mut input = plain.clone();
+                        if kind < 2 {
+                            input[padding + start] = escape.wrapping_add(kind);
+                        } else {
+                            input[padding + start..padding + (start + 3).min(length)]
+                                .fill(escape.wrapping_add(4));
+                        }
+                        check(&input[padding..], escape);
+                    }
+                }
+            }
+        }
+        // The token maximum and reporting boundary differ by one byte. A run
+        // beginning before either limit still needs its two lookahead bytes.
+        for escape in [0xed_u8, 0xad, 0x6d, 0x2d] {
+            for start in 65527..65539 {
+                for tail in 0..=3 {
+                    let mut input: Vec<u8> = (0..start).map(|i| (i % 2) as u8).collect();
+                    input.extend(std::iter::repeat_n(7, tail));
+                    for limit in [65534, 65535, 65536, 65537] {
+                        let limit = limit.min(input.len());
+                        let expected = input
+                            .windows(3)
+                            .position(|bytes| bytes[0] == bytes[1] && bytes[1] == bytes[2])
+                            .unwrap_or(input.len())
+                            .min(limit);
+                        assert_eq!(literal_prefix(&input, limit, escape), expected);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn literal_scan_stops_before_markers_and_runs_at_every_alignment() {
         for escape in [0xed_u8, 0xad, 0x6d, 0x2d] {
             for length in 0..40 {

@@ -106,3 +106,61 @@ fn rle_runs_across_progress_boundaries_keep_exact_tokens_and_final_tails() {
         }
     }
 }
+
+// Independent token-by-token format oracle; it does not batch or scan literals.
+fn scalar_tokens(input: &[u8]) -> Vec<u8> {
+    let mut output = Vec::new();
+    let mut escape = 0xed_u8;
+    let mut remaining = input;
+    while let Some(&byte) = remaining.first() {
+        let count = remaining.iter().take_while(|&&b| b == byte).count();
+        remaining = &remaining[count..];
+        let tag = escape.wrapping_add(1);
+        let mut tail = count;
+        while tail > 65535 {
+            output.extend([tag, 255, 255, 255, byte]);
+            tail -= 65535;
+        }
+        if tail <= 2 {
+            if byte == escape || byte == tag {
+                output.extend([tag, u8::from(byte == tag) + 2 * (tail as u8 - 1)]);
+                escape = escape.wrapping_sub(0x40);
+            } else {
+                output.extend(std::iter::repeat_n(byte, tail));
+            }
+        } else if tail == 3 {
+            output.extend([escape, byte]);
+        } else if tail < 255 {
+            output.extend([tag, tail as u8, byte]);
+        } else {
+            output.extend([tag, 255, tail as u8, (tail >> 8) as u8, byte]);
+        }
+    }
+    output
+}
+
+#[test]
+fn literal_scan_preserves_scalar_tokens_across_escape_and_split_boundaries() {
+    for start in [0, 7, 8, 15, 16, 17, 31, 32, 33, 65534, 65535, 65536, 65537] {
+        for length in [1, 2, 3, 4, 255, 65535, 65536, 65537] {
+            let mut input: Vec<u8> = (0..start).map(|i| (i % 2) as u8).collect();
+            input.extend(std::iter::repeat_n(7, length));
+            for byte in 0..=255_u8 {
+                input.extend(std::iter::repeat_n(byte, 1 + usize::from(byte % 4)));
+                input.extend([0xed, 0xad, 0x6d, 0x2d]);
+            }
+            let expected = scalar_tokens(&input);
+            let mut progress = Vec::new();
+            let actual = encoder::encode_with_progress(&input, |done, packed| {
+                progress.push((done, packed));
+            })
+            .unwrap();
+            assert_eq!(actual, expected, "start={start} length={length}");
+            assert_eq!(progress.first(), Some(&(0, 0)));
+            assert_eq!(progress.last(), Some(&(input.len(), expected.len())));
+            let mut decoded = vec![0; input.len()];
+            decoder::decode(&actual, &mut decoded).unwrap();
+            assert_eq!(decoded, input);
+        }
+    }
+}
