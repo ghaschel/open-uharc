@@ -1,0 +1,10 @@
+{
+  "baseline_head": "7db591d5a16eb2c6aa32fe0ad92e52eedd5d3701",
+  "baseline_source_sha256": "762b374cbbea9c3f2db7aa49519c68fae75602c7c0e742360f1da783c9e0900e",
+  "generator_source_sha256": "61c5fd24f81e8e167a70e6ee7d95895bdb511a7c273ad122f4a9b578ed84f381",
+  "generator_binary_sha256": "79e93de9cd64647a5384007487e12b1f6ce0698e0e2a55c72378741773f72300",
+  "format": "Repeated little-endian u32 length, input bytes, then expected restored bytes of that same length. Expected outputs frozen from the unmodified task-17 baseline.",
+  "cases": 15527,
+  "bytes": 5188796,
+  "sha256": "53010aaf27e922d775873a0a56699c35eea76c296fc020ac45e3e6085cc7053b"
+}

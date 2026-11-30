@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–17 and pre-merge tasks 29–30 complete; tasks 18–28 pending.
+Date: 2026-11-26. Status: tasks 1–18 and pre-merge tasks 29–30 complete; tasks 19–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -33,6 +33,7 @@ Date: 2026-11-26. Status: tasks 1–17 and pre-merge tasks 29–30 complete; tas
 [Task 15 LZP match comparison results](../../validation/legacy-neon-15.md).
 [Task 16 rejected RLE literal scan](../../validation/legacy-neon-16.md).
 [Task 17 results](../../validation/legacy-neon-17.md).
+[Task 18 results](../../validation/legacy-neon-18.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -53,7 +54,12 @@ Task 17 retains guarded word-based RLE run counting: 4/16 MiB runs use 26.07–2
 34.95–35.41% less compression CPU, with exact bytes and frozen progress traces. Short
 runs improve 2.25–2.60%; mixed gains remain small and provisional. The NEON alternative
 is rejected after direct archive comparisons; its small extra long-run gain costs more
-on escape-heavy input. Tasks 18–28 remain pending.
+on escape-heavy input.
+Task 18 rejects the UHA02 marker-scan integrations: real NEON improves original-member
+kernels by 14.33–44.35%, but archive gains are small or inconsistent and dense-marker
+kernels cost 12.43–20.17% more CPU. The original scalar scan is restored exactly. Two
+new tests preserve 15,527 frozen transform cases and hand-derived relocation boundaries.
+Tasks 19–28 remain pending.
 
 ## Global constraints
 
@@ -456,11 +462,14 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/decoders/legacy02/mod.rs` (`inverse_executable`).
 
-- [ ] Find E8/E9 candidate bytes in vectors; retain scalar relocation processing
+- [x] Find E8/E9 candidate bytes in vectors; retain scalar relocation processing
   and its skips. Recompute candidate validity after each modification/skip.
-- [ ] Check adjacent markers, markers inside operands, the final 15-byte tail,
+- [x] Check adjacent markers, markers inside operands, the final 15-byte tail,
   tiny inputs and mutation of bytes included in a previously loaded vector.
-- [ ] Validate transformed originals and benchmark executable-heavy UHA02 inputs.
+- [x] Validate transformed originals and benchmark executable-heavy UHA02 inputs.
+
+**Result:** Rejected; see the
+[task 18 report and evidence](../../validation/legacy-neon-18.md).
 
 ### Task 19 — Modern executable-marker scanning
 

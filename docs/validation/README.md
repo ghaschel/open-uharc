@@ -188,7 +188,19 @@ Two new tests cover 540,672 token cases and 2,432 frozen progress traces. Both
 candidates pass 78 core and seven RLE tests in debug/release, 71 affected parity
 cases and all 219 originals. Final release workspace validation passes 262 tests.
 [Evidence](legacy-neon-17.json) preserves 240 archive comparisons, 48 kernel comparisons
-and resumable checkpoints. Task 18 is pending; Actions remain disabled.
+and resumable checkpoints.
+
+[Legacy/NEON task 18](legacy-neon-18.md) rejects the UHA02 marker-scan integrations:
+real NEON improves original-member kernels by 14.33–44.35%, but archive gains are small
+or inconsistent and dense-marker kernels cost 12.43–20.17% more CPU. The original scalar
+scan is restored exactly. Two new tests preserve 15,527 frozen transform cases and
+hand-derived relocation boundaries.
+Two new tests include 15,527 frozen full-transform cases. Three integrations pass
+80 focused tests in debug/release and all 219 originals; final release workspace
+validation passes 264 tests.
+[Evidence](legacy-neon-18.json) preserves 108 valid archive comparisons, 50 explicitly
+invalid reference comparisons, 56 kernel comparisons and resumable checkpoints. Task 19
+is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

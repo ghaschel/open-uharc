@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–17 and pre-merge acceptance/documentation complete; tasks 18–28 pending.
+Date: 2026-11-26. Status: tasks 1–18 and pre-merge acceptance/documentation complete; tasks 19–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -39,7 +39,13 @@ runs improve 2.25–2.60%; mixed gains remain small and provisional. The NEON al
 is rejected after direct archive comparisons; its small extra long-run gain costs more
 on escape-heavy input.
 [Results and controls](../../validation/legacy-neon-17.md) preserve all 240 archive
-comparisons and 48 kernel comparisons. Task 18 is pending.
+comparisons and 48 kernel comparisons.
+Task 18 rejects the UHA02 marker-scan integrations: real NEON improves original-member
+kernels by 14.33–44.35%, but archive gains are small or inconsistent and dense-marker
+kernels cost 12.43–20.17% more CPU. The original scalar scan is restored exactly. Two
+new tests preserve 15,527 frozen transform cases and hand-derived relocation boundaries.
+[Results and controls](../../validation/legacy-neon-18.md) preserve 108 valid archive
+comparisons, 50 reference limitations and 56 kernel comparisons. Task 19 is pending.
 
 ## Requested outcome
 
