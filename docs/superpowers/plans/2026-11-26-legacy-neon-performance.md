@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–19 and pre-merge tasks 29–30 complete; tasks 20–28 pending.
+Date: 2026-11-26. Status: tasks 1–20 and pre-merge tasks 29–30 complete; tasks 21–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -35,6 +35,7 @@ Date: 2026-11-26. Status: tasks 1–19 and pre-merge tasks 29–30 complete; tas
 [Task 17 results](../../validation/legacy-neon-17.md).
 [Task 18 results](../../validation/legacy-neon-18.md).
 [Task 19 results](../../validation/legacy-neon-19.md).
+[Task 20 results](../../validation/legacy-neon-20.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -65,7 +66,12 @@ sparse/marker-free LZP compression uses 7.62–10.54% less CPU and extraction 9.
 less CPU. Real-executable archive changes remain near noise. Table-heavy extraction
 costs 1.43–2.68% more CPU; that tradeoff is recorded explicitly. The NEON integration is
 rejected after a larger table-heavy cost. One new test preserves 8,872 frozen complete
-outputs across 2,218 inputs. Tasks 20–28 remain pending.
+outputs across 2,218 inputs.
+Task 20 rejects relocation byte-plane shuffling as low value: the candidate emits NEON
+ld4/st4, but maximum-table LZP extraction costs 4.48–5.27% more CPU and ALZ extraction
+2.89–4.85% more CPU. Real-executable changes remain near noise. The exact task 19
+production source is restored; two independent tests and all evidence remain. Tasks
+21–28 remain pending.
 
 ## Global constraints
 
@@ -495,12 +501,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/shared/filter/executable.rs` (`relocate`); transform tests.
 
-- [ ] Vectorize the four-plane byte interleave/deinterleave using bounded shuffles.
+- [x] Vectorize the four-plane byte interleave/deinterleave using bounded shuffles.
   Keep the dependent 16-bit delta calculation unchanged in this experiment.
-- [ ] Verify both directions, every tail/alignment, relocation length limits and
+- [x] Verify both directions, every tail/alignment, relocation length limits and
   rejection paths against the existing transformation bytes.
-- [ ] Benchmark relocation-bearing inputs; close as low-value if this work is
+- [x] Benchmark relocation-bearing inputs; close as low-value if this work is
   negligible. This is separate from E8/E9 candidate scans.
+
+**Result:** Rejected; see the
+[task 20 report and evidence](../../validation/legacy-neon-20.md).
 
 ### Task 21 — Multimedia forward filtering
 

@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–19 and pre-merge acceptance/documentation complete; tasks 20–28 pending.
+Date: 2026-11-26. Status: tasks 1–20 and pre-merge acceptance/documentation complete; tasks 21–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -54,7 +54,13 @@ rejected after a larger table-heavy cost. One new test preserves 8,872 frozen co
 outputs across 2,218 inputs.
 [Results and controls](../../validation/legacy-neon-19.md) preserve 294 valid archive
 comparisons and 80 kernel comparisons. Newer-C interoperability limitations are recorded
-separately. Task 20 is pending.
+separately.
+Task 20 rejects relocation byte-plane shuffling as low value: the candidate emits NEON
+ld4/st4, but maximum-table LZP extraction costs 4.48–5.27% more CPU and ALZ extraction
+2.89–4.85% more CPU. Real-executable changes remain near noise. The exact task 19
+production source is restored; two independent tests and all evidence remain.
+[Results and controls](../../validation/legacy-neon-20.md) preserve 126 valid archive
+comparisons and 60 kernel comparisons. Task 21 is pending.
 
 ## Requested outcome
 

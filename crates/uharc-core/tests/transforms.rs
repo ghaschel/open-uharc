@@ -232,3 +232,120 @@ fn executable_scans_preserve_frozen_tables_flags_and_tails() {
     }
     assert!(case > 2000);
 }
+
+#[test]
+fn relocation_planes_match_independent_word_and_plane_oracles() {
+    fn expected(input: &[u8], start: usize, count: usize, inverse: bool) -> Vec<u8> {
+        let mut result = input.to_vec();
+        let length = count * 4;
+        if inverse {
+            let mut previous = [0_u16; 2];
+            for record in 0..count {
+                for (channel, previous) in previous.iter_mut().enumerate() {
+                    let delta = u16::from_le_bytes([
+                        input[start + channel * 2 * count + record],
+                        input[start + (channel * 2 + 1) * count + record],
+                    ]);
+                    let value = delta.wrapping_add(*previous);
+                    *previous = value;
+                    let at = start + record * 4 + channel * 2;
+                    result[at..at + 2].copy_from_slice(&value.to_le_bytes());
+                }
+            }
+        } else {
+            let words: Vec<_> = input[start..start + length]
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_le_bytes)
+                .collect();
+            let deltas: Vec<_> = words
+                .iter()
+                .enumerate()
+                .flat_map(|(i, &word)| {
+                    word.wrapping_sub(if i < 2 { 0 } else { words[i - 2] })
+                        .to_le_bytes()
+                })
+                .collect();
+            for (plane, output) in result[start..start + length]
+                .chunks_exact_mut(count)
+                .enumerate()
+            {
+                for (record, byte) in output.iter_mut().enumerate() {
+                    *byte = deltas[record * 4 + plane];
+                }
+            }
+        }
+        result
+    }
+    for count in (16_usize..48).chain([255, 256, 257, 8191, 8192]) {
+        for start in 28..44 {
+            let tail = 15 + (count + start) % 16;
+            let length = 1024.max(start + count * 4 + tail);
+            let mut input = vec![0x90_u8; length];
+            input[..28].fill(0);
+            input[..2].copy_from_slice([b"MZ", b"ZM", b"MQ"][count % 3]);
+            input[6..8].copy_from_slice(&(count as u16).to_le_bytes());
+            input[24..26].copy_from_slice(&(start as u16).to_le_bytes());
+            for (i, byte) in input[start..start + count * 4].iter_mut().enumerate() {
+                *byte = (i as u8).wrapping_mul(37).wrapping_add((i >> 8) as u8);
+            }
+            input[length - 1] = 0xe8;
+            for inverse in [false, true] {
+                let expected = expected(&input, start, count, inverse);
+                for ppm_swap in [false, true] {
+                    let offset = (count + start) % 16;
+                    let mut storage = vec![0; offset + length];
+                    let actual = &mut storage[offset..];
+                    actual.copy_from_slice(&input);
+                    let applied = if inverse {
+                        filter::restore_executable(actual, ppm_swap)
+                    } else {
+                        filter::forward_executable(actual, ppm_swap)
+                    }
+                    .unwrap();
+                    assert!(applied);
+                    assert_eq!(
+                        actual, expected,
+                        "count={count} start={start} inverse={inverse} swap={ppm_swap}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn relocation_rejections_preserve_bytes_and_applied_flags() {
+    for (length, count, start, signature, applied) in [
+        (1023, 16_u16, 28_u16, b"MZ", false),
+        (1024, 16, 28, b"XX", false),
+        (1024, 15, 28, b"MZ", true),
+        (1024, 8193, 28, b"MZ", true),
+        (1024, 16, 27, b"MZ", true),
+        (1024, 257, 28, b"MZ", true),
+        (1052, 256, 28, b"MZ", true),
+        (1066, 256, 28, b"MZ", true),
+        (65613, 16, 65535, b"MZ", true),
+    ] {
+        let mut input = vec![0x90_u8; length];
+        input[..28].fill(0);
+        input[..2].copy_from_slice(signature);
+        input[6..8].copy_from_slice(&count.to_le_bytes());
+        input[24..26].copy_from_slice(&start.to_le_bytes());
+        for inverse in [false, true] {
+            for ppm_swap in [false, true] {
+                let mut actual = input.clone();
+                let flag = if inverse {
+                    filter::restore_executable(&mut actual, ppm_swap)
+                } else {
+                    filter::forward_executable(&mut actual, ppm_swap)
+                }
+                .unwrap();
+                assert_eq!(flag, applied);
+                assert_eq!(actual, input, "length={length} count={count} start={start}");
+            }
+        }
+    }
+}

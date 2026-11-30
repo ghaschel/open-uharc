@@ -210,8 +210,18 @@ test preserves 8,872 frozen complete outputs across 2,218 inputs.
 Three integrations pass 83 focused tests in debug/release, 50 affected modern parity
 cases and all 219 originals; final release workspace validation passes 265 tests.
 [Evidence](legacy-neon-19.json) preserves 294 valid archive comparisons, 80 kernel
-comparisons, reference interoperability limitations and resumable checkpoints. Task 20
-is pending; Actions remain disabled.
+comparisons, reference interoperability limitations and resumable checkpoints.
+
+[Legacy/NEON task 20](legacy-neon-20.md) rejects relocation byte-plane shuffling as low
+value: the candidate emits NEON ld4/st4, but maximum-table LZP extraction costs
+4.48–5.27% more CPU and ALZ extraction 2.89–4.85% more CPU. Real-executable changes
+remain near noise. The exact task 19 production source is restored; two independent
+tests and all evidence remain.
+Two independent tests add 2,368 complete valid-transform outputs and 36 rejection
+checks. Both integrations pass 85 focused tests in debug/release, 50 affected modern
+parity cases and all 219 originals; final release workspace passes 267 tests.
+[Evidence](legacy-neon-20.json) preserves 126 valid archive comparisons, 60 kernel
+comparisons and resumable checkpoints. Task 21 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
