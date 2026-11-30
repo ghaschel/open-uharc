@@ -66,10 +66,149 @@ pub(crate) fn novel_excluded_mass(
     mass
 }
 
+/// Find a fallback interval in descending order without changing wrap semantics.
+pub(crate) fn descending_symbol<const WRAP: bool>(
+    row: &[u16; 256],
+    point: u32,
+) -> Option<(usize, u32, u32)> {
+    let mut low = 0;
+    let mut limit = 0;
+    // Keep block reductions separate from resolution so they vectorize.
+    for (index, block) in row.as_chunks::<16>().0.iter().enumerate().rev() {
+        let mass: u32 = block.iter().map(|&f| u32::from(f)).sum();
+        let end = low + mass;
+        if (!WRAP || end <= 65535) && point >= end {
+            low = end;
+        } else {
+            limit = (index + 1) * 16;
+            break;
+        }
+    }
+    // A wrapping block can have no hit for an invalid point. Continue through
+    // the remaining prefix to preserve the original scalar search in that case.
+    for symbol in (0..limit).rev() {
+        let width = u32::from(row[symbol]);
+        if point < low + width {
+            return Some((symbol, low, width));
+        }
+        low = if WRAP {
+            (low + width) & 65535
+        } else {
+            low + width
+        };
+    }
+    None
+}
+
+/// Keep block reduction and resolution together for callers whose archive
+/// measurements favor scalar load reuse over the detached vector reduction.
+pub(crate) fn descending_symbol_scalar_blocks<const WRAP: bool>(
+    row: &[u16; 256],
+    point: u32,
+) -> Option<(usize, u32, u32)> {
+    let mut low = 0;
+    for (index, block) in row.as_chunks::<16>().0.iter().enumerate().rev() {
+        let mass: u32 = block.iter().map(|&f| u32::from(f)).sum();
+        let end = low + mass;
+        if (!WRAP || end <= 65535) && point >= end {
+            low = end;
+            continue;
+        }
+        for (lane, &weight) in block.iter().enumerate().rev() {
+            let f = u32::from(weight);
+            if point < low + f {
+                return Some((index * 16 + lane, low, f));
+            }
+            low = if WRAP { (low + f) & 65535 } else { low + f };
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::{novel_excluded_mass, novel_weights, novel_weights_fused};
 
+    fn search_for_test(row: &[u16; 256], point: u32, wrap: bool) -> Option<(usize, u32, u32)> {
+        let vector = if wrap {
+            super::descending_symbol::<true>(row, point)
+        } else {
+            super::descending_symbol::<false>(row, point)
+        };
+        let scalar = if wrap {
+            super::descending_symbol_scalar_blocks::<true>(row, point)
+        } else {
+            super::descending_symbol_scalar_blocks::<false>(row, point)
+        };
+        assert_eq!(scalar, vector);
+        vector
+    }
+    #[test]
+    fn descending_search_matches_wide_intervals_at_every_block_edge() {
+        for rotation in 0..16 {
+            for density in [0, 1, 16, 127, 256] {
+                let mut row = std::array::from_fn(|s| {
+                    if (s + rotation) % 256 < density {
+                        [0, 1, 255, 32768, 65535][s % 5]
+                    } else {
+                        0
+                    }
+                });
+                for excluded in [0, 15, 16, 127, 128, 255, 15] {
+                    row[excluded] = 0;
+                }
+                let total: u64 = row.iter().map(|&f| u64::from(f)).sum();
+                let mut points = vec![0, 65535, 65536, u32::MAX, total as u32];
+                for symbol in 0..256 {
+                    let low: u64 = row[symbol + 1..].iter().map(|&f| u64::from(f)).sum();
+                    for point in [
+                        low,
+                        (low + u64::from(row[symbol])).saturating_sub(1),
+                        low + u64::from(row[symbol]),
+                    ] {
+                        points.push(point as u32);
+                        points.push((point & 65535) as u32);
+                    }
+                }
+                for wrap in [false, true] {
+                    for &point in &points {
+                        let expected = (0..256).rev().find_map(|symbol| {
+                            let suffix: u64 = row[symbol + 1..].iter().map(|&f| u64::from(f)).sum();
+                            let low = if wrap { suffix & 65535 } else { suffix };
+                            let width = u64::from(row[symbol]);
+                            (u64::from(point) < low + width).then_some((
+                                symbol,
+                                low as u32,
+                                width as u32,
+                            ))
+                        });
+                        assert_eq!(search_for_test(&row, point, wrap), expected);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn descending_search_does_not_skip_across_accumulator_wrap() {
+        let mut row = [0u16; 256];
+        row[255] = 32768;
+        row[254] = 32768;
+        row[0] = 1;
+        assert_eq!(search_for_test(&row, 32767, true), Some((255, 0, 32768)));
+        assert_eq!(
+            search_for_test(&row, 32768, true),
+            Some((254, 32768, 32768))
+        );
+        assert_eq!(
+            search_for_test(&row, 65535, true),
+            Some((254, 32768, 32768))
+        );
+        assert_eq!(search_for_test(&row, 65536, true), None);
+        assert_eq!(search_for_test(&row, 65536, false), Some((0, 65536, 1)));
+        assert_eq!(search_for_test(&row, 65537, false), None);
+        assert_eq!(search_for_test(&[0; 256], 0, true), None);
+    }
     #[test]
     fn fallback_row_matches_set_union_in_every_lane() {
         use std::collections::BTreeSet;

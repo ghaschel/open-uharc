@@ -534,6 +534,77 @@ mod tests {
     use super::{ByteModel, RangeDecoder, RangeEncoder, Row};
 
     #[test]
+    fn fallback_search_preserves_block_edges_exclusions_and_coder_state() {
+        let mut model = ByteModel::default();
+        model.rows.resize(2, Row::empty());
+        model.rows[0].frequency[42] = 1;
+        model.rows[0].rebuild();
+        for fallback in [
+            [1u16; 256],
+            [255u16; 256],
+            std::array::from_fn(|s| {
+                if [0, 15, 16, 31, 127, 128, 239, 240, 255].contains(&s) {
+                    (s % 7 + 1) as u16
+                } else {
+                    0
+                }
+            }),
+        ] {
+            model.rows[1].frequency = fallback;
+            model.rows[1].rebuild();
+            for excluded in [
+                &[][..],
+                &[0][..],
+                &[15][..],
+                &[16][..],
+                &[127][..],
+                &[128][..],
+                &[240][..],
+                &[255][..],
+            ] {
+                let weights: [u32; 256] = std::array::from_fn(|s| {
+                    if s == 42 || excluded.contains(&(s as u8)) {
+                        0
+                    } else {
+                        u32::from(fallback[s])
+                    }
+                });
+                let total: u32 = weights.iter().sum();
+                for symbol in 0..256 {
+                    let width = weights[symbol];
+                    if width == 0 {
+                        continue;
+                    }
+                    let low: u32 = weights[symbol + 1..].iter().sum();
+                    for point in [low, low + width - 1] {
+                        let mut writer = RangeEncoder::new();
+                        writer.encode(1, 1, 2).unwrap();
+                        writer.encode(point, 1, total).unwrap();
+                        writer.encode(7, 1, 13).unwrap();
+                        let packed = writer.finish().unwrap();
+                        let mut actual = RangeDecoder::new(&packed).unwrap();
+                        let mut expected = RangeDecoder::new(&packed).unwrap();
+                        assert_eq!(expected.threshold(2).unwrap(), 1);
+                        expected.remove(1, 1).unwrap();
+                        assert_eq!(expected.threshold(total).unwrap(), point);
+                        expected.remove(low, width).unwrap();
+                        model.predicted = excluded.first().copied();
+                        assert_eq!(
+                            model.decode_contexts(&mut actual, 0, 1).unwrap(),
+                            symbol as u8
+                        );
+                        assert_eq!(actual.position(), expected.position());
+                        for scale in [7, 251, 16] {
+                            assert_eq!(actual.uniform(scale), expected.uniform(scale));
+                        }
+                        assert_eq!(model.rows[1].frequency, fallback);
+                        assert_eq!(model.predicted, excluded.first().copied());
+                    }
+                }
+            }
+        }
+    }
+    #[test]
     fn literal_tree_matches_descending_intervals_with_and_without_exclusion() {
         let mut sparse = [0u16; 256];
         for (symbol, width) in [(0, 5), (3, 1), (127, 7), (128, 3), (255, 2)] {

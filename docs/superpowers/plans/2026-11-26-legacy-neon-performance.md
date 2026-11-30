@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–12 and pre-merge tasks 29–30 complete; tasks 13–28 pending.
+Date: 2026-11-26. Status: tasks 1–13 and pre-merge tasks 29–30 complete; tasks 14–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -28,6 +28,7 @@ Date: 2026-11-26. Status: tasks 1–12 and pre-merge tasks 29–30 complete; tas
 [Task 10 retained legacy rescaling and rejected modern split pass](../../validation/legacy-neon-10.md).
 [Task 11 retained ALZ masked totals and rejected PPM vector rewrites](../../validation/legacy-neon-11.md).
 [Task 12 retained legacy LZP fallback rows and rejected other callers](../../validation/legacy-neon-12.md).
+[Task 13 retained legacy LZP/ALZ fallback searches and rejected other callers](../../validation/legacy-neon-13.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -36,7 +37,8 @@ measured separately after the merged baseline; task 6 establishes the experiment
 path. Tasks 7–9 record rejected search and update experiments. Task 10 retains early
 legacy rescaling and rejects the modern split pass. Task 11 retains direct ALZ
 encoder totals and rejects PPM vector rewrites. Task 12 retains fused legacy LZP
-fallback rows and rejects the PPM/ALZ integrations; tasks 13–28 remain pending.
+fallback rows and rejects the PPM/ALZ integrations. Task 13 retains detached
+legacy LZP and scalar legacy ALZ fallback searches; tasks 14–28 remain pending.
 
 ## Global constraints
 
@@ -346,20 +348,31 @@ Separate PPM/ALZ integrations are rejected. Two independent row tests, 68 debug/
 the final build also passes 249 release workspace tests. All 629 archive comparisons,
 36 valid kernel comparisons, the invalid first probe and resumable checkpoints
 are preserved in the [task report](../../validation/legacy-neon-12.md).
-Task 13 remains pending.
 
 ### Task 13 — Descending fallback symbol search
 
 **Files:** `core/shared/lzp/model.rs`, `core/shared/ppm/kernel.rs`,
 `core/decoders/legacy04/ppm/coding.rs`, applicable ALZ byte-model search.
 
-- [ ] Use vector block sums to skip ineligible ranges, then resolve the selected
+- [x] Use vector block sums to skip ineligible ranges, then resolve the selected
   block without changing descending order, strict inequalities or accumulator
   wrapping. Keep this separate from row construction and direct group search.
-- [ ] Test points exactly at block/symbol boundaries, empty blocks, exclusions
+- [x] Test points exactly at block/symbol boundaries, empty blocks, exclusions
   and wrap-sensitive accumulators against existing scalar/frozen traces.
-- [ ] Benchmark sparse and dense fallbacks per caller; preserve earlier rejected
+- [x] Benchmark sparse and dense fallbacks per caller; preserve earlier rejected
   search experiments as controls rather than assuming a wider loop fixes them.
+
+Outcome: retain detached NEON block reductions in UHA03/UHA04 LZP and scalar
+block skipping in UHA04 ALZ. Four larger UHA04 LZP cases use 4.15–10.76% less
+CPU across primary/confirmation passes; two larger-dictionary ALZ cases use
+2.46–5.04% less CPU. Small inputs remain mixed. A 5.27% modern PPM extraction
+CPU cost did not repeat (−0.41%); no persistent modern change is claimed.
+PPM and modern LZP/ALZ integrations are rejected. Five independent tests remain;
+14 builds each pass 73 debug/73 release core tests and all 219 original trees.
+The final build passes 254 release workspace tests. All 934 archive comparisons,
+120 kernel comparisons, source/assembly audits and resumable checkpoints are
+preserved in the [task report](../../validation/legacy-neon-13.md).
+Task 14 remains pending.
 
 ### Task 14 — ALZ longest-match comparison
 
