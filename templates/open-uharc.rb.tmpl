@@ -2,12 +2,11 @@ class OpenUharc < Formula
   desc "Native Rust compressor and extractor for UHARC archives"
   homepage "https://github.com/ghaschel/open-uharc"
   url "https://github.com/ghaschel/open-uharc/releases/download/v{{VERSION}}/uharc-v{{VERSION}}-macos-arm64.tar.gz"
-  version "{{VERSION}}"
   sha256 "{{SHA256}}"
   license :cannot_represent
 
   depends_on arch: :arm64
-  depends_on macos: :big_sur
+  depends_on :macos
 
   def install
     bin.install "uharc"

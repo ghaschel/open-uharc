@@ -22,13 +22,13 @@ it installs the existing third-party notices without replacing them.
 ```sh
 brew install ghaschel/tap/open-uharc
 brew test ghaschel/tap/open-uharc
-uharc a -m3 archive.uha input-directory
+uharc a -m3 -r archive.uha input-directory
 uharc t archive.uha
 uharc x -toutput-directory archive.uha
 ```
 
-The formula requires macOS ARM64 and declares macOS 11 as the binary deployment
-minimum. Native execution is validated on macOS 27.2.1; no older-system or Intel
+The formula requires macOS ARM64; the executable declares macOS 11 as its
+deployment minimum. Native execution is validated on macOS 27.2.1; no older-system or Intel
 execution claim is made. Open UHARC is the native Rust successor to `muharc`
 and keeps the `uharc` command. To inspect the Rust executable unambiguously,
 use the path printed by `brew --prefix ghaschel/tap/open-uharc`, followed by
@@ -43,8 +43,9 @@ to the native Rust package command.
 
 1. Start from clean, current `main`. Check remote tags/releases and the workspace
    version. Use an unused tag `vVERSION`; never move an existing tag to different
-   source. Save the source SHA, Rust/SDK versions and an implementation checkpoint
-   before building or running lengthy tests. Preserve unrelated work.
+   source. Finish and commit the release README, notices and template before
+   packaging. Save that source SHA, Rust/SDK versions and an implementation
+   checkpoint before building or running lengthy tests. Preserve unrelated work.
 2. Build using the ordinary release profile and an explicit deployment target.
    Supply a new output directory for each release attempt:
 
@@ -64,8 +65,8 @@ to the native Rust package command.
    modes, compare extracted bytes, and separately verify metadata on/off,
    executable modes, symlinks, hardlinks, empty directories and extended attributes.
    Run the existing local metadata tests for ACL and failure-path coverage.
-4. Commit release source/docs, verify the packaged binary still corresponds to
-   that source, and create an annotated tag. Push `main` and the explicit tag
+4. Verify the packaged binary and each archived document against the selected
+   clean source commit, then create an annotated tag for that commit. Push `main` and the explicit tag
    without force. Create a draft with the verified assets:
 
    ```sh

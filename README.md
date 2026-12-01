@@ -66,7 +66,7 @@ Install the native Apple Silicon binary from the personal Homebrew tap:
 ```sh
 brew install ghaschel/tap/open-uharc
 brew test ghaschel/tap/open-uharc
-uharc a -m3 archive.uha input-directory
+uharc a -m3 -r archive.uha input-directory
 uharc t archive.uha
 uharc x -toutput-directory archive.uha
 ```
