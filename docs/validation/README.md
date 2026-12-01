@@ -286,7 +286,21 @@ guards. Each revised candidate passes 104 focused tests in debug/release, 102 mo
 parity cases and all 219 originals. The final release workspace passes 280 tests.
 [Evidence](legacy-neon-26.json) preserves 156 archive comparisons, 36 kernel comparisons
 and 24 explicit C preflight failures covering 12 distinct combinations.
-Task 27 follows under the authorized continuation; Actions remain disabled.
+Actions remain disabled.
+
+[Legacy/NEON task 27](legacy-neon-27.md) retains bounded library copies and output spans
+in modern LZP. Repeated extraction CPU reductions are 35.00–35.09% on a long initialized
+source, 31.42–31.86% on dictionary/block wrap, and 18.69–19.85% on a 31-byte period.
+General-data gains remain small or inconclusive; the incompressible repeat costs 1.53%
+more CPU. Modern and legacy ALZ manual copies are rejected. The main gain is
+history/state batching; packed output inversion is present, but does not justify
+attributing the whole gain to NEON.
+Two new tests cover 6,165 copy/state cases. Five integrated candidates each pass
+125 focused tests in debug/release, 91 modern parity cases and all 219 originals.
+The final release workspace passes 282 passed, 2 intentionally ignored.
+[Evidence](legacy-neon-27.json) preserves 340 archive comparisons, 52 kernel
+comparisons, generated code and checkpoints.
+Task 28 follows under the authorized continuation; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

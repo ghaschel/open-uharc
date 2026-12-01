@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–26 and pre-merge acceptance/documentation complete; tasks 27–28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–27 and pre-merge acceptance/documentation complete; task 28 and fresh final acceptance/README update pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -110,6 +110,17 @@ implementation compiles to scalar instructions.
 comparisons and 36 kernel comparisons, including 18 from the final source. Task 27
 follows under the authorized continuation through fresh final acceptance and the task-30
 README update.
+
+Task 27 retains bounded library copies and output spans in modern LZP. Repeated
+extraction CPU reductions are 35.00–35.09% on a long initialized source, 31.42–31.86% on
+dictionary/block wrap, and 18.69–19.85% on a 31-byte period. General-data gains remain
+small or inconclusive; the incompressible repeat costs 1.53% more CPU. Modern and legacy
+ALZ manual copies are rejected. The main gain is history/state batching; packed output
+inversion is present, but does not justify attributing the whole gain to NEON.
+[Results and controls](../../validation/legacy-neon-27.md) preserve 340 archive
+comparisons, 52 kernel comparisons and all source/checkpoint identities. Task 28 follows
+under the authorized continuation through fresh final acceptance and the task-30 README
+update.
 
 ## Requested outcome
 

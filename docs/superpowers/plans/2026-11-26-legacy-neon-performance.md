@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–26 and pre-merge tasks 29–30 complete; tasks 27–28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–27 and pre-merge tasks 29–30 complete; task 28 and fresh final acceptance/README update pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -42,6 +42,7 @@ Date: 2026-11-26. Status: tasks 1–26 and pre-merge tasks 29–30 complete; tas
 [Task 24 results](../../validation/legacy-neon-24.md).
 [Task 25 results](../../validation/legacy-neon-25.md).
 [Task 26 results](../../validation/legacy-neon-26.md).
+[Task 27 results](../../validation/legacy-neon-27.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -104,8 +105,14 @@ Task 26 retains a portable batched fax transpose. Original UHA03/UHA04 LZP fax
 extraction uses 2.78–5.15% less CPU and LZ78 1.88–3.25% less across initial and repeat
 runs. PPM gains remain small or inconclusive. The UHA03 zero-filled control costs
 0.95–1.49% more CPU. This narrow-format result is not a new NEON gain; the retained
-implementation compiles to scalar instructions. Tasks 27–28 and fresh final
-acceptance/README update remain pending.
+implementation compiles to scalar instructions.
+Task 27 retains bounded library copies and output spans in modern LZP. Repeated
+extraction CPU reductions are 35.00–35.09% on a long initialized source, 31.42–31.86% on
+dictionary/block wrap, and 18.69–19.85% on a 31-byte period. General-data gains remain
+small or inconclusive; the incompressible repeat costs 1.53% more CPU. Modern and legacy
+ALZ manual copies are rejected. The main gain is history/state batching; packed output
+inversion is present, but does not justify attributing the whole gain to NEON. Task 28
+and fresh final acceptance/README update remain pending.
 
 The current user request authorizes uninterrupted tasks 23–30, including fresh final
 benchmarks and the README update. Keep a separate commit between tasks; the
@@ -643,13 +650,16 @@ record-search owners found by profiling. Legacy record scans only if independent
 **Files:** `core/shared/alz/codec.rs`, `core/shared/alz/state.rs`, `core/decoders/alz.rs`,
 `core/shared/lzp/mod.rs`, `core/decoders/lzp.rs`, `core/decoders/legacy04/alz/mod.rs`.
 
-- [ ] Compare explicit safe vector copying with existing slice copies/fills and
+- [x] Compare explicit safe vector copying with existing slice copies/fills and
   task-5 batching. Start with long contiguous initialized sources; handle repeating
   short-distance patterns only with proven forward-expansion semantics.
-- [ ] Validate overlap, source/destination wrap, short tails, history, model/member
+- [x] Validate overlap, source/destination wrap, short tails, history, model/member
   boundaries and output limits. Preserve any required per-byte state transitions.
-- [ ] Integrate callers individually. Retain runtime/library copies if they are
+- [x] Integrate callers individually. Retain runtime/library copies if they are
   already faster; manual copying has no automatic advantage over optimized memcpy.
+
+**Result:** retain bounded library copies and output spans in modern LZP; reject manual copying in both ALZ callers; see the
+[task 27 report and evidence](../../validation/legacy-neon-27.md).
 
 ### Task 28 — LZ78 phrase emission
 
