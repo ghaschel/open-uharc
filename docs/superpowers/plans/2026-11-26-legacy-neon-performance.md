@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–20 and pre-merge tasks 29–30 complete; tasks 21–28 pending.
+Date: 2026-11-26. Status: tasks 1–21 and pre-merge tasks 29–30 complete; tasks 22–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -36,6 +36,7 @@ Date: 2026-11-26. Status: tasks 1–20 and pre-merge tasks 29–30 complete; tas
 [Task 18 results](../../validation/legacy-neon-18.md).
 [Task 19 results](../../validation/legacy-neon-19.md).
 [Task 20 results](../../validation/legacy-neon-20.md).
+[Task 21 results](../../validation/legacy-neon-21.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -70,8 +71,12 @@ outputs across 2,218 inputs.
 Task 20 rejects relocation byte-plane shuffling as low value: the candidate emits NEON
 ld4/st4, but maximum-table LZP extraction costs 4.48–5.27% more CPU and ALZ extraction
 2.89–4.85% more CPU. Real-executable changes remain near noise. The exact task 19
-production source is restored; two independent tests and all evidence remain. Tasks
-21–28 remain pending.
+production source is restored; two independent tests and all evidence remain.
+Task 21 retains bounded forward multimedia filtering for strides 1/2/3. Final-candidate
+LZP compression uses 9.64–9.87%, 1.79–2.22% and 11.17–11.28% less CPU respectively;
+mixed media uses 4.79–5.50% less. Stride 2 remains a small provisional gain. Stride 4 is
+rejected after 47.92–55.16% kernel regressions. Inverse behavior is unchanged, and all
+negative/control samples are preserved. Tasks 22–28 remain pending.
 
 ## Global constraints
 
@@ -515,13 +520,16 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/shared/filter/multimedia.rs`; transform tests.
 
-- [ ] Evaluate vector channel deltas and direction masks for strides 1/2/3/4.
+- [x] Evaluate vector channel deltas and direction masks for strides 1/2/3/4.
   Derive the exact sign-state transition, including 0x80, before batching; the
   filter has per-channel history and is not independent byte subtraction.
-- [ ] Compare transformed bytes and carry state at every chunk boundary, header
+- [x] Compare transformed bytes and carry state at every chunk boundary, header
   offset, direction flip and partial frame against the current implementation.
-- [ ] Benchmark each supported stride plus mixed compression controls against
+- [x] Benchmark each supported stride plus mixed compression controls against
   the already retained constant-stride loops; reject per-channel regressions.
+
+**Result:** Retained for strides 1/2/3; stride 4 rejected. See the
+[task 21 report and evidence](../../validation/legacy-neon-21.md).
 
 ### Task 22 — Multimedia inverse filtering
 

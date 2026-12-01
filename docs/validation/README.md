@@ -221,7 +221,18 @@ Two independent tests add 2,368 complete valid-transform outputs and 36 rejectio
 checks. Both integrations pass 85 focused tests in debug/release, 50 affected modern
 parity cases and all 219 originals; final release workspace passes 267 tests.
 [Evidence](legacy-neon-20.json) preserves 126 valid archive comparisons, 60 kernel
-comparisons and resumable checkpoints. Task 21 is pending; Actions remain disabled.
+comparisons and resumable checkpoints.
+
+[Legacy/NEON task 21](legacy-neon-21.md) retains bounded forward multimedia filtering
+for strides 1/2/3. Final-candidate LZP compression uses 9.64–9.87%, 1.79–2.22% and
+11.17–11.28% less CPU respectively; mixed media uses 4.79–5.50% less. Stride 2 remains a
+small provisional gain. Stride 4 is rejected after 47.92–55.16% kernel regressions.
+Inverse behavior is unchanged, and all negative/control samples are preserved.
+One independent test checks 512 direction transitions and 12,288 complete outputs.
+Each integration passes 86 focused tests in debug/release, 102 affected modern
+parity cases and all 219 originals; final release workspace passes 268 tests.
+[Evidence](legacy-neon-21.json) preserves 480 valid archive comparisons, 52 kernel
+comparisons and resumable checkpoints. Task 22 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.
