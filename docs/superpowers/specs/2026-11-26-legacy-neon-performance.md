@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–25 and pre-merge acceptance/documentation complete; tasks 26–28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–26 and pre-merge acceptance/documentation complete; tasks 27–28 and fresh final acceptance/README update pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -100,6 +100,16 @@ retained.
 [Results and controls](../../validation/legacy-neon-25.md) preserve 60 modern archive
 and 31 kernel comparisons. Task 26 follows under the authorized continuation through
 fresh final acceptance and the task-30 README update.
+
+Task 26 retains a portable batched fax transpose. Original UHA03/UHA04 LZP fax
+extraction uses 2.78–5.15% less CPU and LZ78 1.88–3.25% less across initial and repeat
+runs. PPM gains remain small or inconclusive. The UHA03 zero-filled control costs
+0.95–1.49% more CPU. This narrow-format result is not a new NEON gain; the retained
+implementation compiles to scalar instructions.
+[Results and controls](../../validation/legacy-neon-26.md) preserve 156 archive
+comparisons and 36 kernel comparisons, including 18 from the final source. Task 27
+follows under the authorized continuation through fresh final acceptance and the task-30
+README update.
 
 ## Requested outcome
 

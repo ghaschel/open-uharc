@@ -274,7 +274,19 @@ Three new tests preserve 71,754 tag lookups and 8,192 record-state transitions. 
 caller passes 102 focused tests in debug/release, 103 affected parity cases and all
 219 originals. The final release workspace passes 278 tests;
 [evidence](legacy-neon-25.json) preserves 60 modern archive and 31 kernel comparisons.
-Task 26 follows under the authorized continuation; Actions remain disabled.
+Actions remain disabled.
+
+[Legacy/NEON task 26](legacy-neon-26.md) retains a portable batched fax transpose.
+Original UHA03/UHA04 LZP fax extraction uses 2.78–5.15% less CPU and LZ78 1.88–3.25%
+less across initial and repeat runs. PPM gains remain small or inconclusive. The UHA03
+zero-filled control costs 0.95–1.49% more CPU. This narrow-format result is not a new
+NEON gain; the retained implementation compiles to scalar instructions.
+Two new tests cover bit coordinates, image boundaries, full patterns and exact size
+guards. Each revised candidate passes 104 focused tests in debug/release, 102 modern
+parity cases and all 219 originals. The final release workspace passes 280 tests.
+[Evidence](legacy-neon-26.json) preserves 156 archive comparisons, 36 kernel comparisons
+and 24 explicit C preflight failures covering 12 distinct combinations.
+Task 27 follows under the authorized continuation; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

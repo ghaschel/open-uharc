@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–25 and pre-merge tasks 29–30 complete; tasks 26–28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–26 and pre-merge tasks 29–30 complete; tasks 27–28 and fresh final acceptance/README update pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -41,6 +41,7 @@ Date: 2026-11-26. Status: tasks 1–25 and pre-merge tasks 29–30 complete; tas
 [Task 23 results](../../validation/legacy-neon-23.md).
 [Task 24 results](../../validation/legacy-neon-24.md).
 [Task 25 results](../../validation/legacy-neon-25.md).
+[Task 26 results](../../validation/legacy-neon-26.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -98,7 +99,13 @@ Task 25 rejects the attempted tag and symbol lookup rewrites. Scalar and packed 
 changes stay small and mixed in complete archives; the eight-symbol NEON kernel gains do
 not carry through. Legacy tag packing and twelve-symbol packing regress captured-query
 controls. Production is restored exactly, with three independent tests and all evidence
-retained. Tasks 26–28 and fresh final acceptance/README update remain pending.
+retained.
+Task 26 retains a portable batched fax transpose. Original UHA03/UHA04 LZP fax
+extraction uses 2.78–5.15% less CPU and LZ78 1.88–3.25% less across initial and repeat
+runs. PPM gains remain small or inconclusive. The UHA03 zero-filled control costs
+0.95–1.49% more CPU. This narrow-format result is not a new NEON gain; the retained
+implementation compiles to scalar instructions. Tasks 27–28 and fresh final
+acceptance/README update remain pending.
 
 The current user request authorizes uninterrupted tasks 23–30, including fresh final
 benchmarks and the README update. Keep a separate commit between tasks; the
@@ -621,12 +628,15 @@ record-search owners found by profiling. Legacy record scans only if independent
 
 **Files:** `core/shared/filter/fax.rs`; transform tests and original fax fixtures.
 
-- [ ] Evaluate vector bit masks and transposition for the existing 1728-by-2376
+- [x] Evaluate vector bit masks and transposition for the existing 1728-by-2376
   monochrome layout, preserving the exact row/bit order and size guard.
-- [ ] Compare one-hot bit patterns, row boundaries and complete transformed
+- [x] Compare one-hot bit patterns, row boundaries and complete transformed
   fixtures independently. Keep output allocation behavior unchanged initially.
-- [ ] Benchmark fax restoration and the full affected archive extraction; this
+- [x] Benchmark fax restoration and the full affected archive extraction; this
   narrow-format improvement must not be advertised as general codec acceleration.
+
+**Result:** Retained sixteen-tile batching; rejected the unbatched alternative; see the
+[task 26 report and evidence](../../validation/legacy-neon-26.md).
 
 ### Task 27 — Plain match-copy vector kernels
 
