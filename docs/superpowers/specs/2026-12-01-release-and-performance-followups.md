@@ -1,6 +1,6 @@
 # Homebrew releases and remaining performance gaps
 
-Date: 2026-12-01. Status: tasks specified; implementation has not started.
+Date: 2026-12-01. Status: task 1 delivered and locally validated; tasks 2–9 pending.
 
 ## Intent
 

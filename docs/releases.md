@@ -41,8 +41,10 @@ disabled, do not dispatch the test workflow, and do not add tap or bottle CI.
 The release procedure is based on the user's `muharc` release pipeline, adapted
 to the native Rust package command.
 
-1. Start from clean, current `main`. Check remote tags/releases and the workspace
-   version. Use an unused tag `vVERSION`; never move an existing tag to different
+1. Start from clean, current `main`. Check remote tags/releases, repository
+   visibility and the workspace version. An unauthenticated Homebrew download
+   requires a public asset; if the repository is private, settle the download
+   approach with its owner before publishing. Do not change visibility silently. Use an unused tag `vVERSION`; never move an existing tag to different
    source. Finish and commit the release README, notices and template before
    packaging. Save that source SHA, Rust/SDK versions and an implementation
    checkpoint before building or running lengthy tests. Preserve unrelated work.

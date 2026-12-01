@@ -10,7 +10,7 @@
 
 **Spec:** [Release delivery and remaining performance scope](../specs/2026-12-01-release-and-performance-followups.md).
 
-Date: 2026-12-01. Status: task 1 in progress; tasks 2–9 pending. This is a new sequence;
+Date: 2026-12-01. Status: task 1 complete; tasks 2–9 pending. This is a new sequence;
 task numbers do not reopen or renumber the completed 30-task campaign.
 
 ## Global constraints
@@ -87,12 +87,14 @@ its archive contains `uharc` at the archive root, not `bin/uharc`.
 - [x] Inspect remote tags/releases, PR #3 state, existing tap formulae and local Homebrew installations. Record source commit, version, toolchain and Mac deployment target. Keep Actions disabled; do not merge PR #3. Do not use the historical package-version default.
 - [x] Prepare the formula/template to fetch `https://github.com/ghaschel/open-uharc/releases/download/vVERSION/uharc-vVERSION-macos-arm64.tar.gz`, verify SHA-256 and install `uharc` plus its documentation/notices. Restrict initial supported execution to macOS ARM64. Use existing verified license information, without inventing a project-wide license from a component notice.
 - [x] Add a functional formula `test do`: create a small input, compress with `a -m3 --metadata=off`, run `t`, extract with `x -toutput`, and compare every restored byte. Use `bin/"uharc"`; do not assume this CLI implements the wrapper's `--version` flag. Validate metadata-on separately on the Mac.
-- [ ] Build locally with `cargo build --release --locked -p uharc-cli -p uharc-dev`. Run `cargo test --locked -p uharc-dev --test package`. Package the selected executable with explicit `--target aarch64-apple-darwin --version VERSION --output dist/release-perf-01-VERSION` into a new output directory. Save an implementation checkpoint before extended validation.
-- [ ] Extract the package into a fresh temporary directory. Verify architecture, permissions, linked-library/deployment requirements, checksums and notices. Run installed-binary create/test/extract round trips for all eight modes, plus metadata-on/off checks. Capture source/build/package hashes and commands in the report.
-- [ ] Create a versioned draft release for the tested tag, using `gh release create --verify-tag --draft` and explicit asset paths. Download its assets and verify checksums/round trips before publication. Resume only when existing tag/asset hashes match; never use `--clobber` to replace different published bytes.
-- [ ] Make the verified asset publicly downloadable so Homebrew can fetch it. Use a prerelease for source not on main; do not promote it to a stable release on that branch. Validate the local tap formula against that published URL with `brew audit --strict ghaschel/tap/open-uharc`, `brew install ghaschel/tap/open-uharc`, and `brew test ghaschel/tap/open-uharc`. Install the `uharc` successor command normally; the user explicitly removed the conflict/keg-only requirement.
-- [ ] Verify the binary under the formula's actual Homebrew prefix, then commit and publish only the tested tap update. Verify its remote formula URL/hash and the GitHub Release asset list. Record exact installation and smoke-test commands in both READMEs; leave the working installation available for the user's testing.
-- [ ] Commit the source-repository packaging/docs/report checkpoint separately. Record the tap commit and release URL. Completion requires downloadable compiled assets and a successful local Homebrew install, not merely a formula file or CI artifact.
+- [x] Build locally with `cargo build --release --locked -p uharc-cli -p uharc-dev`. Run `cargo test --locked -p uharc-dev --test package`. Package the selected executable with explicit `--target aarch64-apple-darwin --version VERSION --output dist/release-perf-01-VERSION` into a new output directory. Save an implementation checkpoint before extended validation.
+- [x] Extract the package into a fresh temporary directory. Verify architecture, permissions, linked-library/deployment requirements, checksums and notices. Run installed-binary create/test/extract round trips for all eight modes, plus metadata-on/off checks. Capture source/build/package hashes and commands in the report.
+- [x] Create a versioned draft release for the tested tag, using `gh release create --verify-tag --draft` and explicit asset paths. Download its assets and verify checksums/round trips before publication. Resume only when existing tag/asset hashes match; never use `--clobber` to replace different published bytes.
+- [x] Make the verified asset publicly downloadable so Homebrew can fetch it. Use a prerelease for source not on main; do not promote it to a stable release on that branch. Validate the local tap formula against that published URL with `brew audit --strict ghaschel/tap/open-uharc`, `brew install ghaschel/tap/open-uharc`, and `brew test ghaschel/tap/open-uharc`. Install the `uharc` successor command normally; the user explicitly removed the conflict/keg-only requirement.
+- [x] Verify the binary under the formula's actual Homebrew prefix, then commit and publish only the tested tap update. Verify its remote formula URL/hash and the GitHub Release asset list. Record exact installation and smoke-test commands in both READMEs; leave the working installation available for the user's testing.
+- [x] Commit the source-repository packaging/docs/report checkpoint separately. Record the tap commit and release URL. Completion requires downloadable compiled assets and a successful local Homebrew install, not merely a formula file or CI artifact.
+
+[Task 1 delivery and validation](../../validation/release-perf-01.md).
 
 ### Task 2: Confirm and isolate the Dickens extraction regression
 
