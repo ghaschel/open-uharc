@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–23 and pre-merge tasks 29–30 complete; tasks 24–28 and fresh final acceptance pending.
+Date: 2026-11-26. Status: tasks 1–24 and pre-merge tasks 29–30 complete; tasks 25–28 and fresh final acceptance/README update pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -39,6 +39,7 @@ Date: 2026-11-26. Status: tasks 1–23 and pre-merge tasks 29–30 complete; tas
 [Task 21 results](../../validation/legacy-neon-21.md).
 [Task 22 results](../../validation/legacy-neon-22.md).
 [Task 23 results](../../validation/legacy-neon-23.md).
+[Task 24 results](../../validation/legacy-neon-24.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -87,8 +88,16 @@ regresses; task-21 forward code remains unchanged. Small mixed gains and all con
 costs remain explicit.
 Task 23 rejects all predictor-arithmetic rewrites: modern ALZ/PPM changes stay near
 noise, and legacy has no consistent gain. Baseline production is restored exactly, with
-three complete-state tests retained. Tasks 24–28 and fresh final acceptance remain
+three complete-state tests retained.
+Task 24 rejects all error-accumulation rewrites: existing folds/adds already vectorize,
+archive changes are inconsistent, and a PPM media gain falls from 2.09% to 0.63% in
+confirmation. Production is restored exactly; three complete-state tests and all
+measurements remain. Tasks 25–28 and fresh final acceptance/README update remain
 pending.
+
+The current user request authorizes uninterrupted tasks 23–30, including fresh final
+benchmarks and the README update. Keep a separate commit between tasks; the
+single-mechanism and preservation constraints below still apply.
 
 ## Global constraints
 
@@ -577,12 +586,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** Same predictor owners as task 23, limited to error/score updates.
 
-- [ ] Evaluate simultaneous independent candidate errors and accumulator updates;
+- [x] Evaluate simultaneous independent candidate errors and accumulator updates;
   leave task-23 prediction arithmetic and adaptation ordering unchanged.
-- [ ] Preserve signed folding, counter wrap, reset periods and first-minimum
+- [x] Preserve signed folding, counter wrap, reset periods and first-minimum
   tie-breaking. Compare complete state immediately before/after adaptation.
-- [ ] Benchmark each affected predictor separately; do not assume channels are
+- [x] Benchmark each affected predictor separately; do not assume channels are
   independent when the model carries global history between them.
+
+**Result:** Rejected; see the
+[task 24 report and evidence](../../validation/legacy-neon-24.md).
 
 ### Task 25 — PPM record/tag lookup
 
@@ -671,6 +683,12 @@ Full validation commands include `cargo test --workspace --locked`, its
 No fixed passing-test count is promised before this campaign adds its checks.
 
 ### Task 30 — README update
+
+The user confirmed on 2026-11-30 that continuation includes a fresh README update
+after final task-29 acceptance. Preserve the historical pre-merge verification.
+
+- [ ] Refresh the README from the final campaign measurements and save a separate
+  `docs/validation/legacy-neon-30-final.md` verification report.
 
 **Files:** `README.md`, `docs/README.md`, `docs/validation/README.md`, and this plan.
 

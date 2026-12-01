@@ -253,8 +253,17 @@ Three independent tests check complete state after 24,576 prediction steps.
 Each caller integration passes 96 focused tests in debug/release, 102 affected modern
 parity cases and all 219 originals; final release workspace passes 272 tests.
 [Evidence](legacy-neon-23.json) preserves 156 modern, 44 original-archive and 10 kernel
-comparisons. Task 24 follows under the authorized continuation through fresh final
-acceptance; Actions remain disabled.
+comparisons. Actions remain disabled.
+
+[Legacy/NEON task 24](legacy-neon-24.md) rejects all error-accumulation rewrites:
+existing folds/adds already vectorize, archive changes are inconsistent, and a PPM media
+gain falls from 2.09% to 0.63% in confirmation. Production is restored exactly; three
+complete-state tests and all measurements remain.
+Three new tests cover 24,576 complete error-state transitions. Each caller passes 99
+focused tests in debug/release, 102 affected parity cases and all 219 originals. The
+final release workspace passes 275 tests; [evidence](legacy-neon-24.json) preserves
+128 modern, 44 original-archive and 10 kernel comparisons.
+Task 25 follows under the authorized continuation; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

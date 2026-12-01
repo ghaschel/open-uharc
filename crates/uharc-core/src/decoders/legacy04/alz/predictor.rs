@@ -368,3 +368,112 @@ mod prediction_arithmetic_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod error_accumulation_tests {
+    use super::*;
+    fn distance(v: i64) -> u32 {
+        let x = v.rem_euclid(4096);
+        x.min(4096 - x) as u32
+    }
+    #[test]
+    fn complete_legacy_error_state_preserves_wrap_and_first_minimum() {
+        let mut actual = Channel {
+            count: u32::MAX - 31,
+            errors: [u32::MAX - 1023; 11],
+            costs: [u32::MAX - 31; 2],
+            decay: [31337; 2],
+            ..Default::default()
+        };
+        let mut random = 0x9e3779b9_u32;
+        for step in 0..8192 {
+            random ^= random << 13;
+            random ^= random >> 17;
+            random ^= random << 5;
+            actual.differences = std::array::from_fn(|i| random.rotate_left(i as u32 * 5) as i32);
+            let extra = random.rotate_right(13) as i32;
+            let error = random as i32;
+            let mut expected = actual;
+            expected.errors[0] = ((u64::from(expected.errors[0])
+                + u64::from(distance(i64::from(error))))
+                & 0xffff_ffff) as u32;
+            for i in 0..5 {
+                let h = if i == 4 { extra } else { actual.differences[i] };
+                for (j, term) in [
+                    (i * 2 + 1, i64::from(error) - i64::from(h)),
+                    (i * 2 + 2, i64::from(error) + i64::from(h)),
+                ] {
+                    expected.errors[j] = ((u64::from(expected.errors[j])
+                        + u64::from(distance(term)))
+                        & 0xffff_ffff) as u32;
+                }
+            }
+            actual.measure(error, extra);
+            assert_eq!(
+                actual.differences, expected.differences,
+                "differences step={step}"
+            );
+            assert_eq!(
+                actual.coefficients, expected.coefficients,
+                "coefficients step={step}"
+            );
+            assert_eq!(actual.last, expected.last, "last step={step}");
+            assert_eq!(actual.delta, expected.delta, "delta step={step}");
+            assert_eq!(actual.errors, expected.errors, "errors step={step}");
+            assert_eq!(actual.costs, expected.costs, "costs step={step}");
+            assert_eq!(actual.decay, expected.decay, "decay step={step}");
+            assert_eq!(actual.count, expected.count, "count step={step}");
+            assert_eq!(actual.history, expected.history, "history step={step}");
+            actual.count = actual.count.wrapping_add(1);
+            expected.count = actual.count;
+            if actual.count & 15 == 0 {
+                if step % 256 == 31 {
+                    actual.errors = [7; 11];
+                    expected.errors = [7; 11];
+                }
+                let choice = expected
+                    .errors
+                    .iter()
+                    .enumerate()
+                    .min_by_key(|&(i, v)| (*v, i))
+                    .unwrap()
+                    .0;
+                if choice != 0 {
+                    let index = (choice - 1) / 2;
+                    let bound = expected.coefficients[if index == 4 { 3 } else { index }];
+                    if choice % 2 == 1 && bound > -32 {
+                        expected.coefficients[index] =
+                            (i64::from(expected.coefficients[index]) - 1) as i32;
+                    } else if choice % 2 == 0 && bound < 32 {
+                        expected.coefficients[index] =
+                            (i64::from(expected.coefficients[index]) + 1) as i32;
+                    }
+                }
+                expected.errors = [0; 11];
+                if expected.count & 255 == 0 {
+                    for i in 0..2 {
+                        expected.costs[i] =
+                            (i64::from(expected.costs[i]) - i64::from(expected.decay[i])) as u32;
+                        expected.decay[i] = expected.costs[i];
+                    }
+                }
+                actual.adapt();
+                assert_eq!(
+                    actual.differences, expected.differences,
+                    "differences step={step}"
+                );
+                assert_eq!(
+                    actual.coefficients, expected.coefficients,
+                    "coefficients step={step}"
+                );
+                assert_eq!(actual.last, expected.last, "last step={step}");
+                assert_eq!(actual.delta, expected.delta, "delta step={step}");
+                assert_eq!(actual.errors, expected.errors, "errors step={step}");
+                assert_eq!(actual.costs, expected.costs, "costs step={step}");
+                assert_eq!(actual.decay, expected.decay, "decay step={step}");
+                assert_eq!(actual.count, expected.count, "count step={step}");
+                assert_eq!(actual.history, expected.history, "history step={step}");
+            }
+        }
+    }
+}

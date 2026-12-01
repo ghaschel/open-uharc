@@ -633,3 +633,416 @@ mod prediction_arithmetic_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod error_accumulation_tests {
+    use super::*;
+    // The frozen scalar caller preserves the complete baseline transition. Its
+    // fold oracle uses wide Euclidean distance independently of the packed candidate.
+    fn oracle_fold(v: i32) -> i32 {
+        let x = i64::from(v).rem_euclid(4096);
+        x.min(4096 - x) as i32
+    }
+    pub fn scalar_ppm_mm6_update(s: &mut Multimedia6, out_byte: u8, delta_byte: u8, position: u32) {
+        {
+            let mut min_v: i32;
+            let mut v: i32;
+            let mut sum: i32;
+            let mut d1: i32;
+            let mut d2: i32;
+            let mut d3: i32;
+            let mut edi_min: i32;
+            let mut i: i32;
+            let mut k: i32;
+            let mut a: i32;
+            let cnt: i32;
+
+            let mut bv: i32;
+
+            let mut res: [i32; 6] = [0; 6];
+            let gcnt: i32 = position as i32;
+            let out_s: i32 = ppm_sext8(out_byte);
+            let ring_delta: i32 = out_s - s.cand_cur;
+            let base_val: i32 = ppm_sext8((s.cand_score[3] - out_s) as u8) * 16_i32;
+            s.mm_acc[0][0] += oracle_fold(base_val);
+            s.mm_acc[0][1] += oracle_fold(base_val - s.mm_hist[0][0]);
+            s.mm_acc[0][2] += oracle_fold(base_val + s.mm_hist[0][0]);
+            s.mm_acc[0][3] += oracle_fold(base_val - s.mm_hist[0][1]);
+            s.mm_acc[0][4] += oracle_fold(base_val + s.mm_hist[0][1]);
+            s.mm_acc[0][5] += oracle_fold(base_val - s.mm_hist[0][2]);
+            s.mm_acc[0][6] += oracle_fold(base_val + s.mm_hist[0][2]);
+            s.mm_acc[0][7] += oracle_fold(base_val - s.mm_hist[0][3]);
+            s.mm_acc[0][8] += oracle_fold(base_val + s.mm_hist[0][3]);
+            s.mm_acc[0][9] += oracle_fold(base_val - s.mm_hist[0][4]);
+            s.mm_acc[0][10] += oracle_fold(base_val + s.mm_hist[0][4]);
+            s.mm_counter[0] = s.mm_counter[0].wrapping_add(1);
+            s.mm_delta[0] = ppm_sext8((out_s - s.mm_last[0]) as u8);
+            s.mm_last[0] = out_s;
+            if s.mm_counter[0] & 0xf_u32 == 0_u32 {
+                min_v = s.mm_acc[0][0];
+                k = 0_i32;
+                s.mm_acc[0][0] = 0_i32;
+                i = 1_i32;
+                while i <= 10_i32 {
+                    v = s.mm_acc[0][i as usize];
+                    if min_v > v {
+                        min_v = v;
+                        k = i;
+                    }
+                    s.mm_acc[0][i as usize] = 0_i32;
+                    i += 1;
+                }
+                k -= 1;
+                match k {
+                    0 => {
+                        if s.mm_coef[0][0] > -0x20_i32 {
+                            s.mm_coef[0][0] -= 1;
+                        }
+                    }
+                    1 => {
+                        if s.mm_coef[0][0] < 0x20_i32 {
+                            s.mm_coef[0][0] += 1;
+                        }
+                    }
+                    2 => {
+                        if s.mm_coef[0][1] > -0x20_i32 {
+                            s.mm_coef[0][1] -= 1;
+                        }
+                    }
+                    3 => {
+                        if s.mm_coef[0][1] < 0x20_i32 {
+                            s.mm_coef[0][1] += 1;
+                        }
+                    }
+                    4 => {
+                        if s.mm_coef[0][2] > -0x20_i32 {
+                            s.mm_coef[0][2] -= 1;
+                        }
+                    }
+                    5 => {
+                        if s.mm_coef[0][2] < 0x20_i32 {
+                            s.mm_coef[0][2] += 1;
+                        }
+                    }
+                    6 => {
+                        if s.mm_coef[0][3] > -0x20_i32 {
+                            s.mm_coef[0][3] -= 1;
+                        }
+                    }
+                    7 => {
+                        if s.mm_coef[0][3] < 0x20_i32 {
+                            s.mm_coef[0][3] += 1;
+                        }
+                    }
+                    8 => {
+                        if s.mm_coef[0][3] > -0x20_i32 {
+                            s.mm_coef[0][4] -= 1;
+                        }
+                    }
+                    9 if s.mm_coef[0][3] < 0x20_i32 => {
+                        s.mm_coef[0][4] += 1;
+                    }
+                    _ => {}
+                }
+            }
+            s.delta_ring[(gcnt & 0x7f_i32) as usize] = ring_delta;
+            if AlzCandMask[s.cand_best0 as usize] & gcnt == 0_i32 {
+                s.cand_best1 = 2_i32;
+                s.cand_best2 = 2_i32;
+                edi_min = 0xffff_i32;
+                cnt = gcnt;
+                a = 2_i32;
+                while a <= 123_i32 {
+                    d1 = (s.delta_ring[((cnt - 1_i32) & 0x7f_i32) as usize]
+                        - s.delta_ring[((cnt - 1_i32 - a) & 0x7f_i32) as usize])
+                        & 0xfff_i32;
+                    d2 = (s.delta_ring[(cnt & 0x7f_i32) as usize]
+                        - s.delta_ring[((cnt - a) & 0x7f_i32) as usize])
+                        & 0xfff_i32;
+                    d3 = (s.delta_ring[((cnt - 2_i32) & 0x7f_i32) as usize]
+                        - s.delta_ring[((cnt - 2_i32 - a) & 0x7f_i32) as usize])
+                        & 0xfff_i32;
+                    sum = oracle_fold(d1) + oracle_fold(d2) + oracle_fold(d3);
+                    s.cand_acc[a as usize] = ((s.cand_acc[a as usize] * 13_i32) >> 4_i32) + sum;
+                    if s.cand_acc[a as usize] < s.cand_acc[s.cand_best1 as usize] {
+                        s.cand_best1 = a;
+                    }
+                    if sum < edi_min {
+                        edi_min = sum;
+                        s.cand_best2 = a;
+                    }
+                    a += 1;
+                }
+            }
+            res[0] = out_s - s.cand_score[0];
+            res[1] = out_s - s.cand_score[1];
+            res[2] = out_s - s.cand_score[2];
+            res[3] = out_s - s.cand_score[3];
+            res[4] = ring_delta - s.cand_score[4];
+            res[5] = ring_delta - s.cand_score[5];
+            s.cand_best0 = 0_i32;
+            let ring_pos: i32 = gcnt & 0xff_i32;
+            k = 0_i32;
+            while k <= 5_i32 {
+                s.res_bank[k as usize][256] -= s.res_bank[k as usize][ring_pos as usize];
+                bv = PPMS_CandBucket9[(res[k as usize] & 0x1ff_i32) as usize];
+                s.res_bank[k as usize][ring_pos as usize] = bv;
+                s.res_bank[k as usize][256] += bv;
+                if s.res_bank[k as usize][256] < s.res_bank[s.cand_best0 as usize][256] {
+                    s.cand_best0 = k;
+                }
+                k += 1;
+            }
+            s.cand_prev = s.cand_cur;
+            s.cand_cur = out_s;
+            s.slot_hash[0] = (s.slot_hash[0] << 8_i32).wrapping_add(delta_byte as u32);
+            s.slot_hash74[0] =
+                (s.slot_hash74[0] << 8_i32).wrapping_add(AlzCandByteA[delta_byte as usize] as u32);
+            s.slot_hash78[0] =
+                (s.slot_hash78[0] << 8_i32).wrapping_add(AlzCandByteB[delta_byte as usize] as u32);
+        }
+    }
+    pub fn scalar_ppm_mm7_update(
+        s: &mut Multimedia7,
+        slot: u32,
+        out_byte: u8,
+        delta_byte: u8,
+        neg: u8,
+    ) {
+        {
+            let mut i: i32;
+            let mut k: i32;
+            let c: i32;
+            let mut bound: i32;
+
+            let mut h: i32;
+            let mut min_v: u32;
+            let sl: i32 = (slot & 3_u32) as i32;
+            s.direction[sl as usize] = neg;
+            let out_s: i32 = if s.sample_class as i32 == 7_i32 {
+                out_byte as i32 - 0x80_i32
+            } else {
+                ppm_sext8(out_byte)
+            };
+            let base_val: i32 = ppm_sext8((s.prev_score - out_s) as u8) * 16_i32;
+            s.acc[sl as usize][0] = s.acc[sl as usize][0].wrapping_add(oracle_fold_u32(base_val));
+            i = 0_i32;
+            while i <= 4_i32 {
+                h = if i == 4_i32 {
+                    s.global_delta
+                } else {
+                    s.hist[sl as usize][i as usize]
+                };
+                s.acc[sl as usize][(i * 2_i32 + 1_i32) as usize] = s.acc[sl as usize]
+                    [(i * 2_i32 + 1_i32) as usize]
+                    .wrapping_add(oracle_fold_u32(base_val - h));
+                s.acc[sl as usize][(i * 2_i32 + 2_i32) as usize] = s.acc[sl as usize]
+                    [(i * 2_i32 + 2_i32) as usize]
+                    .wrapping_add(oracle_fold_u32(base_val + h));
+                i += 1;
+            }
+            s.cost[sl as usize] = s.cost[sl as usize]
+                .wrapping_add(PPMS_MMCost[(s.prev_score - out_s) as u8 as usize]);
+            s.last_cost[sl as usize] = s.last_cost[sl as usize]
+                .wrapping_add(PPMS_MMCost[(s.last[sl as usize] - out_s) as u8 as usize]);
+            s.delta[sl as usize] = ppm_sext8((out_s - s.last[sl as usize]) as u8);
+            s.global_delta = s.delta[sl as usize];
+            s.counter[sl as usize] = s.counter[sl as usize].wrapping_add(1);
+            s.last[sl as usize] = out_s;
+            if s.counter[sl as usize] & 0xf_u32 == 0_u32 {
+                min_v = s.acc[sl as usize][0];
+                k = 0_i32;
+                s.acc[sl as usize][0] = 0_u32;
+                i = 1_i32;
+                while i <= 10_i32 {
+                    if min_v > s.acc[sl as usize][i as usize] {
+                        min_v = s.acc[sl as usize][i as usize];
+                        k = i;
+                    }
+                    s.acc[sl as usize][i as usize] = 0_u32;
+                    i += 1;
+                }
+                if k != 0_i32 {
+                    c = (k - 1_i32) / 2_i32;
+                    bound = c;
+                    if c == 4_i32 {
+                        bound = 3_i32;
+                    }
+                    if k & 1_i32 != 0 {
+                        if s.coef[sl as usize][bound as usize] > -0x20_i32 {
+                            s.coef[sl as usize][c as usize] -= 1;
+                        }
+                    } else if s.coef[sl as usize][bound as usize] < 0x20_i32 {
+                        s.coef[sl as usize][c as usize] += 1;
+                    }
+                }
+                if s.counter[sl as usize] & 0xff_u32 == 0_u32 {
+                    s.cost[sl as usize] =
+                        s.cost[sl as usize].wrapping_sub(s.prior_cost[sl as usize]);
+                    s.prior_cost[sl as usize] = s.cost[sl as usize];
+                    s.last_cost[sl as usize] =
+                        s.last_cost[sl as usize].wrapping_sub(s.prior_last_cost[sl as usize]);
+                    s.prior_last_cost[sl as usize] = s.last_cost[sl as usize];
+                }
+            }
+            if s.sample_class as i32 == 9_i32 {
+                s.global_delta = s.delayed_delta;
+                s.delayed_delta = s.delta[sl as usize];
+            }
+            s.hash[sl as usize] = (s.hash[sl as usize] << 8_i32).wrapping_add(delta_byte as u32);
+            if s.sample_class as i32 == 7_i32 {
+                s.hash74[sl as usize] = (s.hash74[sl as usize] << 8_i32)
+                    .wrapping_add(PPMS_S7BankC[delta_byte as usize] as u32);
+                s.hash78[sl as usize] = (s.hash78[sl as usize] << 8_i32)
+                    .wrapping_add(PPMS_S7BankD[delta_byte as usize] as u32);
+            }
+        }
+    }
+    fn oracle_fold_u32(v: i32) -> u32 {
+        oracle_fold(v) as u32
+    }
+    #[test]
+    fn complete_ppm_error_state_matches_scalar_across_adaptation() {
+        let mut actual = Multimedia7 {
+            counter: [u32::MAX - 31; 4],
+            coef: [[-32, 32, -1, 1, 0]; 4],
+            acc: [[u32::MAX - 1023; 11]; 4],
+            cost: [u32::MAX - 31; 4],
+            last_cost: [u32::MAX - 31; 4],
+            ..Default::default()
+        };
+        for step in 0..4096_usize {
+            let slot = step & 3;
+            let byte = (step.wrapping_mul(197) ^ step.rotate_right(3)) as u8;
+            actual.sample_class = (7 + step % 3) as u8;
+            actual.prev_score = step.wrapping_mul(37) as u8 as i8 as i32;
+            actual.hist[slot] =
+                std::array::from_fn(|i| byte.wrapping_add(i as u8 * 43) as i8 as i32);
+            if step % 256 == 15 {
+                actual.hist[slot] = [0; 5];
+                actual.global_delta = 0;
+                actual.acc[slot] = [u32::MAX - 17; 11];
+            }
+            let mut expected = actual;
+            scalar_ppm_mm7_update(
+                &mut expected,
+                slot as u32,
+                byte,
+                byte.wrapping_add(31),
+                (step & 1) as u8,
+            );
+            ppm_mm7_update(
+                &mut actual,
+                slot as u32,
+                byte,
+                byte.wrapping_add(31),
+                (step & 1) as u8,
+            );
+            assert_eq!(actual.hist, expected.hist, "hist step={step}");
+            assert_eq!(actual.coef, expected.coef, "coef step={step}");
+            assert_eq!(actual.last, expected.last, "last step={step}");
+            assert_eq!(actual.delta, expected.delta, "delta step={step}");
+            assert_eq!(actual.acc, expected.acc, "acc step={step}");
+            assert_eq!(actual.cost, expected.cost, "cost step={step}");
+            assert_eq!(
+                actual.last_cost, expected.last_cost,
+                "last_cost step={step}"
+            );
+            assert_eq!(
+                actual.prior_cost, expected.prior_cost,
+                "prior_cost step={step}"
+            );
+            assert_eq!(
+                actual.prior_last_cost, expected.prior_last_cost,
+                "prior_last_cost step={step}"
+            );
+            assert_eq!(actual.counter, expected.counter, "counter step={step}");
+            assert_eq!(actual.hash, expected.hash, "hash step={step}");
+            assert_eq!(actual.hash74, expected.hash74, "hash74 step={step}");
+            assert_eq!(actual.hash78, expected.hash78, "hash78 step={step}");
+            assert_eq!(
+                actual.direction, expected.direction,
+                "direction step={step}"
+            );
+            assert_eq!(
+                actual.global_delta, expected.global_delta,
+                "global_delta step={step}"
+            );
+            assert_eq!(
+                actual.delayed_delta, expected.delayed_delta,
+                "delayed_delta step={step}"
+            );
+            assert_eq!(
+                actual.prev_score, expected.prev_score,
+                "prev_score step={step}"
+            );
+            assert_eq!(
+                actual.sample_class, expected.sample_class,
+                "sample_class step={step}"
+            );
+        }
+        let mut actual = Multimedia6 {
+            mm_counter: [u32::MAX - 31],
+            mm_coef: [[-32, 32, -1, 1, 0]],
+            ..Default::default()
+        };
+        for step in 0..4096_usize {
+            let byte = (step.wrapping_mul(197) ^ step.rotate_right(3)) as u8;
+            actual.mm_hist[0] =
+                std::array::from_fn(|i| byte.wrapping_add(i as u8 * 43) as i8 as i32);
+            actual.cand_score =
+                std::array::from_fn(|i| byte.wrapping_add(i as u8 * 17) as i8 as i32);
+            let mut expected = actual;
+            scalar_ppm_mm6_update(&mut expected, byte, byte.wrapping_add(11), step as u32);
+            ppm_mm6_update(&mut actual, byte, byte.wrapping_add(11), step as u32);
+            assert_eq!(actual.mm_hist, expected.mm_hist, "mm_hist step={step}");
+            assert_eq!(actual.mm_coef, expected.mm_coef, "mm_coef step={step}");
+            assert_eq!(actual.mm_last, expected.mm_last, "mm_last step={step}");
+            assert_eq!(actual.mm_delta, expected.mm_delta, "mm_delta step={step}");
+            assert_eq!(actual.mm_acc, expected.mm_acc, "mm_acc step={step}");
+            assert_eq!(
+                actual.mm_counter, expected.mm_counter,
+                "mm_counter step={step}"
+            );
+            assert_eq!(
+                actual.slot_hash, expected.slot_hash,
+                "slot_hash step={step}"
+            );
+            assert_eq!(
+                actual.slot_hash74, expected.slot_hash74,
+                "slot_hash74 step={step}"
+            );
+            assert_eq!(
+                actual.slot_hash78, expected.slot_hash78,
+                "slot_hash78 step={step}"
+            );
+            assert_eq!(actual.cand_acc, expected.cand_acc, "cand_acc step={step}");
+            assert_eq!(
+                actual.delta_ring, expected.delta_ring,
+                "delta_ring step={step}"
+            );
+            assert_eq!(
+                actual.cand_score, expected.cand_score,
+                "cand_score step={step}"
+            );
+            assert_eq!(
+                actual.cand_best0, expected.cand_best0,
+                "cand_best0 step={step}"
+            );
+            assert_eq!(
+                actual.cand_best1, expected.cand_best1,
+                "cand_best1 step={step}"
+            );
+            assert_eq!(
+                actual.cand_best2, expected.cand_best2,
+                "cand_best2 step={step}"
+            );
+            assert_eq!(actual.cand_cur, expected.cand_cur, "cand_cur step={step}");
+            assert_eq!(
+                actual.cand_prev, expected.cand_prev,
+                "cand_prev step={step}"
+            );
+            assert_eq!(actual.res_bank, expected.res_bank, "res_bank step={step}");
+        }
+    }
+}
