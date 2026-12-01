@@ -1,6 +1,6 @@
 # Homebrew releases and remaining performance gaps
 
-Date: 2026-12-01. Status: task 1 delivered; task 2 diagnosis complete (slowdown not reproduced); tasks 3–9 pending.
+Date: 2026-12-01. Status: tasks 1–3 complete; task 2 slowdown remains unconfirmed; tasks 4–9 pending.
 
 ## Intent
 

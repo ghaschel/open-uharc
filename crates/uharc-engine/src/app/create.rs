@@ -119,10 +119,11 @@ pub(super) fn create(
     );
     for (rank, source) in collection.sources.iter().enumerate() {
         let disk = names::bytes(source.disk.as_os_str())?;
-        let mut record = match fs::capture(
+        let mut record = match fs::capture_for_create(
             &source.disk,
             source.name.clone(),
             None,
+            o.metadata,
             if o.metadata {
                 &mut report
             } else {

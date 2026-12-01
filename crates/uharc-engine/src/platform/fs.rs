@@ -212,3 +212,105 @@ pub(crate) fn create_legacy_directory(path: &std::path::Path) -> std::io::Result
         Err(e) => Err(e),
     }
 }
+
+/// Capture the source checks needed by creation, optionally preserving metadata.
+pub(crate) fn capture_for_create(
+    source: &std::path::Path,
+    archive_path: Vec<u8>,
+    member_index: Option<u32>,
+    preserve_metadata: bool,
+    report: &mut MetadataReport,
+) -> Result<crate::metadata::format::Record, PlatformError> {
+    #[cfg(unix)]
+    {
+        super::posix::metadata::capture_for_create(
+            source,
+            archive_path,
+            member_index,
+            preserve_metadata,
+            report,
+        )
+    }
+    #[cfg(windows)]
+    {
+        // Keep the Windows capture path unchanged in this POSIX optimization.
+        let _ = preserve_metadata;
+        capture(source, archive_path, member_index, report)
+    }
+}
+
+#[cfg(all(test, unix))]
+#[path = "../../tests/support/posix.rs"]
+mod source_test_support;
+#[cfg(all(test, unix))]
+mod source_capture_tests {
+    use super::*;
+    use crate::metadata::format::{MTIME, RecordKind};
+    use std::{
+        fs,
+        os::unix::fs::{MetadataExt, symlink},
+        time::{Duration, UNIX_EPOCH},
+    };
+
+    #[test]
+    fn metadata_off_retains_source_checks_without_optional_attributes() {
+        let temp = source_test_support::Temp::new();
+        let path = temp.0.join("source");
+        fs::write(&path, b"original").unwrap();
+        source_test_support::attr(&path, b"user.uharc.capture", b"\0\xffattribute", false);
+        source_test_support::times(&path, false, 1700000001, 1700000002);
+        let mut report = MetadataReport::default();
+        let full =
+            capture_for_create(&path, b"member".to_vec(), Some(0), true, &mut report).unwrap();
+        assert!(
+            full.attributes
+                .iter()
+                .any(|a| a.name == b"user.uharc.capture" && a.data == b"\0\xffattribute")
+        );
+        let lean =
+            capture_for_create(&path, b"member".to_vec(), Some(0), false, &mut report).unwrap();
+        assert!(
+            lean.attributes.is_empty(),
+            "metadata-off must not collect optional attributes"
+        );
+        assert_eq!(lean.kind, RecordKind::File);
+        assert_eq!(lean.identity, full.identity);
+        assert_eq!(
+            lean.identity.unwrap().inode,
+            fs::metadata(&path).unwrap().ino()
+        );
+        assert_eq!(lean.mtime, full.mtime);
+        assert_ne!(lean.present & MTIME, 0);
+        assert_eq!(read_source(&path, &lean).unwrap(), b"original");
+        assert!(report.is_exact());
+        // Same inode and size, changed contents/time: identity alone is insufficient.
+        fs::write(&path, b"modified").unwrap();
+        fs::File::open(&path)
+            .unwrap()
+            .set_times(
+                fs::FileTimes::new().set_modified(UNIX_EPOCH + Duration::from_secs(1700000010)),
+            )
+            .unwrap();
+        assert!(matches!(
+            read_source(&path, &lean),
+            Err(PlatformError::SourceChanged)
+        ));
+        // A replacement with identical size and original mtime must still fail.
+        fs::rename(&path, temp.0.join("held-inode")).unwrap();
+        fs::write(&path, b"original").unwrap();
+        source_test_support::times(&path, false, 1700000001, 1700000002);
+        assert!(matches!(
+            read_source(&path, &lean),
+            Err(PlatformError::SourceChanged)
+        ));
+        fs::remove_file(&path).unwrap();
+        symlink(temp.0.join("held-inode"), &path).unwrap();
+        assert!(read_source(&path, &lean).is_err());
+        let fifo = temp.0.join("fifo");
+        source_test_support::fifo(&fifo);
+        assert!(matches!(
+            capture_for_create(&fifo, vec![], None, false, &mut report),
+            Err(PlatformError::UnsupportedObject)
+        ));
+    }
+}

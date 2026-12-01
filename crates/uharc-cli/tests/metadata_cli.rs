@@ -246,3 +246,60 @@ mod posix {
         );
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn metadata_off_keeps_legacy_bytes_and_rejects_output_hardlink() {
+    fn normalized(mut raw: Vec<u8>) -> Vec<u8> {
+        assert_eq!(&raw[..4], b"UHA\x06");
+        let key = raw[37];
+        for i in 0..31 {
+            raw[4 + i] ^= key.wrapping_add((i * i) as u8);
+        }
+        assert_eq!(raw[8] & 8, 0, "metadata-off cannot add a trailer");
+        raw[4..8].fill(0);
+        raw[37..39].fill(0);
+        raw
+    }
+    let work = Temp::new();
+    work.write("file", b"legacy data\0\xff");
+    work.ok(&["a", "-m0", "--metadata=off", "before.uha", "file"]);
+    native_fixture::attr(
+        &work.path("file"),
+        b"user.uharc.optional",
+        b"optional metadata",
+        false,
+    );
+    work.ok(&["a", "-m0", "--metadata=off", "after.uha", "file"]);
+    assert_eq!(
+        normalized(fs::read(work.path("before.uha")).unwrap()),
+        normalized(fs::read(work.path("after.uha")).unwrap())
+    );
+    work.ok(&["x", "-tout", "after.uha"]);
+    assert_eq!(
+        fs::read(work.path("out/file")).unwrap(),
+        b"legacy data\0\xff"
+    );
+    work.write("backup.uha", b"preserve old destination");
+    fs::hard_link(work.path("backup.uha"), work.path("alias")).unwrap();
+    for setting in ["--metadata=off", "--metadata=on"] {
+        work.fails(&[
+            "a",
+            "-y",
+            "-m0",
+            setting,
+            "backup.uha",
+            "file",
+            "backup.uha",
+        ]);
+        work.fails(&["a", "-y", "-m0", setting, "backup.uha", "file", "alias"]);
+        assert_eq!(
+            fs::read(work.path("backup.uha")).unwrap(),
+            b"preserve old destination"
+        );
+        assert_eq!(
+            fs::read(work.path("alias")).unwrap(),
+            b"preserve old destination"
+        );
+    }
+}

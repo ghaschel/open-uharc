@@ -176,6 +176,16 @@ pub fn capture(
     member_index: Option<u32>,
     report: &mut MetadataReport,
 ) -> Result<Record> {
+    capture_for_create(source, archive_path, member_index, true, report)
+}
+/// Optional preserved metadata is separate from mandatory source validation.
+pub(crate) fn capture_for_create(
+    source: &Path,
+    archive_path: Vec<u8>,
+    member_index: Option<u32>,
+    preserve_metadata: bool,
+    report: &mut MetadataReport,
+) -> Result<Record> {
     let before = fs::symlink_metadata(source)?;
     let kind = kind(&before)?;
     let mut record = Record::new(archive_path, kind, native());
@@ -223,45 +233,50 @@ pub fn capture(
     if !same(&before, &file.metadata()?) {
         return Err(PlatformError::SourceChanged);
     }
-    #[cfg(target_os = "linux")]
-    let link_path = if kind == RecordKind::Symlink {
-        Some(CString::new(source.as_os_str().as_bytes()).map_err(|_| PlatformError::UnsafePath)?)
-    } else {
-        None
-    };
-    let target = Target {
-        file: &file,
+    if preserve_metadata {
         #[cfg(target_os = "linux")]
-        link: link_path.as_deref(),
-    };
-    capture_attributes(&target, &mut record, report)?;
-    #[cfg(target_os = "macos")]
-    if kind != RecordKind::Symlink {
-        match super::darwin::acl_text(&file) {
-            Ok(data) => record.attributes.push(Attribute {
-                platform: Platform::Macos,
-                kind: AttributeKind::Acl,
-                name: b"darwin.acl.text".to_vec(),
-                data,
-            }),
-            Err(e) => problem(report, &record.path, b"ACL", e),
-        }
-    }
-    #[cfg(target_os = "linux")]
-    {
+        let link_path = if kind == RecordKind::Symlink {
+            Some(
+                CString::new(source.as_os_str().as_bytes())
+                    .map_err(|_| PlatformError::UnsafePath)?,
+            )
+        } else {
+            None
+        };
+        let target = Target {
+            file: &file,
+            #[cfg(target_os = "linux")]
+            link: link_path.as_deref(),
+        };
+        capture_attributes(&target, &mut record, report)?;
+        #[cfg(target_os = "macos")]
         if kind != RecordKind::Symlink {
-            match ffi::get_flags(&file) {
-                Ok(flags) => {
-                    record.native_flags = u64::from(flags);
-                    record.present |= FLAGS;
-                }
-                Err(e) if unsupported(&e) || e.raw_os_error() == Some(22) => (),
-                Err(e) => problem(report, &record.path, b"flags", e),
+            match super::darwin::acl_text(&file) {
+                Ok(data) => record.attributes.push(Attribute {
+                    platform: Platform::Macos,
+                    kind: AttributeKind::Acl,
+                    name: b"darwin.acl.text".to_vec(),
+                    data,
+                }),
+                Err(e) => problem(report, &record.path, b"ACL", e),
             }
         }
-        if let Ok(t) = file.metadata()?.created() {
-            record.btime = timestamp(t);
-            record.present |= BTIME;
+        #[cfg(target_os = "linux")]
+        {
+            if kind != RecordKind::Symlink {
+                match ffi::get_flags(&file) {
+                    Ok(flags) => {
+                        record.native_flags = u64::from(flags);
+                        record.present |= FLAGS;
+                    }
+                    Err(e) if unsupported(&e) || e.raw_os_error() == Some(22) => (),
+                    Err(e) => problem(report, &record.path, b"flags", e),
+                }
+            }
+            if let Ok(t) = file.metadata()?.created() {
+                record.btime = timestamp(t);
+                record.present |= BTIME;
+            }
         }
     }
     let after = fs::symlink_metadata(source)?;

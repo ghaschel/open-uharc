@@ -10,7 +10,7 @@
 
 **Spec:** [Release delivery and remaining performance scope](../specs/2026-12-01-release-and-performance-followups.md).
 
-Date: 2026-12-01. Status: tasks 1–2 complete; tasks 3–9 pending. This is a new sequence;
+Date: 2026-12-01. Status: tasks 1–3 complete; tasks 4–9 pending. This is a new sequence;
 task numbers do not reopen or renumber the completed 30-task campaign.
 
 ## Global constraints
@@ -128,11 +128,17 @@ no production code changed and the original observation remains unexplained.
 required source identity/type/size/time checks from optional preserved metadata
 within the engine; record any new private interface in the implementation checkpoint.
 
-- [ ] Measure capture/open/stat/xattr/ACL/source-read work for 1,024 files, with metadata on and off. Compare the same operation in pinned newer C; distinguish additional guarantees from redundant work.
-- [ ] Add controls proving metadata-off legacy bytes remain exact, metadata-on attributes/ACLs remain restored, source replacement is rejected and the output archive cannot become its own input.
-- [ ] Evaluate skipping optional metadata collection when disabled as the first candidate. Evaluate shared-handle/source-read reuse only as a separate measured candidate if profiling justifies it; preserve source-change checks.
-- [ ] Run `cargo test --locked -p uharc-engine --test metadata_posix` and `cargo test --locked -p uharc-cli --test metadata_cli`, then the relevant independent STORE parity cases.
-- [ ] Screen/confirm 1,024 files, mixed STORE, a large single file, empty/tiny input and metadata-on controls. Check other compression modes using the same source-reading path. Record accept/reject decisions and commit.
+- [x] Measure capture/open/stat/xattr/ACL/source-read work for 1,024 files, with metadata on and off. Compare the same operation in pinned newer C; distinguish additional guarantees from redundant work.
+- [x] Add controls proving metadata-off legacy bytes remain exact, metadata-on attributes/ACLs remain restored, source replacement is rejected and the output archive cannot become its own input.
+- [x] Evaluate skipping optional metadata collection when disabled as the first candidate. Evaluate shared-handle/source-read reuse only as a separate measured candidate if profiling justifies it; preserve source-change checks.
+- [x] Run `cargo test --locked -p uharc-engine --test metadata_posix` and `cargo test --locked -p uharc-cli --test metadata_cli`, then the relevant independent STORE parity cases.
+- [x] Screen/confirm 1,024 files, mixed STORE, a large single file, empty/tiny input and metadata-on controls. Check other compression modes using the same source-reading path. Record accept/reject decisions and commit.
+
+Task 3 outcome: retained the optional POSIX metadata skip when disabled.
+Many-file STORE creation repeats 28.8% less elapsed time and 29.7% less CPU;
+metadata-on and safety contracts remain preserved. Adverse control observations
+and the fixed tiny-file follow-up are retained in the evidence.
+[Task 3 measurements and decision](../../validation/release-perf-03.md).
 
 ### Task 4: Reduce many-file STORE extraction overhead
 
