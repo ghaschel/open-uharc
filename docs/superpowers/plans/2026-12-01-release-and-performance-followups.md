@@ -10,7 +10,7 @@
 
 **Spec:** [Release delivery and remaining performance scope](../specs/2026-12-01-release-and-performance-followups.md).
 
-Date: 2026-12-01. Status: task 1 complete; tasks 2–9 pending. This is a new sequence;
+Date: 2026-12-01. Status: tasks 1–2 complete; tasks 3–9 pending. This is a new sequence;
 task numbers do not reopen or renumber the completed 30-task campaign.
 
 ## Global constraints
@@ -106,11 +106,16 @@ under `build/release-perf-02/`. Change production files only after causal isolat
 executable and exact Dickens frozen archive. Produce this new campaign's pinned
 baseline manifest and a confirmed regression/fix or an explicit inconclusive result.
 
-- [ ] Freeze the current accepted Rust executable and source manifest; verify all reference and archive hashes. Keep this new baseline distinct from original campaign-start Rust.
-- [ ] Repeat Dickens extraction against original campaign-start Rust in an eight-pair series and independent confirmation. Add current/current control pairs and Mozilla, mixed and medical PPM controls; record elapsed and CPU separately.
-- [ ] If the slowdown repeats, profile and bisect relevant commits in isolated checkouts, validating intermediate outputs. Do not run builds during timings or alter the active worktree's history.
-- [ ] If a cause is isolated, add a focused independent regression test and measure a narrow fix/reversion against the same controls. Preserve established gains elsewhere. If unresolved, record the remaining uncertainty; do not claim noise or a successful fix.
-- [ ] Save all evidence, decision and exact resumption instructions; commit this task before proceeding.
+- [x] Freeze the current accepted Rust executable and source manifest; verify all reference and archive hashes. Keep this new baseline distinct from original campaign-start Rust.
+- [x] Repeat Dickens extraction against original campaign-start Rust in an eight-pair series and independent confirmation. Add current/current control pairs and Mozilla, mixed and medical PPM controls; record elapsed and CPU separately.
+- [x] If the slowdown repeats, profile and bisect relevant commits in isolated checkouts, validating intermediate outputs. Do not run builds during timings or alter the active worktree's history.
+- [x] If a cause is isolated, add a focused independent regression test and measure a narrow fix/reversion against the same controls. Preserve established gains elsewhere. If unresolved, record the remaining uncertainty; do not claim noise or a successful fix.
+- [x] Save all evidence, decision and exact resumption instructions; commit this task before proceeding.
+
+Task 2 outcome: the historical Dickens slowdown was not reproduced in either
+fresh series. The conditional profiling/bisection/fix steps were not triggered;
+no production code changed and the original observation remains unexplained.
+[Task 2 measurements and decision](../../validation/release-perf-02.md).
 
 ### Task 3: Reduce many-file STORE creation overhead
 
