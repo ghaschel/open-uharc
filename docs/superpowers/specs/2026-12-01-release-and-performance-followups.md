@@ -30,10 +30,9 @@ Reuse `ghaschel/homebrew-tap`. The proposed formula is `Formula/open-uharc.rb`,
 installed as `ghaschel/tap/open-uharc`, pointing directly at the versioned binary
 release asset with its SHA-256. It installs the native binary, without requiring
 Rust, Wibo or Rosetta on the user's machine. Check existing tap contents before
-editing; preserve `muharc` and other formulae. Both products expose `uharc`, so
-handle that executable-name collision without forced linking or uninstalling
-the existing product. A keg-only formula with an explicit executable path is
-an acceptable first delivery.
+editing; preserve unrelated formulae. The user clarified during task 1 that
+Open UHARC is the successor to `muharc`: install the `uharc` command normally,
+without a conflict restriction or a required keg-only installation.
 
 Build, validate and upload locally. GitHub Actions remains disabled for
 `ghaschel/open-uharc`; do not add, enable or dispatch workflows for these tasks,

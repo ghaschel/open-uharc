@@ -59,6 +59,33 @@ See the [Ghidra research guide](research/ghidra/README.md),
 [third-party notices](THIRD-PARTY-NOTICES.md). The original executable's license
 is preserved separately in [LICENSE.DOC](docs/upstream/LICENSE.DOC).
 
+## Install on macOS
+
+Install the native Apple Silicon binary from the personal Homebrew tap:
+
+```sh
+brew install ghaschel/tap/open-uharc
+brew test ghaschel/tap/open-uharc
+uharc a -m3 archive.uha input-directory
+uharc t archive.uha
+uharc x -toutput-directory archive.uha
+```
+
+The formula downloads a compiled binary from
+[GitHub Releases](https://github.com/ghaschel/open-uharc/releases), verifies its
+SHA-256, and installs the `uharc` command. Rust, Wibo and Rosetta are not required.
+The initial release targets macOS ARM64; its declared deployment minimum is
+macOS 11, with execution validated on macOS 27.2.1. Other targets are not included
+in this release.
+
+Open UHARC is the native Rust successor to `muharc` and keeps the `uharc`
+command name.
+
+For direct installation, download `uharc-vVERSION-macos-arm64.tar.gz` and
+`sha256sums.txt` from the same release, verify with `shasum -a 256 -c sha256sums.txt`, then extract the archive. It contains the executable and notices.
+See [release and tap maintenance](docs/releases.md) for the local build,
+verification and publication procedure. GitHub Actions remains disabled.
+
 ## Build and use
 
 Install stable Rust/Cargo and your platform linker/SDK, then run:
