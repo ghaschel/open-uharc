@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–29 complete; fresh task-30 README update pending. Historical pre-merge acceptance/documentation remain preserved.
+Date: 2026-11-26. Status: all 30 tasks complete, including fresh final acceptance and README. Historical pre-merge acceptance/documentation remain preserved.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -137,7 +137,9 @@ tests per profile pass. The [final comparison](../../validation/legacy-neon-29-f
 preserves 1,007 comparisons across 71 modern workloads, every original legacy archive,
 six derived controls and 35 confirmations. ALZ mixed compression repeats 6.38–7.82%
 less elapsed time versus campaign-start Rust, with targeted gains and remaining C
-costs documented separately. Task 30 updates the README from this evidence.
+costs documented separately. Task 30 completes the README update from this evidence;
+[documentation verification](../../validation/legacy-neon-30-final.md) preserves table,
+link and provenance checks without rerunning codecs.
 
 ## Requested outcome
 

@@ -8,7 +8,8 @@ with **16,112 measured samples and 2,014 excluded warmups**. All original legacy
 and six separately labeled derived run controls are included. Newer C's 19 failed modern
 directions and 12 UHA02 path failures receive no affected speed claim.
 [Raw samples and identities](legacy-neon-29-final.json) preserve every result and
-resumable checkpoint. Task 30's fresh README update follows; GitHub Actions remain disabled.
+resumable checkpoint. [Task 30 verification](legacy-neon-30-final.md) checks the final
+README tables, links and provenance. All 30 tasks are complete; GitHub Actions remain disabled.
 
 The [historical pre-merge checkpoint](legacy-neon-29.md) and its
 [README verification](legacy-neon-30.md) cover tasks 1–4 and remain unchanged. That earlier

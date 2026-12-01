@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–29 complete; fresh task-30 README update pending. Historical pre-merge acceptance/README remain preserved.
+Date: 2026-11-26. Status: all 30 tasks complete, including fresh final acceptance and README. Historical pre-merge acceptance/README remain preserved.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -730,7 +730,7 @@ No production fix or dependency change was needed; Actions remain disabled.
 The user confirmed on 2026-11-30 that continuation includes a fresh README update
 after final task-29 acceptance. Preserve the historical pre-merge verification.
 
-- [ ] Refresh the README from the final campaign measurements and save a separate
+- [x] Refresh the README from the final campaign measurements and save a separate
   `docs/validation/legacy-neon-30-final.md` verification report.
 
 **Files:** `README.md`, `docs/README.md`, `docs/validation/README.md`, and this plan.
@@ -744,6 +744,12 @@ after final task-29 acceptance. Preserve the historical pre-merge verification.
   `100*(1 - Rust_time/C_time)` and throughput ratio `C_time/Rust_time` accurately;
   never equate a 20% time reduction with a 20% throughput increase. Check tables,
   links and document consistency; no codec rerun for documentation-only edits.
+
+**Fresh documentation result:** README tables now use the final 1,007-comparison
+evidence, with starting Rust and both C references separate. Adverse inputs,
+reference failures, memory costs, platform/fixture limits and provenance remain
+explicit. [Verification](../../validation/legacy-neon-30-final.md) checks tables,
+links and unchanged source; no codec rerun or automatic push.
 
 ## Other possibilities and deliberate boundaries
 
