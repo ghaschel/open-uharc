@@ -263,7 +263,18 @@ Three new tests cover 24,576 complete error-state transitions. Each caller passe
 focused tests in debug/release, 102 affected parity cases and all 219 originals. The
 final release workspace passes 275 tests; [evidence](legacy-neon-24.json) preserves
 128 modern, 44 original-archive and 10 kernel comparisons.
-Task 25 follows under the authorized continuation; Actions remain disabled.
+Actions remain disabled.
+
+[Legacy/NEON task 25](legacy-neon-25.md) rejects the attempted tag and symbol lookup
+rewrites. Scalar and packed tag changes stay small and mixed in complete archives; the
+eight-symbol NEON kernel gains do not carry through. Legacy tag packing and
+twelve-symbol packing regress captured-query controls. Production is restored exactly,
+with three independent tests and all evidence retained.
+Three new tests preserve 71,754 tag lookups and 8,192 record-state transitions. Each
+caller passes 102 focused tests in debug/release, 103 affected parity cases and all
+219 originals. The final release workspace passes 278 tests;
+[evidence](legacy-neon-25.json) preserves 60 modern archive and 31 kernel comparisons.
+Task 26 follows under the authorized continuation; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

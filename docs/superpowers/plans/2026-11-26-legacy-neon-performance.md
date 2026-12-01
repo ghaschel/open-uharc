@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–24 and pre-merge tasks 29–30 complete; tasks 25–28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–25 and pre-merge tasks 29–30 complete; tasks 26–28 and fresh final acceptance/README update pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -40,6 +40,7 @@ Date: 2026-11-26. Status: tasks 1–24 and pre-merge tasks 29–30 complete; tas
 [Task 22 results](../../validation/legacy-neon-22.md).
 [Task 23 results](../../validation/legacy-neon-23.md).
 [Task 24 results](../../validation/legacy-neon-24.md).
+[Task 25 results](../../validation/legacy-neon-25.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -92,8 +93,12 @@ three complete-state tests retained.
 Task 24 rejects all error-accumulation rewrites: existing folds/adds already vectorize,
 archive changes are inconsistent, and a PPM media gain falls from 2.09% to 0.63% in
 confirmation. Production is restored exactly; three complete-state tests and all
-measurements remain. Tasks 25–28 and fresh final acceptance/README update remain
-pending.
+measurements remain.
+Task 25 rejects the attempted tag and symbol lookup rewrites. Scalar and packed tag
+changes stay small and mixed in complete archives; the eight-symbol NEON kernel gains do
+not carry through. Legacy tag packing and twelve-symbol packing regress captured-query
+controls. Production is restored exactly, with three independent tests and all evidence
+retained. Tasks 26–28 and fresh final acceptance/README update remain pending.
 
 The current user request authorizes uninterrupted tasks 23–30, including fresh final
 benchmarks and the README update. Keep a separate commit between tasks; the
@@ -601,13 +606,16 @@ source/binary identities and checkpoints are in the
 **Files:** `core/shared/ppm/record_table.rs`, `records.rs`, `predict.rs`; actual
 record-search owners found by profiling. Legacy record scans only if independently hot.
 
-- [ ] Evaluate vector equality for candidate tags/symbol lists without changing
+- [x] Evaluate vector equality for candidate tags/symbol lists without changing
   logical indices, first-hit order, replacement or promotion. Existing grouped
   records are adjacent, but their tags are strided; account for gather/packing cost.
-- [ ] Check duplicate tags, collisions, full buckets, replacement and promotion
+- [x] Check duplicate tags, collisions, full buckets, replacement and promotion
   against complete scalar model traces. Avoid a new layout change in this task.
-- [ ] Benchmark PPM encode/decode on text/binary controls; reject if extracting
+- [x] Benchmark PPM encode/decode on text/binary controls; reject if extracting
   tags costs more than the small scalar search.
+
+**Result:** Rejected; see the
+[task 25 report and evidence](../../validation/legacy-neon-25.md).
 
 ### Task 26 — Fax bit transposition
 
