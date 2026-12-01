@@ -1,17 +1,20 @@
 # Current Rust-native validation
 
-[Current pre-merge acceptance](legacy-neon-29.md) validates the accepted source
-after legacy tasks 1–4: 731 modern parity cases, all 219 original legacy archives,
-223 debug and 223 release tests, and 748 primary timing comparisons plus eleven targeted repeats. All eight
-modern modes, 24 adverse controls, every original legacy archive and six derived
-run controls have separate starting-Rust/frozen-C/newer-C evidence. Newer C's
-LZ78 interoperability and UHA02 path failures are excluded from the affected
-speed claims. [Raw samples and identities](legacy-neon-29.json) and resumable
-checkpoints remain available. [Task 30](legacy-neon-30.md) checks the README tables,
-links and provenance. Tasks 29–30 were brought forward at the user's request;
-the baseline is now merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
-Tasks 5–11 are recorded separately below; experiments 12–28 remain pending.
-GitHub Actions remain disabled.
+[Current final acceptance](legacy-neon-29-final.md) validates the completed legacy/NEON
+campaign: **731 modern parity cases, all 219 original legacy archives, 284 debug and
+284 release workspace tests, and 14 probe tests in each profile**. The final four-way
+comparison covers **71 modern workloads, 1,007 comparisons and 35 confirmations**,
+with **16,112 measured samples and 2,014 excluded warmups**. All original legacy archives
+and six separately labeled derived run controls are included. Newer C's 19 failed modern
+directions and 12 UHA02 path failures receive no affected speed claim.
+[Raw samples and identities](legacy-neon-29-final.json) preserve every result and
+resumable checkpoint. Task 30's fresh README update follows; GitHub Actions remain disabled.
+
+The [historical pre-merge checkpoint](legacy-neon-29.md) and its
+[README verification](legacy-neon-30.md) cover tasks 1–4 and remain unchanged. That earlier
+baseline was merged through [PR 2](https://github.com/ghaschel/open-uharc/pull/2).
+All 28 experiment decisions are recorded below; retained changes and evidence-backed
+rejections are both complete.
 
 All 27 tasks are complete within the macOS ARM64 scope.
 [Final acceptance](rust-native-redesign.md) and [raw evidence](rust-native-redesign.json)

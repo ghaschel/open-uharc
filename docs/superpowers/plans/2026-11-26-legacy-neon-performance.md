@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–28 and pre-merge tasks 29–30 complete; fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–29 complete; fresh task-30 README update pending. Historical pre-merge acceptance/README remain preserved.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -690,7 +690,7 @@ The user authorized fresh final acceptance on 2026-11-30 after tasks 23–28.
 Preserve that historical report; save the fresh comparison as
 `docs/validation/legacy-neon-29-final.md` and its structured evidence.
 
-- [ ] Repeat every acceptance gate below against the final task-28 source, including
+- [x] Repeat every acceptance gate below against the final task-28 source, including
   fresh four-way benchmarks, full parity/original replay and debug/release validation.
 
 **Files:** `tools/uharc-dev/src/benchmark.rs` only if coverage needs extension;
@@ -717,6 +717,13 @@ Full validation commands include `cargo test --workspace --locked`, its
 `uharc-dev parity` manifest/replay interface documented in
 `tools/uharc-dev/README.md` and the legacy runners pinned in the previous report.
 No fixed passing-test count is promised before this campaign adds its checks.
+
+**Fresh final result:** All 731 modern parity cases, 219 original legacy archives,
+284 debug/release workspace tests and 14 debug/release probe tests passed. The
+[final report](../../validation/legacy-neon-29-final.md) records 71 modern workloads,
+1,007 comparisons and 35 confirmations, with C failures and adverse results retained.
+ALZ mixed compression repeats 6.38–7.82% less elapsed time versus campaign-start Rust.
+No production fix or dependency change was needed; Actions remain disabled.
 
 ### Task 30 — README update
 
