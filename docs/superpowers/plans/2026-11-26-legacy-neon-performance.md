@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–22 and pre-merge tasks 29–30 complete; tasks 23–28 pending.
+Date: 2026-11-26. Status: tasks 1–23 and pre-merge tasks 29–30 complete; tasks 24–28 and fresh final acceptance pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -38,6 +38,7 @@ Date: 2026-11-26. Status: tasks 1–22 and pre-merge tasks 29–30 complete; tas
 [Task 20 results](../../validation/legacy-neon-20.md).
 [Task 21 results](../../validation/legacy-neon-21.md).
 [Task 22 results](../../validation/legacy-neon-22.md).
+[Task 23 results](../../validation/legacy-neon-23.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -83,7 +84,11 @@ LZP extraction uses 13.94–14.56% less CPU and LZ78 5.73–6.35% less;
 recognized-noise/long-toggle LZP gains are 4.45%/12.62%. This is a portable prefix
 improvement, not a new NEON gain. Strides 1/2 are closed as low value and stride 4
 regresses; task-21 forward code remains unchanged. Small mixed gains and all control
-costs remain explicit. Tasks 23–28 remain pending.
+costs remain explicit.
+Task 23 rejects all predictor-arithmetic rewrites: modern ALZ/PPM changes stay near
+noise, and legacy has no consistent gain. Baseline production is restored exactly, with
+three complete-state tests retained. Tasks 24–28 and fresh final acceptance remain
+pending.
 
 ## Global constraints
 
@@ -557,13 +562,16 @@ source/binary identities and checkpoints are in the
 **Files:** `core/shared/alz/multimedia.rs`, `core/shared/ppm/mm.rs`,
 `core/decoders/legacy04/alz/predictor.rs`; corresponding legacy03/04 PPM predictors.
 
-- [ ] Vectorize independent multiply/add terms within one prediction where they
+- [x] Vectorize independent multiply/add terms within one prediction where they
   are hot. Use existing integer widths, signedness and wrapping; no floating-point
   approximation or assumption that optional integer-dot instructions are required.
-- [ ] Compare predicted values and history after every symbol, including extrema,
+- [x] Compare predicted values and history after every symbol, including extrema,
   channel changes and wrap-sensitive cases. Do not batch dependent future symbols.
-- [ ] Integrate and benchmark one predictor caller at a time with filtered and
+- [x] Integrate and benchmark one predictor caller at a time with filtered and
   plain controls; short five-term sums may not repay packing/reduction overhead.
+
+**Result:** Rejected; see the
+[task 23 report and evidence](../../validation/legacy-neon-23.md).
 
 ### Task 24 — Multimedia predictor error accumulation
 
@@ -628,6 +636,14 @@ record-search owners found by profiling. Legacy record scans only if independent
 ## Phase C — Full comparison and documentation
 
 ### Task 29 — Final acceptance and Rust/C performance review
+
+The checked steps below record the historical pre-merge checkpoint after task 4.
+The user authorized fresh final acceptance on 2026-11-30 after tasks 23–28.
+Preserve that historical report; save the fresh comparison as
+`docs/validation/legacy-neon-29-final.md` and its structured evidence.
+
+- [ ] Repeat every acceptance gate below against the final task-28 source, including
+  fresh four-way benchmarks, full parity/original replay and debug/release validation.
 
 **Files:** `tools/uharc-dev/src/benchmark.rs` only if coverage needs extension;
 `docs/validation/legacy-neon-29.md` and structured evidence; validation index.

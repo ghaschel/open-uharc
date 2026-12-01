@@ -540,3 +540,108 @@ pub(super) fn post_update(st: &mut AlzState, output_byte: u8) {
     }
     st.side_dir = st.slot_dir[(new_edi & 0xf) as usize];
 }
+
+#[cfg(test)]
+mod prediction_arithmetic_tests {
+    use super::*;
+
+    fn sample(i: usize) -> i32 {
+        [-128, 127, -255, 255, -1, 0, 1, -17, 16, 31, -32][i % 11]
+    }
+    fn score(last: i32, delta: i32, old: [i32; 5], coef: [i32; 5], extra: i32) -> (i32, [i32; 4]) {
+        let history = [delta, delta - old[0], old[1], old[2]];
+        let terms = [history[0], history[1], history[2], history[3], extra];
+        let wide = i64::from(last) * 16
+            + terms
+                .iter()
+                .zip(coef)
+                .map(|(&x, c)| i64::from(x) * i64::from(c))
+                .sum::<i64>();
+        (i32::try_from(wide / 16).unwrap(), history)
+    }
+
+    #[test]
+    fn both_alz_predictors_preserve_complete_state_per_symbol() {
+        let mut state = AlzState::new();
+        state.mm_acc = [[17; 11]; 10];
+        state.recent_distance = [123; 12];
+        for step in 0..4096 {
+            let slot = step % 4;
+            state.mm_last[slot] = sample(step) as i8 as i32;
+            state.mm_delta[slot] = sample(step * 7);
+            state.mm_global = sample(step * 3);
+            state.mm_coef[slot] = std::array::from_fn(|i| (step as i32 + i as i32 * 13) % 65 - 32);
+            state.mm_cost5c[slot] = (step % 17) as i32;
+            state.mm_cost60[slot] = (step % 19) as i32;
+            let mut expected = state;
+            let (predicted, history) = score(
+                state.mm_last[slot],
+                state.mm_delta[slot],
+                state.mm_hist[slot],
+                state.mm_coef[slot],
+                state.mm_global,
+            );
+            expected.mm_hist[slot][..4].copy_from_slice(&history);
+            expected.mm_prev_score = predicted;
+            expected.side_bias = if state.mm_cost5c[slot] > state.mm_cost60[slot] {
+                state.mm_last[slot]
+            } else {
+                predicted
+            } as u8;
+            mm_score(&mut state, slot as i32);
+            assert_eq!(state, expected, "slot predictor step={step}");
+
+            state.output_pos = step as u32 + 128;
+            state.cand_best0 = (step % 6) as i32;
+            state.cand_best1 = (step % 122 + 2) as i32;
+            state.cand_best2 = ((step * 3) % 122 + 2) as i32;
+            state.cand_cur = sample(step * 5) as i8 as i32;
+            state.cand_prev = sample(step * 9) as i8 as i32;
+            state.delta_ring[step % 128] = sample(step * 11 + 1);
+            state.slot_hash[0] = if step % 4 == 0 { 0 } else { u32::MAX };
+            state.slot_hash74[0] = if step % 4 == 1 { 0 } else { u32::MAX };
+            state.slot_hash78[0] = if step % 4 == 2 { 0 } else { u32::MAX };
+            let selector = if step % 2 == 0 { 5 } else { 6 };
+            let mut expected = state;
+            let ring =
+                state.delta_ring[((state.output_pos as i32 - state.cand_best1) & 127) as usize];
+            let (predicted, history) = score(
+                state.mm_last[0],
+                state.mm_delta[0],
+                state.mm_hist[0],
+                state.mm_coef[0],
+                ring,
+            );
+            expected.mm_hist[0][..4].copy_from_slice(&history);
+            expected.mm_hist[0][4] = ring;
+            expected.cand_score = [
+                0,
+                state.cand_cur,
+                2 * state.cand_cur - state.cand_prev,
+                predicted,
+                ring,
+                state.delta_ring[((state.output_pos as i32 - state.cand_best2) & 127) as usize],
+            ];
+            let mut byte = expected.cand_score[state.cand_best0 as usize] as u8;
+            if state.cand_best0 >= 4 {
+                byte = byte.wrapping_add(state.cand_cur as u8);
+            }
+            if selector == 5 {
+                byte = byte.wrapping_add(128);
+            }
+            expected.side_bias = byte;
+            expected.side_secondary = if selector == 5 { 993 } else { 997 }
+                + if state.slot_hash[0] == 0 {
+                    1
+                } else if state.slot_hash74[0] == 0 {
+                    2
+                } else if state.slot_hash78[0] == 0 {
+                    3
+                } else {
+                    0
+                };
+            mm_score6(&mut state, selector);
+            assert_eq!(state, expected, "six-way predictor step={step}");
+        }
+    }
+}

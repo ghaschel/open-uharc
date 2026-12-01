@@ -244,7 +244,17 @@ One independent test checks 18,432 complete arbitrary-encoded-input outputs.
 Each integration passes 87 focused tests in debug/release, 102 affected modern
 parity cases and all 219 originals; final release workspace passes 269 tests.
 [Evidence](legacy-neon-22.json) preserves 344 valid archive comparisons, 60 kernel
-comparisons and resumable checkpoints. Task 23 is pending; Actions remain disabled.
+comparisons and resumable checkpoints.
+
+[Legacy/NEON task 23](legacy-neon-23.md) rejects all predictor-arithmetic rewrites:
+modern ALZ/PPM changes stay near noise, and legacy has no consistent gain. Baseline
+production is restored exactly, with three complete-state tests retained.
+Three independent tests check complete state after 24,576 prediction steps.
+Each caller integration passes 96 focused tests in debug/release, 102 affected modern
+parity cases and all 219 originals; final release workspace passes 272 tests.
+[Evidence](legacy-neon-23.json) preserves 156 modern, 44 original-archive and 10 kernel
+comparisons. Task 24 follows under the authorized continuation through fresh final
+acceptance; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

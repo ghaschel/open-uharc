@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–22 and pre-merge acceptance/documentation complete; tasks 23–28 pending.
+Date: 2026-11-26. Status: tasks 1–23 and pre-merge acceptance/documentation complete; tasks 24–28 and fresh final acceptance pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -75,7 +75,14 @@ improvement, not a new NEON gain. Strides 1/2 are closed as low value and stride
 regresses; task-21 forward code remains unchanged. Small mixed gains and all control
 costs remain explicit.
 [Results and controls](../../validation/legacy-neon-22.md) preserve 344 valid archive
-comparisons and 60 kernel comparisons. Task 23 is pending.
+comparisons and 60 kernel comparisons.
+Task 23 rejects all predictor-arithmetic rewrites: modern ALZ/PPM changes stay near
+noise, and legacy has no consistent gain. Baseline production is restored exactly, with
+three complete-state tests retained.
+[Results and controls](../../validation/legacy-neon-23.md) preserve 156 modern, 44
+original-archive and 10 kernel comparisons. The current user request authorizes
+continuing through task 29 and rerunning final acceptance; historical pre-merge evidence
+stays intact.
 
 ## Requested outcome
 

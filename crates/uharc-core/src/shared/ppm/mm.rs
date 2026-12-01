@@ -402,3 +402,234 @@ pub fn ppm_mm7_predict(
         *neg = s.direction[sl as usize];
     }
 }
+
+#[cfg(test)]
+mod prediction_arithmetic_tests {
+    use super::*;
+
+    fn sample(i: usize) -> i32 {
+        [-128, 127, -255, 255, -1, 0, 1, -17, 16, 31, -32][i % 11]
+    }
+    fn score(last: i32, delta: i32, old: [i32; 5], coef: [i32; 5], extra: i32) -> (i32, [i32; 4]) {
+        let history = [delta, delta - old[0], old[1], old[2]];
+        let terms = [history[0], history[1], history[2], history[3], extra];
+        let wide = i64::from(last) * 16
+            + terms
+                .iter()
+                .zip(coef)
+                .map(|(&x, c)| i64::from(x) * i64::from(c))
+                .sum::<i64>();
+        (i32::try_from(wide / 16).unwrap(), history)
+    }
+
+    #[test]
+    fn both_ppm_predictors_preserve_complete_state_per_symbol() {
+        let mut state = Multimedia7 {
+            acc: [[17; 11]; 4],
+            ..Default::default()
+        };
+        for step in 0..4096 {
+            let slot = step % 4;
+            state.last[slot] = sample(step) as i8 as i32;
+            state.delta[slot] = sample(step * 7);
+            state.global_delta = sample(step * 3);
+            state.coef[slot] = std::array::from_fn(|i| (step as i32 + i as i32 * 13) % 65 - 32);
+            state.cost[slot] = (step % 17) as u32;
+            state.last_cost[slot] = (step % 19) as u32;
+            state.sample_class = 7 + (step % 3) as u8;
+            state.direction[slot] = (step & 1) as u8;
+            state.hash[slot] = if step % 5 == 0 { 0 } else { u32::MAX };
+            state.hash74[slot] = if step % 5 == 1 { 0 } else { u32::MAX };
+            state.hash78[slot] = if step % 5 == 2 { 0 } else { u32::MAX };
+            let mut expected = state;
+            let (predicted, history) = score(
+                state.last[slot],
+                state.delta[slot],
+                state.hist[slot],
+                state.coef[slot],
+                state.global_delta,
+            );
+            expected.hist[slot][..4].copy_from_slice(&history);
+            expected.prev_score = predicted;
+            let mut expected_byte = if state.cost[slot] > state.last_cost[slot] {
+                state.last[slot]
+            } else {
+                predicted
+            } as u8;
+            let expected_context = match state.sample_class {
+                7 => {
+                    expected_byte = expected_byte.wrapping_add(128);
+                    753 + slot as u32
+                        + if state.hash[slot] == 0 {
+                            2
+                        } else if state.hash74[slot] == 0 {
+                            4
+                        } else if state.hash78[slot] == 0 {
+                            6
+                        } else {
+                            0
+                        }
+                }
+                8 => {
+                    if state.hash[slot] == 0 {
+                        763
+                    } else {
+                        761 + slot as u32
+                    }
+                }
+                _ => {
+                    if state.hash[slot] == 0 {
+                        768
+                    } else {
+                        764 + slot as u32
+                    }
+                }
+            };
+            let (mut byte, mut negative, mut context) = (0, 0, 0);
+            ppm_mm7_predict(
+                &mut state,
+                slot as u32 + 8,
+                &mut byte,
+                &mut negative,
+                &mut context,
+            );
+            assert_eq!(
+                (byte, negative, context),
+                (expected_byte, expected.direction[slot], expected_context)
+            );
+            assert_eq!(state.hist, expected.hist, "hist step={step}");
+            assert_eq!(state.coef, expected.coef, "coef step={step}");
+            assert_eq!(state.last, expected.last, "last step={step}");
+            assert_eq!(state.delta, expected.delta, "delta step={step}");
+            assert_eq!(state.acc, expected.acc, "acc step={step}");
+            assert_eq!(state.cost, expected.cost, "cost step={step}");
+            assert_eq!(state.last_cost, expected.last_cost, "last_cost step={step}");
+            assert_eq!(
+                state.prior_cost, expected.prior_cost,
+                "prior_cost step={step}"
+            );
+            assert_eq!(
+                state.prior_last_cost, expected.prior_last_cost,
+                "prior_last_cost step={step}"
+            );
+            assert_eq!(state.counter, expected.counter, "counter step={step}");
+            assert_eq!(state.hash, expected.hash, "hash step={step}");
+            assert_eq!(state.hash74, expected.hash74, "hash74 step={step}");
+            assert_eq!(state.hash78, expected.hash78, "hash78 step={step}");
+            assert_eq!(state.direction, expected.direction, "direction step={step}");
+            assert_eq!(
+                state.global_delta, expected.global_delta,
+                "global_delta step={step}"
+            );
+            assert_eq!(
+                state.delayed_delta, expected.delayed_delta,
+                "delayed_delta step={step}"
+            );
+            assert_eq!(
+                state.prev_score, expected.prev_score,
+                "prev_score step={step}"
+            );
+            assert_eq!(
+                state.sample_class, expected.sample_class,
+                "sample_class step={step}"
+            );
+        }
+        let mut state = Multimedia6 {
+            mm_acc: [[17; 11]],
+            ..Default::default()
+        };
+        for step in 0..4096 {
+            state.mm_last[0] = sample(step) as i8 as i32;
+            state.mm_delta[0] = sample(step * 7);
+            state.mm_coef[0] = std::array::from_fn(|i| (step as i32 + i as i32 * 13) % 65 - 32);
+            state.cand_best0 = (step % 6) as i32;
+            state.cand_best1 = (step % 122 + 2) as i32;
+            state.cand_best2 = ((step * 3) % 122 + 2) as i32;
+            state.cand_cur = sample(step * 5) as i8 as i32;
+            state.cand_prev = sample(step * 9) as i8 as i32;
+            state.delta_ring[step % 128] = sample(step * 11 + 1);
+            state.slot_hash[0] = if step % 4 == 0 { 0 } else { u32::MAX };
+            state.slot_hash74[0] = if step % 4 == 1 { 0 } else { u32::MAX };
+            state.slot_hash78[0] = if step % 4 == 2 { 0 } else { u32::MAX };
+            let position = step as u32 + 128;
+            let mut expected = state;
+            let ring = state.delta_ring[((position as i32 - state.cand_best1) & 127) as usize];
+            let (predicted, history) = score(
+                state.mm_last[0],
+                state.mm_delta[0],
+                state.mm_hist[0],
+                state.mm_coef[0],
+                ring,
+            );
+            expected.mm_hist[0][..4].copy_from_slice(&history);
+            expected.mm_hist[0][4] = ring;
+            expected.cand_score = [
+                0,
+                state.cand_cur,
+                2 * state.cand_cur - state.cand_prev,
+                predicted,
+                ring,
+                state.delta_ring[((position as i32 - state.cand_best2) & 127) as usize],
+            ];
+            let mut expected_byte = expected.cand_score[state.cand_best0 as usize] as u8;
+            if state.cand_best0 >= 4 {
+                expected_byte = expected_byte.wrapping_add(state.cand_cur as u8);
+            }
+            let expected_context = 749
+                + if state.slot_hash[0] == 0 {
+                    1
+                } else if state.slot_hash74[0] == 0 {
+                    2
+                } else if state.slot_hash78[0] == 0 {
+                    3
+                } else {
+                    0
+                };
+            let (mut byte, mut context) = (0, 0);
+            ppm_mm6_predict(&mut state, position, &mut byte, &mut context);
+            assert_eq!((byte, context), (expected_byte, expected_context));
+            assert_eq!(state.mm_hist, expected.mm_hist, "mm_hist step={step}");
+            assert_eq!(state.mm_coef, expected.mm_coef, "mm_coef step={step}");
+            assert_eq!(state.mm_last, expected.mm_last, "mm_last step={step}");
+            assert_eq!(state.mm_delta, expected.mm_delta, "mm_delta step={step}");
+            assert_eq!(state.mm_acc, expected.mm_acc, "mm_acc step={step}");
+            assert_eq!(
+                state.mm_counter, expected.mm_counter,
+                "mm_counter step={step}"
+            );
+            assert_eq!(state.slot_hash, expected.slot_hash, "slot_hash step={step}");
+            assert_eq!(
+                state.slot_hash74, expected.slot_hash74,
+                "slot_hash74 step={step}"
+            );
+            assert_eq!(
+                state.slot_hash78, expected.slot_hash78,
+                "slot_hash78 step={step}"
+            );
+            assert_eq!(state.cand_acc, expected.cand_acc, "cand_acc step={step}");
+            assert_eq!(
+                state.delta_ring, expected.delta_ring,
+                "delta_ring step={step}"
+            );
+            assert_eq!(
+                state.cand_score, expected.cand_score,
+                "cand_score step={step}"
+            );
+            assert_eq!(
+                state.cand_best0, expected.cand_best0,
+                "cand_best0 step={step}"
+            );
+            assert_eq!(
+                state.cand_best1, expected.cand_best1,
+                "cand_best1 step={step}"
+            );
+            assert_eq!(
+                state.cand_best2, expected.cand_best2,
+                "cand_best2 step={step}"
+            );
+            assert_eq!(state.cand_cur, expected.cand_cur, "cand_cur step={step}");
+            assert_eq!(state.cand_prev, expected.cand_prev, "cand_prev step={step}");
+            assert_eq!(state.res_bank, expected.res_bank, "res_bank step={step}");
+        }
+    }
+}

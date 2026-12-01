@@ -306,3 +306,65 @@ impl Predictor {
         (byte, context, None)
     }
 }
+
+#[cfg(test)]
+mod prediction_arithmetic_tests {
+    use super::*;
+    #[test]
+    fn channel_prediction_wraps_and_preserves_complete_state_per_symbol() {
+        let mut channels = [Channel::default(); 4];
+        let mut random = 0x9e3779b9_u32;
+        let mut next = || {
+            random ^= random << 13;
+            random ^= random >> 17;
+            random ^= random << 5;
+            random as i32
+        };
+        for step in 0..8192 {
+            let channel = &mut channels[step % 4];
+            channel.last = if step % 7 == 0 { i32::MIN } else { next() };
+            channel.delta = if step % 11 == 0 { i32::MAX } else { next() };
+            channel.coefficients = std::array::from_fn(|_| next());
+            channel.errors = [step as u32; 11];
+            channel.count = (step as u32).wrapping_sub(4096);
+            let extra = next();
+            let mut expected = *channel;
+            expected.differences = [
+                channel.delta,
+                (i64::from(channel.delta) - i64::from(channel.differences[0])) as i32,
+                channel.differences[1],
+                channel.differences[2],
+                channel.differences[4],
+            ];
+            let terms = [
+                expected.differences[0],
+                expected.differences[1],
+                expected.differences[2],
+                expected.differences[3],
+                extra,
+            ];
+            let wide = i128::from(channel.last) * 16
+                + terms
+                    .iter()
+                    .zip(channel.coefficients)
+                    .map(|(&x, c)| i128::from(x) * i128::from(c))
+                    .sum::<i128>();
+            assert_eq!(channel.predict(extra), (wide as i32) / 16, "step={step}");
+            assert_eq!(
+                channel.differences, expected.differences,
+                "differences step={step}"
+            );
+            assert_eq!(
+                channel.coefficients, expected.coefficients,
+                "coefficients step={step}"
+            );
+            assert_eq!(channel.last, expected.last, "last step={step}");
+            assert_eq!(channel.delta, expected.delta, "delta step={step}");
+            assert_eq!(channel.errors, expected.errors, "errors step={step}");
+            assert_eq!(channel.costs, expected.costs, "costs step={step}");
+            assert_eq!(channel.decay, expected.decay, "decay step={step}");
+            assert_eq!(channel.count, expected.count, "count step={step}");
+            assert_eq!(channel.history, expected.history, "history step={step}");
+        }
+    }
+}
