@@ -232,7 +232,19 @@ One independent test checks 512 direction transitions and 12,288 complete output
 Each integration passes 86 focused tests in debug/release, 102 affected modern
 parity cases and all 219 originals; final release workspace passes 268 tests.
 [Evidence](legacy-neon-21.json) preserves 480 valid archive comparisons, 52 kernel
-comparisons and resumable checkpoints. Task 22 is pending; Actions remain disabled.
+comparisons and resumable checkpoints.
+
+[Legacy/NEON task 22](legacy-neon-22.md) retains inverse sign/byte prefix reconstruction
+only for stride 3 (24-bit BMP). LZP extraction uses 13.94–14.56% less CPU and LZ78
+5.73–6.35% less; recognized-noise/long-toggle LZP gains are 4.45%/12.62%. This is a
+portable prefix improvement, not a new NEON gain. Strides 1/2 are closed as low value
+and stride 4 regresses; task-21 forward code remains unchanged. Small mixed gains and
+all control costs remain explicit.
+One independent test checks 18,432 complete arbitrary-encoded-input outputs.
+Each integration passes 87 focused tests in debug/release, 102 affected modern
+parity cases and all 219 originals; final release workspace passes 269 tests.
+[Evidence](legacy-neon-22.json) preserves 344 valid archive comparisons, 60 kernel
+comparisons and resumable checkpoints. Task 23 is pending; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

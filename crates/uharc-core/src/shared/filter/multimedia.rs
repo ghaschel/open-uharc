@@ -55,6 +55,7 @@ fn transform(bytes: &mut [u8], inverse: bool) -> bool {
         2 if !inverse => forward_channels::<2>(bytes),
         2 => transform_channels::<2>(bytes, inverse),
         3 if !inverse => forward_channels::<3>(bytes),
+        3 if inverse => inverse_channels::<3>(bytes),
         3 => transform_channels::<3>(bytes, inverse),
         4 => transform_channels::<4>(bytes, inverse),
         _ => unreachable!("validated channel stride"),
@@ -162,5 +163,84 @@ fn forward_channels<const STRIDE: usize>(bytes: &mut [u8]) {
             direction[lane] ^= 255;
         }
         previous[lane] = raw;
+    }
+}
+
+// Encoded signs toggle direction independently of reconstructed bytes. Compose
+// their XOR prefix before summing the signed deltas along each channel.
+#[inline(always)]
+fn inverse_sign_prefix(values: &mut [u8; 16], distance: usize) {
+    let previous = *values;
+    for i in distance..16 {
+        values[i] ^= previous[i - distance];
+    }
+}
+
+#[inline(always)]
+fn inverse_byte_prefix(values: &mut [u8; 16], distance: usize) {
+    let previous = *values;
+    for i in distance..16 {
+        values[i] = values[i].wrapping_add(previous[i - distance]);
+    }
+}
+
+fn inverse_channels<const STRIDE: usize>(bytes: &mut [u8]) {
+    let mut byte_carry = [0_u8; 16];
+    let mut direction_carry = [0_u8; 16];
+    let (blocks, tail) = bytes[36..].as_chunks_mut::<16>();
+    for block in blocks {
+        let encoded = *block;
+        let mut signs = encoded.map(|value| ((value as i8) >> 7) as u8);
+        for (i, state) in signs[..STRIDE].iter_mut().enumerate() {
+            *state ^= direction_carry[16 - STRIDE + i];
+        }
+        inverse_sign_prefix(&mut signs, STRIDE);
+        if STRIDE * 2 < 16 {
+            inverse_sign_prefix(&mut signs, STRIDE * 2);
+        }
+        if STRIDE * 4 < 16 {
+            inverse_sign_prefix(&mut signs, STRIDE * 4);
+        }
+        if STRIDE * 8 < 16 {
+            inverse_sign_prefix(&mut signs, STRIDE * 8);
+        }
+        let mut restored = std::array::from_fn(|i| {
+            let direction = if i < STRIDE {
+                direction_carry[16 - STRIDE + i]
+            } else {
+                signs[i - STRIDE]
+            };
+            (encoded[i] ^ direction).wrapping_sub(direction)
+        });
+        for (i, byte) in restored[..STRIDE].iter_mut().enumerate() {
+            *byte = byte.wrapping_add(byte_carry[16 - STRIDE + i]);
+        }
+        inverse_byte_prefix(&mut restored, STRIDE);
+        if STRIDE * 2 < 16 {
+            inverse_byte_prefix(&mut restored, STRIDE * 2);
+        }
+        if STRIDE * 4 < 16 {
+            inverse_byte_prefix(&mut restored, STRIDE * 4);
+        }
+        if STRIDE * 8 < 16 {
+            inverse_byte_prefix(&mut restored, STRIDE * 8);
+        }
+        *block = restored;
+        byte_carry = restored;
+        direction_carry = signs;
+    }
+    // Last channel entries are already in the next block's order, including
+    // the rotating stride-three phase. Continue that order through the tail.
+    let mut previous = [0_u8; 4];
+    let mut direction = [0_u8; 4];
+    previous[..STRIDE].copy_from_slice(&byte_carry[16 - STRIDE..]);
+    direction[..STRIDE].copy_from_slice(&direction_carry[16 - STRIDE..]);
+    for (i, byte) in tail.iter_mut().enumerate() {
+        let lane = i % STRIDE;
+        let encoded = *byte;
+        let delta = (encoded ^ direction[lane]).wrapping_sub(direction[lane]);
+        direction[lane] ^= ((encoded as i8) >> 7) as u8;
+        *byte = previous[lane].wrapping_add(delta);
+        previous[lane] = *byte;
     }
 }

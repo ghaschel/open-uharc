@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–21 and pre-merge tasks 29–30 complete; tasks 22–28 pending.
+Date: 2026-11-26. Status: tasks 1–22 and pre-merge tasks 29–30 complete; tasks 23–28 pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -37,6 +37,7 @@ Date: 2026-11-26. Status: tasks 1–21 and pre-merge tasks 29–30 complete; tas
 [Task 19 results](../../validation/legacy-neon-19.md).
 [Task 20 results](../../validation/legacy-neon-20.md).
 [Task 21 results](../../validation/legacy-neon-21.md).
+[Task 22 results](../../validation/legacy-neon-22.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -76,7 +77,13 @@ Task 21 retains bounded forward multimedia filtering for strides 1/2/3. Final-ca
 LZP compression uses 9.64–9.87%, 1.79–2.22% and 11.17–11.28% less CPU respectively;
 mixed media uses 4.79–5.50% less. Stride 2 remains a small provisional gain. Stride 4 is
 rejected after 47.92–55.16% kernel regressions. Inverse behavior is unchanged, and all
-negative/control samples are preserved. Tasks 22–28 remain pending.
+negative/control samples are preserved.
+Task 22 retains inverse sign/byte prefix reconstruction only for stride 3 (24-bit BMP).
+LZP extraction uses 13.94–14.56% less CPU and LZ78 5.73–6.35% less;
+recognized-noise/long-toggle LZP gains are 4.45%/12.62%. This is a portable prefix
+improvement, not a new NEON gain. Strides 1/2 are closed as low value and stride 4
+regresses; task-21 forward code remains unchanged. Small mixed gains and all control
+costs remain explicit. Tasks 23–28 remain pending.
 
 ## Global constraints
 
@@ -535,12 +542,15 @@ source/binary identities and checkpoints are in the
 
 **Files:** `core/shared/filter/multimedia.rs`; transform tests.
 
-- [ ] Evaluate per-channel sign-prefix and byte-prefix reconstruction with exact
+- [x] Evaluate per-channel sign-prefix and byte-prefix reconstruction with exact
   carry state across vector chunks; leave task-21 forward behavior unchanged.
-- [ ] Validate arbitrary encoded byte patterns, wrapping sums, direction flips,
+- [x] Validate arbitrary encoded byte patterns, wrapping sums, direction flips,
   stride 3, short tails and chunk continuity against an independent scalar oracle.
-- [ ] Benchmark extraction separately for each stride. If dependency/shuffle cost
+- [x] Benchmark extraction separately for each stride. If dependency/shuffle cost
   beats any vector benefit, retain scalar restoration with recorded evidence.
+
+**Result:** Retained for stride 3; other strides rejected; see the
+[task 22 report and evidence](../../validation/legacy-neon-22.md).
 
 ### Task 23 — Multimedia predictor arithmetic
 

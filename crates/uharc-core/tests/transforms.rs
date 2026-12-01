@@ -468,3 +468,102 @@ fn multimedia_forward_sign_prefix_matches_channel_oracle() {
     }
     assert_eq!(cases, 12288);
 }
+
+#[test]
+fn multimedia_inverse_arbitrary_bytes_match_channel_oracle() {
+    // Catch lost exclusive sign state, wrapping-prefix errors and stride-three
+    // phase/carry mistakes without generating expectations through forward filtering.
+    fn model(input: &[u8], stride: usize) -> Vec<u8> {
+        let mut output = input.to_vec();
+        let mut history = [0_u8; 4];
+        let mut direction = [false; 4];
+        for (i, byte) in output.iter_mut().enumerate().skip(36) {
+            let lane = i % stride;
+            let encoded = *byte;
+            let delta = if direction[lane] {
+                encoded.wrapping_neg()
+            } else {
+                encoded
+            };
+            direction[lane] ^= encoded >= 128;
+            *byte = history[lane].wrapping_add(delta);
+            history[lane] = *byte;
+        }
+        output
+    }
+    let wav = include_bytes!("../../../tests/fixtures/rust-native/filter-3.input");
+    let bmp = include_bytes!("../../../tests/fixtures/rust-native/filter-2.input");
+    let voc = include_bytes!("../../../tests/fixtures/rust-native/filter-5.input");
+    let mut cases = 0;
+    for (header, stride, channels, bits) in [
+        (wav, 1, 1, 8),
+        (wav, 2, 2, 8),
+        (wav, 2, 1, 16),
+        (wav, 4, 2, 16),
+        (bmp, 3, 0, 0),
+        (voc, 1, 0, 0),
+    ] {
+        for base in [1024, 4096] {
+            for tail in 0..16 {
+                let length = base + tail;
+                for pattern in 0..6 {
+                    let mut input = vec![0_u8; length];
+                    input[..36].copy_from_slice(&header[..36]);
+                    if channels != 0 {
+                        input[22] = channels;
+                        input[34] = bits;
+                    }
+                    let mut random = 0xd8b12f63_u32;
+                    for (i, byte) in input.iter_mut().enumerate().skip(36) {
+                        let lane = i % stride;
+                        let frame = (i - 36) / stride;
+                        random ^= random << 13;
+                        random ^= random >> 17;
+                        random ^= random << 5;
+                        *byte = match pattern {
+                            0 => 0,
+                            1 => {
+                                if frame % 67 == 65 {
+                                    1
+                                } else {
+                                    128
+                                }
+                            }
+                            2 => 255,
+                            3 => [
+                                127, 128, 0, 255, 129, 1, 0, 128, 128, 0, 0, 0, 255, 128, 1, 127,
+                            ][(frame + lane) % 16],
+                            4 => (frame + lane * 71) as u8,
+                            _ => random as u8,
+                        };
+                    }
+                    let expected = model(&input, stride);
+                    if stride == 1 && pattern == 1 {
+                        assert_eq!(&expected[36..44], &[128, 0, 128, 0, 128, 0, 128, 0]);
+                    }
+                    if stride == 1 && pattern == 2 {
+                        assert_eq!(&expected[36..44], &[255, 0, 255, 0, 255, 0, 255, 0]);
+                    }
+                    for alignment in 0..16 {
+                        let mut storage = vec![0xa5; alignment + length + 16];
+                        let actual = &mut storage[alignment..alignment + length];
+                        actual.copy_from_slice(&input);
+                        assert!(filter::restore_multimedia(actual));
+                        assert_eq!(
+                            actual, expected,
+                            "stride={stride} bits={bits} length={length} pattern={pattern} alignment={alignment}"
+                        );
+                        assert!(storage[..alignment].iter().all(|&byte| byte == 0xa5));
+                        assert!(
+                            storage[alignment + length..]
+                                .iter()
+                                .all(|&byte| byte == 0xa5)
+                        );
+                        cases += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(cases, 18432);
+}

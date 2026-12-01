@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–21 and pre-merge acceptance/documentation complete; tasks 22–28 pending.
+Date: 2026-11-26. Status: tasks 1–22 and pre-merge acceptance/documentation complete; tasks 23–28 pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -67,7 +67,15 @@ mixed media uses 4.79–5.50% less. Stride 2 remains a small provisional gain. S
 rejected after 47.92–55.16% kernel regressions. Inverse behavior is unchanged, and all
 negative/control samples are preserved.
 [Results and controls](../../validation/legacy-neon-21.md) preserve 480 valid archive
-comparisons and 52 kernel comparisons. Task 22 is pending.
+comparisons and 52 kernel comparisons.
+Task 22 retains inverse sign/byte prefix reconstruction only for stride 3 (24-bit BMP).
+LZP extraction uses 13.94–14.56% less CPU and LZ78 5.73–6.35% less;
+recognized-noise/long-toggle LZP gains are 4.45%/12.62%. This is a portable prefix
+improvement, not a new NEON gain. Strides 1/2 are closed as low value and stride 4
+regresses; task-21 forward code remains unchanged. Small mixed gains and all control
+costs remain explicit.
+[Results and controls](../../validation/legacy-neon-22.md) preserve 344 valid archive
+comparisons and 60 kernel comparisons. Task 23 is pending.
 
 ## Requested outcome
 
