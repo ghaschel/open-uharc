@@ -10,7 +10,7 @@
 
 **Spec:** [Release delivery and remaining performance scope](../specs/2026-12-01-release-and-performance-followups.md).
 
-Date: 2026-12-01. Status: tasks 1–3 complete; tasks 4–9 pending. This is a new sequence;
+Date: 2026-12-01. Status: tasks 1–4 complete; task 4 candidate rejected; tasks 5–9 pending. This is a new sequence;
 task numbers do not reopen or renumber the completed 30-task campaign.
 
 ## Global constraints
@@ -150,11 +150,17 @@ and the fixed tiny-file follow-up are retained in the evidence.
 **Interfaces:** Preserve `ExtractionRoot` write/publish and rooted-path contracts.
 Any handle reuse must maintain identity/race checks; no direct overwrite fast path.
 
-- [ ] Profile directory traversal, destination inspection, temporary-file creation, writes, publication and final metadata/identity bookkeeping separately on the 1,024-file workload.
-- [ ] Choose one measured redundancy to remove. Keep atomic publication and collision detection; establish controls for nested/shared parents, existing files and metadata-on extraction.
-- [ ] Preserve and extend `failed_source_cleans_temporary_and_keeps_previous_destination`, `parent_symlink_race_and_replaced_root_do_not_redirect_operations`, and name-collision tests for the selected mechanism.
-- [ ] Run `cargo test --locked -p uharc-engine --test filesystem` and `cargo test --locked -p uharc-cli --test metadata_cli`; validate restored trees and failure cleanup before timing.
-- [ ] Screen/confirm many-file, mixed, large-file and tiny STORE plus compressed-mode filesystem controls. Report syscall reduction separately from elapsed improvement. Accept/reject and commit.
+- [x] Profile directory traversal, destination inspection, temporary-file creation, writes, publication and final metadata/identity bookkeeping separately on the 1,024-file workload.
+- [x] Choose one measured redundancy to remove. Keep atomic publication and collision detection; establish controls for nested/shared parents, existing files and metadata-on extraction.
+- [x] Preserve and extend `failed_source_cleans_temporary_and_keeps_previous_destination`, `parent_symlink_race_and_replaced_root_do_not_redirect_operations`, and name-collision tests for the selected mechanism.
+- [x] Run `cargo test --locked -p uharc-engine --test filesystem` and `cargo test --locked -p uharc-cli --test metadata_cli`; validate restored trees and failure cleanup before timing.
+- [x] Screen/confirm many-file, mixed, large-file and tiny STORE plus compressed-mode filesystem controls. Report syscall reduction separately from elapsed improvement. Accept/reject and commit.
+
+Result: **rejected**. The candidate reduced redundant legacy metadata opens and
+improved many-file extraction, but repeated large-file results versus campaign
+start remain adverse after a fixed follow-up. Production was restored exactly;
+stronger integration tests and [all evidence](../../validation/release-perf-04.md)
+are retained. Task 5 starts from task 3’s accepted production/binary, not this candidate.
 
 ### Task 5: Improve escape-heavy RLE compression and extraction
 

@@ -303,3 +303,72 @@ fn metadata_off_keeps_legacy_bytes_and_rejects_output_hardlink() {
         );
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn legacy_extraction_restores_times_readonly_and_replaces_aliases_in_shared_parents() {
+    use std::os::unix::fs::{MetadataExt, PermissionsExt, symlink};
+    let work = Temp::new();
+    work.write("source/shared/readonly", b"new read-only contents");
+    work.write("source/shared/regular", b"new regular contents");
+    let expected_time = 1700000002;
+    for name in ["readonly", "regular"] {
+        native_fixture::times(
+            &work.path(format!("source/shared/{name}")),
+            false,
+            expected_time,
+            expected_time,
+        );
+    }
+    fs::set_permissions(
+        work.path("source/shared/readonly"),
+        fs::Permissions::from_mode(0o444),
+    )
+    .unwrap();
+    work.ok(&[
+        "a",
+        "-m0",
+        "-r+",
+        "-pr",
+        "--metadata=off",
+        "legacy.uha",
+        "source",
+    ]);
+    work.write("outside", b"SENTINEL");
+    fs::create_dir_all(work.path("out/source/shared")).unwrap();
+    fs::hard_link(
+        work.path("outside"),
+        work.path("out/source/shared/readonly"),
+    )
+    .unwrap();
+    symlink(work.path("outside"), work.path("out/source/shared/regular")).unwrap();
+    for _ in 0..2 {
+        work.ok(&["x", "-y", "-tout", "legacy.uha"]);
+        for (name, bytes, readonly) in [
+            ("readonly", b"new read-only contents".as_slice(), true),
+            ("regular", b"new regular contents".as_slice(), false),
+        ] {
+            let target = work.path(format!("out/source/shared/{name}"));
+            let metadata = fs::symlink_metadata(&target).unwrap();
+            assert!(metadata.is_file());
+            assert_eq!(metadata.mtime(), i64::try_from(expected_time).unwrap());
+            assert_eq!(metadata.atime(), i64::try_from(expected_time).unwrap());
+            assert_eq!(metadata.mode() & 0o222 == 0, readonly);
+            assert_ne!(
+                metadata.ino(),
+                fs::metadata(work.path("outside")).unwrap().ino()
+            );
+            assert_eq!(fs::read(target).unwrap(), bytes);
+        }
+        assert_eq!(fs::read(work.path("outside")).unwrap(), b"SENTINEL");
+        assert!(
+            !fs::read_dir(work.path("out/source/shared"))
+                .unwrap()
+                .any(|p| p
+                    .unwrap()
+                    .file_name()
+                    .to_string_lossy()
+                    .starts_with(".uha-"))
+        );
+    }
+}

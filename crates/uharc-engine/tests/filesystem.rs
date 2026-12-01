@@ -154,6 +154,16 @@ fn non_utf8_and_filesystem_detected_aliases_preserve_distinct_names() {
             Err(PlatformError::NameCollision)
         ));
     }
+    // Reusing a populated shared parent must still reject a filesystem alias.
+    root.write(OsStr::new("DirCase/shared"), b"stable", false)
+        .unwrap();
+    if temp.0.join("dircase").exists() {
+        assert!(matches!(
+            root.write(OsStr::new("dircase/shared"), b"BAD", true),
+            Err(PlatformError::NameCollision)
+        ));
+    }
+    assert_eq!(fs::read(temp.0.join("DirCase/shared")).unwrap(), b"stable");
     root.hardlink(OsStr::new("explicit"), OsStr::new("CaseName"), false)
         .unwrap();
     assert!(root.exists(OsStr::new("explicit")).unwrap());
@@ -181,6 +191,35 @@ fn failed_source_cleans_temporary_and_keeps_previous_destination() {
             .is_err()
     );
     assert_eq!(fs::read(temp.0.join("file")).unwrap(), b"original");
+    root.write(OsStr::new("shared/nested/file"), b"nested original", false)
+        .unwrap();
+    let old = fs::metadata(temp.0.join("shared/nested/file")).unwrap();
+    assert!(
+        root.write_from(
+            OsStr::new("shared/nested/file"),
+            &mut Broken { done: false },
+            true
+        )
+        .is_err()
+    );
+    let after = fs::metadata(temp.0.join("shared/nested/file")).unwrap();
+    assert_eq!(
+        (old.ino(), old.mtime(), old.mode()),
+        (after.ino(), after.mtime(), after.mode())
+    );
+    assert_eq!(
+        fs::read(temp.0.join("shared/nested/file")).unwrap(),
+        b"nested original"
+    );
+    assert!(
+        !fs::read_dir(temp.0.join("shared/nested"))
+            .unwrap()
+            .any(|p| p
+                .unwrap()
+                .file_name()
+                .to_string_lossy()
+                .starts_with(".uha-"))
+    );
     assert!(!fs::read_dir(&temp.0).unwrap().any(|p| {
         p.unwrap()
             .file_name()
@@ -217,6 +256,17 @@ fn parent_symlink_race_and_replaced_root_do_not_redirect_operations() {
     }
     running.store(false, Ordering::Relaxed);
     attacker.join().unwrap();
+    assert_eq!(fs::read_dir(&outside).unwrap().count(), 0);
+    // A replaced parent after earlier successful writes cannot redirect later ones.
+    if !output.join("parent").exists() {
+        fs::create_dir(output.join("parent")).unwrap();
+    }
+    fs::rename(output.join("parent"), output.join("old-parent")).unwrap();
+    symlink(&outside, output.join("parent")).unwrap();
+    assert!(
+        root.write(OsStr::new("parent/later"), b"BAD", true)
+            .is_err()
+    );
     assert_eq!(fs::read_dir(&outside).unwrap().count(), 0);
     let anchored = temp.0.join("anchored");
     fs::rename(&output, &anchored).unwrap();

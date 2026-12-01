@@ -1,6 +1,6 @@
 # Homebrew releases and remaining performance gaps
 
-Date: 2026-12-01. Status: tasks 1–3 complete; task 2 slowdown remains unconfirmed; tasks 4–9 pending.
+Date: 2026-12-01. Status: tasks 1–4 complete; task 2 slowdown remains unconfirmed; task 4 candidate rejected; tasks 5–9 pending.
 
 ## Intent
 
@@ -65,8 +65,12 @@ published by commit `970cc6a2c60a8cfcfb65afaa45455ca4eb8dbed3`.
 | Mixed LZP | Extraction +3.0% versus newer C | General-data model/decoder costs without losing copy improvements |
 
 These observations establish priorities, not proven root causes or promised gains.
-In particular, current creation captures xattrs/ACLs even with `--metadata=off`,
-but its share of the STORE gap has not been measured. Metadata is on by default;
+At the historical baseline, creation captured xattrs/ACLs even with `--metadata=off`.
+Task 3 measured and removed that optional work while retaining source validation
+([evidence](../../validation/release-perf-03.md)). Task 4 tested a legacy-extraction
+metadata finalizer, then rejected it because a repeated large-file adverse result
+against campaign start remained unresolved; production was restored
+([evidence](../../validation/release-perf-04.md)). Metadata is on by default;
 both modes need separate results. Task 25's faster PPM lookup kernels did not
 produce convincing archive gains; do not repeat that experiment without new evidence.
 
