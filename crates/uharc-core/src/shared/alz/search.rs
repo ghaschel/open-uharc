@@ -231,6 +231,38 @@ impl Search {
 #[inline]
 fn common_prefix(left: &[u8], right: &[u8]) -> usize {
     let limit = left.len().min(right.len());
+    if limit < 8 {
+        return prefix_words(left, right);
+    }
+    let a = u64::from_le_bytes(left[..8].try_into().unwrap());
+    let b = u64::from_le_bytes(right[..8].try_into().unwrap());
+    let different = a ^ b;
+    if different != 0 {
+        return (different.trailing_zeros() / 8) as usize;
+    }
+    let mut matched = 8;
+    while matched + 16 <= limit {
+        let a: &[u8; 16] = left[matched..matched + 16].try_into().unwrap();
+        let b: &[u8; 16] = right[matched..matched + 16].try_into().unwrap();
+        let different = a.iter().zip(b).fold(0u8, |bits, (a, b)| bits | (a ^ b));
+        if different != 0 {
+            let low = u64::from_le_bytes(a[..8].try_into().unwrap())
+                ^ u64::from_le_bytes(b[..8].try_into().unwrap());
+            if low != 0 {
+                return matched + (low.trailing_zeros() / 8) as usize;
+            }
+            let high = u64::from_le_bytes(a[8..].try_into().unwrap())
+                ^ u64::from_le_bytes(b[8..].try_into().unwrap());
+            return matched + 8 + (high.trailing_zeros() / 8) as usize;
+        }
+        matched += 16;
+    }
+    matched + prefix_words(&left[matched..limit], &right[matched..limit])
+}
+
+#[inline]
+fn prefix_words(left: &[u8], right: &[u8]) -> usize {
+    let limit = left.len().min(right.len());
     let mut matched = 0;
     while matched + 8 <= limit {
         let a = u64::from_le_bytes(left[matched..matched + 8].try_into().unwrap());
@@ -376,5 +408,122 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn prefix_respects_vector_lanes_and_independent_slice_bounds() {
+        // Wrong mismatch lane or reading a full chunk past either end changes
+        // this independent byte-iterator result (or panics at an exact bound).
+        for left_start in 0..16 {
+            for right_start in 0..16 {
+                for length in (0..=40).chain([63, 64, 65, 127, 128, 129, 254, 255, 256]) {
+                    let left: Vec<u8> = (0..left_start + length).map(|i| (i * 29) as u8).collect();
+                    let a = &left[left_start..];
+                    let mut right = vec![0; right_start];
+                    right.extend_from_slice(a);
+                    for mismatch in 0..=length {
+                        if mismatch < length {
+                            right[right_start + mismatch] ^= 0x81;
+                        }
+                        let b = &right[right_start..];
+                        for end in [length, length.saturating_sub(1), length / 2] {
+                            let expected = a
+                                .iter()
+                                .zip(&b[..end])
+                                .position(|(x, y)| x != y)
+                                .unwrap_or(end);
+                            assert_eq!(common_prefix(a, &b[..end]), expected);
+                            assert_eq!(common_prefix(&b[..end], a), expected);
+                        }
+                        if mismatch < length {
+                            right[right_start + mismatch] ^= 0x81;
+                        }
+                    }
+                }
+            }
+        }
+        let a = [0x5au8; 4096];
+        for mismatch in [0, 7, 8, 15, 16, 23, 24, 31, 32, 255, 1023, 4095, 4096] {
+            let mut b = a;
+            if mismatch < b.len() {
+                b[mismatch] ^= 1;
+            }
+            assert_eq!(common_prefix(&a, &b), mismatch);
+        }
+    }
+
+    #[test]
+    fn frozen_search_decisions_preserve_order_inclusion_and_padding() {
+        let expected = include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/rust-native/alz/search/decisions.bin"
+        ));
+        let actual = decision_trace();
+        assert_eq!(actual.len(), expected.len());
+        for (index, (actual, expected)) in actual
+            .as_chunks::<17>()
+            .0
+            .iter()
+            .zip(expected.as_chunks::<17>().0.iter())
+            .enumerate()
+        {
+            assert_eq!(actual, expected, "search decision {index}");
+        }
+    }
+    fn decision_trace() -> Vec<u8> {
+        let mut trace = Vec::new();
+        for level in 1..=3 {
+            for dictionary in [512, 1024] {
+                for kind in 0..4 {
+                    let mut seed = 0x1234_5678u32;
+                    let input: Vec<u8> = (0..2048)
+                        .map(|i| {
+                            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                            match kind {
+                                0 => (seed >> 24) as u8,
+                                1 => (i % 7) as u8,
+                                2 => {
+                                    if i % 32 < 8 {
+                                        (i % 8) as u8
+                                    } else {
+                                        (seed >> 27) as u8
+                                    }
+                                }
+                                _ => {
+                                    if i % 257 == 256 {
+                                        (i / 257) as u8
+                                    } else {
+                                        (i % 251) as u8
+                                    }
+                                }
+                            }
+                        })
+                        .collect();
+                    let mut search = super::Search::default();
+                    search.prepare(dictionary, input.len(), level).unwrap();
+                    let mut previous = super::Match::default();
+                    for pos in 1..input.len() {
+                        let recent = [1, 2, 7, 16, 31, 255, 256, 257, 511, 512, 1023, u32::MAX];
+                        let current = search.scan(&input, pos, &recent);
+                        let cached = search.scan(&input, pos, &recent);
+                        for found in [current, cached] {
+                            trace.extend_from_slice(&(found.len as u16).to_le_bytes());
+                            trace.push(found.token as u8);
+                            trace.push(found.slot as u8);
+                            trace.extend_from_slice(&found.distance.to_le_bytes());
+                        }
+                        trace.push(u8::from(super::prefer_current(previous, current)));
+                        // Exercise both inclusion policies and feeding skipped positions.
+                        if pos % 11 == 0 && current.len >= 2 {
+                            search.include_match(pos, current.len, level);
+                        } else if pos % 3 != 0 {
+                            search.include(pos);
+                        }
+                        previous = current;
+                    }
+                }
+            }
+        }
+        trace
     }
 }

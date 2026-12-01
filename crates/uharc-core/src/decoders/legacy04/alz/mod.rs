@@ -371,6 +371,65 @@ impl Alz {
         self.window = (self.window + 1) & (self.dictionary.len() - 1);
         Ok(())
     }
+    fn copy_match(
+        &mut self,
+        mut source: usize,
+        length: usize,
+        output: &mut [u8],
+        written: &mut usize,
+    ) -> Result<(), CodecError> {
+        let capacity = self.dictionary.len();
+        let mask = capacity - 1;
+        // Multimedia predictors need every byte; tiny matches also avoid bulk-copy overhead.
+        if self.group != 0 || length < 4 {
+            for i in 0..length {
+                let byte = self.dictionary[(source + i) & mask];
+                self.emit(byte, output, written)?;
+            }
+            return Ok(());
+        }
+        let distance = self.distance as usize;
+        let mut remaining = length;
+        while remaining != 0 {
+            let target = self.window;
+            let count = remaining.min(capacity - source).min(capacity - target);
+            if distance == 1 {
+                let byte = self.dictionary[source];
+                self.dictionary[target..target + count].fill(byte);
+            } else {
+                // Seed one period, then expand from bytes already produced. A single
+                // memmove would read stale dictionary bytes when distance < count.
+                let seed = count.min(distance);
+                self.dictionary.copy_within(source..source + seed, target);
+                let mut copied = seed;
+                while copied < count {
+                    let next = copied.min(count - copied);
+                    self.dictionary
+                        .copy_within(target..target + next, target + copied);
+                    copied += next;
+                }
+            }
+            let bytes = &self.dictionary[target..target + count];
+            let visible = count.min(output.len().saturating_sub(*written));
+            if visible != 0 {
+                output[*written..*written + visible].copy_from_slice(&bytes[..visible]);
+            }
+            if count >= 4 {
+                self.history = u32::from_be_bytes(bytes[count - 4..].try_into().unwrap());
+            } else {
+                for &byte in bytes {
+                    self.history = (self.history << 8) | u32::from(byte);
+                }
+            }
+            // A final match can extend beyond output: all decoded bytes still enter history.
+            *written += count;
+            self.position = self.position.wrapping_add(count as u32);
+            self.window = (target + count) & mask;
+            source = (source + count) & mask;
+            remaining -= count;
+        }
+        Ok(())
+    }
     fn decision(
         &mut self,
         reader: &mut RangeDecoder<'_>,
@@ -572,10 +631,7 @@ impl Alz {
         } else {
             0
         };
-        for i in 0..length {
-            let byte = self.dictionary[(source + i) & mask];
-            self.emit(byte, output, written)?;
-        }
+        self.copy_match(source, length, output, written)?;
         self.model.excluded = if length != 255 {
             Some(self.dictionary[(source + length) & mask])
         } else {
@@ -622,3 +678,6 @@ impl Alz {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;

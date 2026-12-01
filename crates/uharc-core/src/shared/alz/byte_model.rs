@@ -356,17 +356,37 @@ impl ByteModel {
         }
         writer.encode(total, combined - total, combined)?;
         self.add_cost(combined - total, combined)?;
-        let (weights, sum, _) = crate::shared::probability::novel_weights(
-            &self.rows[context].frequency,
-            &self.rows[escape].frequency,
-            self.predicted.as_slice(),
-        );
-        let width = u32::from(weights[symbol as usize]);
-        let low = weights[symbol as usize + 1..]
-            .iter()
-            .map(|&f| u32::from(f))
-            .sum::<u32>()
-            & 65535;
+        let counts = &self.rows[context].frequency;
+        let fallback = &self.rows[escape].frequency;
+        let sym = usize::from(symbol);
+        // Encoding needs two masked totals and one weight, not a stored row.
+        // Keep the caller's later 16-bit wrapping after exact u32 reductions.
+        let mass = |counts: &[u16], weights: &[u16]| {
+            counts
+                .iter()
+                .zip(weights)
+                .map(
+                    |(&present, &weight)| {
+                        if present == 0 { u32::from(weight) } else { 0 }
+                    },
+                )
+                .sum::<u32>()
+        };
+        let mut low = mass(&counts[sym + 1..], &fallback[sym + 1..]);
+        let mut sum = low + mass(&counts[..=sym], &fallback[..=sym]);
+        if let Some(predicted) = self.predicted.filter(|&p| counts[usize::from(p)] == 0) {
+            let p = usize::from(predicted);
+            sum -= u32::from(fallback[p]);
+            if p > sym {
+                low -= u32::from(fallback[p]);
+            }
+        }
+        let width = if counts[sym] == 0 && self.predicted != Some(symbol) {
+            u32::from(fallback[sym])
+        } else {
+            0
+        };
+        let low = low & 65535;
         writer.encode(low, width, sum & 65535)?;
         self.add_cost(width, sum & 65535)
     }
@@ -514,6 +534,77 @@ mod tests {
     use super::{ByteModel, RangeDecoder, RangeEncoder, Row};
 
     #[test]
+    fn fallback_search_preserves_block_edges_exclusions_and_coder_state() {
+        let mut model = ByteModel::default();
+        model.rows.resize(2, Row::empty());
+        model.rows[0].frequency[42] = 1;
+        model.rows[0].rebuild();
+        for fallback in [
+            [1u16; 256],
+            [255u16; 256],
+            std::array::from_fn(|s| {
+                if [0, 15, 16, 31, 127, 128, 239, 240, 255].contains(&s) {
+                    (s % 7 + 1) as u16
+                } else {
+                    0
+                }
+            }),
+        ] {
+            model.rows[1].frequency = fallback;
+            model.rows[1].rebuild();
+            for excluded in [
+                &[][..],
+                &[0][..],
+                &[15][..],
+                &[16][..],
+                &[127][..],
+                &[128][..],
+                &[240][..],
+                &[255][..],
+            ] {
+                let weights: [u32; 256] = std::array::from_fn(|s| {
+                    if s == 42 || excluded.contains(&(s as u8)) {
+                        0
+                    } else {
+                        u32::from(fallback[s])
+                    }
+                });
+                let total: u32 = weights.iter().sum();
+                for symbol in 0..256 {
+                    let width = weights[symbol];
+                    if width == 0 {
+                        continue;
+                    }
+                    let low: u32 = weights[symbol + 1..].iter().sum();
+                    for point in [low, low + width - 1] {
+                        let mut writer = RangeEncoder::new();
+                        writer.encode(1, 1, 2).unwrap();
+                        writer.encode(point, 1, total).unwrap();
+                        writer.encode(7, 1, 13).unwrap();
+                        let packed = writer.finish().unwrap();
+                        let mut actual = RangeDecoder::new(&packed).unwrap();
+                        let mut expected = RangeDecoder::new(&packed).unwrap();
+                        assert_eq!(expected.threshold(2).unwrap(), 1);
+                        expected.remove(1, 1).unwrap();
+                        assert_eq!(expected.threshold(total).unwrap(), point);
+                        expected.remove(low, width).unwrap();
+                        model.predicted = excluded.first().copied();
+                        assert_eq!(
+                            model.decode_contexts(&mut actual, 0, 1).unwrap(),
+                            symbol as u8
+                        );
+                        assert_eq!(actual.position(), expected.position());
+                        for scale in [7, 251, 16] {
+                            assert_eq!(actual.uniform(scale), expected.uniform(scale));
+                        }
+                        assert_eq!(model.rows[1].frequency, fallback);
+                        assert_eq!(model.predicted, excluded.first().copied());
+                    }
+                }
+            }
+        }
+    }
+    #[test]
     fn literal_tree_matches_descending_intervals_with_and_without_exclusion() {
         let mut sparse = [0u16; 256];
         for (symbol, width) in [(0, 5), (3, 1), (127, 7), (128, 3), (255, 2)] {
@@ -571,6 +662,131 @@ mod tests {
                 assert_eq!(low, total);
             }
             assert_eq!(model.rows[0].frequency, frequencies);
+        }
+    }
+    #[test]
+    fn rescale_zero_floor_rounding_tree_and_budget_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for ctx in [0, 0x300] {
+            for escape_only in [false, true] {
+                let mut model = ByteModel::default();
+                model.rows.resize(ctx + 1, Row::empty());
+                let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+                model.rows[ctx].frequency = expected;
+                model.rows[ctx].escape = 32767;
+                let mut escape = 32767u16;
+                for _ in 0..17 {
+                    expected = expected.map(|x| {
+                        if escape_only {
+                            x / 2 + x % 2
+                        } else if x <= 16 {
+                            0
+                        } else {
+                            x / 2
+                        }
+                    });
+                    if escape_only {
+                        model.rescale_escape(ctx);
+                    } else {
+                        model.rescale(ctx);
+                        escape = escape / 2 + escape % 2;
+                    }
+                    let row = &model.rows[ctx];
+                    assert_eq!(row.frequency, expected);
+                    assert_eq!(row.escape, escape);
+                    for i in 0usize..256 {
+                        let span = if i == 0 {
+                            &expected[..]
+                        } else {
+                            &expected[i - i.isolate_lowest_one()..i]
+                        };
+                        assert_eq!(
+                            row.tree[i],
+                            (span.iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+                        );
+                    }
+                    if !escape_only {
+                        assert_eq!(
+                            row.budget,
+                            (u32::from(row.tree[0]) + u32::from(escape))
+                                * if ctx < 0x300 { 64 } else { 256 }
+                        );
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    fn escaped_encoder_totals_and_prefixes_match_wide_linear_oracle() {
+        for fallback in [
+            [1u16; 256],
+            [512; 256],
+            [65535; 256],
+            std::array::from_fn(|i| (i % 17) as u16),
+        ] {
+            for symbol in 0..256 {
+                for predicted in [
+                    None,
+                    Some(0),
+                    Some(7),
+                    Some(127),
+                    Some(255),
+                    Some(symbol as u8),
+                ] {
+                    let counts =
+                        std::array::from_fn(|i| if i % 7 == 0 && i != symbol { 4 } else { 0 });
+                    let mut model = ByteModel {
+                        predicted,
+                        mixer: 19,
+                        ..ByteModel::default()
+                    };
+                    model.rows = vec![Row::empty(), Row::empty()];
+                    model.rows[0].frequency = counts;
+                    model.rows[0].escape = 7;
+                    model.rows[0].rebuild();
+                    model.rows[1].frequency = fallback;
+                    model.rows[1].rebuild();
+                    let direct: u32 = (0..256)
+                        .filter(|&i| Some(i as u8) != predicted)
+                        .map(|i| u32::from(counts[i]))
+                        .sum();
+                    let eligible = |i: usize| counts[i] == 0 && Some(i as u8) != predicted;
+                    let total = ((0..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>()
+                        % 65536) as u32;
+                    let low = ((symbol + 1..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>()
+                        % 65536) as u32;
+                    let width = if eligible(symbol) {
+                        u32::from(fallback[symbol])
+                    } else {
+                        0
+                    };
+                    let mut reference = RangeEncoder::new();
+                    let mut mixer = 19u32;
+                    let expected = (|| {
+                        reference.encode(direct, 7, direct + 7)?;
+                        mixer = mixer.wrapping_add(ByteModel::cost(7, direct + 7)?);
+                        reference.encode(low, width, total)?;
+                        mixer = mixer.wrapping_add(ByteModel::cost(width, total)?);
+                        Ok(())
+                    })();
+                    let mut actual = RangeEncoder::new();
+                    assert_eq!(
+                        model.encode_contexts(&mut actual, 0, 1, symbol as u8),
+                        expected
+                    );
+                    assert_eq!(actual.finish(), reference.finish());
+                    assert_eq!(model.mixer, mixer);
+                    assert_eq!(model.rows[0].frequency, counts);
+                    assert_eq!(model.rows[1].frequency, fallback);
+                    assert_eq!(model.predicted, predicted);
+                }
+            }
         }
     }
 }

@@ -145,3 +145,48 @@ impl PpmModel {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn masked_cost_preserves_wide_mass_duplicates_and_later_wrapping() {
+        let context = 512;
+        let work = 0x301;
+        let mut model = PpmModel {
+            freq: vec![[0; 256]; work + 1],
+            cum: vec![[0; 256]; work + 1],
+            ent_wt: vec![0; work + 1],
+            order0_wt: vec![0; work + 1],
+            pred_byte: vec![0; work + 1],
+            f154: (0..16384).collect(),
+            work_ctx: work as i32,
+            ..PpmModel::default()
+        };
+        model.freq[context][0] = 1;
+        model.cum[context][0] = 1;
+        model.ent_wt[context] = 1;
+        model.freq[work].fill(512);
+        // The stored 131072 total wraps to zero. Removing 512 or 1024
+        // leaves 65024 or 64512; the identity cost table exposes keys 129/130.
+        assert_eq!(model.evaluate_cost(context, 1).unwrap().acc_add, 8192 + 129);
+        model.excl[..2].copy_from_slice(&[2, 2]);
+        model.nexcl = 2;
+        assert_eq!(model.evaluate_cost(context, 1).unwrap().acc_add, 8192 + 130);
+
+        model.freq[context].fill(1);
+        model.freq[context][1] = 0;
+        model.cum[context][0] = 255;
+        model.freq[work].fill(65535);
+        model.cum[work][0] = 65280;
+        for count in [0, 2] {
+            model.nexcl = count;
+            let cost = model.evaluate_cost(context, 1).unwrap();
+            // A 255*65535 excluded mass leaves one maximal weight. The
+            // contextual escape key is 64; the fallback key clamps to 16383.
+            assert_eq!(cost.acc_add, 64 + 16383);
+            assert_eq!(cost.sse_idx, -1);
+        }
+    }
+}

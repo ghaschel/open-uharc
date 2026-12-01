@@ -152,3 +152,39 @@ impl Lz78 {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod phrase_tests {
+    use super::*;
+
+    #[test]
+    fn original_payload_all_short_prefixes_and_end_tails_clip_exactly() {
+        let packed = include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/rust-native/legacy04/lz78_md1.packed"
+        ));
+        let plain = include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/rust-native/legacy04/lz78_md1.plain"
+        ));
+        let mut decoder = Lz78::default();
+        for len in (0..=513).chain([
+            1023,
+            1024,
+            1025,
+            32767,
+            32768,
+            32769,
+            plain.len() - 17,
+            plain.len() - 16,
+            plain.len() - 1,
+            plain.len(),
+        ]) {
+            let mut output = vec![0x69; len + 2];
+            decoder.decode(packed, &mut output[1..len + 1], 2).unwrap();
+            assert_eq!(&output[1..len + 1], &plain[..len], "prefix {len}");
+            assert_eq!(output[0], 0x69);
+            assert_eq!(output[len + 1], 0x69);
+        }
+    }
+}

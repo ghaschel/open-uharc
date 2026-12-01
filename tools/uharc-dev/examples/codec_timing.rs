@@ -294,6 +294,9 @@ fn verify(case: Case, data: &Prepared, actual: &[u8]) -> Result<()> {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "--neon-probe") {
+        return neon_probe::run(&args[1..]);
+    }
     if args.len() < 3 {
         return Err("expected BENCHMARK_DIRECTORY NEW_REPORT REPETITIONS [CASE ...]".into());
     }
@@ -371,3 +374,6 @@ fn main() -> Result<()> {
 #[cfg(test)]
 #[path = "codec_timing/tests.rs"]
 mod tests;
+
+#[path = "codec_timing/neon_probe.rs"]
+mod neon_probe;

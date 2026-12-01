@@ -87,7 +87,10 @@ pub fn forward_executable(b: &mut [u8], ppm_swap: bool) -> Result<bool, CodecErr
     while pos < b.len() - 15 {
         if b[pos] != 0xe8 && b[pos] != 0xe9 {
             pos += 1;
-            continue;
+            pos += executable_marker(&b[pos..b.len() - 15]);
+            if pos == b.len() - 15 {
+                break;
+            }
         }
         let p = pos + 1;
         let value = le32(b, p);
@@ -170,7 +173,10 @@ pub fn restore_executable(b: &mut [u8], ppm_swap: bool) -> Result<bool, CodecErr
     while pos < b.len() - 15 {
         if b[pos] != 0xe8 && b[pos] != 0xe9 {
             pos += 1;
-            continue;
+            pos += executable_marker(&b[pos..b.len() - 15]);
+            if pos == b.len() - 15 {
+                break;
+            }
         }
         let p = pos + 1;
         let mut value = le32(b, p);
@@ -239,4 +245,24 @@ pub fn restore_executable(b: &mut [u8], ppm_swap: bool) -> Result<bool, CodecErr
         pos += skip;
     }
     Ok(true)
+}
+
+// Return only the first candidate. The caller must search again after each
+// relocation or skip, since bytes from this chunk may have changed.
+fn executable_marker(bytes: &[u8]) -> usize {
+    let mut at = 0;
+    while bytes.len() - at >= 8 {
+        let chunk = &bytes[at..at + 8];
+        let word = (u64::from_ne_bytes(chunk.try_into().unwrap()) & 0xfefe_fefe_fefe_fefe)
+            ^ 0xe8e8_e8e8_e8e8_e8e8;
+        // Existence only: borrow propagation is not a reliable lane mask.
+        if word.wrapping_sub(0x0101_0101_0101_0101) & !word & 0x8080_8080_8080_8080 != 0 {
+            return at + chunk.iter().position(|&byte| byte & 0xfe == 0xe8).unwrap();
+        }
+        at += 8;
+    }
+    at + bytes[at..]
+        .iter()
+        .position(|&byte| byte & 0xfe == 0xe8)
+        .unwrap_or(bytes.len() - at)
 }

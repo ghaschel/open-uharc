@@ -574,3 +574,128 @@ impl PpmModel {
         Ok(symbol)
     }
 }
+
+#[cfg(test)]
+mod lookup_tests {
+    use super::*;
+    fn scalar(rows: &[[u8; 32]; 8], start: u32, tag: u32) -> (u32, Option<usize>) {
+        let mut cursor = start;
+        let base = start as usize & 32767;
+        let mut bank = 0;
+        if rows[0][0] == 0 {
+            if cursor < 0x40000 {
+                cursor += 0x40000;
+            }
+            return (cursor, None);
+        }
+        loop {
+            let Some(row) = rows.get(bank) else {
+                return (cursor, None);
+            };
+            let matches = row[28..32] == tag.to_le_bytes();
+            if row[0] == 0 || matches {
+                break;
+            }
+            cursor += 32768;
+            bank += 1;
+            if cursor >= 0x40000 {
+                break;
+            }
+        }
+        let Some(row) = rows.get(bank) else {
+            return (cursor, None);
+        };
+        if row[0] == 0 && cursor < 0x40000 {
+            cursor += 0x40000;
+        }
+        (
+            cursor,
+            (row[0] != 0 && row[28..32] == tag.to_le_bytes()).then_some(base + bank * 32768),
+        )
+    }
+    fn check(
+        model: &mut PpmModel,
+        rows: [[u8; 32]; 8],
+        start: u32,
+        tag: u32,
+        expected: (u32, Option<usize>),
+    ) {
+        let base = start as usize & 32767;
+        for (bank, row) in rows.into_iter().enumerate() {
+            model.rec1s[base + bank * 32768] = row;
+        }
+        model.c38 = start;
+        model.c48 = tag;
+        let selected = model.select_first();
+        assert_eq!(
+            (model.c38, selected),
+            expected,
+            "start={start:x} tag={tag:x}"
+        );
+        assert_eq!(model.c48, tag);
+        for (bank, row) in rows.iter().enumerate() {
+            assert_eq!(
+                &model.rec1s[base + bank * 32768],
+                row,
+                "lookup modified bank {bank}"
+            );
+        }
+    }
+    #[test]
+    fn captured_tag_lookups_preserve_indices_and_record_bytes() {
+        let raw = include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/rust-native/ppm/task25-record-lookups.bin"
+        ));
+        assert_eq!(raw.len(), 6144 * 272);
+        let mut model = PpmModel::new();
+        model.rec1s.reset().unwrap();
+        for frame in raw.as_chunks::<272>().0 {
+            let words: [u32; 4] = std::array::from_fn(|i| {
+                u32::from_le_bytes(frame[i * 4..i * 4 + 4].try_into().unwrap())
+            });
+            let rows = std::array::from_fn(|i| frame[16 + i * 32..48 + i * 32].try_into().unwrap());
+            let expected = (
+                words[2],
+                (words[3] != u32::MAX).then_some(words[3] as usize),
+            );
+            assert_eq!(scalar(&rows, words[0], words[1]), expected);
+            check(&mut model, rows, words[0], words[1], expected);
+        }
+    }
+    #[test]
+    fn tag_duplicates_empty_termination_and_full_buckets_preserve_first_hit() {
+        let mut model = PpmModel::new();
+        model.rec1s.reset().unwrap();
+        for tag in [0_u32, 0x12345678, u32::MAX] {
+            for empty in 0..=8 {
+                for first in 0..=8 {
+                    for duplicate in 0..=8 {
+                        let mut rows = std::array::from_fn(|i| {
+                            let mut row = [(i + 17) as u8; 32];
+                            row[28..32]
+                                .copy_from_slice(&tag.wrapping_add(i as u32 + 1).to_le_bytes());
+                            row
+                        });
+                        if empty < 8 {
+                            rows[empty][0] = 0;
+                        }
+                        if first < 8 {
+                            rows[first][28..32].copy_from_slice(&tag.to_le_bytes());
+                        }
+                        if duplicate < 8 {
+                            rows[duplicate][28..32].copy_from_slice(&tag.to_le_bytes());
+                        }
+                        for base in [0, 1, 32767] {
+                            for initial_bank in 0..=9 {
+                                let start = base + initial_bank * 32768;
+                                let expected = scalar(&rows, start, tag);
+                                check(&mut model, rows, start, tag, expected);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

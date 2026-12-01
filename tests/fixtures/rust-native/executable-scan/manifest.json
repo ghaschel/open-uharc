@@ -1,0 +1,13 @@
+{
+  "baseline_head": "545dd5a995fc5fc9795141a1b32ff1ee5fd1dd0d",
+  "baseline_source_sha256": "9614eb322aac1f818991e45035eaddde3ec38a9014fa0fe7e88ed5deeb624d8d",
+  "generator_source_sha256": "6c9db38c7b25d2175e41d1b00075e99977525f65b1b177ea5511920a43529942",
+  "generator_binary_sha256": "ddb6bad84dd5327c79157ce4d89baf7da1609e24ccb80710498d146a0018193c",
+  "cases": 2218,
+  "outputs": 8872,
+  "changed_bytes": 687992,
+  "bytes": 11323542,
+  "sha256": "3ed7ced374f67324ad43ca9cc7868e4d04d06ecb288ac44ad940b7d411915d8c",
+  "format": "u32 LE input length, input bytes, then four outputs ordered forward/no-swap, forward/swap, inverse/no-swap, inverse/swap. Each output: applied u8, u32 LE change count, then (u32 LE position,u8 replacement) changes. Reconstruct the complete expected buffer from the input and frozen edits; compare every byte.",
+  "independent_existing_fixtures": "Verified baseline generator against filter-0/1 expected bytes in both PPM modes before freezing. No UHA02 transform oracle."
+}

@@ -326,6 +326,79 @@ mod tests {
     }
 
     #[test]
+    fn fallback_search_preserves_block_edges_exclusions_and_coder_state() {
+        let mut model = LiteralModel::default();
+        model.prepare().unwrap();
+        model.frequencies[7].fill(0);
+        model.frequencies[7][42] = 1;
+        model.trees[7][0] = 1;
+        model.escapes[7] = 1;
+        for fallback in [
+            [1u16; 256],
+            [255u16; 256],
+            std::array::from_fn(|s| {
+                if [0, 15, 16, 31, 127, 128, 239, 240, 255].contains(&s) {
+                    (s % 7 + 1) as u16
+                } else {
+                    0
+                }
+            }),
+        ] {
+            model.frequencies[ESCAPE] = fallback;
+            for excluded in [
+                &[][..],
+                &[0][..],
+                &[15][..],
+                &[16][..],
+                &[127][..],
+                &[128][..],
+                &[240][..],
+                &[255][..],
+            ] {
+                let weights: [u32; 256] = std::array::from_fn(|s| {
+                    if s == 42 || excluded.contains(&(s as u8)) {
+                        0
+                    } else {
+                        u32::from(fallback[s])
+                    }
+                });
+                let total: u32 = weights.iter().sum();
+                for symbol in 0..256 {
+                    let width = weights[symbol];
+                    if width == 0 {
+                        continue;
+                    }
+                    let low: u32 = weights[symbol + 1..].iter().sum();
+                    for point in [low, low + width - 1] {
+                        let mut writer = RangeEncoder::new();
+                        writer.encode(1, 1, 2).unwrap();
+                        writer.encode(point, 1, total).unwrap();
+                        writer.encode(7, 1, 13).unwrap();
+                        let packed = writer.finish().unwrap();
+                        let mut actual = RangeDecoder::new(&packed).unwrap();
+                        let mut expected = RangeDecoder::new(&packed).unwrap();
+                        assert_eq!(expected.threshold(2).unwrap(), 1);
+                        expected.remove(1, 1).unwrap();
+                        assert_eq!(expected.threshold(total).unwrap(), point);
+                        expected.remove(low, width).unwrap();
+
+                        assert_eq!(
+                            model
+                                .decode(&mut actual, 7, excluded.first().copied())
+                                .unwrap(),
+                            symbol as u8
+                        );
+                        assert_eq!(actual.position(), expected.position());
+                        for scale in [7, 251, 16] {
+                            assert_eq!(actual.uniform(scale), expected.uniform(scale));
+                        }
+                        assert_eq!(model.frequencies[ESCAPE], fallback);
+                    }
+                }
+            }
+        }
+    }
+    #[test]
     fn literal_intervals_match_linear_oracle_through_escapes_exclusions_and_rescaling() {
         let mut model = LiteralModel::default();
         model.prepare().unwrap();
@@ -401,6 +474,102 @@ mod tests {
         model.reset();
         for ctx in 0..=ESCAPE {
             check_suffixes(&model, ctx);
+        }
+    }
+    #[test]
+    fn rescale_rounding_and_saturated_trees_match_linear_oracle() {
+        let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+        for ctx in [7, ESCAPE] {
+            let mut model = LiteralModel::default();
+            model.prepare().unwrap();
+            let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+            model.frequencies[ctx] = expected;
+            model.escapes[ctx] = 65535;
+            let mut escape = 65535u16;
+            for _ in 0..17 {
+                expected = expected.map(|x| (x / 2) + (x % 2));
+                if ctx < ESCAPE {
+                    escape = escape / 4 + 1;
+                }
+                model.rescale(ctx);
+                assert_eq!(model.frequencies[ctx], expected);
+                assert_eq!(model.escapes[ctx], escape);
+                for i in 0usize..256 {
+                    let span = if i == 0 {
+                        &expected[..]
+                    } else {
+                        &expected[i - i.isolate_lowest_one()..i]
+                    };
+                    assert_eq!(
+                        model.trees[ctx][i],
+                        span.iter().map(|&x| u32::from(x)).sum::<u32>().min(65535) as u16
+                    );
+                }
+            }
+        }
+    }
+    #[test]
+    fn escaped_encoder_totals_and_prefixes_match_wide_linear_oracle() {
+        for fallback in [
+            [1u16; 256],
+            [512; 256],
+            [65535; 256],
+            std::array::from_fn(|i| (i % 17) as u16),
+        ] {
+            for symbol in 0..256 {
+                let counts = std::array::from_fn(|i| if i % 7 == 0 && i != symbol { 4 } else { 0 });
+                let mut model = LiteralModel::default();
+                model.prepare().unwrap();
+                model.frequencies[7] = counts;
+                model.frequencies[ESCAPE] = fallback;
+                model.escapes[7] = 7;
+                for i in 0usize..256 {
+                    let span = if i == 0 {
+                        &counts[..]
+                    } else {
+                        &counts[i - i.isolate_lowest_one()..i]
+                    };
+                    model.trees[7][i] = span.iter().sum();
+                }
+                for previous in [
+                    None,
+                    Some(0),
+                    Some(7),
+                    Some(127),
+                    Some(255),
+                    Some(symbol as u8),
+                ] {
+                    let direct: u32 = (0..256)
+                        .filter(|&i| Some(i as u8) != previous)
+                        .map(|i| u32::from(counts[i]))
+                        .sum();
+                    let eligible = |i: usize| counts[i] == 0 && Some(i as u8) != previous;
+                    let total = (0..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>() as u32;
+                    let low = (symbol + 1..256)
+                        .filter(|&i| eligible(i))
+                        .map(|i| u64::from(fallback[i]))
+                        .sum::<u64>() as u32;
+                    let mut reference = RangeEncoder::new();
+                    let expected = (|| {
+                        reference.encode(direct, 7, direct + 7)?;
+                        if previous == Some(symbol as u8) {
+                            return Err(crate::error::CodecError::InvalidData);
+                        }
+                        reference.encode(low, u32::from(fallback[symbol]), total)
+                    })();
+                    let mut actual = RangeEncoder::new();
+                    assert_eq!(
+                        model.encode(&mut actual, 7, previous, symbol as u8),
+                        expected
+                    );
+                    assert_eq!(actual.finish(), reference.finish());
+                    assert_eq!(model.frequencies[7], counts);
+                    assert_eq!(model.frequencies[ESCAPE], fallback);
+                }
+            }
         }
     }
 }

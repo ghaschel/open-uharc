@@ -147,6 +147,58 @@ impl LzpState {
         self.position += 1;
         self.write_position = (self.write_position + 1) & self.mask;
     }
+    /// Copy spans that fit the initialized period and both ring boundaries.
+    pub fn copy_plain_spans(
+        &mut self,
+        start: usize,
+        count: usize,
+        mut write: impl FnMut(usize, &[u8]),
+    ) {
+        let mut source = start & self.mask;
+        let mut copied = 0;
+        let distance = self.write_position.wrapping_sub(source) & self.mask;
+        let distance = if distance == 0 {
+            self.ring.len()
+        } else {
+            distance
+        };
+        if distance >= 16 {
+            while count - copied >= 16 {
+                let target = self.write_position;
+                let span = (count - copied)
+                    .min(distance)
+                    .min(self.ring.len() - source)
+                    .min(self.ring.len() - target);
+                if span < 16 {
+                    break;
+                }
+                self.ring.copy_within(source..source + span, target);
+                write(self.position, &self.ring[target..target + span]);
+                self.history = u32::from_be_bytes(
+                    self.ring[target + span - 4..target + span]
+                        .try_into()
+                        .unwrap(),
+                );
+                self.position += span;
+                self.write_position = (target + span) & self.mask;
+                source = (source + span) & self.mask;
+                copied += span;
+            }
+        }
+        for i in copied..count {
+            let byte = self.history_byte(start + i);
+            write(self.position, &[byte]);
+            self.put(byte);
+        }
+    }
+    #[cfg(test)]
+    fn copy_plain(&mut self, start: usize, count: usize, mut write: impl FnMut(usize, u8)) {
+        self.copy_plain_spans(start, count, |position, bytes| {
+            for (i, &byte) in bytes.iter().enumerate() {
+                write(position + i, !byte);
+            }
+        });
+    }
     pub fn history_byte(&self, position: usize) -> u8 {
         self.ring[position & self.mask]
     }
@@ -278,16 +330,12 @@ impl LzpState {
         input: &[u8],
         c: Candidate,
     ) -> Result<Option<(usize, usize)>, CodecError> {
-        let distance = self.write_position.wrapping_sub(c.position) & self.mask;
-        let mut length = 0;
-        if distance != 0 {
-            while length < (input.len() - self.position).min(255)
-                && self.history_byte(c.position + length % distance)
-                    == !input[self.position + length]
-            {
-                length += 1;
-            }
-        }
+        let mut length = match_length(
+            &self.ring,
+            self.write_position,
+            c.position,
+            &input[self.position..],
+        );
         while length > 0 && !RANK_PATH[length].0 {
             length -= 1;
         }
@@ -424,6 +472,308 @@ impl<'a> Boundaries<'a> {
                     self.member += 1;
                     self.next = self.ends[self.member] as usize;
                     current = next;
+                }
+            }
+        }
+    }
+}
+
+// Compare only initialized history spans, stopping at both the ring and
+// repeat-period boundary. Short periods retain the byte loop.
+#[inline]
+fn match_length(ring: &[u8], write: usize, start: usize, input: &[u8]) -> usize {
+    let mask = ring.len() - 1;
+    let distance = write.wrapping_sub(start) & mask;
+    let limit = input.len().min(255);
+    if distance == 0 || limit == 0 || ring[start] != !input[0] {
+        return 0;
+    }
+    let mut length = 1;
+    let short = limit.min(8);
+    while length < short && ring[(start + length % distance) & mask] == !input[length] {
+        length += 1;
+    }
+    if length < short || length == limit {
+        return length;
+    }
+    if distance < 16 {
+        while length < limit && ring[(start + length % distance) & mask] == !input[length] {
+            length += 1;
+        }
+        return length;
+    }
+    while length < limit {
+        let offset = length % distance;
+        let position = (start + offset) & mask;
+        let count = (limit - length)
+            .min(distance - offset)
+            .min(ring.len() - position);
+        let matched = complemented_prefix(
+            &ring[position..position + count],
+            &input[length..length + count],
+        );
+        length += matched;
+        if matched != count {
+            break;
+        }
+    }
+    length
+}
+
+#[inline]
+fn complemented_prefix(history: &[u8], input: &[u8]) -> usize {
+    let limit = history.len().min(input.len());
+    let mut length = 0;
+    while length + 8 <= limit {
+        let different = u64::from_le_bytes(history[length..length + 8].try_into().unwrap())
+            ^ !u64::from_le_bytes(input[length..length + 8].try_into().unwrap());
+        if different != 0 {
+            return length + (different.trailing_zeros() / 8) as usize;
+        }
+        length += 8;
+    }
+    while length < limit && history[length] == !input[length] {
+        length += 1;
+    }
+    length
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DISTANCES: [usize; 18] = [
+        0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 33, 127, 254, 255, 256, 511, 1023,
+    ];
+
+    fn history() -> LzpState {
+        let mut state = LzpState::default();
+        state.prepare(8).unwrap();
+        for (i, byte) in state.ring.iter_mut().enumerate() {
+            *byte = (i * 29 + i / 17) as u8;
+        }
+        state
+    }
+
+    fn setup(
+        state: &mut LzpState,
+        start: usize,
+        distance: usize,
+        tail: usize,
+        mismatch: usize,
+    ) -> (Vec<u8>, Candidate) {
+        state.write_position = (start + distance) & state.mask;
+        state.position = 16 + start % 16;
+        let mut input = vec![0; state.position + tail];
+        let period: Vec<u8> = (0..distance.max(1))
+            .map(|i| state.ring[(start + i) & state.mask])
+            .collect();
+        for (byte, history) in input[state.position..]
+            .iter_mut()
+            .zip(period.iter().cycle())
+        {
+            *byte = !history;
+        }
+        if mismatch < tail {
+            input[state.position + mismatch] ^= 1 << (mismatch % 8);
+        }
+        (
+            input,
+            Candidate {
+                position: start,
+                decision: (tail + start) % 50,
+                hash: start,
+                was_seen: tail as u8,
+                hash_candidate: tail.is_multiple_of(2),
+            },
+        )
+    }
+
+    #[test]
+    fn match_lanes_tails_periods_and_wrap_preserve_rank_lengths() {
+        let mut state = history();
+        let mut coder = RangeEncoder::new();
+        for distance in DISTANCES {
+            for start in [0, 1, 1007, 1008, 1017, 1023] {
+                for tail in (0..=33).chain([63, 64, 65, 127, 128, 129, 254, 255, 256, 257]) {
+                    for mismatch in 0..=tail.min(255) {
+                        let (input, c) = setup(&mut state, start, distance, tail, mismatch);
+                        let raw = if distance == 0 {
+                            0
+                        } else {
+                            mismatch.min(tail).min(255)
+                        };
+                        assert_eq!(
+                            match_length(
+                                &state.ring,
+                                state.write_position,
+                                start,
+                                &input[state.position..]
+                            ),
+                            raw
+                        );
+                        let length = (1..=raw).rev().find(|&n| RANK_PATH[n].0).unwrap_or(0);
+                        coder.reset();
+                        let actual = state.encode_match(&mut coder, &input, c).unwrap();
+                        assert_eq!(
+                            actual,
+                            (length != 0).then_some((start, length)),
+                            "distance={distance} start={start} tail={tail} mismatch={mismatch}"
+                        );
+                        assert_eq!(state.hash_seen[c.hash], length as u8);
+                        assert_eq!(state.pair_seen[state.candidate_pair(start)], length as u8);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn match_state_and_coder_bytes_match_frozen_baseline() {
+        // Frozen before changing the comparison at 45ab7af. The coder stream
+        // also detects changes to decisions, rank probabilities and bit order.
+        let mut state = history();
+        let mut coder = RangeEncoder::new();
+        let mut trace = Vec::new();
+        let mut seed = 0x913c_52d7u32;
+        for i in 0..16384 {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            let distance = DISTANCES[i % DISTANCES.len()];
+            let start = (seed >> 16) as usize & 1023;
+            let tail = i % 258;
+            let mismatch = if i % 3 == 0 {
+                tail
+            } else {
+                (seed as usize) % (tail + 1)
+            };
+            let (input, c) = setup(&mut state, start, distance, tail, mismatch);
+            state.run = (i % 5) as u32;
+            let result = state.encode_match(&mut coder, &input, c).unwrap();
+            for value in [
+                result.map_or(u32::MAX, |v| v.0 as u32),
+                result.map_or(u32::MAX, |v| v.1 as u32),
+                state.run,
+                state.last_distance as u32,
+                state.previous_literal.map_or(u32::MAX, |v| v as u32),
+            ] {
+                trace.extend_from_slice(&value.to_le_bytes());
+            }
+            trace.extend_from_slice(&[
+                state.adjustment,
+                state.hash_seen[c.hash],
+                state.pair_seen[state.candidate_pair(start)],
+            ]);
+            trace.extend_from_slice(&state.decisions[c.decision].split.to_le_bytes());
+            trace.extend_from_slice(&state.decisions[c.decision].total.to_le_bytes());
+        }
+        trace.extend_from_slice(&coder.finish().unwrap());
+        assert_eq!(
+            trace.as_slice(),
+            include_bytes!("../../../../../tests/fixtures/rust-native/lzp/match/decisions.bin")
+        );
+    }
+}
+
+#[cfg(test)]
+mod copy_tests {
+    use super::*;
+
+    #[test]
+    fn plain_match_copy_preserves_period_emission_and_following_contexts() {
+        for capacity in [32usize, 1024, 4096] {
+            for window in [
+                0usize,
+                1,
+                capacity / 2,
+                capacity - 17,
+                capacity - 2,
+                capacity - 1,
+            ] {
+                for distance in [1, 2, 3, 7, 15, 16, 17, capacity / 2, capacity - 1, capacity] {
+                    for count in [
+                        0usize, 1, 2, 3, 4, 7, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129,
+                        254, 255,
+                    ] {
+                        let ring: Vec<u8> =
+                            (0..capacity).map(|i| ((i * 73) ^ (i >> 3)) as u8).collect();
+                        let mask = capacity - 1;
+                        let start = window.wrapping_sub(distance) & mask;
+                        let expected: Vec<_> = (0..count)
+                            .map(|i| ring[(start + i % distance) & mask])
+                            .collect();
+                        let make = || LzpState {
+                            ring: ring.clone(),
+                            mask,
+                            write_position: window,
+                            position: 12345,
+                            history: 0x81ff02fe,
+                            run: 7,
+                            predicted: Some(17),
+                            previous_literal: Some(3),
+                            last_distance: 71,
+                            adjustment: 9,
+                            ..LzpState::default()
+                        };
+                        let mut actual = make();
+                        let mut oracle = make();
+                        let mut out = vec![0x69; count + 2];
+                        let mut seen = Vec::new();
+                        actual.copy_plain(start, count, |pos, byte| {
+                            seen.push(pos);
+                            out[pos - 12345 + 1] = byte;
+                        });
+                        for (i, &byte) in expected.iter().enumerate() {
+                            assert_eq!(out[i + 1], !byte);
+                            oracle.put(byte);
+                        }
+                        assert_eq!(out[0], 0x69);
+                        assert_eq!(out[count + 1], 0x69);
+                        assert_eq!(seen, (12345..12345 + count).collect::<Vec<_>>());
+                        assert_eq!(
+                            actual.ring, oracle.ring,
+                            "{capacity}/{window}/{distance}/{count}"
+                        );
+                        assert_eq!(
+                            (actual.position, actual.history, actual.write_position),
+                            (oracle.position, oracle.history, oracle.write_position)
+                        );
+                        assert_eq!(
+                            (
+                                actual.run,
+                                actual.predicted,
+                                actual.previous_literal,
+                                actual.last_distance,
+                                actual.adjustment
+                            ),
+                            (7, Some(17), Some(3), 71, 9)
+                        );
+                        assert_eq!(actual.literal_context(), oracle.literal_context());
+                        for byte in [0, 0x81, 0xff] {
+                            actual.put(byte);
+                            oracle.put(byte);
+                        }
+                        let next = actual.write_position.wrapping_sub(3) & mask;
+                        actual.copy_plain(next, 33, |_, _| {});
+                        for i in 0..33 {
+                            let byte = oracle.history_byte(next + i);
+                            oracle.put(byte);
+                        }
+                        assert_eq!(actual.ring, oracle.ring);
+                        assert_eq!(
+                            (
+                                actual.position,
+                                actual.history,
+                                actual.write_position,
+                                actual.literal_context()
+                            ),
+                            (
+                                oracle.position,
+                                oracle.history,
+                                oracle.write_position,
+                                oracle.literal_context()
+                            )
+                        );
+                    }
                 }
             }
         }

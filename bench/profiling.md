@@ -46,6 +46,102 @@ PPM preclassification is also outside the interval. CPU time and RSS are not
 measured here. Do not subtract these times from a
 separately run CLI benchmark to estimate filesystem cost.
 
+## Safe NEON experiment path
+
+[Legacy/NEON task 6](../docs/validation/legacy-neon-06.md) records the current
+assembly inventory and establishes **safe auto-vectorization** as the first
+experiment path. No core SIMD module, dependency, nightly feature or global CPU
+flag is needed. Do not call ordinary Rust a scalar machine-code baseline:
+the pinned Rust 1.98.1 / LLVM 22.1.8 already emits NEON for several count updates,
+rescalings, masked sums and predictor operations on the M3 Max. Inspect each
+candidate and its actual caller; NEON elsewhere in a function does not prove its
+symbol-search loop is vectorized.
+
+The developer example has a separate bounded probe. It is not an option of the
+user-facing `uharc` CLI and does not alter a production codec:
+
+```sh
+cargo build --release --locked -p uharc-dev --example codec_timing
+target/release/examples/codec_timing --neon-probe build/neon-probe.json 8 8192
+cargo test --locked -p uharc-dev --example codec_timing
+cargo test --release --locked -p uharc-dev --example codec_timing
+```
+
+Choose a new report path; an existing file is never overwritten. The last two
+arguments are alternating pairs and kernel calls per batch, both positive.
+Use at least eight pairs for measured comparisons. The probe always executes
+both independent paths: `portable` uses a slice loop and `chunks` uses safe
+`as_chunks::<8>` arrays plus a tail. Both are available on every target, without
+runtime architecture dispatch. `target_neon_enabled` is compiler metadata, not
+selection logic. Both paths may compile to SIMD. This is a compiler experiment,
+not a reusable codec kernel or a promise that fixed chunks are faster.
+
+The exact operation is out-of-place
+`output[i] = input[i].wrapping_add(1) >> 1` on u16 lanes. Length mismatch returns
+an error before any output write. Tests cover all 65,536 lane values, offsets
+0–15, empty/tiny/tail lengths, repeated calls and output canaries. This wrapping
+contract differs from general rounded-up division at 65535; callers must retain
+their own integer and interval contracts. The safe
+[slice chunk APIs](https://doc.rust-lang.org/stable/std/primitive.slice.html#method.as_chunks)
+expose full arrays and a remainder without unchecked pointer operations.
+The developer probe requires Rust 1.88+ for these APIs and was validated with
+the pinned Rust 1.98.1.
+
+Each path receives the same immutable input and preallocated output bounds.
+The harness records lengths, offsets, observed alignment modulo 16, little-endian
+input/output hashes, one excluded warmup batch per path and all measured pairs.
+Kernel dispatch, length validation and repeated writes are inside the timer.
+Allocation, input preparation, hashing and final output verification after each
+batch are outside. `black_box` and developer-only non-inlined kernel boundaries
+keep the inspected functions in the timing carrier. CPU/RSS are not measured by
+this kernel probe, and short batches can be dominated by overhead.
+
+Keep three boundaries separate when extending the experiments:
+
+| Boundary | Identical inputs and outputs | Timed work | Acceptance evidence |
+| --- | --- | --- | --- |
+| Kernel | Same bounded slices, integer semantics, exclusions/tails and post-state | Same dispatch/call boundary for both paths | Independent oracle, guards, exhaustive relevant values; no codec-speed claim |
+| Payload | Same prepared C payload, filtered inputs, member ends and options from the existing harness | Fresh codec state/output and cleanup, as above | Exact C bytes on encode and exact independent decoded bytes |
+| Archive CLI | Same pinned archive/input tree, options/password, output policy and binary build profile | Full child process; verify trees after timing | At least eight alternating pairs plus warmups, wall/CPU/RSS, archive size and hashes |
+
+A future production integration must preserve its actual in-place/out-of-place
+boundary; this out-of-place proof alone does not validate an in-place rescale.
+Use separate experimental source/build directories when selecting an integrated
+candidate or fallback. Do not add user CLI switches or infer archive gains from
+kernel ratios. The task-5 archive runner and task-29 acceptance report retain
+reproduction scripts for process-level comparisons. Unchanged production bytes
+need no timing comparison against themselves; task 6 rebuilds the CLI and checks
+its SHA-256 against the accepted task-5 executable.
+
+On macOS, inspect the ordinary release executable before attributing NEON:
+
+```sh
+xcrun llvm-objdump --disassemble --demangle --no-show-raw-insn \
+  target/release/examples/codec_timing > build/neon-probe.asm
+xcrun llvm-objdump --disassemble --demangle --no-show-raw-insn \
+  target/release/uharc > build/neon-cli.asm
+xcrun llvm-objdump --macho --indirect-symbols target/release/uharc \
+  > build/neon-indirect-symbols.txt
+```
+
+The task-6 carrier has separately named `neon_probe::portable` and
+`neon_probe::chunks` symbols, both with `add.8h` and `ushr.8h` in this build.
+Record full function excerpts and binary/source/toolchain hashes, not just a
+count of vector registers. Scalar floating-point operations or q-register copies
+are not evidence of vectorized arithmetic. Resolve Mach-O stubs through the
+indirect-symbol table; the task-5 ALZ copy calls libc memcpy/memmove/memset, whose
+implementation is outside this binary's direct instruction inventory.
+
+Run `rustc -Vv`, `rustc --print cfg` and inspect the pinned compiler's sysroot
+before cross-platform claims. Task 6 has only the aarch64-apple-darwin standard
+library available; its x86_64 metadata compile fails with missing `std` (E0463),
+so non-ARM compilation and native execution are **untested**. Do not substitute
+Rosetta timings. Stable `std::simd` fails with E0658 on the pinned compiler and is
+still documented as [experimental](https://doc.rust-lang.org/stable/std/simd/index.html).
+No external abstraction is selected because ordinary safe Rust already provides
+the required NEON proof. Any later dependency proposal still needs its own ARM
+backend, fallback, license, maintenance and compiler review.
+
 ## Current stage diagnostics
 
 `diagnostics/codec-stages.patch` instruments an isolated core from main commit

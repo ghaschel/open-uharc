@@ -25,9 +25,11 @@
 | [Legacy version/family review](validation/codec-performance-13.md) | Review the initial UHA02/UHA03 decoding and C comparisons |
 | [UHA03 PPM completion](validation/codec-performance-13a.md) | Follow the missing model implementation, full original corpus checks and separate C comparison |
 | [Build tuning experiments](validation/codec-performance-14.md) | Review PGO/native trials, confirmed regressions, unchanged portable settings, full parity and reproducible recipes |
+| [Final legacy/NEON acceptance](validation/legacy-neon-29-final.md) | Review all 28 experiments, 71 modern workloads, 1,007 comparisons, full parity, every original legacy archive and retained adverse results |
+| [Final README verification](validation/legacy-neon-30-final.md) | Check the final tables, links, provenance and documentation-only scope |
 | [Pre-merge acceptance after four legacy optimizations](validation/legacy-neon-29.md) | Review fresh all-mode Rust/C comparisons, every original legacy archive, reference failures, full parity and resumable checkpoints |
 | [Final codec campaign acceptance](validation/codec-performance-15.md) | Compare final portable Rust with starting Rust and frozen C; review full parity, legacy coverage, corrections, remaining costs and cleanup |
-| [Legacy and ARM NEON performance plan](superpowers/plans/2026-11-26-legacy-neon-performance.md) | Review completed legacy tasks 1–4 and acceptance/README tasks 29–30; experiments 5–28 remain pending |
+| [Legacy and ARM NEON performance plan](superpowers/plans/2026-11-26-legacy-neon-performance.md) | Review all 30 completed tasks, retained/rejected experiments, final acceptance and README evidence |
 | [Completed codec performance plan](superpowers/plans/2026-11-24-codec-performance.md) | Review the completed ALZ, LZP, PPM, LZ78, RLE, STORE, shared-code and legacy-decoder performance campaign |
 | [Rust-native redesign tasks](superpowers/plans/2026-11-20-rust-native-redesign.md) | Follow the numbered ownership, codec, CLI, test and tooling redesign tasks |
 | [Rust-native baseline and inventory](refactoring/rust-native-inventory.md) | Find accepted hashes, effective options, ownership/reset contracts and per-file migration assignments |

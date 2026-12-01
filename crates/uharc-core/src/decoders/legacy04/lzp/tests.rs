@@ -34,6 +34,40 @@ fn assert_summaries(model: &Lzp) {
 }
 
 #[test]
+fn every_group_update_preserves_neighbors_and_wrapping_counts() {
+    // Catch masks covering the wrong group, missed tails, and saturating adds.
+    for symbol in 0..256 {
+        for amount in [0u16, 1, 16, 32, 128, 32768, 65535] {
+            let counts = std::array::from_fn(|i| [0u16, 1, 32767, 65535][i % 4]);
+            let groups = std::array::from_fn(|g| {
+                (counts[g * 16..].iter().map(|&x| u32::from(x)).sum::<u32>() % 65536) as u16
+            });
+            let mut model = Lzp {
+                counts: vec![counts; 3],
+                frequencies: vec![groups; 3],
+                ..Lzp::default()
+            };
+            let mut expected = counts;
+            expected[symbol] = ((u32::from(expected[symbol]) + u32::from(amount)) % 65536) as u16;
+            model.add(1, symbol, amount);
+            assert_eq!(model.counts, [counts, expected, counts]);
+            assert_eq!(model.frequencies[0], groups);
+            assert_eq!(model.frequencies[2], groups);
+            for group in 0..16 {
+                assert_eq!(
+                    u32::from(model.frequencies[1][group]),
+                    expected[group * 16..]
+                        .iter()
+                        .map(|&x| u32::from(x))
+                        .sum::<u32>()
+                        % 65536
+                );
+            }
+        }
+    }
+}
+
+#[test]
 fn updates_zero_counts_rescales_wrapping_and_resets_match_frozen_tree() {
     let mut actual = Lzp::default();
     let mut expected = frozen::Lzp::default();
@@ -290,4 +324,173 @@ fn truncated_and_malformed_streams_match_errors_partial_state_and_canaries() {
         expected.decode(&[], &mut [], 8, &[])
     );
     same_model(&actual, &expected);
+}
+
+#[test]
+fn search_all_points_in_dense_sparse_singleton_and_rescaled_rows() {
+    let mut actual = Lzp::default();
+    let mut expected = frozen::Lzp::default();
+    actual.prepare(8).unwrap();
+    expected.prepare(8).unwrap();
+    for context in [0, 317, 318, 327] {
+        for pattern in 0..5 {
+            actual.reset_models();
+            expected.reset_models();
+            for symbol in 0..256 {
+                let frequency = match pattern {
+                    0 => 1,
+                    1 if [0, 15, 16, 127, 128, 240, 255].contains(&symbol) => 3,
+                    2 if symbol == 128 => 7,
+                    4 => (symbol % 11 + 1) as u16,
+                    _ => 0,
+                };
+                actual.add(context, symbol, frequency);
+                expected.add(context, symbol, frequency);
+            }
+            if pattern == 4 {
+                actual.rescale(context);
+                expected.rescale(context);
+            }
+            for excluded in [
+                None,
+                Some(0),
+                Some(15),
+                Some(16),
+                Some(127),
+                Some(128),
+                Some(240),
+                Some(255),
+            ] {
+                actual.excluded = excluded.map(|_| 0);
+                expected.excluded = excluded.map(|_| 0);
+                actual.dictionary[0] = excluded.unwrap_or(0);
+                expected.dictionary[0] = excluded.unwrap_or(0);
+                let row = actual.counts[context];
+                let fallback = row
+                    .iter()
+                    .enumerate()
+                    .all(|(s, &f)| f == 0 || excluded == Some(s as u8));
+                let weights = if fallback { [8; 256] } else { row };
+                let total: u32 = weights
+                    .iter()
+                    .enumerate()
+                    .filter(|(s, _)| excluded != Some(*s as u8))
+                    .map(|(_, &f)| u32::from(f))
+                    .sum();
+                let coder_total = total
+                    + if fallback {
+                        0
+                    } else {
+                        u32::from(actual.escapes[context])
+                    };
+                // Enumerating symbols in wire order provides an independent point-to-symbol oracle.
+                let mut point = 0;
+                for symbol in (0..256).rev() {
+                    let frequency = if excluded == Some(symbol as u8) {
+                        0
+                    } else {
+                        weights[symbol]
+                    };
+                    for _ in 0..frequency {
+                        check_symbol(
+                            &mut actual,
+                            &mut expected,
+                            context,
+                            &interval_input(coder_total, point),
+                            symbol as u8,
+                        );
+                        point += 1;
+                    }
+                }
+                assert_eq!(point, total);
+                same_model(&actual, &expected);
+            }
+        }
+    }
+}
+
+#[test]
+fn invalid_search_points_preserve_errors_and_range_state() {
+    let mut actual = Lzp::default();
+    let mut expected = frozen::Lzp::default();
+    actual.prepare(8).unwrap();
+    expected.prepare(8).unwrap();
+    for context in [0, 317, 318, 327] {
+        for populated in [false, true] {
+            actual.reset_models();
+            expected.reset_models();
+            if populated {
+                for (symbol, count) in [(0, 5), (15, 3), (16, 9), (128, 1), (255, 7)] {
+                    actual.add(context, symbol, count);
+                    expected.add(context, symbol, count);
+                }
+            }
+            for excluded in [None, Some(0), Some(16), Some(255)] {
+                actual.excluded = excluded.map(|_| 0);
+                expected.excluded = excluded.map(|_| 0);
+                actual.dictionary[0] = excluded.unwrap_or(0);
+                expected.dictionary[0] = excluded.unwrap_or(0);
+                let index = if populated {
+                    context
+                } else {
+                    328 + usize::from(context >= 318)
+                };
+                let total = u32::from(actual.frequencies[index][0])
+                    - excluded.map_or(0, |s| u32::from(actual.counts[index][s as usize]))
+                    + if populated { 1 } else { 0 };
+                for input in [interval_input(total, total), {
+                    let mut input = [0; 24];
+                    input[1..5].fill(255);
+                    input
+                }] {
+                    let mut a = RangeDecoder::new(&input).unwrap();
+                    let mut b = RangeDecoder::new(&input).unwrap();
+                    assert_eq!(actual.symbol(&mut a, context), Err(CodecError::InvalidData));
+                    assert_eq!(
+                        expected.symbol(&mut b, context),
+                        Err(CodecError::InvalidData)
+                    );
+                    assert_eq!(a.position(), b.position());
+                    for total in [2, 257, 65536] {
+                        assert_eq!(a.uniform(total), b.uniform(total));
+                    }
+                    same_model(&actual, &expected);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn rescale_wrap_before_halving_and_suffixes_match_linear_oracle() {
+    let values = [0u16, 1, 2, 3, 15, 16, 17, 32767, 32768, 65534, 65535];
+    for context in [0, 328] {
+        let mut expected = std::array::from_fn(|i| values[i % values.len()]);
+        let mut model = Lzp {
+            counts: vec![expected; context + 1],
+            frequencies: vec![[0; 16]; context + 1],
+            escapes: vec![65535; context + 1],
+            ..Lzp::default()
+        };
+        let mut escape = 65535u16;
+        for _ in 0..17 {
+            expected = expected.map(|x| (((u32::from(x) + 1) % 65536) / 2) as u16);
+            if context < 328 {
+                escape = escape / 4 + 1;
+            }
+            model.rescale(context);
+            assert_eq!(model.counts[context], expected);
+            assert_eq!(model.escapes[context], escape);
+            for group in 0..16 {
+                assert_eq!(
+                    model.frequencies[context][group],
+                    (expected[group * 16..]
+                        .iter()
+                        .map(|&x| u32::from(x))
+                        .sum::<u32>()
+                        % 65536) as u16
+                );
+            }
+        }
+    }
 }

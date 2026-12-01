@@ -1,7 +1,7 @@
 //! Version 0.4 LZP: 330 adaptive contexts, dictionary history and file clocks.
 use crate::{
     error::CodecError,
-    shared::{probability::novel_weights, rangecoder::RangeDecoder},
+    shared::{probability::novel_weights_fused as novel_weights, rangecoder::RangeDecoder},
 };
 const LITERAL_SEEDS: [u16; 50] = [
     11, 12, 13, 14, 14, 14, 14, 14, 11, 12, 13, 14, 14, 14, 14, 14, 11, 12, 13, 14, 14, 14, 14, 14,
@@ -157,14 +157,11 @@ impl Lzp {
                     excluded.as_slice(),
                 );
                 let threshold = reader.threshold(total)?;
-                let mut low = 0;
-                for symbol in (0..256).rev() {
-                    let frequency = u32::from(weights[symbol]);
-                    if threshold < low + frequency {
-                        reader.remove(low, frequency)?;
-                        return Ok(symbol as u8);
-                    }
-                    low += frequency;
+                if let Some((symbol, low, width)) =
+                    crate::shared::probability::descending_symbol::<false>(&weights, threshold)
+                {
+                    reader.remove(low, width)?;
+                    return Ok(symbol as u8);
                 }
                 return Err(CodecError::InvalidData);
             }

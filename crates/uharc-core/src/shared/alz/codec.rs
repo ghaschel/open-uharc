@@ -422,3 +422,81 @@ impl CodecModel {
         Ok((distance, count))
     }
 }
+
+#[cfg(test)]
+mod copy_tests {
+    use super::*;
+
+    #[test]
+    fn plain_copy_matches_frozen_period_and_future_byte_state() {
+        for capacity in [16usize, 1024, 4096] {
+            for window in [0, 1, capacity / 2, capacity - 2, capacity - 1] {
+                for distance in [0, 1, 2, 3, 7, 15, capacity / 2, capacity - 1, capacity] {
+                    for count in [
+                        1usize, 2, 3, 4, 7, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 254,
+                        255,
+                    ] {
+                        let initial: Vec<u8> = (0..capacity)
+                            .map(|i| (i.wrapping_mul(73) ^ (i >> 3)) as u8)
+                            .collect();
+                        let mask = capacity - 1;
+                        let period = distance.max(1);
+                        let source = window.wrapping_sub(period) & mask;
+                        // Expected output comes from the immutable initial period,
+                        // not from a second expanding-copy implementation.
+                        let expected: Vec<u8> = (0..count)
+                            .map(|i| initial[(source + i % period) & mask])
+                            .collect();
+                        let state = AlzState {
+                            window_pos: window as u32,
+                            output_pos: 12345,
+                            rolling_history: 0x81ff02fe,
+                            last_byte: 254,
+                            prev_byte: 2,
+                            prev_delta: 252,
+                            repeat_run: 3,
+                            range_model_epoch: 81,
+                            ..AlzState::default()
+                        };
+                        let mut actual = CodecModel {
+                            history: initial.clone(),
+                            mask: mask as u32,
+                            state,
+                            ..CodecModel::default()
+                        };
+                        let mut oracle = CodecModel {
+                            history: initial,
+                            mask: mask as u32,
+                            state,
+                            ..CodecModel::default()
+                        };
+                        actual.copy_plain(distance as u32, count);
+                        for byte in expected {
+                            oracle.put(byte);
+                        }
+                        assert_eq!(
+                            actual.history, oracle.history,
+                            "{capacity}/{window}/{distance}/{count}"
+                        );
+                        assert_eq!(
+                            actual.state, oracle.state,
+                            "{capacity}/{window}/{distance}/{count}"
+                        );
+                        // Following literals and matches consume the resulting history.
+                        for byte in [0x81, 0, 0xff] {
+                            actual.put(byte);
+                            oracle.put(byte);
+                        }
+                        actual.copy_plain(3, 17);
+                        for _ in 0..17 {
+                            let byte = oracle.previous(3);
+                            oracle.put(byte);
+                        }
+                        assert_eq!(actual.history, oracle.history);
+                        assert_eq!(actual.state, oracle.state);
+                    }
+                }
+            }
+        }
+    }
+}

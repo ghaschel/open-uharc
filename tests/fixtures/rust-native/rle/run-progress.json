@@ -1,0 +1,9 @@
+{
+  "baseline_head": "33a613a7a477146d20e929d99d1f689d792303a8",
+  "baseline_source_sha256": "da0b42ccfcfb317e609f459753f0dc6153cdcb511d082b8a916228a21e35862d",
+  "generator_source_sha256": "5d2bc750dc3b255cde39a87862f00e6a540272ffd086be6417f4c8801e524a77",
+  "cases": 2432,
+  "layout": "For each test case in run_count_preserves_frozen_progress_and_scalar_tokens_at_split_boundaries: little-endian u32 event count, then pairs of little-endian u32 (input bytes scanned, output bytes emitted). Generated from the unmodified baseline encoder before optimization.",
+  "bytes": 66608,
+  "sha256": "f27bedc8faaff16f035c680f5df6f167a4b5d647e9961e78382b50da92de5f68"
+}

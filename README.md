@@ -12,17 +12,14 @@ tooling are Rust. The portable core forbids unsafe code; required OS calls are
 isolated in platform modules. Operations own their state, replacing internal C
 adapters, mutable codec globals and linked C test helpers.
 
-**Fresh measurements against our frozen native C reference show Rust compressing
-the standard mixed workload 2.13× as fast in RLE,
-1.93× in PPM, and
-1.55× / 1.56× in LZ78 / LZP.**
-Results vary by input and direction; slower cases and newer upstream C are
-reported separately in the [performance summary](#performance-versus-c).
+**The completed legacy/NEON campaign reduces mixed-corpus ALZ compression time
+by 6.4–7.8% versus the preceding Rust build in confirmation runs.** Targeted RLE,
+LZP, multimedia and legacy workloads also improve; gains and remaining costs
+against both C references are reported in the [performance summary](#performance-versus-c).
 
-The 27-task Rust redesign and 15-task codec performance campaign are complete
-within the tested macOS ARM64 scope. Four portable legacy optimizations have
-also passed fresh acceptance. Further legacy/NEON experiments remain pending;
-this checkpoint prepares the accepted work for merging into main.
+The 27-task Rust redesign, 15-task codec performance campaign and 30-task
+legacy/NEON campaign are complete within the tested macOS ARM64 scope. The
+latest acceptance includes all original legacy fixtures and every modern mode.
 
 ## Origins and credits
 
@@ -134,7 +131,7 @@ checks; those do not count as additional original-produced fixtures. See the
 [legacy review](docs/validation/codec-performance-13.md) and
 [UHA03 PPM completion](docs/validation/codec-performance-13a.md).
 
-Final acceptance on 2026-11-26 established:
+Final acceptance on 2026-12-01 established:
 
 - **741 frozen C artifacts audited and 731/731 archive comparisons passed.**
   Only creation time and its dependent header checksum are normalized;
@@ -143,237 +140,253 @@ Final acceptance on 2026-11-26 established:
   tests and 1,462 extracted-tree checks.
 - **219/219 original legacy archives passed** archive testing and extraction
   against independently expected file hashes, separate from the modern matrix.
-- **223 debug and 223 release workspace tests passed**, covering codecs,
+- **284 debug and 284 release workspace tests passed**, covering codecs,
   truncation/corruption, metadata, SFX, progress, concurrent/reentrant operations
   and native POSIX filesystem behavior. Formatting and Clippy with warnings
   denied also passed. Clippy is Rust's static code-quality checker; behavioral
   tests and archive comparisons provide the correctness evidence.
-- **748 primary benchmark comparisons plus eleven targeted repeats** cover
-  33 modern workloads in both directions, all 219 original legacy archives, and six separately labeled
-  derived run controls: **12,144 measured samples plus 1,518 excluded warmups**.
-  Every timed archive matches its verified preflight bytes/size; every timed
-  extraction matches the independent file tree. Failed C directions are excluded.
+- **14 developer timing/probe tests passed in each profile**, including portable
+  and bounded vector paths. The two ignored workspace entries are child-process
+  fixtures invoked by their parent tests, not untested codec paths.
+- **972 primary benchmark comparisons plus 35 confirmations** cover **71 modern
+  workloads**, all 219 original legacy archives, and six separately labeled derived
+  run controls: **16,112 measured samples plus 2,014 excluded warmups**. Every timed
+  archive matches its verified preflight bytes/size; every extraction matches the
+  independent tree. Failed C directions are excluded from speed claims.
 
-The [current acceptance report](docs/validation/legacy-neon-29.md) records exact
-source/executable identities, all individual results, reference failures and
-remaining limits. The [preceding campaign report](docs/validation/codec-performance-15.md)
-retains its historical results.
+The [current acceptance report](docs/validation/legacy-neon-29-final.md) records
+exact source/executable identities, all individual results, reference failures
+and remaining limits. The [earlier pre-merge checkpoint](docs/validation/legacy-neon-29.md)
+and [preceding codec campaign](docs/validation/codec-performance-15.md) retain their
+historical results. [README verification](docs/validation/legacy-neon-30-final.md)
+checks the final tables and provenance.
 The [C reference record](docs/validation/c-reference.md) documents the
 preceding original-UHARC comparisons, including the separate full-path contract.
 These are finite corpus results, not a promise that every possible archive works.
 
 ## Performance versus C
 
-Fresh end-to-end CLI measurements from **2026-11-26, Apple M3 Max / native
-macOS ARM64**, with ordinary portable Rust release settings: thin LTO and one
-codegen unit, Rust 1.98.1 / LLVM 22.1.8, no native-CPU flags or PGO.
-
-Three baselines stay separate:
+Fresh end-to-end CLI measurements from **2026-12-01, Apple M3 Max / native macOS
+ARM64**. Rust 1.98.1 / LLVM 22.1.8 uses ordinary portable release settings: thin LTO,
+one codegen unit, no native CPU flags or PGO. Each reference has its own interleaved
+Rust samples; ratios use measurements from the same series.
 
 - **Frozen C:** our C-stage commit `4170fe74aac125a89a0fbc55846a04c774248175`,
-  Apple Clang 21.0.0, `-O3 -fno-strict-aliasing`. It is the exact-byte modern
-  reference and supports UHA04. [Binary/build provenance](references/c/README.md).
+  Apple Clang 21.0.0, `-O3 -fno-strict-aliasing`. This is the exact-byte modern
+  reference and supports UHA04. [Build provenance](references/c/README.md).
 - **Newer C:** upstream `seb3773/uharc` revision
-  `dde87c26501855069580ea44359b00519f9e4eaf`, built natively with `-O3`,
-  `-std=c99`, `-fno-strict-aliasing`, `-DNDEBUG`. Its correctness is checked per
-  direction; valid outputs differ from frozen C in normalized bytes, and some
-  differ in size.
-- **Starting Rust:** the preceding codec campaign's final portable build,
-  already supporting all 219 original legacy archives. The detailed report
-  compares it directly with this checkpoint to isolate the four legacy changes.
+  `dde87c26501855069580ea44359b00519f9e4eaf`, Apple Clang 21.0.0,
+  `-O3 -std=c99 -fno-strict-aliasing -DNDEBUG`. Correctness is checked per workload
+  and direction; eligible compressed outputs differ in bytes and sometimes size.
+- **Starting Rust:** the preceding codec campaign's final portable build, already
+  supporting all 219 originals. Comparisons with it measure the combined effect of
+  all 28 experiments, including the four legacy changes merged earlier.
 
-Each baseline has its own interleaved Rust samples. Absolute runtimes varied
-across series; ratios use samples from the same comparison, so do not mix Rust
-times from different tables. All binary/source hashes are in the
-[current report](docs/validation/legacy-neon-29.md). Neither C reference is the
-original proprietary Windows executable.
+The [final report](docs/validation/legacy-neon-29-final.md) pins every source and
+binary. Neither C reference is the original proprietary Windows executable.
 
 ### All eight modes versus frozen C
 
-Solid input contains **one-MiB prefixes of each of the 12 Silesia files: 12 MiB
-total**. Times are median elapsed milliseconds, including startup and archive I/O.
-**Throughput ratio = C time / Rust time**; above 1 favors Rust.
-**Time reduction = 100 × (1 − Rust time / C time)**. A 2× throughput ratio means
-50% less elapsed time. These quantities are not interchangeable.
+The standard solid workload contains **one-MiB prefixes of all 12 Silesia files:
+12 MiB total**. Times are median elapsed milliseconds, including startup and I/O.
+**Throughput ratio = reference time / Rust time**; above 1 favors Rust.
+**Time reduction = 100 × (1 − Rust time / reference time)**. A 2× throughput ratio
+means 50% less elapsed time; these percentages are not interchangeable.
 
 | Mode | Compress: reference → Rust ms | Throughput ratio | Extract: reference → Rust ms | Throughput ratio |
 | --- | --- | --- | --- | --- |
-| `-m0` | 13.55 → 13.06 | 1.04× | 12.67 → 13.08 | 0.97× |
-| `-mr` | 39.49 → 18.54 | 2.13× | 23.89 → 19.88 | 1.20× |
-| `-mw` | 310.16 → 199.69 | 1.55× | 130.64 → 130.87 | 1.00× |
-| `-mz` | 480.99 → 309.25 | 1.56× | 497.94 → 540.08 | 0.92× |
-| `-mx` | 5,503.77 → 2,857.78 | 1.93× | 2,268.93 → 2,007.94 | 1.13× |
-| `-m1` | 1,944.66 → 1,716.92 | 1.13× | 386.59 → 353.31 | 1.09× |
-| `-m2` | 2,258.03 → 2,011.70 | 1.12× | 388.02 → 347.27 | 1.12× |
-| `-m3` | 2,636.99 → 2,347.73 | 1.12× | 408.67 → 362.29 | 1.13× |
+| `-m0` | 22.18 → 22.09 | 1.00× | 19.50 → 21.89 | 0.89× |
+| `-mr` | 38.64 → 18.58 | 2.08× | 19.63 → 16.35 | 1.20× |
+| `-mw` | 318.05 → 207.10 | 1.54× | 124.61 → 123.99 | 1.00× |
+| `-mz` | 468.05 → 297.25 | 1.57× | 483.13 → 492.88 | 0.98× |
+| `-mx` | 4,845.41 → 2,491.56 | 1.94× | 2,068.59 → 2,013.84 | 1.03× |
+| `-m1` | 1,913.96 → 1,517.98 | 1.26× | 385.05 → 352.90 | 1.09× |
+| `-m2` | 2,247.24 → 1,858.30 | 1.21× | 385.66 → 347.20 | 1.11× |
+| `-m3` | 2,593.13 → 2,163.08 | 1.20× | 385.24 → 348.87 | 1.10× |
 
-All eight preserve frozen C's normalized archive bytes and sizes. Gains do not
-come from weaker compression. Small differences around 1–2% remain provisional;
-short STORE/RLE cases are especially sensitive to startup and filesystem noise.
-
-### ALZ memory and larger input
-
-Peak RSS is whole-process memory, distinct from codec table storage.
-
-| Compression workload | Frozen C peak RSS | Rust peak RSS | Reduction |
-| --- | --- | --- | --- |
-| ALZ fast, mixed | 139.2 MiB | 85.0 MiB | 39.0% |
-| ALZ normal, mixed | 138.9 MiB | 85.0 MiB | 38.8% |
-| ALZ best, mixed | 127.9 MiB | 72.9 MiB | 43.0% |
-| ALZ best, full Mozilla / 32 MiB dictionary | 621.6 MiB | 409.0 MiB | 34.2% |
-
-The full **51,220,480-byte Mozilla** control uses a 32 MiB dictionary/block.
-Compression takes **17.866 → 17.766 s**
-(1.01× throughput); extraction takes **1.301 → 1.155 s**
-(1.13×). The larger control shows why mixed-input gains should not be
-generalized to every file. Full CPU, RSS, size and sample ranges are retained.
+Starting and final Rust preserve frozen C's normalized archive bytes and sizes
+on **all 71 workloads**. Gains do not come from weaker compression. Differences
+around 1–2% and short startup/IO-sensitive cases remain provisional.
 
 ### Versus newer upstream C
 
-These are separate paired measurements. Compression compares valid but different
-archive outputs, so it does not establish equal compression ratios. Extraction
-uses the same verified frozen-C archive for both implementations.
+Compression compares eligible but different archive outputs; it does not establish
+equal compression ratios. Extraction uses the same verified frozen-C archive.
 
 | Mode | Compress: reference → Rust ms | Throughput ratio | Extract: reference → Rust ms | Throughput ratio |
 | --- | --- | --- | --- | --- |
-| `-m0` | 16.82 → 18.97 | 0.89× | 19.84 → 22.13 | 0.90× |
-| `-mr` | 31.36 → 18.97 | 1.65× | 19.73 → 17.00 | 1.16× |
+| `-m0` | 18.38 → 21.38 | 0.86× | 11.74 → 12.95 | 0.91× |
+| `-mr` | 31.37 → 18.85 | 1.66× | 19.00 → 16.72 | 1.14× |
 | `-mw` | Excluded: C failed | — | Excluded: C failed | — |
-| `-mz` | 473.14 → 305.44 | 1.55× | 489.92 → 500.92 | 0.98× |
-| `-mx` | 3,311.45 → 2,851.96 | 1.16× | 2,431.93 → 2,308.51 | 1.05× |
-| `-m1` | 1,847.45 → 1,670.73 | 1.11× | 383.74 → 353.15 | 1.09× |
-| `-m2` | 2,157.84 → 2,010.85 | 1.07× | 385.28 → 346.13 | 1.11× |
-| `-m3` | 2,820.60 → 2,703.99 | 1.04× | 400.29 → 362.17 | 1.11× |
+| `-mz` | 463.03 → 297.74 | 1.56× | 480.82 → 495.39 | 0.97× |
+| `-mx` | 2,883.07 → 2,468.94 | 1.17× | 2,071.28 → 2,029.39 | 1.02× |
+| `-m1` | 1,828.65 → 1,515.79 | 1.21× | 384.15 → 353.58 | 1.09× |
+| `-m2` | 2,144.34 → 1,859.46 | 1.15× | 385.12 → 347.65 | 1.11× |
+| `-m3` | 2,463.45 → 2,155.70 | 1.14× | 383.19 → 347.73 | 1.10× |
 
-Newer C's **eight LZ78 encoder controls fail cross-decoding** in accepted Rust;
-**seven decoder controls fail** on the frozen interoperable archives. Those
-15 directions receive no speed claim. Its tiny LZ78 decoder control passes and
-is retained in the full report. Initial CLI compatibility probes are preserved;
-only newer C's unsupported `--metadata=off` option is omitted for that reference.
-No C binary was patched to obtain these results.
+Newer C's **10 LZ78 compression cases pass self-roundtrips but fail cross-decoding**;
+**nine extraction cases fail** on frozen interoperable archives. Those 19 directions
+receive no speed claim. The one-byte LZ78 decoder control passes. Only newer C's
+unsupported `--metadata=off` option is omitted; neither C binary was patched.
+
+### What this campaign improves
+
+The following controls compare final Rust directly with campaign-start Rust.
+Positive percentages mean **less time**. Both primary and confirmation results
+are shown; isolated task percentages are never added together.
+
+| Workload | Direction | Primary elapsed reduction | Repeat elapsed reduction | Repeat CPU reduction |
+| --- | --- | --- | --- | --- |
+| ALZ fast / mixed | compress | 8.44% | 7.82% | 7.84% |
+| ALZ normal / mixed | compress | 6.79% | 6.58% | 6.60% |
+| ALZ best / mixed | compress | 6.50% | 6.38% | 6.39% |
+| ALZ best / full Mozilla | compress | 3.97% | 3.90% | 3.89% |
+| RLE / 16 MiB runs | compress | 31.30% | 31.07% | 34.89% |
+| LZP / 14 MiB repetitive | compress | 29.26% | 29.20% | 30.86% |
+| LZP / stride-3 multimedia | compress | 24.20% | 24.67% | 28.66% |
+| LZP / stride-3 multimedia | extract | 26.67% | 28.10% | 32.68% |
+| LZP / long initialized source | extract | 28.30% | 27.48% | 34.44% |
+| LZP / ring and block wrap | extract | 22.49% | 25.22% | 33.13% |
+
+These gains are workload-specific. Mixed LZP differences stay around 1–1.5%;
+PPM/LZ78 and ALZ extraction remain essentially unchanged from starting Rust.
+General-data copy gains are small, and the larger sparse-executable result combines
+marker scanning with LZP improvements. Many retained mechanisms remove scalar work;
+compiler-generated NEON does not explain the entire campaign gain.
+
+### ALZ memory and larger input
+
+Peak RSS measures the whole process, separately from codec table storage.
+
+| Compression workload | Frozen C RSS | Rust RSS | Reduction |
+| --- | --- | --- | --- |
+| ALZ fast / mixed | 140.50 MiB | 85.00 MiB | 39.50% |
+| ALZ normal / mixed | 138.91 MiB | 84.95 MiB | 38.84% |
+| ALZ best / mixed | 126.81 MiB | 72.89 MiB | 42.52% |
+| ALZ best / full Mozilla | 619.59 MiB | 408.55 MiB | 34.06% |
+
+The full **51,220,480-byte Mozilla** control uses a **32 MiB dictionary/block**.
+Against frozen C, compression takes **15.380 → 14.147 s**
+(1.09× throughput); extraction takes **1.315 → 1.163 s**
+(1.13×). Task 4's **154.7 KiB** table-storage reduction is a different
+measurement. The final executable is **17,072 bytes larger** than starting Rust.
 
 ### Adverse controls and tradeoffs
 
-The complete run includes 24 additional workloads: text, executable, medical,
-image and binary input; tiny files and dictionary pruning; repetitive, literal,
-escape-heavy and short-run data; large STORE and many small files; multimedia,
-payload encryption and encrypted headers. Selected costs against both C baselines
-are below. **Positive values mean extra elapsed time in Rust; negative values favor
-Rust.** All cases, including results that favor C, remain in the detailed report.
+The complete matrix includes tiny files, dictionary pruning, text, executable,
+medical and image data; repetitive/literal/escape-heavy/short-run inputs; large
+STORE and many small files; multimedia and encryption. Selected remaining costs
+are below. **Positive values mean extra elapsed time in Rust; negative values
+favor Rust.** All inputs and both directions remain in the detailed report.
 
-| Workload | Frozen C: compression | Frozen C: extraction | Newer C: compression | Newer C: extraction |
+| Workload | Frozen C: compress | Frozen C: extract | Newer C: compress | Newer C: extract |
 | --- | --- | --- | --- | --- |
-| RLE escape-heavy | +6.5% | +23.3% | +10.3% | +26.5% |
-| RLE long runs | +2.3% | -16.5% | +20.9% | -4.2% |
-| RLE four-byte runs | +2.0% | +0.6% | +15.8% | +2.6% |
-| STORE / 1,024 files | -1.1% | +33.3% | +337.8% | +62.5% |
-| LZ78 Mozilla | -10.1% | +10.1% | Excluded | Excluded |
-| PPM Dickens | -40.2% | +12.9% | +14.3% | +10.1% |
-| PPM medical mr | -40.6% | +4.9% | +1.9% | +4.9% |
+| LZP / mixed | -36.5% | +2.0% | -35.7% | +3.0% |
+| RLE / escape-heavy | +1.4% | +22.2% | +13.2% | +28.4% |
+| RLE / long runs | -30.8% | +1.9% | -19.2% | -0.9% |
+| RLE / four-byte runs | -9.5% | +0.6% | +1.4% | +2.2% |
+| STORE / 1,024 files | +0.0% | +44.9% | +340.1% | +94.4% |
+| LZ78 / Mozilla | -12.0% | +6.8% | Excluded | Excluded |
+| PPM / Dickens | -40.3% | +17.7% | +14.7% | +17.7% |
+| PPM / medical mr | -40.4% | +7.9% | +1.7% | +8.2% |
 
-Seven noisy modern comparisons and four small legacy costs were repeated after
-the full run, with all primary results preserved. Long-run RLE extraction changed from +30.2% extra
-elapsed time versus starting Rust in the first round to **-0.1%**
-on repeat; repeat CPU time changed **-0.1%**. This case is sensitive
-to I/O/scheduling variation. See the [confirmation table](docs/validation/legacy-neon-29.md#confirmation-of-noisy-controls)
-for every repeated case; do not treat the first outlier as a stable codec cost.
-Escape and four-byte-run compression still showed **+6.5% /
-+8.2%** extra elapsed time on repeat, with **+0.2% /
-+1.0%** CPU changes. Both rounds remain visible; these small,
-I/O-sensitive costs are not claimed as stable codec improvements.
-
-The modern source paths did not change in tasks 1–4; their starting-Rust series
-is a control, not evidence of a new modern-codec optimization. Differences and
-scatter are recorded per workload. Earlier campaign percentages must not be
-added to this checkpoint's measurements.
+The many-file STORE cost remains essentially unchanged versus starting Rust.
+The fresh skewed-LZP extraction regression did not repeat: confirmation measured
+0.59% less elapsed and 0.84% less CPU time. The tiny UHA03 STORE outlier repeated
+at 3.00% more elapsed but 3.83% less CPU; the table-heavy executable control at
+2.33% more elapsed and 0.54% more CPU. Those results remain provisional.
+All 35 confirmations and their selection rules are in the
+[final report](docs/validation/legacy-neon-29-final.md#confirmations-and-adverse-results).
+Task reports retain their narrower tradeoffs and rejected candidates.
 
 ### Legacy filesystem extraction
 
-Every original archive is timed with `x`: **decoding, CRC verification and
-filesystem extraction**. Each table cell gives **number of cases; geometric mean
-throughput ratio**. Above 1 favors Rust. These unweighted family summaries include
-tiny startup-dominated archives; the full report preserves every individual
-result, including regressions. They are not predictions for a particular file.
+Each cell below gives **case count; unweighted geometric mean throughput ratio**
+for filesystem extraction (`x`: decode, CRC and output writes). Above 1 favors
+Rust. Tiny archives have the same weight as larger ones, so family summaries do
+not predict a particular large-file workload. Individual adverse results remain
+in the [complete tables](docs/validation/legacy-neon-29-final.md#legacy-family-extraction).
 
-Newer C produces wrong paths on 12 UHA02 EXE/MED archives. Their content hashes
-match, but those filesystem comparisons are excluded. Separate decode+CRC-only
-`t` results are explicitly labeled in the report. Starting Rust has correct
-paths and covers all originals. Frozen C supplies UHA04 comparisons only.
+Newer C's 12 UHA02 EXE/MED path failures are excluded from `x`, making its family
+membership different from starting Rust. Separate decode+CRC-only `t` comparisons
+are clearly labeled in the report. Frozen C supplies UHA04 comparisons only.
 
 #### UHA02
 
 | Family | Starting Rust: n; ratio | Newer C: n; ratio |
 | --- | --- | --- |
-| STORE | 8; 0.99× | 6; 0.91× |
+| STORE | 8; 1.00× | 6; 0.91× |
 | RLE | 8; 1.00× | 6; 0.92× |
 | LZ78 | 8; 1.01× | 6; 0.94× |
-| COMBINED1 | 8; 1.02× | 6; 0.90× |
+| COMBINED1 | 8; 1.03× | 6; 0.90× |
 | COMBINED2 | 8; 1.02× | 6; 0.90× |
-| COMBINED3 | 8; 1.02× | 6; 0.90× |
+| COMBINED3 | 8; 1.03× | 6; 0.90× |
 
 #### UHA03
 
 | Family | Starting Rust: n; ratio | Newer C: n; ratio |
 | --- | --- | --- |
-| STORE | 4; 0.97× | 4; 0.91× |
-| RLE | 3; 1.00× | 3; 0.88× |
-| LZ78 | 5; 1.01× | 5; 0.92× |
-| LZP | 10; 1.00× | 10; 0.96× |
-| PPM | 10; 0.99× | 10; 2.92× |
-| COMBINED1 | 7; 1.00× | 7; 1.14× |
-| COMBINED2 | 23; 0.99× | 23; 1.08× |
-| COMBINED3 | 6; 1.00× | 6; 1.04× |
+| STORE | 4; 0.98× | 4; 0.90× |
+| RLE | 3; 1.02× | 3; 0.90× |
+| LZ78 | 5; 1.00× | 5; 0.95× |
+| LZP | 10; 1.14× | 10; 1.08× |
+| PPM | 10; 1.00× | 10; 2.94× |
+| COMBINED1 | 7; 1.01× | 7; 1.12× |
+| COMBINED2 | 23; 1.00× | 23; 1.08× |
+| COMBINED3 | 6; 1.00× | 6; 1.05× |
 
 #### UHA04
 
 | Family | Starting Rust: n; ratio | Newer C: n; ratio | Frozen C: n; ratio |
 | --- | --- | --- | --- |
-| STORE | 8; 0.98× | 8; 0.88× | 8; 0.93× |
-| RLE | 5; 1.01× | 5; 0.88× | 5; 0.99× |
-| LZ78 | 12; 0.99× | 12; 0.97× | 12; 1.01× |
-| LZP | 15; 1.05× | 15; 0.93× | 15; 1.08× |
-| PPM | 18; 1.13× | 18; 1.21× | 18; 1.21× |
-| COMBINED1 | 9; 1.00× | 9; 0.97× | 9; 1.05× |
-| COMBINED2 | 26; 1.00× | 26; 0.97× | 26; 1.04× |
-| COMBINED3 | 10; 1.00× | 10; 0.99× | 10; 1.08× |
+| STORE | 8; 1.01× | 8; 0.87× | 8; 0.94× |
+| RLE | 5; 1.01× | 5; 0.89× | 5; 0.98× |
+| LZ78 | 12; 1.01× | 12; 0.96× | 12; 1.02× |
+| LZP | 15; 1.34× | 15; 1.22× | 15; 1.40× |
+| PPM | 18; 1.13× | 18; 1.22× | 18; 1.22× |
+| COMBINED1 | 9; 1.02× | 9; 0.99× | 9; 1.10× |
+| COMBINED2 | 26; 1.02× | 26; 0.98× | 26; 1.06× |
+| COMBINED3 | 10; 1.02× | 10; 1.03× | 10; 1.12× |
 
-Six derived run-batching controls are measured separately and do not increase
-original-archive coverage. UHA03 methods 78/79 still lack independent valid
-original fixtures. See [every legacy result](docs/validation/legacy-neon-29.md#legacy-family-extraction).
+UHA02 executable combined-mode controls repeat 10.54–11.40% less elapsed time
+versus starting Rust, while general originals remain mixed. Six derived run
+controls are separate and do not increase original-fixture coverage. Independent
+valid UHA03 method-78/79 original fixtures remain deferred.
 
-### What changed
+### Retained changes and rejected experiments
 
-The earlier campaign retained bounded ALZ match comparisons and density storage,
-contiguous LZP escape sums, grouped PPM records, indexed/lazily reset LZ78 rows,
-bulk RLE output, borrowed STORE payloads and multimedia stride specialization.
-Its [acceptance report](docs/validation/codec-performance-15.md) links each decision,
-including rejected parser, range-coder and PGO/native-build experiments.
+The previous [codec campaign](docs/validation/codec-performance-15.md) established
+the starting implementation. This campaign retains 17 task outcomes, rejects ten,
+and adds one safe auto-vectorization investigation. No SIMD dependency, unsafe
+core exception, new format or architecture dispatch was added.
 
-This checkpoint adds four portable legacy changes:
-
-| Change | Evidence and tradeoff |
+| Area | Retained work and evidence |
 | --- | --- |
-| UHA04 PPM direct excluded-mass cost queries | [Task 1](docs/validation/legacy-neon-01.md): avoids constructing a fallback row for cost-only queries; text controls remain neutral. |
-| UHA02 buffered arithmetic input | [Task 2](docs/validation/legacy-neon-02.md): preserves consumed bits and EOF state; EXE gains coexist with a confirmed small-image cost. |
-| UHA02 stable-context run batching | [Task 3](docs/validation/legacy-neon-03.md): exact rescale/wrap/terminal boundaries; derived gains, mostly neutral originals and some random-data costs. The outlining trial was rejected. |
-| UHA04 LZP smaller probability summaries | [Task 4](docs/validation/legacy-neon-04.md): 154.7 KiB less table storage, with independent interval/state oracles. Table bytes, process RSS and reset timing are reported separately. |
+| Legacy PPM and UHA02 models | Direct PPM cost queries, buffered arithmetic input, stable-context runs and widened rescaling ([1](docs/validation/legacy-neon-01.md), [2](docs/validation/legacy-neon-02.md), [3](docs/validation/legacy-neon-03.md), [10](docs/validation/legacy-neon-10.md)). |
+| Legacy LZP and ALZ | Smaller LZP summaries, fused fallback rows, caller-specific descending search and initialized ALZ copies ([4](docs/validation/legacy-neon-04.md), [5](docs/validation/legacy-neon-05.md), [12](docs/validation/legacy-neon-12.md), [13](docs/validation/legacy-neon-13.md)). |
+| Modern ALZ | Direct encoder totals and bounded match comparison ([11](docs/validation/legacy-neon-11.md), [14](docs/validation/legacy-neon-14.md)). |
+| Modern LZP and RLE | Guarded word comparisons/run counting and bounded initialized LZP output spans ([15](docs/validation/legacy-neon-15.md), [17](docs/validation/legacy-neon-17.md), [27](docs/validation/legacy-neon-27.md)). |
+| Filters | Portable executable-marker scanning, forward media strides 1/2/3, inverse stride 3 and scalar fax transposition ([19](docs/validation/legacy-neon-19.md), [21](docs/validation/legacy-neon-21.md), [22](docs/validation/legacy-neon-22.md), [26](docs/validation/legacy-neon-26.md)). |
 
-No explicit NEON code or new dependency is introduced. Later vector experiments
-remain pending. These measurements compare particular implementations, compilers
-and inputs; they do not establish a language-wide performance advantage.
+Parallel symbol searches, update/rescale variants, RLE literal scans, UHA02 marker
+scans, relocation shuffling, predictor/error arithmetic, record lookup and LZ78
+emission candidates were rejected where archive results did not justify them.
+Their tests and negative evidence remain in the
+[28-task review](docs/validation/legacy-neon-29-final.md#review-of-every-experiment).
+These measurements compare particular implementations and compilers, not languages.
 
 ### Measurement method and reproduction
 
 Each binary/operation gets one excluded warmup and **eight alternating measured
-pairs**. Timing runs serially without builds, tests or profilers. Caches are warm;
-there is no CPU affinity pinning, cache flush or fsync measurement. Hash and tree
-verification occurs outside timing. Wall/CPU time, peak RSS, archive sizes,
-commands, identities, failure probes and every sample are retained in the
-[structured evidence](docs/validation/legacy-neon-29.json).
+pairs**. Timing is serial, without overlapping builds, tests or profilers. Caches
+are warm; there is no CPU pinning, cache flush or fsync. Hash/tree verification
+and cleanup occur outside each timed child. Wall/user/system/CPU time, peak RSS,
+archive sizes, commands, identities, failures and raw samples are in the
+[structured evidence](docs/validation/legacy-neon-29-final.json).
 
 After preparing the pinned Silesia inputs with the
-[developer guide](tools/uharc-dev/README.md), run a standard comparison in a new
-output directory:
+[developer guide](tools/uharc-dev/README.md), a standard comparison in a new output
+directory can be run with:
 
 ```sh
 cargo build --release --locked -p uharc-cli -p uharc-dev
@@ -385,13 +398,13 @@ cargo build --release --locked -p uharc-cli -p uharc-dev
   --repetitions 8
 ```
 
-The [full reproduction record](docs/validation/legacy-neon-29.md#reproduction-and-resumption)
-includes all controls, legacy runs and resumable checkpoints. The frozen C
-executable is macOS ARM64-specific; identify any separately built native baseline
-on another host. Full parity also needs the retained reference bundle. C source
-is recoverable from pinned history and is not an active Rust dependency. Original
-Windows executables are external inputs for optional original-binary comparisons
-or Windows self-extractor creation.
+The [full reproduction record](docs/validation/legacy-neon-29-final.md#reproduction-and-resumption)
+adds every control, legacy run, reference preflight and per-process checkpoint.
+The retained reference bundle, historical binaries and pinned inputs are required
+for the exact comparison; they are not all supplied by a fresh checkout. Identify
+any native reference rebuilt on another host. C source is recoverable from pinned
+history and is not an active Rust dependency. Original Windows executables remain
+external inputs for optional original-binary comparisons or Windows SFX creation.
 
 ## Current scope and next work
 
@@ -408,8 +421,8 @@ or Windows self-extractor creation.
 - Further speed work should start with current profiles: ALZ search/model costs,
   LZP/PPM context maintenance, LZ78 phrase reconstruction, RLE escape/short-run
   handling, and CRC/filesystem overhead for many small files. Streaming,
-  parallelism, SIMD and larger dictionaries are future investigations, not
-  benefits claimed by these benchmarks.
+  parallelism, further architecture-specific SIMD work and larger dictionaries
+  remain future investigations, beyond the completed safe-vector experiments.
 - **GitHub Actions remain disabled for every branch.** Release automation will
   be enabled separately when the project is ready.
 
@@ -451,7 +464,8 @@ For binary research, open
 [`uharc-unpacked.gpr`](research/ghidra/projects/unpacked/uharc-unpacked.gpr).
 
 The [Rust redesign acceptance](docs/validation/rust-native-redesign.md),
-[final performance acceptance](docs/validation/codec-performance-15.md),
+[latest performance acceptance](docs/validation/legacy-neon-29-final.md),
+[preceding codec acceptance](docs/validation/codec-performance-15.md),
 [original-compression parity specification](docs/original-compression-parity.md)
 and [roadmap](docs/roadmap.md) provide the detailed history and remaining scope.
 Generated compilation artifacts and temporary reports under `target/` and

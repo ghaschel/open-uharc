@@ -28,7 +28,9 @@ impl LzpDecoder {
         context: &mut DecodeContext<'_>,
     ) -> Result<(), CodecError> {
         self.decode_with(input, output.len(), member_ends, context, |i, b| {
-            output[i] = b
+            for (dst, &byte) in output[i..i + b.len()].iter_mut().zip(b) {
+                *dst = !byte;
+            }
         })
     }
     fn decode_with(
@@ -37,7 +39,7 @@ impl LzpDecoder {
         total: usize,
         member_ends: &[u32],
         context: &mut DecodeContext<'_>,
-        mut write: impl FnMut(usize, u8),
+        mut write: impl FnMut(usize, &[u8]),
     ) -> Result<(), CodecError> {
         if context.options.version != FormatVersion::Uha06 {
             return Err(CodecError::UnsupportedVersion(
@@ -70,11 +72,7 @@ impl LzpDecoder {
                 && let Some((start, count)) =
                     state.decode_match(&mut reader, candidate, total - state.position)?
             {
-                for i in 0..count {
-                    let byte = state.history_byte(start + i);
-                    write(state.position, !byte);
-                    state.put(byte);
-                }
+                state.copy_plain_spans(start, count, &mut write);
                 if count != 0 {
                     continue;
                 }
@@ -85,7 +83,7 @@ impl LzpDecoder {
                 .decode(&mut reader, ctx, state.excluded_literal())?;
             state.model.update(ctx, symbol);
             state.after_literal(symbol);
-            write(state.position, !symbol);
+            write(state.position, &[symbol]);
             state.put(symbol);
         }
         report(context, total, total, reader.position());

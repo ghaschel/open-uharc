@@ -1,0 +1,10 @@
+{
+  "baseline_head": "45ab7afc263ce32ed7d63c38cdeb51b7aceac569",
+  "baseline_source_sha256": "f5629d884a9968d5d319d541efc6da6c71c44cf334b954daaa183786f340a4e2",
+  "generator_source_sha256": "ea6219ce481c08ea7da263d40f7e25296b318a5db7c0fe0fc892462da3c59030",
+  "cases": 16384,
+  "record_bytes": 27,
+  "layout": "Per candidate: five little-endian u32 values (position/count or UINT_MAX, run, last_distance, previous_literal or UINT_MAX), adjustment/hash_seen/pair_seen bytes, decision split/total little-endian u16. Followed by final range-coded stream.",
+  "bytes": 457772,
+  "sha256": "d4eaa5089a0d428e608f61281df8e9c823a02fdd74b2e3f1762d9b50dfc42917"
+}

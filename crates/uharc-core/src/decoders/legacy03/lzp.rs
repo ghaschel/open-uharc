@@ -1,7 +1,7 @@
 //! Version 0.3 LZP: 326 contexts, two fallback models and rolling bit history.
 //! Reference: seb3773/uharc dde87c2, uha03_dec3.c (see THIRD-PARTY-NOTICES.md).
 use super::range::RangeDecoder;
-use crate::{error::CodecError, shared::probability::novel_weights};
+use crate::{error::CodecError, shared::probability::novel_weights_fused as novel_weights};
 const LITERAL_SEEDS: [u16; 8] = [0x800, 0x400, 0x500, 0x400, 0x600, 0x400, 0x500, 0x400];
 const LENGTH_CONTEXT: [usize; 12] = [318, 318, 319, 320, 321, 322, 323, 323, 324, 324, 324, 324];
 #[derive(Clone, Copy)]
@@ -157,14 +157,11 @@ impl Lzp {
                     excluded.as_slice(),
                 );
                 let threshold = reader.threshold(total)?;
-                let mut low = 0;
-                for symbol in (0..256).rev() {
-                    let frequency = u32::from(weights[symbol]);
-                    if threshold < low + frequency {
-                        reader.remove(low, frequency)?;
-                        return Ok(symbol as u8);
-                    }
-                    low += frequency;
+                if let Some((symbol, low, width)) =
+                    crate::shared::probability::descending_symbol::<false>(&weights, threshold)
+                {
+                    reader.remove(low, width)?;
+                    return Ok(symbol as u8);
                 }
                 return Err(CodecError::InvalidData);
             }

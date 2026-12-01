@@ -35,6 +35,22 @@ pub fn encode_with_progress(
                 progress(end, output.len());
                 progress_next = end.saturating_add(65536);
             }
+            if end - position == 8 {
+                // Keep short runs scalar. Bound bulk scans by the next report
+                // so progress still precedes token emission at the same byte.
+                while end < input.len() {
+                    let limit = input.len().min(progress_next);
+                    end += run_prefix(&input[end..limit], byte);
+                    if end >= progress_next && end < input.len() {
+                        progress(end, output.len());
+                        progress_next = end.saturating_add(65536);
+                    }
+                    if end < limit || end == input.len() {
+                        break;
+                    }
+                }
+                break;
+            }
         }
         let mut count = end - position;
         let tag = escape.wrapping_add(1);
@@ -69,6 +85,26 @@ pub fn encode_with_progress(
     }
     progress(input.len(), output.len());
     Ok(output)
+}
+
+// The caller has already matched the first eight bytes of this run. All loads
+// stay inside the reporting segment; little-endian words identify the first
+// mismatching byte in input order on every target.
+fn run_prefix(input: &[u8], byte: u8) -> usize {
+    let repeated = u64::from_le_bytes([byte; 8]);
+    let mut length = 0;
+    while input.len() - length >= 8 {
+        let word = u64::from_le_bytes(input[length..length + 8].try_into().unwrap());
+        let different = word ^ repeated;
+        if different != 0 {
+            return length + different.trailing_zeros() as usize / 8;
+        }
+        length += 8;
+    }
+    while length < input.len() && input[length] == byte {
+        length += 1;
+    }
+    length
 }
 
 fn append(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), CodecError> {
@@ -160,6 +196,50 @@ mod tests {
                 literal_prefix(input, limit, escape),
                 marker.min(run).min(limit)
             );
+        }
+    }
+
+    #[test]
+    fn vector_boundaries_all_escape_values_and_exact_tails_match_scalar_search() {
+        for escape in 0..=255_u8 {
+            let padding = usize::from(escape % 16);
+            for length in (0..=34).chain([63, 64, 65, 66]) {
+                let plain: Vec<u8> = (0..padding + length)
+                    .map(|i| escape.wrapping_add(2 + (i % 2) as u8))
+                    .collect();
+                check(&plain[padding..], escape);
+                for start in 0..length {
+                    for kind in 0..3 {
+                        let mut input = plain.clone();
+                        if kind < 2 {
+                            input[padding + start] = escape.wrapping_add(kind);
+                        } else {
+                            input[padding + start..padding + (start + 3).min(length)]
+                                .fill(escape.wrapping_add(4));
+                        }
+                        check(&input[padding..], escape);
+                    }
+                }
+            }
+        }
+        // The token maximum and reporting boundary differ by one byte. A run
+        // beginning before either limit still needs its two lookahead bytes.
+        for escape in [0xed_u8, 0xad, 0x6d, 0x2d] {
+            for start in 65527..65539 {
+                for tail in 0..=3 {
+                    let mut input: Vec<u8> = (0..start).map(|i| (i % 2) as u8).collect();
+                    input.extend(std::iter::repeat_n(7, tail));
+                    for limit in [65534, 65535, 65536, 65537] {
+                        let limit = limit.min(input.len());
+                        let expected = input
+                            .windows(3)
+                            .position(|bytes| bytes[0] == bytes[1] && bytes[1] == bytes[2])
+                            .unwrap_or(input.len())
+                            .min(limit);
+                        assert_eq!(literal_prefix(&input, limit, escape), expected);
+                    }
+                }
+            }
         }
     }
 

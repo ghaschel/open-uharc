@@ -182,3 +182,388 @@ fn crypto_chunk_boundaries_preserve_wraps_and_section_resets() {
         }
     }
 }
+
+#[test]
+fn executable_scans_preserve_frozen_tables_flags_and_tails() {
+    // Frozen modern transforms from 545dd5a, independently of candidate scans.
+    // Sparse edits store complete expected outputs compactly: all unlisted bytes
+    // must remain equal to the input, including the final fifteen-byte tail.
+    let mut records =
+        &include_bytes!("../../../tests/fixtures/rust-native/executable-scan/cases.bin")[..];
+    fn u32_le(records: &mut &[u8]) -> usize {
+        let value = u32::from_le_bytes(records[..4].try_into().unwrap()) as usize;
+        *records = &records[4..];
+        value
+    }
+    let mut case = 0;
+    while !records.is_empty() {
+        let length = u32_le(&mut records);
+        let input = &records[..length];
+        records = &records[length..];
+        for inverse in [false, true] {
+            for ppm_swap in [false, true] {
+                let applied = records[0] != 0;
+                records = &records[1..];
+                let mut expected = input.to_vec();
+                for _ in 0..u32_le(&mut records) {
+                    let at = u32_le(&mut records);
+                    expected[at] = records[0];
+                    records = &records[1..];
+                }
+                // Vary the allocation-relative start while preserving input.
+                let offset = case % 16;
+                let mut storage = vec![0; offset + length];
+                let actual = &mut storage[offset..];
+                actual.copy_from_slice(input);
+                let result = if inverse {
+                    filter::restore_executable(actual, ppm_swap)
+                } else {
+                    filter::forward_executable(actual, ppm_swap)
+                };
+                assert_eq!(
+                    result.unwrap(),
+                    applied,
+                    "case {case}, {inverse}, {ppm_swap}"
+                );
+                assert_eq!(actual, expected, "case {case}, {inverse}, {ppm_swap}");
+            }
+        }
+        case += 1;
+    }
+    assert!(case > 2000);
+}
+
+#[test]
+fn relocation_planes_match_independent_word_and_plane_oracles() {
+    fn expected(input: &[u8], start: usize, count: usize, inverse: bool) -> Vec<u8> {
+        let mut result = input.to_vec();
+        let length = count * 4;
+        if inverse {
+            let mut previous = [0_u16; 2];
+            for record in 0..count {
+                for (channel, previous) in previous.iter_mut().enumerate() {
+                    let delta = u16::from_le_bytes([
+                        input[start + channel * 2 * count + record],
+                        input[start + (channel * 2 + 1) * count + record],
+                    ]);
+                    let value = delta.wrapping_add(*previous);
+                    *previous = value;
+                    let at = start + record * 4 + channel * 2;
+                    result[at..at + 2].copy_from_slice(&value.to_le_bytes());
+                }
+            }
+        } else {
+            let words: Vec<_> = input[start..start + length]
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_le_bytes)
+                .collect();
+            let deltas: Vec<_> = words
+                .iter()
+                .enumerate()
+                .flat_map(|(i, &word)| {
+                    word.wrapping_sub(if i < 2 { 0 } else { words[i - 2] })
+                        .to_le_bytes()
+                })
+                .collect();
+            for (plane, output) in result[start..start + length]
+                .chunks_exact_mut(count)
+                .enumerate()
+            {
+                for (record, byte) in output.iter_mut().enumerate() {
+                    *byte = deltas[record * 4 + plane];
+                }
+            }
+        }
+        result
+    }
+    for count in (16_usize..48).chain([255, 256, 257, 8191, 8192]) {
+        for start in 28..44 {
+            let tail = 15 + (count + start) % 16;
+            let length = 1024.max(start + count * 4 + tail);
+            let mut input = vec![0x90_u8; length];
+            input[..28].fill(0);
+            input[..2].copy_from_slice([b"MZ", b"ZM", b"MQ"][count % 3]);
+            input[6..8].copy_from_slice(&(count as u16).to_le_bytes());
+            input[24..26].copy_from_slice(&(start as u16).to_le_bytes());
+            for (i, byte) in input[start..start + count * 4].iter_mut().enumerate() {
+                *byte = (i as u8).wrapping_mul(37).wrapping_add((i >> 8) as u8);
+            }
+            input[length - 1] = 0xe8;
+            for inverse in [false, true] {
+                let expected = expected(&input, start, count, inverse);
+                for ppm_swap in [false, true] {
+                    let offset = (count + start) % 16;
+                    let mut storage = vec![0; offset + length];
+                    let actual = &mut storage[offset..];
+                    actual.copy_from_slice(&input);
+                    let applied = if inverse {
+                        filter::restore_executable(actual, ppm_swap)
+                    } else {
+                        filter::forward_executable(actual, ppm_swap)
+                    }
+                    .unwrap();
+                    assert!(applied);
+                    assert_eq!(
+                        actual, expected,
+                        "count={count} start={start} inverse={inverse} swap={ppm_swap}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn relocation_rejections_preserve_bytes_and_applied_flags() {
+    for (length, count, start, signature, applied) in [
+        (1023, 16_u16, 28_u16, b"MZ", false),
+        (1024, 16, 28, b"XX", false),
+        (1024, 15, 28, b"MZ", true),
+        (1024, 8193, 28, b"MZ", true),
+        (1024, 16, 27, b"MZ", true),
+        (1024, 257, 28, b"MZ", true),
+        (1052, 256, 28, b"MZ", true),
+        (1066, 256, 28, b"MZ", true),
+        (65613, 16, 65535, b"MZ", true),
+    ] {
+        let mut input = vec![0x90_u8; length];
+        input[..28].fill(0);
+        input[..2].copy_from_slice(signature);
+        input[6..8].copy_from_slice(&count.to_le_bytes());
+        input[24..26].copy_from_slice(&start.to_le_bytes());
+        for inverse in [false, true] {
+            for ppm_swap in [false, true] {
+                let mut actual = input.clone();
+                let flag = if inverse {
+                    filter::restore_executable(&mut actual, ppm_swap)
+                } else {
+                    filter::forward_executable(&mut actual, ppm_swap)
+                }
+                .unwrap();
+                assert_eq!(flag, applied);
+                assert_eq!(actual, input, "length={length} count={count} start={start}");
+            }
+        }
+    }
+}
+
+#[test]
+fn multimedia_forward_sign_prefix_matches_channel_oracle() {
+    // Exhaustively derive the state transition from the original output rule.
+    // Zero holds direction; 0x80 toggles it; other deltas reset it to their sign.
+    for delta in 0_u8..=255 {
+        for direction in [false, true] {
+            let output = if direction {
+                delta.wrapping_neg()
+            } else {
+                delta
+            };
+            let original_next = direction ^ (output >= 128);
+            let affine_next = (delta >= 128) ^ ((delta & 127 == 0) && direction);
+            assert_eq!(
+                affine_next, original_next,
+                "delta={delta} direction={direction}"
+            );
+        }
+    }
+    fn model(input: &[u8], stride: usize) -> Vec<u8> {
+        let mut output = input.to_vec();
+        let mut previous = [0_u8; 4];
+        let mut direction = [false; 4];
+        for (i, byte) in output.iter_mut().enumerate().skip(36) {
+            let lane = i % stride;
+            let raw = *byte;
+            let delta = raw.wrapping_sub(previous[lane]);
+            *byte = if direction[lane] {
+                delta.wrapping_neg()
+            } else {
+                delta
+            };
+            direction[lane] ^= *byte >= 128;
+            previous[lane] = raw;
+        }
+        output
+    }
+    let wav = include_bytes!("../../../tests/fixtures/rust-native/filter-3.input");
+    let bmp = include_bytes!("../../../tests/fixtures/rust-native/filter-2.input");
+    let voc = include_bytes!("../../../tests/fixtures/rust-native/filter-5.input");
+    let mut cases = 0;
+    for (header, stride, channels, bits) in [
+        (wav, 1, 1, 8),
+        (wav, 2, 2, 8),
+        (wav, 2, 1, 16),
+        (wav, 4, 2, 16),
+        (bmp, 3, 0, 0),
+        (voc, 1, 0, 0),
+    ] {
+        for base in [1024, 4096] {
+            for tail in 0..16 {
+                let length = base + tail;
+                for pattern in 0..4 {
+                    let mut input = vec![0_u8; length];
+                    input[..36].copy_from_slice(&header[..36]);
+                    if channels != 0 {
+                        input[22] = channels;
+                        input[34] = bits;
+                    }
+                    let mut previous = [0_u8; 4];
+                    let mut random = 0x9746a31b_u32;
+                    for (i, byte) in input.iter_mut().enumerate().skip(36) {
+                        let lane = i % stride;
+                        let frame = (i - 36) / stride;
+                        random ^= random << 13;
+                        random ^= random >> 17;
+                        random ^= random << 5;
+                        let delta = match pattern {
+                            0 => {
+                                if frame % 67 == 66 {
+                                    255
+                                } else {
+                                    0
+                                }
+                            }
+                            1 => {
+                                if frame % 67 == 65 {
+                                    1
+                                } else {
+                                    128
+                                }
+                            }
+                            2 => [
+                                0, 128, 128, 0, 128, 1, 0, 255, 128, 0, 127, 129, 0, 0, 128, 128,
+                            ][(frame + lane) % 16],
+                            _ => match frame % 11 {
+                                0 | 7 => random as u8,
+                                1..=3 | 8 => 128,
+                                _ => 0,
+                            },
+                        };
+                        previous[lane] = previous[lane].wrapping_add(delta);
+                        *byte = previous[lane];
+                    }
+                    let expected = model(&input, stride);
+                    for alignment in 0..16 {
+                        let mut storage = vec![0xa5; alignment + length + 16];
+                        let actual = &mut storage[alignment..alignment + length];
+                        actual.copy_from_slice(&input);
+                        assert!(filter::forward_multimedia(actual));
+                        assert_eq!(
+                            actual, expected,
+                            "stride={stride} bits={bits} length={length} pattern={pattern} alignment={alignment}"
+                        );
+                        assert!(storage[..alignment].iter().all(|&byte| byte == 0xa5));
+                        assert!(
+                            storage[alignment + length..]
+                                .iter()
+                                .all(|&byte| byte == 0xa5)
+                        );
+                        cases += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(cases, 12288);
+}
+
+#[test]
+fn multimedia_inverse_arbitrary_bytes_match_channel_oracle() {
+    // Catch lost exclusive sign state, wrapping-prefix errors and stride-three
+    // phase/carry mistakes without generating expectations through forward filtering.
+    fn model(input: &[u8], stride: usize) -> Vec<u8> {
+        let mut output = input.to_vec();
+        let mut history = [0_u8; 4];
+        let mut direction = [false; 4];
+        for (i, byte) in output.iter_mut().enumerate().skip(36) {
+            let lane = i % stride;
+            let encoded = *byte;
+            let delta = if direction[lane] {
+                encoded.wrapping_neg()
+            } else {
+                encoded
+            };
+            direction[lane] ^= encoded >= 128;
+            *byte = history[lane].wrapping_add(delta);
+            history[lane] = *byte;
+        }
+        output
+    }
+    let wav = include_bytes!("../../../tests/fixtures/rust-native/filter-3.input");
+    let bmp = include_bytes!("../../../tests/fixtures/rust-native/filter-2.input");
+    let voc = include_bytes!("../../../tests/fixtures/rust-native/filter-5.input");
+    let mut cases = 0;
+    for (header, stride, channels, bits) in [
+        (wav, 1, 1, 8),
+        (wav, 2, 2, 8),
+        (wav, 2, 1, 16),
+        (wav, 4, 2, 16),
+        (bmp, 3, 0, 0),
+        (voc, 1, 0, 0),
+    ] {
+        for base in [1024, 4096] {
+            for tail in 0..16 {
+                let length = base + tail;
+                for pattern in 0..6 {
+                    let mut input = vec![0_u8; length];
+                    input[..36].copy_from_slice(&header[..36]);
+                    if channels != 0 {
+                        input[22] = channels;
+                        input[34] = bits;
+                    }
+                    let mut random = 0xd8b12f63_u32;
+                    for (i, byte) in input.iter_mut().enumerate().skip(36) {
+                        let lane = i % stride;
+                        let frame = (i - 36) / stride;
+                        random ^= random << 13;
+                        random ^= random >> 17;
+                        random ^= random << 5;
+                        *byte = match pattern {
+                            0 => 0,
+                            1 => {
+                                if frame % 67 == 65 {
+                                    1
+                                } else {
+                                    128
+                                }
+                            }
+                            2 => 255,
+                            3 => [
+                                127, 128, 0, 255, 129, 1, 0, 128, 128, 0, 0, 0, 255, 128, 1, 127,
+                            ][(frame + lane) % 16],
+                            4 => (frame + lane * 71) as u8,
+                            _ => random as u8,
+                        };
+                    }
+                    let expected = model(&input, stride);
+                    if stride == 1 && pattern == 1 {
+                        assert_eq!(&expected[36..44], &[128, 0, 128, 0, 128, 0, 128, 0]);
+                    }
+                    if stride == 1 && pattern == 2 {
+                        assert_eq!(&expected[36..44], &[255, 0, 255, 0, 255, 0, 255, 0]);
+                    }
+                    for alignment in 0..16 {
+                        let mut storage = vec![0xa5; alignment + length + 16];
+                        let actual = &mut storage[alignment..alignment + length];
+                        actual.copy_from_slice(&input);
+                        assert!(filter::restore_multimedia(actual));
+                        assert_eq!(
+                            actual, expected,
+                            "stride={stride} bits={bits} length={length} pattern={pattern} alignment={alignment}"
+                        );
+                        assert!(storage[..alignment].iter().all(|&byte| byte == 0xa5));
+                        assert!(
+                            storage[alignment + length..]
+                                .iter()
+                                .all(|&byte| byte == 0xa5)
+                        );
+                        cases += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(cases, 18432);
+}
