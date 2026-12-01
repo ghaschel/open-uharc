@@ -1,6 +1,6 @@
 # Legacy and ARM NEON performance scope
 
-Date: 2026-11-26. Status: tasks 1–27 and pre-merge acceptance/documentation complete; task 28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–28 and pre-merge acceptance/documentation complete; fresh final acceptance/README update pending.
 
 Task 11 retains direct masked ALZ encoder totals, reducing compression elapsed
 time by 4.95–6.76% on the 12 MiB mixed corpus while preserving small-input costs.
@@ -121,6 +121,15 @@ inversion is present, but does not justify attributing the whole gain to NEON.
 comparisons, 52 kernel comparisons and all source/checkpoint identities. Task 28 follows
 under the authorized continuation through fresh final acceptance and the task-30 README
 update.
+
+Task 28 rejects LZ78 phrase-emission rewrites. Modern long-phrase gains of 2–3% CPU cost
+5.16% on incompressible input and 4.02% on executable input. Legacy fax improves 3.92%,
+but dictionary controls cost up to 4.47%. Baseline loops already vectorize. Production
+is restored exactly, with two direct original-vector boundary tests retained.
+[Results and controls](../../validation/legacy-neon-28.md) preserve 81 valid archive
+comparisons, 50 kernel comparisons, C-reference cross-compatibility failures and all
+checkpoints. Fresh final acceptance and the task-30 README update follow under the
+authorized continuation.
 
 ## Requested outcome
 

@@ -186,3 +186,35 @@ impl BitReader<'_> {
         Ok(value)
     }
 }
+
+#[cfg(test)]
+mod phrase_tests {
+    use super::*;
+
+    #[test]
+    fn original_next_code_rejects_short_output_before_phrase_emission() {
+        let packed = [0x41, 0xfd, 0x80]; // Independent original vector: AAA.
+        let mut decoder = Lz78Decoder::new();
+        for len in 0..=3 {
+            let mut output = [0x69; 5];
+            let result = decoder.decode(
+                &packed,
+                &mut output[1..len + 1],
+                &mut DecodeContext {
+                    options: &crate::options::DecoderOptions::from_header(6, 1, 2).unwrap(),
+                    progress: &mut crate::progress::NoProgress,
+                },
+            );
+            if len == 2 {
+                assert_eq!(result, Err(CodecError::InvalidData));
+                assert_eq!(&output[1..3], &[b'A', 0x69]);
+            } else {
+                result.unwrap();
+                assert!(output[1..len + 1].iter().all(|&b| b == b'A'));
+            }
+            assert_eq!(output[0], 0x69);
+            assert!(output[len + 1..].iter().all(|&b| b == 0x69));
+            decoder.reset();
+        }
+    }
+}

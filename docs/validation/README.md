@@ -300,7 +300,18 @@ Two new tests cover 6,165 copy/state cases. Five integrated candidates each pass
 The final release workspace passes 282 passed, 2 intentionally ignored.
 [Evidence](legacy-neon-27.json) preserves 340 archive comparisons, 52 kernel
 comparisons, generated code and checkpoints.
-Task 28 follows under the authorized continuation; Actions remain disabled.
+Actions remain disabled.
+
+[Legacy/NEON task 28](legacy-neon-28.md) rejects LZ78 phrase-emission rewrites. Modern
+long-phrase gains of 2–3% CPU cost 5.16% on incompressible input and 4.02% on executable
+input. Legacy fax improves 3.92%, but dictionary controls cost up to 4.47%. Baseline
+loops already vectorize. Production is restored exactly, with two direct original-vector
+boundary tests retained.
+Each candidate passes 112 focused tests in debug/release, 74 modern parity cases
+and all 219 originals. Restored production passes 284 release workspace tests and
+110 focused tests. [Evidence](legacy-neon-28.json) preserves 81 valid archive
+comparisons, 50 kernel comparisons, excluded C cases and immutable checkpoints.
+Fresh final acceptance and the README update follow; Actions remain disabled.
 
 [Performance steps 1–2](rust-performance-01-02.md) record the subsequent codec
 profiling and LZP encoder optimization against that committed baseline.

@@ -15,7 +15,7 @@ Rust parity/benchmark tooling, and separately executed pinned C references.
 
 **Spec:** [Legacy and ARM NEON performance scope](../specs/2026-11-26-legacy-neon-performance.md).
 
-Date: 2026-11-26. Status: tasks 1–27 and pre-merge tasks 29–30 complete; task 28 and fresh final acceptance/README update pending.
+Date: 2026-11-26. Status: tasks 1–28 and pre-merge tasks 29–30 complete; fresh final acceptance/README update pending.
 [Task 1 results and retained decision](../../validation/legacy-neon-01.md).
 [Task 2 results and retained tradeoff](../../validation/legacy-neon-02.md).
 [Task 3 run batching results and retained tradeoff](../../validation/legacy-neon-03.md).
@@ -43,6 +43,7 @@ Date: 2026-11-26. Status: tasks 1–27 and pre-merge tasks 29–30 complete; tas
 [Task 25 results](../../validation/legacy-neon-25.md).
 [Task 26 results](../../validation/legacy-neon-26.md).
 [Task 27 results](../../validation/legacy-neon-27.md).
+[Task 28 results](../../validation/legacy-neon-28.md).
 [Pre-merge full comparison](../../validation/legacy-neon-29.md) and
 [README verification](../../validation/legacy-neon-30.md) cover the accepted
 source after task 4. The user brought tasks 29–30 forward before merging and
@@ -111,8 +112,12 @@ extraction CPU reductions are 35.00–35.09% on a long initialized source, 31.42
 dictionary/block wrap, and 18.69–19.85% on a 31-byte period. General-data gains remain
 small or inconclusive; the incompressible repeat costs 1.53% more CPU. Modern and legacy
 ALZ manual copies are rejected. The main gain is history/state batching; packed output
-inversion is present, but does not justify attributing the whole gain to NEON. Task 28
-and fresh final acceptance/README update remain pending.
+inversion is present, but does not justify attributing the whole gain to NEON.
+Task 28 rejects LZ78 phrase-emission rewrites. Modern long-phrase gains of 2–3% CPU cost
+5.16% on incompressible input and 4.02% on executable input. Legacy fax improves 3.92%,
+but dictionary controls cost up to 4.47%. Baseline loops already vectorize. Production
+is restored exactly, with two direct original-vector boundary tests retained. Fresh
+final acceptance and the README update follow.
 
 The current user request authorizes uninterrupted tasks 23–30, including fresh final
 benchmarks and the README update. Keep a separate commit between tasks; the
@@ -665,13 +670,16 @@ record-search owners found by profiling. Legacy record scans only if independent
 
 **Files:** `core/decoders/lz78.rs`, `core/decoders/legacy04/lz78.rs`; LZ78 tests.
 
-- [ ] Profile whether reversing/emitting the reconstructed phrase stack is large
+- [x] Profile whether reversing/emitting the reconstructed phrase stack is large
   enough to matter. Evaluate vector byte reversal in bounded output chunks while
   keeping dependent dictionary traversal and code reading unchanged.
-- [ ] Check odd lengths, chunk order/tails, special next-code phrases, reset and
+- [x] Check odd lengths, chunk order/tails, special next-code phrases, reset and
   output limits against independent fixtures and the scalar decoder.
-- [ ] Benchmark modern and legacy extraction independently. Close without code if
+- [x] Benchmark modern and legacy extraction independently. Close without code if
   dictionary walking dominates or short phrases make the vector path unhelpful.
+
+**Result:** Rejected; see the
+[task 28 report and evidence](../../validation/legacy-neon-28.md).
 
 ## Phase C — Full comparison and documentation
 
