@@ -106,3 +106,22 @@ to the native Rust package command.
 The initial release evidence is [release-perf-01.md](validation/release-perf-01.md).
 Additional architectures need their own executable validation before publication.
 This procedure does not enable release automation.
+
+## Native release automation (from 0.1.1)
+
+The 2026-12-02 request supersedes the local-only Actions restriction above for
+release delivery. `release.yml` builds Windows x64 (`x86_64-pc-windows-msvc`, static
+CRT) and macOS ARM64 (`aarch64-apple-darwin`, deployment target 11). `rust.yml`
+remains explicitly disabled, has no push/PR triggers, and has a disabled job.
+Manual release dispatch validates/builds/packages/smoke-checks without publishing.
+A new `vVERSION` tag matching Cargo.toml and reachable from main publishes both
+native archives and combined `sha256sums.txt`, then verifies the Homebrew formula
+installation before pushing the tap update. Never replace existing tags/assets.
+
+Use the manual build as the pre-tag validation gate. The workflow checks exact
+package members, source documents, binary architecture, Windows CRT imports,
+checksums and native round trips from the extracted binary. Keep failed runs and
+local checkpoints. The downloaded release assets are rechecked before publication.
+For a tag retry, existing bytes must match; different assets are never clobbered.
+`HOMEBREW_TAP_TOKEN` authorizes only the existing formula update job and is not
+printed or included in assets. The initial 0.1.0 procedure remains historical.

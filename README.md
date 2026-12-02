@@ -84,7 +84,25 @@ command name.
 For direct installation, download `uharc-vVERSION-macos-arm64.tar.gz` and
 `sha256sums.txt` from the same release, verify with `shasum -a 256 -c sha256sums.txt`, then extract the archive. It contains the executable and notices.
 See [release and tap maintenance](docs/releases.md) for the local build,
-verification and publication procedure. GitHub Actions remains disabled.
+verification and publication procedure. The general CI test workflow remains disabled; release builds run in GitHub Actions.
+
+## Install on Windows x64
+
+Download [uharc-v0.1.1-windows-x86_64.zip](https://github.com/ghaschel/open-uharc/releases/download/v0.1.1/uharc-v0.1.1-windows-x86_64.zip)
+and `sha256sums.txt` from the same release. Compare the ZIP with
+`Get-FileHash .\uharc-v0.1.1-windows-x86_64.zip -Algorithm SHA256`, then extract it.
+The native unsigned `uharc.exe` uses the static MSVC runtime; Rust and Visual Studio
+are not required on the receiving machine. Run it from PowerShell:
+
+```powershell
+.\uharc.exe a -m3 -r archive.uha input-directory
+.\uharc.exe t archive.uha
+.\uharc.exe x -toutput-directory archive.uha
+```
+
+The release pipeline builds on Windows x64 and checks the packaged executable.
+A successful hosted-runner check does not replace testing on your own Windows PC.
+The general CI test workflow remains disabled; release automation is enabled.
 
 ## Build and use
 

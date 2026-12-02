@@ -1,8 +1,6 @@
 name: Rust build and behavior
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -10,6 +8,8 @@ permissions:
 
 jobs:
   test:
+    # Full CI remains disabled by user request; release smoke checks are separate.
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
