@@ -67,8 +67,9 @@ docs/releases.md, .github/scripts/release.py, Cargo.toml/Cargo.lock.
 - [x] Tag and publish v0.2.0; verify downloads/checksums, source tag and Homebrew update.
 - [x] Save validation checkpoint, commit/push, perform one independent final review and preserve records. Report both Windows download links, tested scope and disabled-test workflow state.
 
-Delivery ruling: bothversionsusednativeActionsbuildartifactsat exacttestedtags,
-promotedthroughstandardguardedhelperduringGitHubActions/webhookincident.
-The0.2tagtriggerwasdelayed;Homebrewformula wasaudited/installed/testedlocally
-beforepush. Nativepreflight46945452610 passed;publicdownloads/sourceidentity
-andtap2dad799 verified. Generaltestworkflowremainsdisabled. Seevalidationreports.
+Delivery ruling: both versions used native Actions artifacts from their exact
+tested tag commits, promoted through the standard guarded helper during the GitHub
+Actions/webhook incident. The 0.2.0 tag trigger was delayed; the Homebrew formula
+was audited, installed and tested locally before push. Native preflight
+46945452610 passed; public downloads, source identity and tap commit 2dad799 were
+verified. The general test workflow remains disabled. See the validation reports.

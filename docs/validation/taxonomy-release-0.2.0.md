@@ -29,7 +29,7 @@ No archive format, codec or performance experiment changed in this release.
   removal and no-match exit statuses. Existing command/process suites also pass.
 - **Seven Python release-helper tests passed**, including immutable publication
   behavior on an already-public release retry. Format/diff checks pass.
-- **173 packaged CLI calls per native target passed** on Windows2025 x64/MSVC
+- **173 packaged CLI calls per native target passed** on Windows Server 2025 x64/MSVC
   static CRT and macos15 ARM64 with deployment target11, Rust1.98.1. Both interfaces,
   all eight modes, metadata on/off, repeated extraction, filters, flattening and
   explicit source removal are exercised. Package document bytes match Git source,
@@ -64,12 +64,12 @@ refuse publication. It cannot replace bytes or reset Latest on a public retry.
 The redundant v0.1.1 retry was cancelled once GitHub allowed cancellation.
 
 Homebrew formula commit `2dad7991fadedb7bef1faafaf74a285a6fcdf5e8` was pushed to ghaschel/homebrew-tap.
-Only Formula/open-uharc.rb changed. Strict audit, local upgrade0.1.0→0.2.0, brew test,
+Only Formula/open-uharc.rb changed. Strict audit, local upgrade from 0.1.0 to 0.2.0, brew test,
 version output and installed executable SHA-256 verification passed before push;
 remote formula contents match the tested file. Installed binary hash:
 `989f5fc7ece883b459a0c4c7ad29d2c2dfb1a224e99f1688587f74e1ea4d1ea1`.
-The tap advanced directly to0.2.0 while both0.1.1 and0.2.0 release assets remain
-available. Latest is0.2.0.
+The tap advanced directly to 0.2.0 while both 0.1.1 and 0.2.0 release assets remain
+available. Latest is 0.2.0.
 
 General rust.yml remains disabled_manually, has no push/PR triggers and its job is
 false. Only release automation is enabled. The tap contains no workflows.
