@@ -5,7 +5,8 @@ Usage: UHARC command [-switches..] archive[.uha] [files..@listfile..!exclude..]
  l  List files in archive                t  Test files in archive
 ---< Switches >----------------------------------------------------------------
  d<0..2>     Set display mode (0 = quiet, 1 = default, 2 = verbose)
- m<0..3,x,z> Set cmp.mode (0 = STORE, 1..3 = ALZ:fast..best, x = PPM, z = LZP)
+ m<0..3,r,w,x,z> Set mode (0 = STORE, 1..3 = ALZ:fast..best, r = RLE,
+                        w = LZ78, x = PPM, z = LZP)
  md<n>       Set dictionary size in KByte (must be power of 2 : 1 .. 32768)
  mm[-,+]     Disable/enable built-in multimedia detection/compression
  o[-,+,p]    Overwrite existing files (- = never, + = always, p = prompt)

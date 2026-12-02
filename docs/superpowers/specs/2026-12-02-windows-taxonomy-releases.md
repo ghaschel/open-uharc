@@ -43,7 +43,9 @@ forms; -- terminates option parsing and preserves OS-native filenames. Modern
 options are command-scoped and reject unknown options, missing/invalid values,
 inapplicable switches and ambiguous destructive operand syntax. Preserve old flags
 through the legacy entry points; modern interface need not accept old short flags.
-Selection retains existing pattern/list semantics; explicit modern filters must
+Verify checks the entire archive, matching legacy t; modern verify rejects file
+selections rather than silently ignoring them. Named selection options apply to
+create/extract/list. Selection retains existing pattern/list semantics; explicit modern filters must
 remain correct even when legacy prefix overrides exist in UHARC_OPT.
 
 Add command-specific help: help create and create --help; retain legacy help

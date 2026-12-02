@@ -77,7 +77,11 @@ pub(super) fn create(
     out.begin();
     out.banner();
     out.message(1, "Searching files ...\n");
-    let collection=match selection::collect(&inv.operands,o){Ok(v)=>v,Err(_)=>return fail(out,&[b"Error: source scan failed (unreadable path, unsupported object, or conflicting archive names)\n"])};
+    let collection = match selection::collect(inv, inv.modern_selection.is_some() && inv.command == Command::Move) {
+        Ok(value) => value,
+        Err(error @ AppError::InvalidArgument(_)) => return Err(error),
+        Err(_) => return fail(out, &[b"Error: source scan failed (unreadable path, unsupported object, or conflicting archive names)\n"]),
+    };
     if collection.sources.is_empty() {
         out.message(0, "\nNo matching files found !\n\nProcess aborted.\n");
         return Ok(CommandOutcome::UsageError);

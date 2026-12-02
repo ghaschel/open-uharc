@@ -1,5 +1,8 @@
 //! Byte-based wildcard selection and ordered, no-follow source enumeration.
-use super::{AppError, names, options::Options};
+use super::{
+    AppError, names,
+    options::{Invocation, Options, SelectionInput},
+};
 use crate::{
     archive::PathMode,
     metadata::format::{MAX_PATH, RecordKind},
@@ -283,7 +286,10 @@ impl Scanner<'_> {
         Ok(())
     }
 }
-pub(super) fn collect(arguments: &[OsString], options: &Options) -> Result<Collection, AppError> {
+pub(super) fn expand_lists(
+    arguments: &[OsString],
+    options: &Options,
+) -> Result<Vec<Vec<u8>>, AppError> {
     let mut inputs = Vec::new();
     for argument in arguments {
         let bytes = names::bytes(argument)?;
@@ -293,13 +299,42 @@ pub(super) fn collect(arguments: &[OsString], options: &Options) -> Result<Colle
             inputs.push(bytes.to_vec());
         }
     }
-    let (mut positives, mut excludes) = (Vec::new(), Vec::new());
+    Ok(inputs)
+}
+/// Resolve named filters without changing the environment's positional prefixes.
+pub(super) fn patterns(inv: &Invocation) -> Result<(Vec<Vec<u8>>, Vec<Vec<u8>>), AppError> {
+    let mut positives = Vec::new();
+    let mut excludes = Vec::new();
+    let mut inputs = Vec::new();
+    if let Some(selection) = &inv.modern_selection {
+        for input in selection {
+            match input {
+                SelectionInput::Pattern(value) => {
+                    inputs.extend(expand_lists(std::slice::from_ref(value), &inv.options)?)
+                }
+                SelectionInput::ListFile(value) => {
+                    inputs.extend(list_file(&path(names::bytes(value)?)?)?)
+                }
+                SelectionInput::Exclude(value) => excludes.push(names::bytes(value)?.to_vec()),
+            }
+        }
+    } else {
+        inputs = expand_lists(&inv.operands, &inv.options)?;
+    }
     for input in inputs {
-        if input.len() > 1 && options.exclude_prefix == input.first().copied() {
+        if input.len() > 1 && inv.options.exclude_prefix == input.first().copied() {
             excludes.push(input[1..].to_vec());
         } else {
             positives.push(input);
         }
+    }
+    Ok((positives, excludes))
+}
+pub(super) fn collect(inv: &Invocation, explicit_sources: bool) -> Result<Collection, AppError> {
+    let options = &inv.options;
+    let (positives, excludes) = patterns(inv)?;
+    if explicit_sources && positives.is_empty() {
+        return Err(AppError::InvalidArgument("--remove-sources requires a positive source selection; empty lists or exclusions alone are insufficient".into()));
     }
     let mut scanner = Scanner {
         options,

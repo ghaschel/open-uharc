@@ -125,3 +125,18 @@ local checkpoints. The downloaded release assets are rechecked before publicatio
 For a tag retry, existing bytes must match; different assets are never clobbered.
 `HOMEBREW_TAP_TOKEN` authorizes only the existing formula update job and is not
 printed or included in assets. The initial 0.1.0 procedure remains historical.
+
+
+## Modern CLI release (0.2.0)
+
+`v0.2.0` keeps the two native release targets above and adds `create`, `extract`,
+`list`, `verify`, contextual help, `self-test` and `--version`. Legacy commands and
+archive codecs remain supported. Packaged-executable smoke checks exercise both
+interfaces, all eight modes, metadata on/off, selection filters, flattening,
+overwrite behavior and explicit source removal. The general Rust test workflow
+remains disabled; full workspace tests run locally before release.
+
+For a fresh release, update Cargo.toml, its workspace entries in Cargo.lock,
+README links and docs/release-notes/vVERSION.md together. Push the committed
+source, dispatch release.yml on main, and verify both native artifacts before
+creating the new annotated tag. Keep build identities/checkpoints under build/.

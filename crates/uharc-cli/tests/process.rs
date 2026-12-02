@@ -78,8 +78,11 @@ fn help_errors_selftest_and_redirection() {
     assert!(
         fs::read(scratch.0.join("help.txt"))
             .unwrap()
-            .starts_with(b"\nUHARC 0.6b")
+            .starts_with(concat!("Open UHARC ", env!("CARGO_PKG_VERSION")).as_bytes())
     );
+    let legacy = command().args(["help", "legacy"]).output().unwrap();
+    assert!(legacy.status.success());
+    assert!(legacy.stdout.starts_with(b"\nUHARC 0.6b"));
 }
 #[test]
 fn pipe_input_password_logging_and_pause() {

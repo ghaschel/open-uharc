@@ -53,9 +53,9 @@ command help resources, crates/uharc-cli/tests/{options.rs,commands.rs,modern_cl
 docs/releases.md, .github/scripts/release.py, Cargo.toml/Cargo.lock.
 **Interfaces:** Existing Invocation, Options, Command and operation handlers.
 
-- [ ] Write failing parser tests for all verbs/options/help/version, command scope, values, order, --, native filenames and environment precedence.
-- [ ] Add modern parser routing to typed settings; keep legacy parser intact; expose contextual help/version.
-- [ ] Add actual CLI comparisons with legacy invocations: all methods/normalized bytes, verify/list/extract, filters/listfiles, flatten, overwrite, explicit source removal and error cases.
+- [x] Write failing parser tests for all verbs/options/help/version, command scope, values, order, --, native filenames and environment precedence.
+- [x] Add modern parser routing to typed settings; keep legacy parser intact; expose contextual help/version.
+- [x] Add actual CLI comparisons with legacy invocations: all methods/normalized bytes, verify/list/extract, filters/listfiles, flatten, overwrite, explicit source removal and error cases.
 - [ ] Update examples and modern release smoke; bump 0.2.0. Run focused + workspace tests, format checks, save checkpoint and commit.
 
 ### Task 4: Publish modern-taxonomy release

@@ -11,7 +11,6 @@ use crate::{
     platform::{fs, time},
 };
 use std::{
-    ffi::OsString,
     fs::File,
     io::{self, Write},
     path::Path,
@@ -67,14 +66,23 @@ pub(super) struct Filters {
     excluded: Vec<Vec<u8>>,
 }
 impl Filters {
-    fn new(args: &[OsString]) -> Result<Self, AppError> {
+    fn new(inv: &Invocation) -> Result<Self, AppError> {
         let mut result = Self {
             positive: Vec::new(),
             excluded: Vec::new(),
         };
-        for arg in args {
-            let bytes = names::bytes(arg)?;
-            if bytes.len() > 1 && bytes[0] == b'!' {
+        if inv.modern_selection.is_some() {
+            let (positive, excluded) = selection::patterns(inv)?;
+            return Ok(Self { positive, excluded });
+        }
+        let inputs = inv
+            .operands
+            .iter()
+            .map(|arg| names::bytes(arg).map(|b| b.to_vec()))
+            .collect::<Result<Vec<_>, _>>()?;
+        let prefix = Some(b'!');
+        for bytes in inputs {
+            if bytes.len() > 1 && prefix == bytes.first().copied() {
                 result.excluded.push(bytes[1..].to_vec());
             } else {
                 result.positive.push(bytes.to_vec());
@@ -152,7 +160,7 @@ pub(super) fn run(
             return Ok(CommandOutcome::Failed);
         }
     };
-    let filters = Filters::new(&inv.operands)?;
+    let filters = Filters::new(inv)?;
     if inv.command == Command::List {
         return list(inv, path, &reader, &filters, out);
     }
@@ -167,7 +175,7 @@ pub(super) fn run(
     }
     if !reader.metadata().present
         && inv.command != Command::Test
-        && !inv.operands.is_empty()
+        && inv.has_selection()
         && !reader.members().iter().any(|m| filters.matches(&m.name))
     {
         return Ok(no_match(out));
@@ -252,7 +260,7 @@ fn list(
         .iter()
         .filter(|m| filters.matches(&m.name))
         .collect();
-    if !inv.operands.is_empty() && selected.is_empty() {
+    if inv.has_selection() && selected.is_empty() {
         return Ok(no_match(out));
     }
     let o = &inv.options;

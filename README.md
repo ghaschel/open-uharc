@@ -6,8 +6,8 @@ binary analysis and the independent
 to preserve lossless interoperability, understand the format and its codecs,
 and improve speed and memory use before exploring better compression ratios.
 
-The current release build runs directly on Apple Silicon without Windows DLLs,
-Wine, Wibo or Rosetta. Production codecs, archive handling, the CLI and developer
+Release binaries run natively on Windows x64 and Apple Silicon. The macOS build
+requires no Windows DLLs, Wine, Wibo or Rosetta. Production codecs, archive handling, the CLI and developer
 tooling are Rust. The portable core forbids unsafe code; required OS calls are
 isolated in platform modules. Operations own their state, replacing internal C
 adapters, mutable codec globals and linked C test helpers.
@@ -66,17 +66,17 @@ Install the native Apple Silicon binary from the personal Homebrew tap:
 ```sh
 brew install ghaschel/tap/open-uharc
 brew test ghaschel/tap/open-uharc
-uharc a -m3 -r archive.uha input-directory
-uharc t archive.uha
-uharc x -toutput-directory archive.uha
+uharc create archive.uha input-directory --recursive --method alz --level best
+uharc verify archive.uha
+uharc extract archive.uha --directory output-directory
 ```
 
 The formula downloads a compiled binary from
 [GitHub Releases](https://github.com/ghaschel/open-uharc/releases), verifies its
 SHA-256, and installs the `uharc` command. Rust, Wibo and Rosetta are not required.
-The initial release targets macOS ARM64; its declared deployment minimum is
-macOS 11, with execution validated on macOS 27.2.1. Other targets are not included
-in this release.
+The macOS binary targets ARM64 with a declared deployment minimum of macOS 11.
+Release smoke checks run on hosted macOS 15 ARM64; the broader local validation
+campaign ran on macOS 27.2.1. Windows x64 is available separately below.
 
 Open UHARC is the native Rust successor to `muharc` and keeps the `uharc`
 command name.
@@ -88,16 +88,16 @@ verification and publication procedure. The general CI test workflow remains dis
 
 ## Install on Windows x64
 
-Download [uharc-v0.1.1-windows-x86_64.zip](https://github.com/ghaschel/open-uharc/releases/download/v0.1.1/uharc-v0.1.1-windows-x86_64.zip)
+Download [uharc-v0.2.0-windows-x86_64.zip](https://github.com/ghaschel/open-uharc/releases/download/v0.2.0/uharc-v0.2.0-windows-x86_64.zip)
 and `sha256sums.txt` from the same release. Compare the ZIP with
-`Get-FileHash .\uharc-v0.1.1-windows-x86_64.zip -Algorithm SHA256`, then extract it.
+`Get-FileHash .\uharc-v0.2.0-windows-x86_64.zip -Algorithm SHA256`, then extract it.
 The native unsigned `uharc.exe` uses the static MSVC runtime; Rust and Visual Studio
 are not required on the receiving machine. Run it from PowerShell:
 
 ```powershell
-.\uharc.exe a -m3 -r archive.uha input-directory
-.\uharc.exe t archive.uha
-.\uharc.exe x -toutput-directory archive.uha
+.\uharc.exe create archive.uha input-directory --recursive --method alz --level best
+.\uharc.exe verify archive.uha
+.\uharc.exe extract archive.uha --directory output-directory
 ```
 
 The release pipeline builds on Windows x64 and checks the packaged executable.
@@ -112,33 +112,63 @@ Install stable Rust/Cargo and your platform linker/SDK, then run:
 cargo build --release --locked -p uharc-cli
 
 # Compress a directory with ALZ best mode.
-./target/release/uharc a -m3 -r archive.uha input-directory
+./target/release/uharc create archive.uha input-directory --recursive --method alz --level best
 
 # List archive details, verify contents, and extract.
-./target/release/uharc l -d2 archive.uha
-./target/release/uharc t archive.uha
-./target/release/uharc x -toutput-directory archive.uha
+./target/release/uharc list archive.uha --verbose
+./target/release/uharc verify archive.uha
+./target/release/uharc extract archive.uha --directory output-directory
 ```
 
 **The executable is `target/release/uharc`.** Debug builds produce
 `target/debug/uharc`. Use release builds for performance comparisons.
 
-| Flag | Compression mode |
-| --- | --- |
-| `-m0` | STORE: archive without payload compression |
-| `-mr` | Run-length encoding (RLE) |
-| `-mw` | LZ78 dictionary coding |
-| `-mz` | LZP prediction |
-| `-mx` | PPM context modeling |
-| `-m1` | ALZ fast |
-| `-m2` | ALZ normal |
-| `-m3` | ALZ best |
+| Modern option | Legacy flag | Compression mode |
+| --- | --- | --- |
+| `--method store` | `-m0` | STORE: archive without payload compression |
+| `--method rle` | `-mr` | Run-length encoding (RLE) |
+| `--method lz78` | `-mw` | LZ78 dictionary coding |
+| `--method lzp` | `-mz` | LZP prediction |
+| `--method ppm` | `-mx` | PPM context modeling |
+| `--method alz --level fast` | `-m1` | ALZ fast |
+| `--method alz --level normal` | `-m2` | ALZ normal (default) |
+| `--method alz --level best` | `-m3` | ALZ best |
 
-Compression displays percentage, throughput, elapsed time and ETA. Use `-d2`
-to include packed bytes or `-d0` for quiet output. The final report includes
-file count, exact byte sizes and compression ratio. With `-pf`, extraction
-restores stored paths below the chosen output directory. Directory tables beyond
-255 entries are preserved; see the [directory fix](docs/directory-metadata-fix.md).
+`create`, `extract`, `list` and `verify` are the primary commands. Use
+`uharc help create` or `uharc extract --help` for command-specific options;
+`uharc --version` identifies the binary and `uharc self-test` runs built-in
+checks. `verify ARCHIVE` checks the entire archive without extracting files;
+file-selection options apply to create, extract and list.
+
+Compression displays percentage, throughput, elapsed time and ETA. Use `--verbose`
+to include packed bytes or `--quiet` to reduce output. The final report includes
+file count, exact byte sizes and compression ratio. Values accept both
+`--option=value` and `--option value`. `--` ends option parsing for names that
+start with a dash. Existing `UHARC_OPT` legacy settings apply before explicit
+command options. Recursion remains opt-in with `--recursive`.
+
+List files retain the legacy syntax: quote paths containing spaces with double
+quotes, one path or pattern per line. Examples of selection and extraction controls:
+
+```sh
+uharc create backup.uha --files-from inputs.txt --exclude '*.log'
+uharc extract backup.uha --directory restored --overwrite never
+uharc extract backup.uha --directory flat --flatten
+uharc list backup.uha --names-only
+```
+
+`--remove-sources` on `create` removes successfully archived sources using the
+existing move safeguards. It requires an explicit positive selection: an empty
+list or exclusions alone cannot select the entire current directory implicitly.
+Creation makes a new archive; it does not append to or update an existing one.
+
+Legacy `a/m/x/e/l/t` commands and their switches remain supported; run
+`uharc help legacy` for their syntax. For example, `uharc a -m3 -r archive.uha input`
+is equivalent to `uharc create archive.uha input --method alz --level best --recursive`.
+The [v0.1.1 Windows release](https://github.com/ghaschel/open-uharc/releases/tag/v0.1.1)
+provides the previous interface for comparison. Archive formats and codecs have
+not changed in v0.2.0. Directory tables beyond 255 entries remain supported; see
+the [directory fix](docs/directory-metadata-fix.md).
 
 Use a directory or `*` to include extensionless files; `*.*` requires a dot in
 the filename. Metadata preservation does not change file selection.
@@ -148,12 +178,14 @@ the filename. Metadata preservation does not change file selection.
 New archives preserve metadata by default, including executable modes,
 directories, symbolic links and hardlinks. Native backends handle macOS/Linux
 extended attributes and ACLs, and Windows attributes, security descriptors and
-named streams. Backend availability is separate from validation: this campaign
-ran on macOS ARM64 only.
+named streams. The full metadata campaign ran on macOS ARM64. Native Windows
+release checks cover regular-file round trips with metadata on/off; they do not
+establish exhaustive Windows ACL, link or stream preservation coverage.
 
 Use `--metadata=off` to create archives without the metadata extension for legacy
 interoperability and original-format parity comparisons. Existing legacy archives
-remain readable. Extraction returns status **2** when contents are extracted but
+remain readable. Metadata off retains legacy DOS timestamp and attribute behavior;
+it does not disable every filesystem attribute call. Extraction returns status **2** when contents are extracted but
 metadata is unsupported, denied or differs after restoration.
 
 See [metadata support and limits](docs/filesystem-metadata.md) and

@@ -1,11 +1,13 @@
 //! Owned command-line parsing and dispatch.
 #![forbid(unsafe_code)]
 #![warn(clippy::all)]
+mod modern;
 mod names;
 pub mod options;
 use std::{fmt, io};
 #[derive(Debug)]
 pub enum AppError {
+    InvalidArgument(String),
     InvalidCommand(Vec<u8>),
     InvalidSwitch(Vec<u8>),
     MissingArchive,
@@ -15,6 +17,7 @@ pub enum AppError {
 impl fmt::Display for AppError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::InvalidArgument(message) => f.write_str(message),
             Self::InvalidCommand(v) => {
                 write!(f, "invalid command {:?}", String::from_utf8_lossy(v))
             }
@@ -54,7 +57,8 @@ impl CommandOutcome {
 impl AppError {
     pub fn exit_code(&self) -> u8 {
         match self {
-            Self::InvalidCommand(_)
+            Self::InvalidArgument(_)
+            | Self::InvalidCommand(_)
             | Self::InvalidSwitch(_)
             | Self::MissingArchive
             | Self::InvalidName => 255,
@@ -109,7 +113,19 @@ pub fn run(args: impl IntoIterator<Item = std::ffi::OsString>) -> Result<Command
     let mut out = output::Output::new(inv.options.display);
     match inv.command {
         Command::Help => {
-            out.usage();
+            out.raw(modern::help(None).as_bytes());
+            return Ok(CommandOutcome::Success);
+        }
+        Command::HelpFor(topic) => {
+            if topic == options::HelpTopic::Legacy {
+                out.usage();
+            } else {
+                out.raw(modern::help(Some(topic)).as_bytes());
+            }
+            return Ok(CommandOutcome::Success);
+        }
+        Command::Version => {
+            out.raw(format!("Open UHARC {}\n", env!("CARGO_PKG_VERSION")).as_bytes());
             return Ok(CommandOutcome::Success);
         }
         Command::Selftest => return Ok(selftest::run(&mut out)),
@@ -192,6 +208,8 @@ fn dispatch(
             );
             Ok(CommandOutcome::UsageError)
         }
-        Command::Help | Command::Selftest => unreachable!("handled before dispatch"),
+        Command::Help | Command::HelpFor(_) | Command::Version | Command::Selftest => {
+            unreachable!("handled before dispatch")
+        }
     }
 }

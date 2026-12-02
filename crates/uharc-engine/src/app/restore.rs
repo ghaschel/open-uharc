@@ -148,7 +148,7 @@ pub(super) fn extract(
             }
         }
     }
-    if matched == 0 && !inv.operands.is_empty() {
+    if matched == 0 && inv.has_selection() {
         out.message(0, "No matching files found !\n");
         return Ok(CommandOutcome::UsageError);
     }

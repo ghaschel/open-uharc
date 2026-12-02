@@ -5,6 +5,8 @@ use std::ffi::{OsStr, OsString};
 use uharc_core::options::{CompressionMode, DictionarySetting, DictionarySize, EncoderOptions};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Command {
+    HelpFor(HelpTopic),
+    Version,
     Help,
     Selftest,
     Add,
@@ -14,6 +16,15 @@ pub enum Command {
     List,
     Test,
     Unsupported(u8),
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HelpTopic {
+    Create,
+    Extract,
+    List,
+    Verify,
+    Legacy,
+    Selftest,
 }
 impl Command {
     pub fn creates(self) -> bool {
@@ -90,13 +101,27 @@ impl Default for Options {
     }
 }
 #[derive(Debug, Clone)]
+pub enum SelectionInput {
+    Pattern(OsString),
+    Exclude(OsString),
+    ListFile(OsString),
+}
+#[derive(Debug, Clone)]
 pub struct Invocation {
+    pub modern_selection: Option<Vec<SelectionInput>>,
     pub command: Command,
     pub options: Options,
     pub archive: Option<OsString>,
     pub operands: Vec<OsString>,
     pub arguments: Vec<OsString>,
     pub environment: Option<OsString>,
+}
+impl Invocation {
+    pub(super) fn has_selection(&self) -> bool {
+        self.modern_selection
+            .as_ref()
+            .map_or(!self.operands.is_empty(), |selection| !selection.is_empty())
+    }
 }
 fn truncated(value: &[u8], max: usize) -> Vec<u8> {
     value[..value.len().min(max)].to_vec()
@@ -262,6 +287,9 @@ pub fn parse(
     environment: Option<OsString>,
 ) -> Result<Invocation, AppError> {
     let arguments: Vec<_> = args.into_iter().collect();
+    if super::modern::recognizes(&arguments) {
+        return super::modern::parse(arguments, environment);
+    }
     let mut options = Options::default();
     let mut command = Command::Help;
     if let Some(first) = arguments.get(1) {
@@ -334,6 +362,7 @@ pub fn parse(
         }
     }
     Ok(Invocation {
+        modern_selection: None,
         command,
         options,
         archive,

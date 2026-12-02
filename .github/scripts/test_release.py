@@ -3,6 +3,7 @@ import hashlib
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 import release
@@ -65,6 +66,17 @@ class BundleTests(unittest.TestCase):
     def test_wrong_version_is_rejected(self):
         with self.assertRaises(ValueError):
             release.verify_bundle(self.bundle(), 'x86_64-pc-windows-msvc', self.root, '0.2.0')
+
+class PublicationTests(unittest.TestCase):
+    def test_public_retry_does_not_reset_latest(self):
+        with patch.object(release, 'run') as command:
+            release.publish_visibility('v0.1.1', is_draft=False)
+        command.assert_not_called()
+
+    def test_verified_draft_becomes_public(self):
+        with patch.object(release, 'run') as command:
+            release.publish_visibility('v0.2.0', is_draft=True)
+        command.assert_called_once_with(['gh', 'release', 'edit', 'v0.2.0', '--draft=false', '--latest'])
 
 if __name__ == '__main__':
     unittest.main()

@@ -136,15 +136,20 @@ def smoke(root, directory, target):
                     'source/nested/caf\u00e9.bin': bytes(range(256)) * 8}
         for name, data in payloads.items():
             (work / name).write_bytes(data)
+        def reset_times():
+            for name in [*payloads, 'source/nested', 'source']:
+                os.utime(work / name, (1700000000, 1700000000))
         def cli(*args):
             result = subprocess.run([str(binary), *args], cwd=work, stdin=subprocess.DEVNULL,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             require(result.returncode == 0, 'packaged executable failed: ' + repr(args) + '\n' + result.stdout.decode(errors='replace'))
             results.append(dict(args=list(args), exit_code=result.returncode))
+            return result.stdout
         cli('--help')
         for method in ['m0', 'mr', 'mw', 'mz', 'mx', 'm1', 'm2', 'm3']:
             for metadata in ['off', 'on']:
                 name = method + '-' + metadata + '.uha'
+                reset_times()
                 cli('a', '-y', '-d0', '-r', '-pr', '-' + method, '--metadata=' + metadata, name, 'source')
                 cli('t', '-d0', name)
                 cli('l', '-d0', name)
@@ -157,6 +162,54 @@ def smoke(root, directory, target):
                         if p.is_file():
                             p.chmod(0o644)
                 results.append(dict(method=method, metadata=metadata, tree_verified=True))
+        if tuple(map(int, version.split('.'))) >= (0, 2, 0):
+            require(cli('--version').decode().strip() == 'Open UHARC ' + version, 'binary version mismatch')
+            for verb in ['create', 'extract', 'list', 'verify']:
+                require(b'Usage:' in cli(verb, '--help'), 'missing contextual help')
+            cli('help', 'legacy')
+            cli('self-test')
+            def normalized(data):
+                data = bytearray(data)
+                key = data[37]
+                for i in range(31):
+                    data[4 + i] ^= (key + i * i) & 255
+                data[4:8] = bytes(4)
+                data[37:39] = bytes(2)
+                return data
+            for method, level, legacy in [('store', None, 'm0'), ('rle', None, 'mr'),
+                    ('lz78', None, 'mw'), ('lzp', None, 'mz'), ('ppm', None, 'mx'),
+                    ('alz', 'fast', 'm1'), ('alz', 'normal', 'm2'), ('alz', 'best', 'm3')]:
+                for metadata in ['off', 'on']:
+                    name = 'modern-' + legacy + '-' + metadata + '.uha'
+                    levels = ['--level', level] if level else []
+                    reset_times()
+                    cli('create', name, 'source', '--recursive', '--method', method,
+                        '--metadata=' + metadata, '--quiet', *levels)
+                    # Extended metadata records capture live filesystem access times.
+                    # Compare wire bytes with metadata off; exercise both modes below.
+                    if metadata == 'off':
+                        require(normalized((work / name).read_bytes()) == normalized((work / (legacy + '-' + metadata + '.uha')).read_bytes()),
+                                'modern/legacy archive bytes differ: ' + legacy)
+                    cli('verify', name, '--quiet')
+                    cli('list', name, '--names-only')
+                    destination = work / ('modern-' + legacy + '-' + metadata)
+                    for repeat in range(2):
+                        cli('extract', name, '--directory', str(destination), '--overwrite=always', '--quiet')
+                        actual = {p.relative_to(destination).as_posix(): p.read_bytes() for p in destination.rglob('*') if p.is_file()}
+                        require(actual == payloads, 'modern extracted contents/paths differ')
+                        for p in destination.rglob('*'):
+                            if p.is_file(): p.chmod(0o644)
+            (work / 'inputs.lst').write_text('"source/hello world.txt"\n"source/nested/café.bin"\n', encoding='utf-8')
+            cli('create', 'filtered.uha', '--files-from=inputs.lst', '--exclude=*.bin', '--method=store', '--metadata=off')
+            cli('extract', 'filtered.uha', '--directory=filtered', '--flatten', '--overwrite=never')
+            require({p.name: p.read_bytes() for p in (work / 'filtered').rglob('*') if p.is_file()} ==
+                    {'hello world.txt': payloads['source/hello world.txt']}, 'filter/flatten differs')
+            (work / '-café.txt').write_bytes(b'explicit removal')
+            cli('create', 'move.uha', '--method=store', '--metadata=off', '--remove-sources', '--', '-café.txt')
+            require(not (work / '-café.txt').exists() and (source / 'hello world.txt').exists(), 'source removal differs')
+            cli('verify', 'move.uha')
+            cli('extract', 'move.uha', '--directory=moved')
+            require((work / 'moved/-café.txt').read_bytes() == b'explicit removal', 'moved file differs')
     report = dict(status='pass', version=version, target=target,
                   source_commit=run(['git', 'rev-parse', 'HEAD'], root, True).strip(),
                   source_dirty=run(['git', 'status', '--porcelain'], root, True).strip(),
@@ -164,6 +217,11 @@ def smoke(root, directory, target):
                   **identity, commands=results)
     (directory / 'smoke.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Packaged executable passed native release checks:', target)
+
+def publish_visibility(tag, is_draft):
+    # Retrying an already-public older tag must not move the Latest pointer.
+    if is_draft:
+        run(['gh', 'release', 'edit', tag, '--draft=false', '--latest'])
 
 def publish(root, artifacts):
     version = workspace_version(root)
@@ -187,8 +245,8 @@ def publish(root, artifacts):
     if found.returncode:
         run(['gh', 'release', 'create', tag, '--draft', '--verify-tag', '--title', 'Open UHARC ' + version,
              '--notes-file', root / 'docs/release-notes' / (tag + '.md')])
-    existing = json.loads(run(['gh', 'release', 'view', tag, '--json', 'assets'], capture=True))['assets']
-    names = {a['name'] for a in existing}
+    existing = json.loads(run(['gh', 'release', 'view', tag, '--json', 'assets,isDraft'], capture=True))
+    names = {a['name'] for a in existing['assets']}
     for path in assets:
         if path.name not in names:
             run(['gh', 'release', 'upload', tag, path])
@@ -196,7 +254,7 @@ def publish(root, artifacts):
         for path in assets:
             run(['gh', 'release', 'download', tag, '--pattern', path.name, '--dir', temporary])
             require((Path(temporary) / path.name).read_bytes() == path.read_bytes(), 'existing/downloaded asset differs: ' + path.name)
-    run(['gh', 'release', 'edit', tag, '--draft=false', '--latest'])
+    publish_visibility(tag, existing['isDraft'])
     print('Published and download-verified', tag)
 
 def tap(root, artifacts, checkout):
