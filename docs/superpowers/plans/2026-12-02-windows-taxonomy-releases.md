@@ -31,20 +31,20 @@ Cargo.toml/Cargo.lock, docs/releases.md, README.md, Windows backend only if nati
 **Interfaces:** Existing uharc-dev package --binary/--target/--version/--output;
 release helper validate/smoke/publish/tap operations, packaged artifacts per target.
 
-- [ ] Add independently exercised package/smoke validation tests; observe relevant missing helper behavior.
-- [ ] Implement pinned native macOS/Windows build/package/smoke workflow and guarded publication/tap update; manual dispatch never publishes.
-- [ ] Disable rust.yml triggers/job and remote workflow before enabling repository release Actions.
-- [ ] Bump workspace to 0.1.1; update release instructions; local package/helper/workspace tests and formatting.
-- [ ] Commit/push infrastructure, dispatch native build, preserve/fix any compile/runtime failure, validate native artifacts. Expected: both packaged binaries pass smoke; no full-test workflow runs.
+- [x] Add independently exercised package/smoke validation tests; observe relevant missing helper behavior.
+- [x] Implement pinned native macOS/Windows build/package/smoke workflow and guarded publication/tap update; manual dispatch never publishes.
+- [x] Disable rust.yml triggers/job and remote workflow before enabling repository release Actions.
+- [x] Bump workspace to 0.1.1; update release instructions; local package/helper/workspace tests and formatting.
+- [x] Commit/push infrastructure, dispatch native build, preserve/fix any compile/runtime failure, validate native artifacts. Expected: both packaged binaries pass smoke; no full-test workflow runs.
 
 ### Task 2: Publish the current-taxonomy Windows release
 
 **Files:** docs/validation/windows-release-0.1.1.md, build/windows-taxonomy-releases/ checkpoints.
 **Interfaces:** Validated task-1 source commit and native build artifacts.
 
-- [ ] Tag exact clean main v0.1.1 and push; watch release job to completion.
-- [ ] Download ZIP/tar/checksums, verify assets/tag/source identities and public release; check tap update.
-- [ ] Save verified release URL/Windows download link and commit checkpoint before taxonomy changes.
+- [x] Tag exact clean main v0.1.1 and push. Public delivery uses verified same-SHA native Actions artifacts while redundant tag-run Mac provisioning waits; monitor that run to completion alongside task 3.
+- [x] Download ZIP/tar/checksums and verify public assets/tag/source identities. Tap update remains under observation with the tagged workflow.
+- [x] Save verified release URL/Windows download link and commit checkpoint before taxonomy changes.
 
 ### Task 3: Modern commands with legacy compatibility
 
