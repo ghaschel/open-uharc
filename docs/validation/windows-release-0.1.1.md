@@ -37,8 +37,12 @@ The redundant tag-run macOS job waited for a hosted runner. To deliver the reque
 Windows build, the same guarded release helper promoted the already validated
 Actions artifacts from the exact tag commit. Public downloads, archive/binary
 hashes and remote tag identity were then verified. No asset or tag was replaced.
-The tagged workflow and Homebrew update remain under observation; any differently
-rebuilt asset must fail the immutable publication check instead of being clobbered.
+The tag-run macOS job was cancelled by GitHub after waiting for provisioning.
+Its failed-job retry was delayed by the Actions incident and was explicitly
+cancelled once GitHub allowed cancellation. The rebuilt Windows archive differs
+from the already-published artifact, so the immutable publication check would
+refuse it. The tap advanced directly to the subsequently tested 0.2.0 release;
+this 0.1.1 release and its downloaded asset identities remain unchanged.
 
 Repository Actions is now enabled specifically for release delivery as requested.
 The general rust.yml workflow remains disabled_manually, has no push/PR triggers,
